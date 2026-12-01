@@ -631,7 +631,7 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 - Add the empty acts with labelled placeholders (shot number, layout, section).
 - Check the cuts against the audio in Studio.
 
-**Phase 2: Cast.**
+**Phase 2: Cast.** ✅ Done 2026-12-01: kit `ab94c1b` + `2fad0b6`; project cast layer; ALLF-CastSheet, ALLF-GapTests (19 loops, all PASS after fixes), ALLF-IdleLife.
 - Write `looks.ts`, `Huy.tsx`, `Mai.tsx`, `acting.ts`, `interaction.ts`, and the props (sweater, scarf, half-up bun…).
 - `previews/CastSheet`: both characters × 6 views × outfits. This settles Huy's hair and Mai's base hair.
 - `previews/GapTests`: **4-second loops (120 frames each)**, one per test:

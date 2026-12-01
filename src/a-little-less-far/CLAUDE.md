@@ -81,6 +81,17 @@
 
 14. **Git:** one commit per phase (see `PLAN.md` §5), so every phase can be rolled back. Never commit `.env`.
 
+## Cast layer (Phase 2) — how shots use characters
+- `<Huy … />` / `<Mai … />` (cast/Huy.tsx, cast/Mai.tsx) are the only way to draw them.
+  - Props are in wrapper vocabulary: `view` ('front' | 'back' | '3/4-frame-left' | '3/4-frame-right' | 'profile-frame-left' | 'profile-frame-right').
+  - `hold.frameLeft` / `hold.frameRight`; `handNodes`.
+  - `sweater` ({ state: 'draped', progress } | { state: 'folded' }).
+  - `floorY` (feet on the floor; seated presets get seatDrop automatically) or `y` (pelvis).
+- Every instance runs the idle-life layer (cast/life.ts): breathing, weight shift, saccades, irregular blinks, wind sway. Tune it with `life={{ intensity, gaze, state, setId }}`; never switch it off in a finished shot.
+- Acting: `act(frame, keys, ctx)` from cast/acting.ts with key times from `beat(n, …)`. Emotions only change through `switchEmotion()` (on a blink, a turn or a cut).
+- Contact: `buildHuy` / `buildMai` → cast/interaction.ts (`hug`, `headOnShoulder`, `handsOnGlass`, `drapeSweater`) → pass the returned patches as `performance`. Hug layering: partner `renderLayer="behind_desk"`, other character, partner `renderLayer="near_arm_front"`.
+- Crowds: cast/crowd (`<Crowd>`, `jostle()`); never kit characters.
+
 ## Kit usage notes (details in PLAN.md §2)
 - `<Character>` renders a `<g>`, so it must sit inside an `<svg>`. Its origin is the **pelvis**, not the feet.
 - Pose transitions go through `cast/acting.ts`. The kit's `blendPoses` drops `fk`, `kneePoint`, `elbowPoint` and wrist overrides, and snaps hand gestures at t = 0.5.
