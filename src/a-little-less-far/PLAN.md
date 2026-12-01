@@ -76,28 +76,33 @@ All ranges are frames, `[from, to)` end-exclusive, at 30 fps. Boundaries were me
 - `validateTimeline()` checks contiguity, the 0..5400 coverage, and that acts and sections line up with shot boundaries. It throws in Studio if an edit breaks them.
 
 ### Sections
-Snapped to the waveform on 2026-12-01 (100 BPM grid, `BEAT_OFFSET` 0.6). See `timeline/beat.ts` and `ALLF-BeatCalibrator`.
+Snapped on 2026-12-01 to the 100 BPM grid (`BEAT_OFFSET` 0.6; beat frames = round(0.6 + 18k), bars every 72 frames):
+- Section and hit fixes were approved from the waveform.
+- Every other shot boundary was snapped to the nearest beat, preferring a downbeat within 9 frames. No boundary moved more than 18 frames.
+- `validateTimeline()` enforces that every shot boundary and every hit sits on the beat grid.
+
+See `timeline/beat.ts` and `ALLF-BeatCalibrator`.
 
 | Section | Range | Section | Range |
 |---|---|---|---|
-| intro | 0–360 | verse2 | 2287–2827 |
-| verse1 | 360–1245 | pre2 | 2827–3097 |
-| pre1 | 1245–1459 | chorus2 | 3097–3727 |
-| break | 1459–1513 | bridgeA | 3727–4050 |
-| chorus1 | 1513–2107 | bridgeLull | 4050–4260 |
-| post | 2107–2287 | rebuild | 4260–4357 |
+| intro | 0–361 | verse2 | 2287–2827 |
+| verse1 | 361–1243 | pre2 | 2827–3097 |
+| pre1 | 1243–1459 | chorus2 | 3097–3727 |
+| break | 1459–1513 | bridgeA | 3727–4051 |
+| chorus1 | 1513–2107 | bridgeLull | 4051–4267 |
+| post | 2107–2287 | rebuild | 4267–4357 |
 | | | final | 4357–5005 |
 | | | outro | 5005–5400 |
 
 ### Hits
 | Hit | Frame | Meaning |
 |---|---|---|
-| N1 | 360 | drums in |
+| N1 | 361 | drums in |
 | N2 | 1513 | chorus 1 |
 | N3 | 3097 | chorus 2 |
 | N4 | 4357 | final chorus |
-| peakA | 4500 | final-chorus peak |
-| hug | 4680 | the hug |
+| peakA | 4501 | final-chorus peak |
+| peakB | 4681 | the hug; the seam vanishes here (cut to full-frame 36) |
 | fadeStart | 5203 | music drops / fade begins |
 
 ### Acts
@@ -111,56 +116,82 @@ Snapped to the waveform on 2026-12-01 (100 BPM grid, `BEAT_OFFSET` 0.6). See `ti
 ### Shots
 `split` = SplitStage with the seam: Huy frame-left, Mai frame-right. `full` = full frame, no seam.
 
-| Shot | Range | Layout | Section | Notes |
-|---|---|---|---|---|
-| 1 | 0–120 | split | intro | |
-| 2 | 120–240 | split | intro | |
-| 3 | 240–360 | **full** | intro | |
-| 4 | 360–495 | split | verse1 | N1 · title "A Little Less Far" |
-| 5 | 495–645 | split | verse1 | |
-| 6 | 645–795 | split | verse1 | |
-| 7 | 795–945 | split | verse1 | Huy drapes the sweater over his own shoulders |
-| 8 | 945–1080 | split | verse1 | |
-| 9 | 1080–1245 | split | verse1 | |
-| 10 | 1245–1350 | split | pre1 | |
-| 11 | 1350–1459 | split | pre1 | |
-| 12 | 1459–1513 | split | break | |
-| 13 | 1513–1680 | **full** | chorus1 | N2 · DreamRoom: Huy frame-left of the glass, Mai appears frame-right on the first strong beat after N2 (1513) · handwritten "one beat, two hearts" |
-| 14 | 1680–1830 | **full** | chorus1 | DreamRoom, both characters |
-| 15 | 1830–1980 | **full** | chorus1 | DreamRoom, both characters |
-| 16 | 1980–2107 | **full** | chorus1 | DreamRoom: extreme close-up of two hands on the glass |
-| 17 | 2107–2287 | split | post | Mai whispers "good night" (silent) |
-| 18 | 2287–2415 | split | verse2 | |
-| 19 | 2415–2550 | **full** | verse2 | PhoneChat: no characters, chat UI only (English) |
-| 20 | 2550–2685 | split | verse2 | chat messages (English) |
-| 21 | 2685–2827 | split | verse2 | |
-| 22 | 2827–2955 | split | pre2 | Huy picks the sweater up from the floor and drapes it again |
-| 23 | 2955–3097 | split | pre2 | |
-| 24 | 3097–3255 | split | chorus2 | N3 · handwritten "a world apart" cracks in two, then heals |
-| 25 | 3255–3405 | split | chorus2 | |
-| 26 | 3405–3555 | split | chorus2 | |
-| 27 | 3555–3630 | split | chorus2 | |
-| 28 | 3630–3727 | split | chorus2 | Huy "good night" + Mai "good morning", same time (silent) |
-| 29 | 3727–3885 | split | bridgeA | |
-| 30 | 3885–4050 | split | bridgeA | |
-| 31 | 4050–4170 | split | bridgeLull | |
-| 32 | 4170–4260 | split | bridgeLull | |
-| 33 | 4260–4357 | split | rebuild | |
-| 34 | 4357–4500 | split | final | N4 · Huy carries the sweater folded in his arms |
-| 35 | 4500–4680 | split | final | peakA |
-| 36 | 4680–4830 | **full** | final | hug · seam gone, shared warm reunion palette `#F2A07B` / `#F4B942` from here on |
-| 37 | 4830–5005 | **full** | final | Huy drapes the sweater over Mai's shoulders · handwritten "a little less far" |
-| 38 | 5005–5203 | **full** | outro | Mai has the sweater on her shoulders |
-| 39 | 5203–5370 | **full** | outro | fadeStart · Mai has the sweater on her shoulders |
-| 40 | 5370–5400 | **full** | outro | title "A Little Less Far" |
+| Shot | Range | Frames | Beats | Layout | Section | Notes |
+|---|---|---|---|---|---|---|
+| 1 | 0–127 | 127 | 7.06 | split | intro | |
+| 2 | 127–235 | 108 | 6 | split | intro | |
+| 3 | 235–361 | 126 | 7 | **full** | intro | |
+| 4 | 361–487 | 126 | 7 | split | verse1 | N1 · title "A Little Less Far" |
+| 5 | 487–649 | 162 | 9 | split | verse1 | |
+| 6 | 649–793 | 144 | 8 | split | verse1 | |
+| 7 | 793–937 | 144 | 8 | split | verse1 | Huy drapes the sweater over his own shoulders |
+| 8 | 937–1081 | 144 | 8 | split | verse1 | |
+| 9 | 1081–1243 | 162 | 9 | split | verse1 | |
+| 10 | 1243–1351 | 108 | 6 | split | pre1 | |
+| 11 | 1351–1459 | 108 | 6 | split | pre1 | |
+| 12 | 1459–1513 | 54 | 3 | split | break | |
+| 13 | 1513–1675 | 162 | 9 | **full** | chorus1 | N2 · DreamRoom: Huy frame-left of the glass, Mai appears frame-right on the first strong beat after N2 (1513) · handwritten "one beat, two hearts" |
+| 14 | 1675–1837 | 162 | 9 | **full** | chorus1 | DreamRoom, both characters |
+| 15 | 1837–1981 | 144 | 8 | **full** | chorus1 | DreamRoom, both characters |
+| 16 | 1981–2107 | 126 | 7 | **full** | chorus1 | DreamRoom: extreme close-up of two hands on the glass |
+| 17 | 2107–2287 | 180 | 10 | split | post | Mai whispers "good night" (silent) |
+| 18 | 2287–2413 | 126 | 7 | split | verse2 | |
+| 19 | 2413–2557 | 144 | 8 | **full** | verse2 | PhoneChat: no characters, chat UI only (English) |
+| 20 | 2557–2683 | 126 | 7 | split | verse2 | chat messages (English) |
+| 21 | 2683–2827 | 144 | 8 | split | verse2 | |
+| 22 | 2827–2953 | 126 | 7 | split | pre2 | Huy picks the sweater up from the floor and drapes it again |
+| 23 | 2953–3097 | 144 | 8 | split | pre2 | |
+| 24 | 3097–3259 | 162 | 9 | split | chorus2 | N3 · handwritten "a world apart" cracks in two, then heals |
+| 25 | 3259–3403 | 144 | 8 | split | chorus2 | |
+| 26 | 3403–3547 | 144 | 8 | split | chorus2 | |
+| 27 | 3547–3637 | 90 | 5 | split | chorus2 | |
+| 28 | 3637–3727 | 90 | 5 | split | chorus2 | Huy "good night" + Mai "good morning", same time (silent) |
+| 29 | 3727–3889 | 162 | 9 | split | bridgeA | |
+| 30 | 3889–4051 | 162 | 9 | split | bridgeA | |
+| 31 | 4051–4177 | 126 | 7 | split | bridgeLull | |
+| 32 | 4177–4267 | 90 | 5 | split | bridgeLull | |
+| 33 | 4267–4357 | 90 | 5 | split | rebuild | |
+| 34 | 4357–4501 | 144 | 8 | split | final | N4 · Huy carries the sweater folded in his arms |
+| 35 | 4501–4681 | 180 | 10 | split | final | peakA |
+| 36 | 4681–4825 | 144 | 8 | **full** | final | hug · seam gone, shared warm reunion palette `#F2A07B` / `#F4B942` from here on |
+| 37 | 4825–5005 | 180 | 10 | **full** | final | Huy drapes the sweater over Mai's shoulders · handwritten "a little less far" |
+| 38 | 5005–5203 | 198 | 11 | **full** | outro | Mai has the sweater on her shoulders |
+| 39 | 5203–5365 | 162 | 9 | **full** | outro | fadeStart · Mai has the sweater on her shoulders |
+| 40 | 5365–5400 | 35 | 1.94 | **full** | outro | title "A Little Less Far" |
 
 Full-frame shots: **3, 13, 14, 15, 16, 19, 36, 37, 38, 39, 40**. All other shots are split.
+
+Montage rule:
+- Shots 25–28 and 33 cut on beats. This is enforced for every shot.
+- Shot 33 also cuts internally on **every beat**: 5 cuts, 18 frames apart. They are derived as beats `cut0`…`cut4` (`montageCuts(33)`).
+
+Shot 1 runs 7.06 beats because the beat grid starts at 0.6. Shot 40 runs 35 frames because the film ends at a fixed 5400.
+
+### Seam keys (`timeline/seamKeys.ts`)
+Keys are anchored to the timeline, never to absolute frames:
+
+| Anchor | Meaning |
+|---|---|
+| `S(n)` | n frames after the shot start |
+| `E(n)` | n frames before the shot's last frame |
+| `B(n)` | the n-th beat inside the shot |
+| `H(hit, n)` | relative to a hit |
+
+| Shot | Seam keys |
+|---|---|
+| 4 | Flash at `H('N1')` |
+| 23 | Flash at `H('N3', -5)` |
+| 24 | Crack at `H('N3')` |
+| 33, 34 | `stepOnBeats`: the seam closes in one step per beat |
+| 35 | Blooms from `H('peakA')` to `H('peakB', -1)` |
+
+The seam vanishes exactly at peakB, the cut into full-frame shot 36.
 
 ### Proposed `timeline.ts` shape
 ```ts
 export type SectionId = 'intro' | 'verse1' | 'pre1' | 'break' | 'chorus1' | 'post' | 'verse2' | 'pre2'
   | 'chorus2' | 'bridgeA' | 'bridgeLull' | 'rebuild' | 'final' | 'outro';
-export type HitId = 'N1' | 'N2' | 'N3' | 'N4' | 'peakA' | 'hug' | 'fadeStart';
+export type HitId = 'N1' | 'N2' | 'N3' | 'N4' | 'peakA' | 'peakB' | 'fadeStart';
 export type Layout = 'split' | 'full';
 
 // Edit ONLY these numbers to re-time the film.

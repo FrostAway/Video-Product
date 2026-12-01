@@ -2,14 +2,18 @@
  * SINGLE SOURCE OF TRUTH for every frame number in "A Little Less Far".
  *
  * All ranges are global frames, [from, to) end-exclusive, at 30 fps.
- * Boundaries were measured from the audio (+/- 1 s), then snapped to the waveform
- * on 2026-12-01 (break 1459, chorus1/N2 1513, post 2107, verse2 2287, pre2 2827,
- * chorus2/N3 3097, bridgeA 3727, final/N4 4357, outro 5005, fadeStart 5203). To re-time the film,
+ * Boundaries were measured from the audio (+/- 1 s), then snapped (2026-12-01):
+ * - section/hit fixes approved from the waveform: break 1459, chorus1/N2 1513, post 2107,
+ *   verse2 2287, pre2 2827, chorus2/N3 3097, bridgeA 3727, final/N4 4357, outro 5005, fadeStart 5203;
+ * - every other shot boundary snapped to the nearest beat of the 100 BPM grid (beat.ts),
+ *   preferring a downbeat (bar start, every 72 frames) within 9 frames, never moving > 18 frames.
+ * Every shot boundary and hit must sit on the beat grid (checked by validateTimeline). To re-time the film,
  * edit ONLY the numbers in SHOT_ENDS / SECTION_BOUNDS / ACT_BOUNDS / HITS below;
  * everything else is derived, and validateTimeline() (run on import) throws if
  * an edit breaks contiguity or alignment.
  */
 import { TOTAL_FRAMES } from '../constants';
+import { beatFrame, beatPosition, nearestBeatFrame } from './beat';
 
 // ---------------------------------------------------------------------------
 // Editable data
@@ -34,8 +38,8 @@ export type SectionId =
 /** Section START frames, in order. Each section ends where the next begins; the last ends at TOTAL_FRAMES. */
 const SECTION_STARTS: ReadonlyArray<readonly [SectionId, number]> = [
   ['intro', 0],
-  ['verse1', 360],
-  ['pre1', 1245],
+  ['verse1', 361],
+  ['pre1', 1243],
   ['break', 1459],
   ['chorus1', 1513],
   ['post', 2107],
@@ -43,8 +47,8 @@ const SECTION_STARTS: ReadonlyArray<readonly [SectionId, number]> = [
   ['pre2', 2827],
   ['chorus2', 3097],
   ['bridgeA', 3727],
-  ['bridgeLull', 4050],
-  ['rebuild', 4260],
+  ['bridgeLull', 4051],
+  ['rebuild', 4267],
   ['final', 4357],
   ['outro', 5005],
 ];
@@ -58,24 +62,24 @@ const ACT_STARTS: ReadonlyArray<readonly [ActKey, number, string]> = [
   ['act4', 4357, 'Reunion'],
 ];
 
-export type HitId = 'N1' | 'N2' | 'N3' | 'N4' | 'peakA' | 'hug' | 'fadeStart';
+export type HitId = 'N1' | 'N2' | 'N3' | 'N4' | 'peakA' | 'peakB' | 'fadeStart';
 
 export const HITS: Readonly<Record<HitId, number>> = {
-  N1: 360, // drums in
+  N1: 361, // drums in
   N2: 1513, // chorus 1
   N3: 3097, // chorus 2
   N4: 4357, // final chorus
-  peakA: 4500,
-  hug: 4680,
+  peakA: 4501,
+  peakB: 4681, // the hug; the seam vanishes here
   fadeStart: 5203,
 };
 
 /** End frame (exclusive) of shots 1..40. Shot n starts where shot n-1 ends; shot 1 starts at 0. */
 const SHOT_ENDS: readonly number[] = [
-  120, 240, 360, 495, 645, 795, 945, 1080, 1245, 1350, // 1-10
-  1459, 1513, 1680, 1830, 1980, 2107, 2287, 2415, 2550, 2685, // 11-20
-  2827, 2955, 3097, 3255, 3405, 3555, 3630, 3727, 3885, 4050, // 21-30
-  4170, 4260, 4357, 4500, 4680, 4830, 5005, 5203, 5370, 5400, // 31-40
+  127, 235, 361, 487, 649, 793, 937, 1081, 1243, 1351, // 1-10
+  1459, 1513, 1675, 1837, 1981, 2107, 2287, 2413, 2557, 2683, // 11-20
+  2827, 2953, 3097, 3259, 3403, 3547, 3637, 3727, 3889, 4051, // 21-30
+  4177, 4267, 4357, 4501, 4681, 4825, 5005, 5203, 5365, 5400, // 31-40
 ];
 
 /** Full-frame shots (no seam). Every other shot is split: Huy frame-left, Mai frame-right. */
@@ -101,7 +105,8 @@ const SHOT_NOTES: Readonly<Record<number, string>> = {
   28: 'Huy "good night" + Mai "good morning" (silent)',
   34: 'N4 · Huy carries the sweater folded',
   35: 'peakA',
-  36: 'hug · seam gone · warm reunion palette',
+  33: 'rebuild · montage: cuts on every beat',
+  36: 'peakB · hug · seam gone · warm reunion palette',
   37: 'Huy drapes the sweater over Mai · "a little less far"',
   38: 'Mai wears the sweater on her shoulders',
   39: 'fadeStart · Mai wears the sweater',
@@ -113,6 +118,15 @@ const SHOT_NOTES: Readonly<Record<number, string>> = {
  * Filled in as shots are animated in Phase 5; never put literals in shot files.
  */
 const SHOT_BEATS: Readonly<Record<number, Readonly<Record<string, number>>>> = {};
+
+/** Montage shots: their boundaries must sit on beats (also enforced for every shot). */
+const MONTAGE_SHOTS: ReadonlySet<number> = new Set([25, 26, 27, 28, 33]);
+
+/**
+ * Shots that cut internally on EVERY beat. Their beats get derived keys
+ * `cut0`, `cut1`, … (shot-local frames of each beat inside the shot, cut0 = 0).
+ */
+const EVERY_BEAT_CUT_SHOTS: ReadonlySet<number> = new Set([33]);
 
 // ---------------------------------------------------------------------------
 // Derived data
@@ -163,6 +177,17 @@ export const ACTS: readonly Act[] = toRanges(ACT_STARTS).map(({ key, ...r }, i) 
   ...r,
 }));
 
+/** Shot-local frames of every beat (rounded) that falls inside [from, to). */
+const beatsBetween = (from: number, to: number): number[] => {
+  const out: number[] = [];
+  for (let k = Math.ceil(beatPosition(from - 0.5)); ; k++) {
+    const f = Math.round(beatFrame(k));
+    if (f >= to) break;
+    if (f >= from) out.push(f - from);
+  }
+  return out;
+};
+
 const containing = <T extends Range>(list: readonly T[], frame: number): T => {
   const hit = list.find((r) => frame >= r.from && frame < r.to);
   if (!hit) {
@@ -184,7 +209,12 @@ export const SHOTS: readonly Shot[] = SHOT_ENDS.map((to, i) => {
     section: containing(SECTIONS, from).id,
     act: containing(ACTS, from).n,
     note: SHOT_NOTES[n] ?? '',
-    beats: SHOT_BEATS[n] ?? {},
+    beats: {
+      ...(EVERY_BEAT_CUT_SHOTS.has(n)
+        ? Object.fromEntries(beatsBetween(from, to).map((f, i) => [`cut${i}`, f]))
+        : {}),
+      ...(SHOT_BEATS[n] ?? {}),
+    },
   };
 });
 
@@ -210,6 +240,19 @@ export const sectionAt = (frame: number): Section => containing(SECTIONS, frame)
 export const actAt = (frame: number): Act => containing(ACTS, frame);
 export const act = (n: ActNumber): Act => ACTS[n - 1];
 export const shotsInAct = (n: ActNumber): Shot[] => SHOTS.filter((s) => s.act === n);
+
+/** Shot-local frames of every beat inside shot `n` (0 = shot start when it starts on a beat). */
+export const beatsInShot = (n: number): number[] => {
+  const s = shot(n);
+  return beatsBetween(s.from, s.to);
+};
+
+/** Montage-cut local frames (`cut0`, `cut1`, …) for shots that cut on every beat; [] otherwise. */
+export const montageCuts = (n: number): number[] =>
+  Object.entries(shot(n).beats)
+    .filter(([k]) => /^cut\d+$/.test(k))
+    .map(([, v]) => v)
+    .sort((a, b) => a - b);
 
 // ---------------------------------------------------------------------------
 // Validation (runs on import)
@@ -239,6 +282,23 @@ export const validateTimeline = (): void => {
   // The four structural hits are cut points: each must start a shot.
   for (const id of ['N1', 'N2', 'N3', 'N4'] as const) {
     if (!shotStarts.has(HITS[id])) errors.push(`hit ${id} at ${HITS[id]} is not on a shot boundary`);
+  }
+  // Beat grid: every shot boundary and every hit sits on a (rounded) beat of the 100 BPM grid.
+  const onGrid = (f: number) => nearestBeatFrame(f) === f;
+  for (const s of SHOTS) {
+    if (s.from > 0 && !onGrid(s.from)) errors.push(`shot ${s.n} starts at ${s.from}, off the beat grid (nearest ${nearestBeatFrame(s.from)})`);
+  }
+  for (const [id, f] of Object.entries(HITS)) if (!onGrid(f)) errors.push(`hit ${id} at ${f} is off the beat grid (nearest ${nearestBeatFrame(f)})`);
+  for (const n of MONTAGE_SHOTS) {
+    const s = SHOTS[n - 1];
+    if (s && (!onGrid(s.from) || (s.to < TOTAL_FRAMES && !onGrid(s.to)))) errors.push(`montage shot ${n} must start and end on beats`);
+  }
+  for (const n of EVERY_BEAT_CUT_SHOTS) {
+    const cuts = montageCuts(n);
+    if (cuts[0] !== 0) errors.push(`every-beat shot ${n} must start on a beat`);
+    cuts.forEach((c, i) => {
+      if (i > 0 && Math.abs(c - cuts[i - 1] - 18) > 1) errors.push(`every-beat shot ${n}: cut${i} is not one beat after cut${i - 1}`);
+    });
   }
   for (const n of FULL_FRAME_SHOTS) if (n < 1 || n > SHOTS.length) errors.push(`FULL_FRAME_SHOTS has unknown shot ${n}`);
   for (const s of SHOTS) {

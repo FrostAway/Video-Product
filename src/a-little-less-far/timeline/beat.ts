@@ -6,7 +6,7 @@
  *   but 98 drifts by about 2% (≈ 108 frames over the film) and loses lock within a section;
  *   100 BPM holds the same phase from the first drum hit to the end.
  * - BEAT_OFFSET: the first beat of the grid sits 0.6 frames (20 ms) after frame 0.
- *   Beat 20 lands at 360.6 (N1, drums in) and beat 260 at 4680.6 (hug).
+ *   Beat 20 lands at 360.6 → frame 361 (N1, drums in) and beat 260 at 4680.6 → frame 4681 (peakB, the hug).
  *
  * Verify or re-tune in Studio with the ALLF-BeatCalibrator composition.
  */

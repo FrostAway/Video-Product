@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { FPS } from '../constants';
 import { BPM, barIndex, beatInBar, pulse } from '../timeline/beat';
 import { seamAt } from '../timeline/seamKeys';
-import { HITS, REUNION_PALETTE_FROM_SHOT, type Shot } from '../timeline/timeline';
+import { HITS, REUNION_PALETTE_FROM_SHOT, montageCuts, type Shot } from '../timeline/timeline';
 import { SeamBar } from './SeamBar';
 
 /** Debug-only UI font for the animatic (final on-screen text uses Caveat). */
@@ -39,6 +39,10 @@ export const PlaceholderShot: React.FC<{ shot: Shot }> = ({ shot }) => {
   const beatPulse = pulse(global, 0.45);
   const activeHit = (Object.entries(HITS) as [string, number][]).find(([, f]) => global >= f && global < f + HIT_WINDOW);
 
+  const cuts = montageCuts(shot.n);
+  const cutIndex = cuts.filter((c) => c <= local).length - 1;
+  const onCut = cuts.includes(local);
+
   const leftBg = reunion ? PALETTE.reunionA : PALETTE.huyDeep;
   const rightBg = reunion ? PALETTE.reunionB : PALETTE.maiDeep;
   const ink = reunion ? '#3A1E14' : '#F5F1EA';
@@ -70,10 +74,14 @@ export const PlaceholderShot: React.FC<{ shot: Shot }> = ({ shot }) => {
 
       {seam && <SeamBar state={seam} />}
 
+      {/* Montage: white flash on each internal cut */}
+      {onCut && <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: 0.35 }} />}
+
       {/* Shot header */}
       <div style={{ position: 'absolute', top: 50, left: 0, right: 0, textAlign: 'center' }}>
         <div style={{ fontSize: 30, letterSpacing: 8, opacity: 0.75 }}>
           ACT {shot.act} · {shot.section.toUpperCase()} · {split ? 'SPLIT' : 'FULL FRAME'}
+          {cuts.length > 0 && ` · MONTAGE CUT ${cutIndex + 1}/${cuts.length}`}
         </div>
         <div style={{ fontSize: 190, fontWeight: 800, lineHeight: 1.05 }}>{String(shot.n).padStart(2, '0')}</div>
         <div style={{ fontSize: 32, maxWidth: 1300, margin: '0 auto', opacity: 0.9 }}>{shot.note}</div>
