@@ -13,7 +13,7 @@
 
 2. **All timing comes from `timeline/timeline.ts`.** No hard-coded frame numbers inside shots.
    - Shot-local beats (a glance, a prop pickup, a whisper) are named keys in the timeline, read with `beat(n, 'key')`.
-   - Musical timing (BPM 98) comes from `timeline/beat.ts`.
+   - Musical timing (100 BPM, measured from the audio) comes from `timeline/beat.ts`.
    - Sets and background layers get their frame from the timeline too.
    - To re-time the film, edit only the shot end frames in `timeline.ts`. `validateTimeline()` must keep passing.
 

@@ -2,7 +2,9 @@
  * SINGLE SOURCE OF TRUTH for every frame number in "A Little Less Far".
  *
  * All ranges are global frames, [from, to) end-exclusive, at 30 fps.
- * Boundaries were measured from the audio (+/- 1 s). To re-time the film,
+ * Boundaries were measured from the audio (+/- 1 s), then snapped to the waveform
+ * on 2026-12-01 (break 1459, chorus1/N2 1513, post 2107, verse2 2287, pre2 2827,
+ * chorus2/N3 3097, bridgeA 3727, final/N4 4357, outro 5005, fadeStart 5203). To re-time the film,
  * edit ONLY the numbers in SHOT_ENDS / SECTION_BOUNDS / ACT_BOUNDS / HITS below;
  * everything else is derived, and validateTimeline() (run on import) throws if
  * an edit breaks contiguity or alignment.
@@ -34,46 +36,46 @@ const SECTION_STARTS: ReadonlyArray<readonly [SectionId, number]> = [
   ['intro', 0],
   ['verse1', 360],
   ['pre1', 1245],
-  ['break', 1470],
-  ['chorus1', 1530],
-  ['post', 2115],
-  ['verse2', 2280],
-  ['pre2', 2820],
-  ['chorus2', 3105],
-  ['bridgeA', 3720],
+  ['break', 1459],
+  ['chorus1', 1513],
+  ['post', 2107],
+  ['verse2', 2287],
+  ['pre2', 2827],
+  ['chorus2', 3097],
+  ['bridgeA', 3727],
   ['bridgeLull', 4050],
   ['rebuild', 4260],
-  ['final', 4350],
-  ['outro', 5010],
+  ['final', 4357],
+  ['outro', 5005],
 ];
 
 export type ActKey = 'act1' | 'act2' | 'act3' | 'act4';
 
 const ACT_STARTS: ReadonlyArray<readonly [ActKey, number, string]> = [
   ['act1', 0, 'Routine'],
-  ['act2', 2280, 'Crack'],
-  ['act3', 3105, 'Bottom'],
-  ['act4', 4350, 'Reunion'],
+  ['act2', 2287, 'Crack'],
+  ['act3', 3097, 'Bottom'],
+  ['act4', 4357, 'Reunion'],
 ];
 
 export type HitId = 'N1' | 'N2' | 'N3' | 'N4' | 'peakA' | 'hug' | 'fadeStart';
 
 export const HITS: Readonly<Record<HitId, number>> = {
   N1: 360, // drums in
-  N2: 1530, // chorus 1
-  N3: 3105, // chorus 2
-  N4: 4350, // final chorus
+  N2: 1513, // chorus 1
+  N3: 3097, // chorus 2
+  N4: 4357, // final chorus
   peakA: 4500,
   hug: 4680,
-  fadeStart: 5190,
+  fadeStart: 5203,
 };
 
 /** End frame (exclusive) of shots 1..40. Shot n starts where shot n-1 ends; shot 1 starts at 0. */
 const SHOT_ENDS: readonly number[] = [
   120, 240, 360, 495, 645, 795, 945, 1080, 1245, 1350, // 1-10
-  1470, 1530, 1680, 1830, 1980, 2115, 2280, 2415, 2550, 2685, // 11-20
-  2820, 2955, 3105, 3255, 3405, 3555, 3630, 3720, 3885, 4050, // 21-30
-  4170, 4260, 4350, 4500, 4680, 4830, 5010, 5190, 5370, 5400, // 31-40
+  1459, 1513, 1680, 1830, 1980, 2107, 2287, 2415, 2550, 2685, // 11-20
+  2827, 2955, 3097, 3255, 3405, 3555, 3630, 3727, 3885, 4050, // 21-30
+  4170, 4260, 4357, 4500, 4680, 4830, 5005, 5203, 5370, 5400, // 31-40
 ];
 
 /** Full-frame shots (no seam). Every other shot is split: Huy frame-left, Mai frame-right. */
