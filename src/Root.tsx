@@ -57,15 +57,6 @@ import { Episode04 } from './office-english-series/episodes/ep04/Episode04';
 import { EP04_DATA } from './office-english-series/episodes/ep04/scriptData';
 import { Episode05 } from './office-english-series/episodes/ep05/Episode05';
 import { EP05_DATA } from './office-english-series/episodes/ep05/scriptData';
-import { ALittleLessFarMV } from './a-little-less-far/ALittleLessFarMV';
-import { CharacterShowcase } from './a-little-less-far/characters/CharacterShowcase';
-import { EnvironmentShowcase } from './a-little-less-far/backgrounds/EnvironmentShowcase';
-import {
-  FPS as ALLF_FPS,
-  HEIGHT as ALLF_HEIGHT,
-  TOTAL_FRAMES as ALLF_TOTAL_FRAMES,
-  WIDTH as ALLF_WIDTH,
-} from './a-little-less-far/constants';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -339,33 +330,6 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
-        />
-      </Folder>
-
-      <Folder name="a-little-less-far">
-        <Composition
-          id="ALittleLessFarMV"
-          component={ALittleLessFarMV}
-          durationInFrames={ALLF_TOTAL_FRAMES}
-          fps={ALLF_FPS}
-          width={ALLF_WIDTH}
-          height={ALLF_HEIGHT}
-        />
-        <Composition
-          id="ALittleLessFarCharacters"
-          component={CharacterShowcase}
-          durationInFrames={180}
-          fps={30}
-          width={1920}
-          height={1080}
-        />
-        <Composition
-          id="ALittleLessFarEnvironments"
-          component={EnvironmentShowcase}
-          durationInFrames={240}
-          fps={30}
-          width={1920}
-          height={1080}
         />
       </Folder>
     </>
