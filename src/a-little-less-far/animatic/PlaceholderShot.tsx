@@ -4,7 +4,8 @@ import { FPS } from '../constants';
 import { BPM, barIndex, beatInBar, pulse } from '../timeline/beat';
 import { seamAt } from '../timeline/seamKeys';
 import { HITS, REUNION_PALETTE_FROM_SHOT, montageCuts, type Shot } from '../timeline/timeline';
-import { SeamBar } from './SeamBar';
+import { Seam } from '../core/Seam';
+import { HEIGHT, WIDTH } from '../constants';
 
 /** Debug-only UI font for the animatic (final on-screen text uses Caveat). */
 const UI_FONT = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
@@ -72,7 +73,13 @@ export const PlaceholderShot: React.FC<{ shot: Shot }> = ({ shot }) => {
         />
       )}
 
-      {seam && <SeamBar state={seam} />}
+      {seam && (
+        <AbsoluteFill>
+          <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} style={{ overflow: 'visible' }}>
+            <Seam state={seam} globalFrame={global} seed={`animatic-${shot.n}`} />
+          </svg>
+        </AbsoluteFill>
+      )}
 
       {/* Montage: white flash on each internal cut */}
       {onCut && <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: 0.35 }} />}

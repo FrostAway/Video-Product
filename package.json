@@ -11,7 +11,8 @@
     "voice:gen": "node scripts/generate-office-voice.ts",
     "upgrade": "remotion upgrade",
     "studio:cozy": "remotion studio src/cozy-shorts/index.ts",
-    "render:cozy": "remotion render src/cozy-shorts/index.ts"
+    "render:cozy": "remotion render src/cozy-shorts/index.ts",
+    "allf:energy": "node scripts/allf-energy.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.2.0",

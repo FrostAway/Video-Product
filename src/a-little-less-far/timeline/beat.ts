@@ -11,6 +11,7 @@
  * Verify or re-tune in Studio with the ALLF-BeatCalibrator composition.
  */
 import { FPS } from '../constants';
+import { ENERGY_B64, ENERGY_FRAMES } from './energy';
 
 export const BPM = 100;
 /** Frame position of beat 0 (fractional frames allowed). */
@@ -53,4 +54,32 @@ export const beatInBar = (frame: number): number => {
 export const pulse = (frame: number, decay = 0.5): number => {
   if (frame < BEAT_OFFSET) return 0;
   return Math.exp((-3 * beatPhase(frame)) / decay);
+};
+
+// ---------------------------------------------------------------------------------------------
+// Audio energy (precomputed by `npm run allf:energy`, see timeline/energy.ts for smoothing/normalization)
+
+export type EnergyBand = 'low' | 'mid' | 'high';
+
+const decodeBand = (b64: string): Uint8Array => {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+};
+const BANDS: Record<EnergyBand, Uint8Array> = {
+  low: decodeBand(ENERGY_B64.low),
+  mid: decodeBand(ENERGY_B64.mid),
+  high: decodeBand(ENERGY_B64.high),
+};
+
+/** Smoothed, normalized audio energy 0..1 at a GLOBAL frame (linear between frames for fractional input). */
+export const energy = (frame: number, band: EnergyBand = 'mid'): number => {
+  const a = BANDS[band];
+  const f = Math.max(0, Math.min(ENERGY_FRAMES - 1, frame));
+  const i = Math.floor(f);
+  const t = f - i;
+  const v0 = a[i] ?? 0;
+  const v1 = a[Math.min(ENERGY_FRAMES - 1, i + 1)] ?? v0;
+  return (v0 + (v1 - v0) * t) / 255;
 };

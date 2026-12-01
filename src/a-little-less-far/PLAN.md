@@ -645,7 +645,7 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 
   Each is signed off visually before shots use it.
 
-**Phase 3: Craft and core.** Light, atmos, life, surface, grade, depth, plus the seam, SplitStage, camera, transitions and `HandwrittenText`.
+**Phase 3: Craft and core.** ✅ Done 2026-12-02: craft/light, atmos, life (incl. life registry + dead-frame overlay), surface, grade, depth; core VirtualCamera, Seam, SplitStage, transitions; precomputed audio energy (`npm run allf:energy`); ALLF-CraftShowcase. `HandwrittenText` moves to Phase 5 (ui/), next to the shots that use it.
 
 **Phase 4: Sets.** Eight sets.
 - Each interior set has **≥ 12 storytelling props** with a reason to exist.
@@ -668,7 +668,8 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 | **Two worlds at once** | Each world rendered once and clipped; transitions crossfade at most 2 worlds. |
 | **Expensive CSS filters** on big groups | Color grading happens once per act at the composition level. |
 | **Handwritten text** | The Caveat stroke reveal uses `strokeDasharray` / `strokeDashoffset` on glyph paths, not masks or clip animations. Glyph paths are computed once and memoized. |
-| **Render time** | Budget about 400 ms/frame. Measure with `npx remotion still` on the heaviest frame of each act, then per-act renders before the full render. |
+| **Render time** | **Target: at most ~1.0 s render time per frame at 1920×1080** (single-threaded measurement). Aim lower (≈400 ms) for heavy shots so concurrency stays useful. Measure per-frame time as (t[90 f] − t[30 f]) / 60 with `--concurrency=1`, on the heaviest stretch of each shot, then per-act renders before the full render. |
+| **Phase 3 measurements** (2026-12-02, CraftShowcase, `--concurrency=1`) | night room (Huy + RimLight + tint + lamp cone + dust + sweep + bokeh) 106 ms · rainy office 81 ms · kitchen steam (Huy) 84 ms · snowy window 107 ms · stairwell (Mai) 92 ms · seam demo with feColorMatrix saturation 137 ms (baked palettes: 118 ms, so the filter costs ≈ 19 ms and stays the default). Turbulence paper grain adds ≈ 14 ms over the tiled pattern grain (pattern is the default). |
 
 ---
 

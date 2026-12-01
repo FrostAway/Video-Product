@@ -196,3 +196,17 @@ export const CastMember: React.FC<CastInternalProps> = (p) => {
     </g>
   );
 };
+
+/**
+ * World-space bbox of a built character (feet to hair top, arms/props/hair sway included roughly).
+ * Use it for craft/light character filters (they pad it by a further 20 %) and the life counter.
+ */
+export function castBBox(built: { appearance: CharacterAppearance; performance: CharacterPerformance; transform: { x: number; y: number; scale?: number } }) {
+  const { proportions: p } = built.appearance;
+  const s = built.transform.scale ?? 1;
+  const drop = (built.performance.seatDrop ?? 0) * s;
+  const top = built.transform.y + drop - (p.torsoHeight + p.headRadius * 2.7) * s;
+  const bottom = built.transform.y + drop + (p.legLength + 20) * s;
+  const half = Math.max(p.armLength * 0.95, p.headRadius * 1.7) * s;
+  return { x: built.transform.x - half, y: top, w: half * 2, h: bottom - top };
+}

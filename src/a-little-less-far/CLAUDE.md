@@ -92,6 +92,14 @@
 - Contact: `buildHuy` / `buildMai` → cast/interaction.ts (`hug`, `headOnShoulder`, `handsOnGlass`, `drapeSweater`) → pass the returned patches as `performance`. Hug layering: partner `renderLayer="behind_desk"`, other character, partner `renderLayer="near_arm_front"`.
 - Crowds: cast/crowd (`<Crowd>`, `jostle()`); never kit characters.
 
+## Craft toolkit (Phase 3) — every set and shot
+- **Motivated light**: wrap the stage in `<LightProvider>`; declare every source with `<LightSource kind …>` (glow + floor/wall pool), god rays with `<LightCone>` (+ `<DustMotes>` inside). Characters: always `<ContactShadow>`, `<CharacterTint>` with the ambient colour (8–20 %); `<RimLight>` and `<ScreenGlow>` for hero/phone moments. Night rooms get `<TrafficSweep>`.
+- **Depth**: ≥ 5 `<ParallaxLayer z>` (0 far … 1 set … >1 foreground); far layers use `atmosphere` toward the sky colour; `<ForegroundOccluder>` for "shot through the world".
+- **Life**: wrap in `<LifeProvider>`; moving things register via `useLifeMotion` (built into Sway, Drift, Clock, atmos, flicker lights, Seam). Use non-multiple periods (e.g. 37, 53, 89, 103). Check with `<LifeOverlay/>` (dev only, never in final renders).
+- **Imperfection**: `<PaperGrain>` overlay + `<Vignette>`; `<BoilPath>` on set linework only (never characters).
+- **Music**: `energy(globalFrame, band)` and `pulse()` from timeline/beat.ts — small reactions only (a lamp breathes on chorus downbeats, particles speed up with high-band energy). Regenerate energy with `npm run allf:energy`.
+- **Split shots**: `<SplitStage>` (per-half camera, mood grade, seam on top); full-frame shots use `<VirtualCamera>` directly.
+
 ## Kit usage notes (details in PLAN.md §2)
 - `<Character>` renders a `<g>`, so it must sit inside an `<svg>`. Its origin is the **pelvis**, not the feet.
 - Pose transitions go through `cast/acting.ts`. The kit's `blendPoses` drops `fk`, `kneePoint`, `elbowPoint` and wrist overrides, and snaps hand gestures at t = 0.5.
