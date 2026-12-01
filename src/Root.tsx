@@ -57,6 +57,15 @@ import { Episode04 } from './office-english-series/episodes/ep04/Episode04';
 import { EP04_DATA } from './office-english-series/episodes/ep04/scriptData';
 import { Episode05 } from './office-english-series/episodes/ep05/Episode05';
 import { EP05_DATA } from './office-english-series/episodes/ep05/scriptData';
+import { ALittleLessFar, ALittleLessFarAct } from './a-little-less-far/ALittleLessFar';
+import {
+  FPS as ALLF_FPS,
+  HEIGHT as ALLF_HEIGHT,
+  TOTAL_FRAMES as ALLF_TOTAL_FRAMES,
+  WIDTH as ALLF_WIDTH,
+} from './a-little-less-far/constants';
+import { BeatCalibrator as ALLFBeatCalibrator } from './a-little-less-far/previews/BeatCalibrator';
+import { ACTS as ALLF_ACTS } from './a-little-less-far/timeline/timeline';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -330,6 +339,37 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
+        />
+      </Folder>
+
+      <Folder name="a-little-less-far">
+        <Composition
+          id="ALittleLessFar"
+          component={ALittleLessFar}
+          durationInFrames={ALLF_TOTAL_FRAMES}
+          fps={ALLF_FPS}
+          width={ALLF_WIDTH}
+          height={ALLF_HEIGHT}
+        />
+        {ALLF_ACTS.map((a) => (
+          <Composition
+            key={a.key}
+            id={`ALLF-Act${a.n}`}
+            component={ALittleLessFarAct}
+            durationInFrames={a.durationInFrames}
+            fps={ALLF_FPS}
+            width={ALLF_WIDTH}
+            height={ALLF_HEIGHT}
+            defaultProps={{ act: a.n }}
+          />
+        ))}
+        <Composition
+          id="ALLF-BeatCalibrator"
+          component={ALLFBeatCalibrator}
+          durationInFrames={ALLF_TOTAL_FRAMES}
+          fps={ALLF_FPS}
+          width={ALLF_WIDTH}
+          height={ALLF_HEIGHT}
         />
       </Folder>
     </>
