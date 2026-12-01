@@ -1,0 +1,48 @@
+{
+  "beatId": "VO_10",
+  "speakerId": "dave",
+  "voiceId": "bIHbv24MWmeRgasZH58o",
+  "voiceName": "Will",
+  "modelId": "eleven_v4",
+  "alignment": {
+    "characters": [
+      "T",
+      "h",
+      "o",
+      "u",
+      "g",
+      "h",
+      "t",
+      " ",
+      "s",
+      "o",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.034,
+      0.069,
+      0.103,
+      0.137,
+      0.171,
+      0.206,
+      0.24,
+      0.32,
+      0.44,
+      0.56
+    ],
+    "character_end_times_seconds": [
+      0.034,
+      0.069,
+      0.103,
+      0.137,
+      0.171,
+      0.206,
+      0.24,
+      0.32,
+      0.44,
+      0.56,
+      1.04
+    ]
+  }
+}

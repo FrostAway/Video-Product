@@ -1,0 +1,773 @@
+{
+  "episode": "ep04",
+  "modelId": "eleven_v4",
+  "totalDurationSec": 70.84,
+  "pauseSec": 0.2,
+  "beats": [
+    {
+      "id": "VO_01",
+      "speakerId": "narrator",
+      "startSec": 0,
+      "endSec": 8.05,
+      "durationSec": 8.05,
+      "textEn": "Three PM at Synergy Inc. The office workers have zero energy left... unless they hear two magic words.",
+      "words": [
+        {
+          "word": "Three",
+          "startSec": 0,
+          "endSec": 0.32
+        },
+        {
+          "word": "PM",
+          "startSec": 0.4,
+          "endSec": 0.8
+        },
+        {
+          "word": "at",
+          "startSec": 1.04,
+          "endSec": 1.2
+        },
+        {
+          "word": "Synergy",
+          "startSec": 1.28,
+          "endSec": 1.68
+        },
+        {
+          "word": "Inc.",
+          "startSec": 1.76,
+          "endSec": 2.32
+        },
+        {
+          "word": "The",
+          "startSec": 2.64,
+          "endSec": 2.72
+        },
+        {
+          "word": "office",
+          "startSec": 2.88,
+          "endSec": 3.04
+        },
+        {
+          "word": "workers",
+          "startSec": 3.12,
+          "endSec": 3.44
+        },
+        {
+          "word": "have",
+          "startSec": 3.52,
+          "endSec": 3.76
+        },
+        {
+          "word": "zero",
+          "startSec": 3.84,
+          "endSec": 4.16
+        },
+        {
+          "word": "energy",
+          "startSec": 4.24,
+          "endSec": 4.56
+        },
+        {
+          "word": "left...",
+          "startSec": 4.64,
+          "endSec": 5.52
+        },
+        {
+          "word": "unless",
+          "startSec": 5.76,
+          "endSec": 6
+        },
+        {
+          "word": "they",
+          "startSec": 6.08,
+          "endSec": 6.24
+        },
+        {
+          "word": "hear",
+          "startSec": 6.36,
+          "endSec": 6.48
+        },
+        {
+          "word": "two",
+          "startSec": 6.56,
+          "endSec": 6.8
+        },
+        {
+          "word": "magic",
+          "startSec": 6.96,
+          "endSec": 7.28
+        },
+        {
+          "word": "words.",
+          "startSec": 7.36,
+          "endSec": 8
+        }
+      ]
+    },
+    {
+      "id": "VO_02",
+      "speakerId": "maya",
+      "startSec": 9.05,
+      "endSec": 13.65,
+      "durationSec": 4.6,
+      "textEn": "Guys! Free food alert! Richard just treated the team to boba!",
+      "words": [
+        {
+          "word": "Guys!",
+          "startSec": 9.05,
+          "endSec": 9.85
+        },
+        {
+          "word": "Free",
+          "startSec": 10.01,
+          "endSec": 10.17
+        },
+        {
+          "word": "food",
+          "startSec": 10.25,
+          "endSec": 10.49
+        },
+        {
+          "word": "alert!",
+          "startSec": 10.89,
+          "endSec": 11.423
+        },
+        {
+          "word": "Richard",
+          "startSec": 11.557,
+          "endSec": 11.69
+        },
+        {
+          "word": "just",
+          "startSec": 11.77,
+          "endSec": 11.93
+        },
+        {
+          "word": "treated",
+          "startSec": 11.97,
+          "endSec": 12.25
+        },
+        {
+          "word": "the",
+          "startSec": 12.29,
+          "endSec": 12.33
+        },
+        {
+          "word": "team",
+          "startSec": 12.41,
+          "endSec": 12.57
+        },
+        {
+          "word": "to",
+          "startSec": 12.65,
+          "endSec": 12.81
+        },
+        {
+          "word": "boba!",
+          "startSec": 12.85,
+          "endSec": 13.69
+        }
+      ]
+    },
+    {
+      "id": "VO_03",
+      "speakerId": "maya",
+      "startSec": 14.35,
+      "endSec": 18.79,
+      "durationSec": 4.44,
+      "textEn": "Twenty cups are up for grabs in the pantry... First come, first served!",
+      "words": [
+        {
+          "word": "Twenty",
+          "startSec": 14.35,
+          "endSec": 14.67
+        },
+        {
+          "word": "cups",
+          "startSec": 14.75,
+          "endSec": 14.99
+        },
+        {
+          "word": "are",
+          "startSec": 15.11,
+          "endSec": 15.23
+        },
+        {
+          "word": "up",
+          "startSec": 15.31,
+          "endSec": 15.39
+        },
+        {
+          "word": "for",
+          "startSec": 15.47,
+          "endSec": 15.55
+        },
+        {
+          "word": "grabs",
+          "startSec": 15.63,
+          "endSec": 15.87
+        },
+        {
+          "word": "in",
+          "startSec": 15.91,
+          "endSec": 15.95
+        },
+        {
+          "word": "the",
+          "startSec": 15.99,
+          "endSec": 16.03
+        },
+        {
+          "word": "pantry...",
+          "startSec": 16.11,
+          "endSec": 16.95
+        },
+        {
+          "word": "First",
+          "startSec": 16.99,
+          "endSec": 17.23
+        },
+        {
+          "word": "come,",
+          "startSec": 17.31,
+          "endSec": 17.71
+        },
+        {
+          "word": "first",
+          "startSec": 17.79,
+          "endSec": 17.87
+        },
+        {
+          "word": "served!",
+          "startSec": 17.95,
+          "endSec": 18.83
+        }
+      ]
+    },
+    {
+      "id": "VO_04",
+      "speakerId": "leo",
+      "startSec": 19.79,
+      "endSec": 23.42,
+      "durationSec": 3.63,
+      "textEn": "Did she just say... free boba?! Move!",
+      "words": [
+        {
+          "word": "Did",
+          "startSec": 19.79,
+          "endSec": 19.95
+        },
+        {
+          "word": "she",
+          "startSec": 20.03,
+          "endSec": 20.19
+        },
+        {
+          "word": "just",
+          "startSec": 20.27,
+          "endSec": 20.51
+        },
+        {
+          "word": "say...",
+          "startSec": 20.67,
+          "endSec": 21.23
+        },
+        {
+          "word": "free",
+          "startSec": 21.39,
+          "endSec": 21.55
+        },
+        {
+          "word": "boba?!",
+          "startSec": 21.71,
+          "endSec": 22.67
+        },
+        {
+          "word": "Move!",
+          "startSec": 22.75,
+          "endSec": 23.39
+        }
+      ]
+    },
+    {
+      "id": "VO_05",
+      "speakerId": "kevin",
+      "startSec": 23.72,
+      "endSec": 26.88,
+      "durationSec": 3.16,
+      "textEn": "Out of my way! I'm claiming the brown sugar one!",
+      "words": [
+        {
+          "word": "Out",
+          "startSec": 23.72,
+          "endSec": 23.88
+        },
+        {
+          "word": "of",
+          "startSec": 23.92,
+          "endSec": 23.96
+        },
+        {
+          "word": "my",
+          "startSec": 24.04,
+          "endSec": 24.12
+        },
+        {
+          "word": "way!",
+          "startSec": 24.2,
+          "endSec": 24.76
+        },
+        {
+          "word": "I'm",
+          "startSec": 24.84,
+          "endSec": 25
+        },
+        {
+          "word": "claiming",
+          "startSec": 25.12,
+          "endSec": 25.32
+        },
+        {
+          "word": "the",
+          "startSec": 25.4,
+          "endSec": 25.48
+        },
+        {
+          "word": "brown",
+          "startSec": 25.64,
+          "endSec": 25.8
+        },
+        {
+          "word": "sugar",
+          "startSec": 25.84,
+          "endSec": 26.12
+        },
+        {
+          "word": "one!",
+          "startSec": 26.28,
+          "endSec": 26.92
+        }
+      ]
+    },
+    {
+      "id": "VO_06",
+      "speakerId": "victoria",
+      "startSec": 27.58,
+      "endSec": 33.77,
+      "durationSec": 6.19,
+      "textEn": "Hold on. Free boba... from Richard? Guys, there's always a catch.",
+      "words": [
+        {
+          "word": "Hold",
+          "startSec": 27.58,
+          "endSec": 27.82
+        },
+        {
+          "word": "on.",
+          "startSec": 27.9,
+          "endSec": 28.62
+        },
+        {
+          "word": "Free",
+          "startSec": 28.78,
+          "endSec": 28.94
+        },
+        {
+          "word": "boba...",
+          "startSec": 29.1,
+          "endSec": 29.98
+        },
+        {
+          "word": "from",
+          "startSec": 30.06,
+          "endSec": 30.22
+        },
+        {
+          "word": "Richard?",
+          "startSec": 30.3,
+          "endSec": 31.26
+        },
+        {
+          "word": "Guys,",
+          "startSec": 31.38,
+          "endSec": 31.9
+        },
+        {
+          "word": "there's",
+          "startSec": 31.98,
+          "endSec": 32.3
+        },
+        {
+          "word": "always",
+          "startSec": 32.38,
+          "endSec": 32.7
+        },
+        {
+          "word": "a",
+          "startSec": 32.78,
+          "endSec": 32.86
+        },
+        {
+          "word": "catch.",
+          "startSec": 33.1,
+          "endSec": 33.74
+        }
+      ]
+    },
+    {
+      "id": "VO_07",
+      "speakerId": "leo",
+      "startSec": 34.27,
+      "endSec": 38.06,
+      "durationSec": 3.79,
+      "textEn": "Relax, Victoria! Free calories don't count!",
+      "words": [
+        {
+          "word": "Relax,",
+          "startSec": 34.27,
+          "endSec": 34.87
+        },
+        {
+          "word": "Victoria!",
+          "startSec": 34.91,
+          "endSec": 35.87
+        },
+        {
+          "word": "Free",
+          "startSec": 35.95,
+          "endSec": 36.11
+        },
+        {
+          "word": "calories",
+          "startSec": 36.19,
+          "endSec": 36.67
+        },
+        {
+          "word": "don't",
+          "startSec": 36.75,
+          "endSec": 36.99
+        },
+        {
+          "word": "count!",
+          "startSec": 37.23,
+          "endSec": 38.03
+        }
+      ]
+    },
+    {
+      "id": "VO_08",
+      "speakerId": "richard",
+      "startSec": 39.56,
+      "endSec": 42.88,
+      "durationSec": 3.32,
+      "textEn": "Impressive speed. Help yourselves, everyone.",
+      "words": [
+        {
+          "word": "Impressive",
+          "startSec": 39.56,
+          "endSec": 40.2
+        },
+        {
+          "word": "speed.",
+          "startSec": 40.28,
+          "endSec": 41.16
+        },
+        {
+          "word": "Help",
+          "startSec": 41.24,
+          "endSec": 41.4
+        },
+        {
+          "word": "yourselves,",
+          "startSec": 41.48,
+          "endSec": 41.92
+        },
+        {
+          "word": "everyone.",
+          "startSec": 41.96,
+          "endSec": 42.84
+        }
+      ]
+    },
+    {
+      "id": "VO_09",
+      "speakerId": "brad",
+      "startSec": 43.28,
+      "endSec": 46.13,
+      "durationSec": 2.85,
+      "textEn": "Uh... guys... wait, don't—",
+      "words": [
+        {
+          "word": "Uh...",
+          "startSec": 43.28,
+          "endSec": 44.08
+        },
+        {
+          "word": "guys...",
+          "startSec": 44.2,
+          "endSec": 45.04
+        },
+        {
+          "word": "wait,",
+          "startSec": 45.16,
+          "endSec": 45.44
+        },
+        {
+          "word": "don't—",
+          "startSec": 45.52,
+          "endSec": 46.08
+        }
+      ]
+    },
+    {
+      "id": "VO_10",
+      "speakerId": "kevin",
+      "startSec": 47.43,
+      "endSec": 53.23,
+      "durationSec": 5.8,
+      "textEn": "Wait... why does this taste like grass?! Is this... kale and celery boba?!",
+      "words": [
+        {
+          "word": "Wait...",
+          "startSec": 47.43,
+          "endSec": 48.23
+        },
+        {
+          "word": "why",
+          "startSec": 48.31,
+          "endSec": 48.39
+        },
+        {
+          "word": "does",
+          "startSec": 48.47,
+          "endSec": 48.55
+        },
+        {
+          "word": "this",
+          "startSec": 48.63,
+          "endSec": 48.79
+        },
+        {
+          "word": "taste",
+          "startSec": 48.83,
+          "endSec": 49.03
+        },
+        {
+          "word": "like",
+          "startSec": 49.15,
+          "endSec": 49.27
+        },
+        {
+          "word": "grass?!",
+          "startSec": 49.59,
+          "endSec": 50.39
+        },
+        {
+          "word": "Is",
+          "startSec": 50.47,
+          "endSec": 50.55
+        },
+        {
+          "word": "this...",
+          "startSec": 50.63,
+          "endSec": 51.15
+        },
+        {
+          "word": "kale",
+          "startSec": 51.19,
+          "endSec": 51.51
+        },
+        {
+          "word": "and",
+          "startSec": 51.63,
+          "endSec": 51.75
+        },
+        {
+          "word": "celery",
+          "startSec": 51.83,
+          "endSec": 52.23
+        },
+        {
+          "word": "boba?!",
+          "startSec": 52.27,
+          "endSec": 53.19
+        }
+      ]
+    },
+    {
+      "id": "VO_11",
+      "speakerId": "leo",
+      "startSec": 53.63,
+      "endSec": 58.31,
+      "durationSec": 4.68,
+      "textEn": "My soul just left my body. Where's the brown sugar?!",
+      "words": [
+        {
+          "word": "My",
+          "startSec": 53.63,
+          "endSec": 53.79
+        },
+        {
+          "word": "soul",
+          "startSec": 54.03,
+          "endSec": 54.27
+        },
+        {
+          "word": "just",
+          "startSec": 54.43,
+          "endSec": 54.59
+        },
+        {
+          "word": "left",
+          "startSec": 54.67,
+          "endSec": 54.91
+        },
+        {
+          "word": "my",
+          "startSec": 55.03,
+          "endSec": 55.15
+        },
+        {
+          "word": "body.",
+          "startSec": 55.39,
+          "endSec": 56.19
+        },
+        {
+          "word": "Where's",
+          "startSec": 56.27,
+          "endSec": 56.51
+        },
+        {
+          "word": "the",
+          "startSec": 56.55,
+          "endSec": 56.59
+        },
+        {
+          "word": "brown",
+          "startSec": 56.67,
+          "endSec": 56.99
+        },
+        {
+          "word": "sugar?!",
+          "startSec": 57.07,
+          "endSec": 58.27
+        }
+      ]
+    },
+    {
+      "id": "VO_12",
+      "speakerId": "richard",
+      "startSec": 58.81,
+      "endSec": 62.94,
+      "durationSec": 4.13,
+      "textEn": "Zero sugar. Corporate Wellness Week. Drink up.",
+      "words": [
+        {
+          "word": "Zero",
+          "startSec": 58.81,
+          "endSec": 59.21
+        },
+        {
+          "word": "sugar.",
+          "startSec": 59.37,
+          "endSec": 60.17
+        },
+        {
+          "word": "Corporate",
+          "startSec": 60.37,
+          "endSec": 60.57
+        },
+        {
+          "word": "Wellness",
+          "startSec": 60.65,
+          "endSec": 60.97
+        },
+        {
+          "word": "Week.",
+          "startSec": 61.13,
+          "endSec": 61.77
+        },
+        {
+          "word": "Drink",
+          "startSec": 61.89,
+          "endSec": 62.01
+        },
+        {
+          "word": "up.",
+          "startSec": 62.09,
+          "endSec": 62.89
+        }
+      ]
+    },
+    {
+      "id": "VO_13",
+      "speakerId": "narrator",
+      "startSec": 64.64,
+      "endSec": 70.36,
+      "durationSec": 5.72,
+      "textEn": "The free food radar... has its limits. Save this before three PM.",
+      "words": [
+        {
+          "word": "The",
+          "startSec": 64.64,
+          "endSec": 64.8
+        },
+        {
+          "word": "free",
+          "startSec": 64.88,
+          "endSec": 65.04
+        },
+        {
+          "word": "food",
+          "startSec": 65.2,
+          "endSec": 65.44
+        },
+        {
+          "word": "radar...",
+          "startSec": 65.52,
+          "endSec": 66.56
+        },
+        {
+          "word": "has",
+          "startSec": 66.64,
+          "endSec": 66.8
+        },
+        {
+          "word": "its",
+          "startSec": 66.92,
+          "endSec": 67.04
+        },
+        {
+          "word": "limits.",
+          "startSec": 67.28,
+          "endSec": 68.08
+        },
+        {
+          "word": "Save",
+          "startSec": 68.24,
+          "endSec": 68.48
+        },
+        {
+          "word": "this",
+          "startSec": 68.56,
+          "endSec": 68.8
+        },
+        {
+          "word": "before",
+          "startSec": 69,
+          "endSec": 69.2
+        },
+        {
+          "word": "three",
+          "startSec": 69.32,
+          "endSec": 69.44
+        },
+        {
+          "word": "PM.",
+          "startSec": 69.52,
+          "endSec": 70.4
+        }
+      ]
+    }
+  ]
+}

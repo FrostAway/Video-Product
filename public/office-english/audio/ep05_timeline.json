@@ -1,0 +1,918 @@
+{
+  "episode": "ep05",
+  "modelId": "eleven_v4",
+  "totalDurationSec": 80.93,
+  "pauseSec": 0.2,
+  "beats": [
+    {
+      "id": "VO_01",
+      "speakerId": "leo",
+      "startSec": 0,
+      "endSec": 7.97,
+      "durationSec": 7.97,
+      "textEn": "HR sent an email: 'Friday is Smart Casual.' Sounds nice, right? Wrong. It's a psychological trap.",
+      "words": [
+        {
+          "word": "HR",
+          "startSec": 0,
+          "endSec": 0.48
+        },
+        {
+          "word": "sent",
+          "startSec": 0.56,
+          "endSec": 0.72
+        },
+        {
+          "word": "an",
+          "startSec": 0.8,
+          "endSec": 0.88
+        },
+        {
+          "word": "email:",
+          "startSec": 1.08,
+          "endSec": 1.36
+        },
+        {
+          "word": "'Friday",
+          "startSec": 1.84,
+          "endSec": 2.24
+        },
+        {
+          "word": "is",
+          "startSec": 2.32,
+          "endSec": 2.48
+        },
+        {
+          "word": "Smart",
+          "startSec": 2.64,
+          "endSec": 2.8
+        },
+        {
+          "word": "Casual.'",
+          "startSec": 2.88,
+          "endSec": 3.44
+        },
+        {
+          "word": "Sounds",
+          "startSec": 3.84,
+          "endSec": 4.08
+        },
+        {
+          "word": "nice,",
+          "startSec": 4.16,
+          "endSec": 4.44
+        },
+        {
+          "word": "right?",
+          "startSec": 4.48,
+          "endSec": 4.8
+        },
+        {
+          "word": "Wrong.",
+          "startSec": 5.28,
+          "endSec": 5.96
+        },
+        {
+          "word": "It's",
+          "startSec": 6.16,
+          "endSec": 6.32
+        },
+        {
+          "word": "a",
+          "startSec": 6.36,
+          "endSec": 6.4
+        },
+        {
+          "word": "psychological",
+          "startSec": 6.48,
+          "endSec": 7.2
+        },
+        {
+          "word": "trap.",
+          "startSec": 7.28,
+          "endSec": 7.92
+        }
+      ]
+    },
+    {
+      "id": "VO_02",
+      "speakerId": "maya",
+      "startSec": 8.77,
+      "endSec": 14.18,
+      "durationSec": 5.41,
+      "textEn": "Leo, you were supposed to dress down today. Why do you look like you're pitching to a bank?",
+      "words": [
+        {
+          "word": "Leo,",
+          "startSec": 8.77,
+          "endSec": 9.41
+        },
+        {
+          "word": "you",
+          "startSec": 9.49,
+          "endSec": 9.57
+        },
+        {
+          "word": "were",
+          "startSec": 9.65,
+          "endSec": 9.73
+        },
+        {
+          "word": "supposed",
+          "startSec": 9.81,
+          "endSec": 10.13
+        },
+        {
+          "word": "to",
+          "startSec": 10.21,
+          "endSec": 10.29
+        },
+        {
+          "word": "dress",
+          "startSec": 10.45,
+          "endSec": 10.61
+        },
+        {
+          "word": "down",
+          "startSec": 10.77,
+          "endSec": 10.93
+        },
+        {
+          "word": "today.",
+          "startSec": 11.29,
+          "endSec": 11.703
+        },
+        {
+          "word": "Why",
+          "startSec": 11.757,
+          "endSec": 11.81
+        },
+        {
+          "word": "do",
+          "startSec": 11.85,
+          "endSec": 11.89
+        },
+        {
+          "word": "you",
+          "startSec": 11.97,
+          "endSec": 12.05
+        },
+        {
+          "word": "look",
+          "startSec": 12.13,
+          "endSec": 12.21
+        },
+        {
+          "word": "like",
+          "startSec": 12.29,
+          "endSec": 12.37
+        },
+        {
+          "word": "you're",
+          "startSec": 12.45,
+          "endSec": 12.61
+        },
+        {
+          "word": "pitching",
+          "startSec": 12.73,
+          "endSec": 12.93
+        },
+        {
+          "word": "to",
+          "startSec": 13.01,
+          "endSec": 13.09
+        },
+        {
+          "word": "a",
+          "startSec": 13.25,
+          "endSec": 13.543
+        },
+        {
+          "word": "bank?",
+          "startSec": 13.837,
+          "endSec": 14.21
+        }
+      ]
+    },
+    {
+      "id": "VO_03",
+      "speakerId": "leo",
+      "startSec": 14.78,
+      "endSec": 23.87,
+      "durationSec": 9.09,
+      "textEn": "I read HR's twelve-page dress code PDF! Too casual, I look lazy. Too formal, I feel totally out of place.",
+      "words": [
+        {
+          "word": "I",
+          "startSec": 14.78,
+          "endSec": 14.94
+        },
+        {
+          "word": "read",
+          "startSec": 15.06,
+          "endSec": 15.18
+        },
+        {
+          "word": "HR's",
+          "startSec": 15.42,
+          "endSec": 15.74
+        },
+        {
+          "word": "twelve-page",
+          "startSec": 15.82,
+          "endSec": 16.54
+        },
+        {
+          "word": "dress",
+          "startSec": 16.62,
+          "endSec": 16.86
+        },
+        {
+          "word": "code",
+          "startSec": 16.94,
+          "endSec": 17.18
+        },
+        {
+          "word": "PDF!",
+          "startSec": 17.26,
+          "endSec": 18.26
+        },
+        {
+          "word": "Too",
+          "startSec": 18.3,
+          "endSec": 18.46
+        },
+        {
+          "word": "casual,",
+          "startSec": 18.62,
+          "endSec": 19.3
+        },
+        {
+          "word": "I",
+          "startSec": 19.34,
+          "endSec": 19.38
+        },
+        {
+          "word": "look",
+          "startSec": 19.42,
+          "endSec": 19.58
+        },
+        {
+          "word": "lazy.",
+          "startSec": 20.06,
+          "endSec": 20.58
+        },
+        {
+          "word": "Too",
+          "startSec": 20.62,
+          "endSec": 20.78
+        },
+        {
+          "word": "formal,",
+          "startSec": 20.86,
+          "endSec": 21.58
+        },
+        {
+          "word": "I",
+          "startSec": 21.66,
+          "endSec": 21.7
+        },
+        {
+          "word": "feel",
+          "startSec": 21.74,
+          "endSec": 21.98
+        },
+        {
+          "word": "totally",
+          "startSec": 22.06,
+          "endSec": 22.46
+        },
+        {
+          "word": "out",
+          "startSec": 22.5,
+          "endSec": 22.54
+        },
+        {
+          "word": "of",
+          "startSec": 22.62,
+          "endSec": 22.7
+        },
+        {
+          "word": "place.",
+          "startSec": 23.26,
+          "endSec": 23.9
+        }
+      ]
+    },
+    {
+      "id": "VO_04",
+      "speakerId": "clara",
+      "startSec": 24.57,
+      "endSec": 32.04,
+      "durationSec": 7.47,
+      "textEn": "Morning, Leo. Love the effort. Just... fix that collar next time, okay? We do have standards.",
+      "words": [
+        {
+          "word": "Morning,",
+          "startSec": 24.57,
+          "endSec": 24.97
+        },
+        {
+          "word": "Leo.",
+          "startSec": 25.17,
+          "endSec": 25.69
+        },
+        {
+          "word": "Love",
+          "startSec": 25.85,
+          "endSec": 26.09
+        },
+        {
+          "word": "the",
+          "startSec": 26.17,
+          "endSec": 26.25
+        },
+        {
+          "word": "effort.",
+          "startSec": 26.33,
+          "endSec": 27.13
+        },
+        {
+          "word": "Just...",
+          "startSec": 27.21,
+          "endSec": 27.73
+        },
+        {
+          "word": "fix",
+          "startSec": 27.77,
+          "endSec": 27.93
+        },
+        {
+          "word": "that",
+          "startSec": 28.01,
+          "endSec": 28.25
+        },
+        {
+          "word": "collar",
+          "startSec": 28.33,
+          "endSec": 28.65
+        },
+        {
+          "word": "next",
+          "startSec": 28.73,
+          "endSec": 28.97
+        },
+        {
+          "word": "time,",
+          "startSec": 29.09,
+          "endSec": 29.25
+        },
+        {
+          "word": "okay?",
+          "startSec": 29.29,
+          "endSec": 30.05
+        },
+        {
+          "word": "We",
+          "startSec": 30.09,
+          "endSec": 30.25
+        },
+        {
+          "word": "do",
+          "startSec": 30.33,
+          "endSec": 30.49
+        },
+        {
+          "word": "have",
+          "startSec": 30.57,
+          "endSec": 30.73
+        },
+        {
+          "word": "standards.",
+          "startSec": 30.81,
+          "endSec": 32.09
+        }
+      ]
+    },
+    {
+      "id": "VO_05",
+      "speakerId": "leo",
+      "startSec": 33.04,
+      "endSec": 38.6,
+      "durationSec": 5.56,
+      "textEn": "Wait... is Dave wearing a faded T-shirt and... rubber sandals?!",
+      "words": [
+        {
+          "word": "Wait...",
+          "startSec": 33.04,
+          "endSec": 33.84
+        },
+        {
+          "word": "is",
+          "startSec": 33.92,
+          "endSec": 34.08
+        },
+        {
+          "word": "Dave",
+          "startSec": 34.16,
+          "endSec": 34.4
+        },
+        {
+          "word": "wearing",
+          "startSec": 34.44,
+          "endSec": 34.72
+        },
+        {
+          "word": "a",
+          "startSec": 34.8,
+          "endSec": 34.88
+        },
+        {
+          "word": "faded",
+          "startSec": 34.96,
+          "endSec": 35.36
+        },
+        {
+          "word": "T-shirt",
+          "startSec": 35.44,
+          "endSec": 35.92
+        },
+        {
+          "word": "and...",
+          "startSec": 36.16,
+          "endSec": 36.8
+        },
+        {
+          "word": "rubber",
+          "startSec": 36.88,
+          "endSec": 37.28
+        },
+        {
+          "word": "sandals?!",
+          "startSec": 37.44,
+          "endSec": 38.56
+        }
+      ]
+    },
+    {
+      "id": "VO_06",
+      "speakerId": "clara",
+      "startSec": 39.2,
+      "endSec": 45.89,
+      "durationSec": 6.69,
+      "textEn": "Dave! Casual Friday means 'Smart Casual', not 'beach day'. You're really pushing it.",
+      "words": [
+        {
+          "word": "Dave!",
+          "startSec": 39.2,
+          "endSec": 40
+        },
+        {
+          "word": "Casual",
+          "startSec": 40.16,
+          "endSec": 40.48
+        },
+        {
+          "word": "Friday",
+          "startSec": 40.64,
+          "endSec": 40.96
+        },
+        {
+          "word": "means",
+          "startSec": 41.04,
+          "endSec": 41.36
+        },
+        {
+          "word": "'Smart",
+          "startSec": 41.44,
+          "endSec": 41.76
+        },
+        {
+          "word": "Casual',",
+          "startSec": 41.84,
+          "endSec": 42.56
+        },
+        {
+          "word": "not",
+          "startSec": 42.64,
+          "endSec": 42.88
+        },
+        {
+          "word": "'beach",
+          "startSec": 42.96,
+          "endSec": 43.36
+        },
+        {
+          "word": "day'.",
+          "startSec": 43.52,
+          "endSec": 44.16
+        },
+        {
+          "word": "You're",
+          "startSec": 44.2,
+          "endSec": 44.48
+        },
+        {
+          "word": "really",
+          "startSec": 44.68,
+          "endSec": 44.88
+        },
+        {
+          "word": "pushing",
+          "startSec": 45,
+          "endSec": 45.2
+        },
+        {
+          "word": "it.",
+          "startSec": 45.28,
+          "endSec": 45.92
+        }
+      ]
+    },
+    {
+      "id": "VO_07",
+      "speakerId": "dave",
+      "startSec": 46.69,
+      "endSec": 54.16,
+      "durationSec": 7.47,
+      "textEn": "Fair enough. I'll go home and change. Just a heads-up... the payroll server crashes in ten minutes without my fix.",
+      "words": [
+        {
+          "word": "Fair",
+          "startSec": 46.69,
+          "endSec": 46.85
+        },
+        {
+          "word": "enough.",
+          "startSec": 46.93,
+          "endSec": 47.65
+        },
+        {
+          "word": "I'll",
+          "startSec": 47.69,
+          "endSec": 47.81
+        },
+        {
+          "word": "go",
+          "startSec": 47.89,
+          "endSec": 47.97
+        },
+        {
+          "word": "home",
+          "startSec": 48.05,
+          "endSec": 48.13
+        },
+        {
+          "word": "and",
+          "startSec": 48.21,
+          "endSec": 48.29
+        },
+        {
+          "word": "change.",
+          "startSec": 48.53,
+          "endSec": 49.33
+        },
+        {
+          "word": "Just",
+          "startSec": 49.41,
+          "endSec": 49.49
+        },
+        {
+          "word": "a",
+          "startSec": 49.57,
+          "endSec": 49.61
+        },
+        {
+          "word": "heads-up...",
+          "startSec": 49.65,
+          "endSec": 50.45
+        },
+        {
+          "word": "the",
+          "startSec": 50.53,
+          "endSec": 50.61
+        },
+        {
+          "word": "payroll",
+          "startSec": 50.73,
+          "endSec": 51.01
+        },
+        {
+          "word": "server",
+          "startSec": 51.09,
+          "endSec": 51.41
+        },
+        {
+          "word": "crashes",
+          "startSec": 51.49,
+          "endSec": 51.89
+        },
+        {
+          "word": "in",
+          "startSec": 51.97,
+          "endSec": 52.13
+        },
+        {
+          "word": "ten",
+          "startSec": 52.21,
+          "endSec": 52.45
+        },
+        {
+          "word": "minutes",
+          "startSec": 52.61,
+          "endSec": 52.77
+        },
+        {
+          "word": "without",
+          "startSec": 52.93,
+          "endSec": 53.09
+        },
+        {
+          "word": "my",
+          "startSec": 53.17,
+          "endSec": 53.25
+        },
+        {
+          "word": "fix.",
+          "startSec": 53.33,
+          "endSec": 54.13
+        }
+      ]
+    },
+    {
+      "id": "VO_08",
+      "speakerId": "richard",
+      "startSec": 55.16,
+      "endSec": 62.08,
+      "durationSec": 6.92,
+      "textEn": "Whoa, Clara, let's not rush! Honestly, Dave... those sandals? You really pull them off.",
+      "words": [
+        {
+          "word": "Whoa,",
+          "startSec": 55.16,
+          "endSec": 55.64
+        },
+        {
+          "word": "Clara,",
+          "startSec": 55.72,
+          "endSec": 56.36
+        },
+        {
+          "word": "let's",
+          "startSec": 56.44,
+          "endSec": 56.6
+        },
+        {
+          "word": "not",
+          "startSec": 56.72,
+          "endSec": 56.84
+        },
+        {
+          "word": "rush!",
+          "startSec": 56.92,
+          "endSec": 57.72
+        },
+        {
+          "word": "Honestly,",
+          "startSec": 57.8,
+          "endSec": 58.24
+        },
+        {
+          "word": "Dave...",
+          "startSec": 58.28,
+          "endSec": 59
+        },
+        {
+          "word": "those",
+          "startSec": 59.12,
+          "endSec": 59.24
+        },
+        {
+          "word": "sandals?",
+          "startSec": 59.32,
+          "endSec": 60.24
+        },
+        {
+          "word": "You",
+          "startSec": 60.28,
+          "endSec": 60.52
+        },
+        {
+          "word": "really",
+          "startSec": 60.6,
+          "endSec": 60.92
+        },
+        {
+          "word": "pull",
+          "startSec": 61,
+          "endSec": 61.08
+        },
+        {
+          "word": "them",
+          "startSec": 61.16,
+          "endSec": 61.24
+        },
+        {
+          "word": "off.",
+          "startSec": 61.4,
+          "endSec": 62.04
+        }
+      ]
+    },
+    {
+      "id": "VO_09",
+      "speakerId": "clara",
+      "startSec": 62.78,
+      "endSec": 67.77,
+      "durationSec": 4.99,
+      "textEn": "Right! Very... minimalist tech-chic. Carry on, Dave!",
+      "words": [
+        {
+          "word": "Right!",
+          "startSec": 62.78,
+          "endSec": 63.66
+        },
+        {
+          "word": "Very...",
+          "startSec": 63.94,
+          "endSec": 64.62
+        },
+        {
+          "word": "minimalist",
+          "startSec": 64.82,
+          "endSec": 65.26
+        },
+        {
+          "word": "tech-chic.",
+          "startSec": 65.42,
+          "endSec": 66.38
+        },
+        {
+          "word": "Carry",
+          "startSec": 66.46,
+          "endSec": 66.7
+        },
+        {
+          "word": "on,",
+          "startSec": 66.78,
+          "endSec": 66.9
+        },
+        {
+          "word": "Dave!",
+          "startSec": 66.94,
+          "endSec": 67.74
+        }
+      ]
+    },
+    {
+      "id": "VO_10",
+      "speakerId": "dave",
+      "startSec": 68.37,
+      "endSec": 69.44,
+      "durationSec": 1.07,
+      "textEn": "Thought so.",
+      "words": [
+        {
+          "word": "Thought",
+          "startSec": 68.37,
+          "endSec": 68.61
+        },
+        {
+          "word": "so.",
+          "startSec": 68.69,
+          "endSec": 69.41
+        }
+      ]
+    },
+    {
+      "id": "VO_11",
+      "speakerId": "maya",
+      "startSec": 70.34,
+      "endSec": 75.49,
+      "durationSec": 5.15,
+      "textEn": "Lesson learned, Leo. The dress code only applies... if you're replaceable.",
+      "words": [
+        {
+          "word": "Lesson",
+          "startSec": 70.34,
+          "endSec": 70.66
+        },
+        {
+          "word": "learned,",
+          "startSec": 70.74,
+          "endSec": 71.1
+        },
+        {
+          "word": "Leo.",
+          "startSec": 71.14,
+          "endSec": 71.78
+        },
+        {
+          "word": "The",
+          "startSec": 71.86,
+          "endSec": 71.94
+        },
+        {
+          "word": "dress",
+          "startSec": 72.06,
+          "endSec": 72.18
+        },
+        {
+          "word": "code",
+          "startSec": 72.26,
+          "endSec": 72.5
+        },
+        {
+          "word": "only",
+          "startSec": 72.58,
+          "endSec": 72.9
+        },
+        {
+          "word": "applies...",
+          "startSec": 72.94,
+          "endSec": 73.833
+        },
+        {
+          "word": "if",
+          "startSec": 73.887,
+          "endSec": 73.94
+        },
+        {
+          "word": "you're",
+          "startSec": 74.02,
+          "endSec": 74.1
+        },
+        {
+          "word": "replaceable.",
+          "startSec": 74.34,
+          "endSec": 75.46
+        }
+      ]
+    },
+    {
+      "id": "VO_12",
+      "speakerId": "leo",
+      "startSec": 76.49,
+      "endSec": 80.54,
+      "durationSec": 4.05,
+      "textEn": "Save these before next Friday... and go learn how to code.",
+      "words": [
+        {
+          "word": "Save",
+          "startSec": 76.49,
+          "endSec": 76.81
+        },
+        {
+          "word": "these",
+          "startSec": 76.93,
+          "endSec": 77.05
+        },
+        {
+          "word": "before",
+          "startSec": 77.21,
+          "endSec": 77.37
+        },
+        {
+          "word": "next",
+          "startSec": 77.45,
+          "endSec": 77.69
+        },
+        {
+          "word": "Friday...",
+          "startSec": 77.77,
+          "endSec": 78.69
+        },
+        {
+          "word": "and",
+          "startSec": 78.73,
+          "endSec": 78.97
+        },
+        {
+          "word": "go",
+          "startSec": 79.05,
+          "endSec": 79.13
+        },
+        {
+          "word": "learn",
+          "startSec": 79.21,
+          "endSec": 79.37
+        },
+        {
+          "word": "how",
+          "startSec": 79.45,
+          "endSec": 79.53
+        },
+        {
+          "word": "to",
+          "startSec": 79.57,
+          "endSec": 79.61
+        },
+        {
+          "word": "code.",
+          "startSec": 79.69,
+          "endSec": 80.57
+        }
+      ]
+    }
+  ]
+}

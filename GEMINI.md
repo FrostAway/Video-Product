@@ -1,0 +1,29 @@
+# Video Series Project Context
+
+## Stack & Format
+- Engine: Remotion + React + TypeScript (strict mode)
+- Character Rig: `@pinla/character-kit` (external local package from `D:\Character-Kit`)
+- Output format is set PER SERIES — there is no project-wide default. Always use the series' own config constants; never hard-code a size or copy one series' size into another.
+
+| Series / project | Folder | Aspect | Size | FPS | Source of truth |
+|---|---|---|---|---|---|
+| Office English (Shorts) | `src/office-english-series/` | 9:16 vertical | `1080x1920` | 30 | `config.ts` (`WIDTH`, `HEIGHT`, `FPS`) |
+| Cozy Healing (Shorts) | `src/cozy-shorts/` | 9:16 vertical | `1080x1920` | 30 | `shared/theme.ts` (`VIDEO_CONFIG`) |
+| Stay Close to Me (MV) | `src/stay-close-to-me/` | 16:9 horizontal | `1920x1080` | 30 | `timeline.ts` (`MV_CONFIG`) |
+| Stay Close to Me — thumbnail | `src/stay-close-to-me/Thumbnail.tsx` | 16:9 still | `1280x720` | — | `src/Root.tsx` |
+| A Little Less Far (MV) | `src/a-little-less-far/` | 16:9 horizontal | `1920x1080` | 30 | `constants.ts` (`WIDTH`, `HEIGHT`, `FPS`) |
+| Rig demos / showcases | `src/compositions/` | 16:9 horizontal | `1920x1080` | 30 | `src/Root.tsx` |
+
+- Vertical Shorts series: voiceover + bilingual EN/VI subtitles; keep text inside the series' safe-zone margins.
+- New series: add a row here and define `WIDTH`/`HEIGHT`/`FPS` in the series' own config before building any scene.
+
+## Directory Map
+- `src/cast/` (or shared presets): Canonical character appearances and series-wide wrappers
+- `src/components/`: Reusable backgrounds, props, camera helpers, subtitle overlays
+- `src/episodes/` (or `src/scenes/`): Episode timelines, shot sequences, and compositions
+- `public/`: Voiceover audio, SFX/BGM, and `.srt` files
+
+## Core Commands
+- Typecheck: `npx tsc --noEmit`
+- Studio preview: `npm run dev`
+- Frame check: `npx remotion still <CompositionId> out/check.png --frame=<N>`
