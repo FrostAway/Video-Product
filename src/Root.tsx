@@ -45,6 +45,7 @@ import {
 import { BeatCalibrator as ALLFBeatCalibrator } from './a-little-less-far/previews/BeatCalibrator';
 import { CAST_SHEET_PAGE, CAST_SHEET_PAGES, CastSheet as ALLFCastSheet } from './a-little-less-far/previews/CastSheet';
 import { CRAFT_VIGNETTES, CRAFT_VIGNETTE_LEN, CraftShowcase as ALLFCraftShowcase } from './a-little-less-far/previews/CraftShowcase';
+import { HUY_ROOM_PREVIEW_LEN, SetHuyRoom as ALLFSetHuyRoom } from './a-little-less-far/previews/SetHuyRoom';
 import { GAP_TESTS_TOTAL, GapTests as ALLFGapTests, IDLE_LIFE_LEN, IdleLife as ALLFIdleLife } from './a-little-less-far/previews/GapTests';
 import { ACTS as ALLF_ACTS } from './a-little-less-far/timeline/timeline';
 
@@ -222,6 +223,14 @@ export const RemotionRoot: React.FC = () => {
           width={ALLF_WIDTH}
           height={ALLF_HEIGHT}
           defaultProps={{ grain: 'turbulence' as const, overlay: true, logLow: false }}
+        />
+        <Composition
+          id="ALLF-Set-HuyRoom"
+          component={ALLFSetHuyRoom}
+          durationInFrames={HUY_ROOM_PREVIEW_LEN}
+          fps={ALLF_FPS}
+          width={ALLF_WIDTH}
+          height={ALLF_HEIGHT}
         />
         <Composition
           id="ALLF-IdleLife"

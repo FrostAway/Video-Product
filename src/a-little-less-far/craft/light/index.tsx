@@ -19,6 +19,7 @@ import { padRect } from './shading';
 export * from './context';
 export * from './shading';
 export * from './window';
+export * from './occlusion';
 
 // ------------------------------------------------------------------ LightSource
 export interface LightSourceProps {

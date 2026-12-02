@@ -652,6 +652,8 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 
 **Phase 3b: Lighting refinement.** ✅ Done 2026-12-02: budget policy (below), ambient + exposure on every set, CharacterShade (form shading + occlusion + exposure), new RimLight, phone light from the phone, `<Lit>` for props/set objects, window as second light source (WindowLightPatch, GlassReflections), RainOnGlass with real merging, doubled particle caps, turbulence grain by default, CraftShowcase vignette 1 rebuilt with full layering.
 
+**Phase 4A: Set HuyRoom.** ✅ Done 2026-12-02: `sets/huyRoom/` — one ~3600×1500 world (door → nightstand → bed under the window → fan/books/guitar → desk in the frame-right corner, ceiling visible). Layers L0 sky [0.05], L1 Ha Noi tube-house skyline + Long Bien bridge + train + Red River [0.15], L2 neighbour wall / AC drip / cable bundle / laundry / TV [0.35], L3 window + hoa sắt grille + pothos + curtain + fairy lights (drawn in the wall plane so it stays registered with the opening), L4 room + ≥ 12 storytelling props + lights, L5 screen-space occluders [1.4]. Variants: nightWarm, lateNight, dawn, crack, bottom, reunion. Camera setups (full + frame-left half): wide, bed, bedClose, desk, door, floorByBed, nightstandECU. Craft carry-overs: face priority + eye catchlights in CharacterShade (`castLightRig`), EdgeOcclusion / ObjectOcclusion for true darks, ParallaxLayer `anchor`, Clock `rate`, WindowLightPatch `occluder`, light kind 'monitor'. Preview: ALLF-Set-HuyRoom.
+
 **Phase 4: Sets.** Eight sets.
 - Each interior set has **≥ 12 storytelling props** with a reason to exist.
 - Each set passes the "≥ 3 in-world motions" check on `SetSheet`.

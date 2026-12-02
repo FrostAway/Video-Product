@@ -14,11 +14,13 @@ import { useLifeMotion } from '../life/LifeContext';
  * applies a counter-transform so it moves/zooms by factor z (0 = locked to screen like a sky, 1 = set plane,
  * >1 = foreground that moves faster). `atmosphere` (0..1) washes it toward `skyColor` for depth.
  */
-export const ParallaxLayer: React.FC<{ z: number; atmosphere?: number; skyColor?: string; rect?: Rect; children: React.ReactNode }> = ({ z, atmosphere = 0, skyColor = '#9FB3CC', rect = { x: -400, y: -300, w: WIDTH + 800, h: HEIGHT + 600 }, children }) => {
+export const ParallaxLayer: React.FC<{ z: number; atmosphere?: number; skyColor?: string; rect?: Rect; anchor?: { x: number; y: number }; children: React.ReactNode }> = ({ z, atmosphere = 0, skyColor = '#9FB3CC', rect = { x: -400, y: -300, w: WIDTH + 800, h: HEIGHT + 600 }, anchor = { x: WIDTH / 2, y: HEIGHT / 2 }, children }) => {
   const cam = useCamera();
   const k = 1 - z;
-  const dx = (cam.x - WIDTH / 2) * k;
-  const dy = (cam.y - HEIGHT / 2) * k;
+  // `anchor`: the camera position at which this layer sits exactly where it is authored (e.g. a window
+  // centre in a big world canvas, so the view through the window is authored around the window).
+  const dx = (cam.x - anchor.x) * k;
+  const dy = (cam.y - anchor.y) * k;
   const zoomFactor = (1 + (cam.zoom - 1) * z) / cam.zoom;
   const cx = cam.x;
   const cy = cam.y;

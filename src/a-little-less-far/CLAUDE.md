@@ -102,6 +102,14 @@
 - **Music**: `energy(globalFrame, band)` and `pulse()` from timeline/beat.ts — small reactions only (a lamp breathes on chorus downbeats, particles speed up with high-band energy). Regenerate energy with `npm run allf:energy`.
 - **Split shots**: `<SplitStage>` (per-half camera, mood grade, seam on top); full-frame shots use `<VirtualCamera>` directly.
 
+## Sets (Phase 4) — how shots use a set
+- A set is ONE world canvas (e.g. `sets/huyRoom`, ≈3600×1500). Shots put `<HuyRoom variant setup framing globalFrame …>` inside a `VirtualCamera` (full) or a `SplitStage` half, and use the setup's pose from `CAMERA_SETUPS[setup].full | .half` (half = composed for Huy's frame-left 960 px).
+- Characters go in the set's `characters` slot (they are lit by the set's LightProvider); `huyInBed` puts the duvet over him.
+- Far layers are `ParallaxLayer`s with `anchor` = the window centre, so the view is authored around the window.
+- Every set: `EdgeOcclusion` along ceiling line, wall/floor junction and corners, `ObjectOcclusion` under/behind furniture — near-black (#0B0F1C range) accents in every night frame.
+- Characters: `castLightRig(built)` → `anatomy` + `eyes` for `CharacterShade` (face priority: face darkening ≤ 25 %, warm cheek on the lit side, catchlights).
+- Several instances of one set on screen need distinct `uid`s (svg ids).
+
 ## Kit usage notes (details in PLAN.md §2)
 - `<Character>` renders a `<g>`, so it must sit inside an `<svg>`. Its origin is the **pelvis**, not the feet.
 - Pose transitions go through `cast/acting.ts`. The kit's `blendPoses` drops `fk`, `kneePoint`, `elbowPoint` and wrist overrides, and snaps hand gestures at t = 0.5.

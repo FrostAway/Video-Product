@@ -13,6 +13,7 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Character } from '@pinla/character-kit/Character';
 import { recommendedSeatDrop, resolvePoseForView, type PoseConfig, type PosePresetName } from '@pinla/character-kit/presets/poses';
 import { resolveViewParameters } from '@pinla/character-kit/rigMath';
+import { getCharacterWorldSockets } from '@pinla/character-kit/interaction';
 import type {
   CharacterAppearance,
   CharacterCustomSlots,
@@ -209,4 +210,47 @@ export function castBBox(built: { appearance: CharacterAppearance; performance: 
   const bottom = built.transform.y + drop + (p.legLength + 20) * s;
   const half = Math.max(p.armLength * 0.95, p.headRadius * 1.7) * s;
   return { x: built.transform.x - half, y: top, w: half * 2, h: bottom - top };
+}
+
+/**
+ * Everything CharacterShade needs about a built character, in world coordinates:
+ * anatomy (collar, face, head radius, shoulder half-width, torso height) and the two eye catchlights.
+ * Eye geometry mirrors the kit's FaceFeatures (eyes at ±0.39 R, 0.82× spacing in 3/4, pupil look offset);
+ * profile and back views get no catchlights. Catchlights hide while the eyes are closed (blinkOverride).
+ */
+export function castLightRig(built: { appearance: CharacterAppearance; performance: CharacterPerformance; transform: { x: number; y: number; scale?: number; rotationDeg?: number } }) {
+  const { appearance: a, performance: perf } = built;
+  const s = built.transform.scale ?? 1;
+  const sk = getCharacterWorldSockets(a, perf, built.transform);
+  const R = a.proportions.headRadius * s;
+  const anatomy = {
+    collar: { x: sk.collar.x, y: sk.collar.y },
+    faceCenter: { x: sk.faceCenter.x, y: sk.faceCenter.y },
+    headRadius: R,
+    shoulderHalf: (a.proportions.shoulderWidth / 2) * s,
+    torsoHeight: a.proportions.torsoHeight * s,
+    faceVisible: perf.view !== 'back',
+  };
+  const { turnX, isBack } = resolveViewParameters(perf.view ?? 'front', perf.customTurnX);
+  const isProfile = Math.abs(turnX) > 0.85;
+  const closed = (perf.blinkOverride ?? 0) > 0.35;
+  const eyes: Array<{ x: number; y: number; r: number }> = [];
+  if (!isBack && !isProfile && !closed) {
+    const tq = Math.abs(turnX) > 0.15;
+    const spacing = R * 0.39 * (tq ? 0.82 : 1);
+    const ry = R * 0.25 * 0.87 * 0.8;
+    const rot = ((sk.faceCenter.rotation ?? 0) * Math.PI) / 180;
+    const lookX = Math.max(-1, Math.min(1, perf.eyeLookX ?? 0));
+    const lookY = Math.max(-1, Math.min(1, perf.eyeLookY ?? 0));
+    for (const side of [-1, 1]) {
+      // kit: the eye at −x is the character's right eye; it is the far eye when turned frame-left
+      const far = tq && ((side < 0 && turnX < -0.15) || (side > 0 && turnX > 0.15));
+      const rx = R * 0.21 * 0.87 * (tq ? (far ? 0.78 : 0.92) : 1);
+      const pupilR = Math.min(rx * 0.94, ry * 0.9) * 0.8;
+      const ex = side * spacing * (far ? 0.9 : 1) + lookX * Math.max(1.5 * s, rx * 0.36) - pupilR * 0.28;
+      const ey = R * (0.015 - 0.05) - ry * 0.12 + lookY * Math.max(1.5 * s, ry * 0.3) - pupilR * 0.14;
+      eyes.push({ x: sk.faceCenter.x + ex * Math.cos(rot) - ey * Math.sin(rot), y: sk.faceCenter.y + ex * Math.sin(rot) + ey * Math.cos(rot), r: Math.max(1.1, pupilR * 0.24) });
+    }
+  }
+  return { anatomy, eyes, sockets: sk };
 }

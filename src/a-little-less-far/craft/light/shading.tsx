@@ -137,6 +137,8 @@ export interface CharacterAnatomy {
   /** Half the shoulder width, world px. */
   shoulderHalf: number;
   torsoHeight: number;
+  /** false in back view (no face priority, no catchlights). */
+  faceVisible?: boolean;
 }
 
 export interface CharacterShadeProps {
@@ -164,6 +166,13 @@ export interface CharacterShadeProps {
   ambient?: Ambient;
   /** Override the key light (default: strongest non-screen light at the character). */
   keyLight?: LightInfo | null;
+  /**
+   * Face priority (default on with anatomy): the face stays the most readable area — its darkening is
+   * limited to `faceFloor` (max 25 % → 0.75) of the lit value, plus a warm cheek/temple term on the lit side.
+   */
+  faceFloor?: number;
+  /** Eye catchlights (castLightRig(built).eyes): tiny white dots drawn above the shading, following the gaze. */
+  eyes?: ReadonlyArray<{ x: number; y: number; r: number }>;
   children: React.ReactNode;
 }
 
@@ -171,7 +180,7 @@ export interface CharacterShadeProps {
  * Form shading for a character: multiply by an irradiance map (lit side 0 %, far side `depth` darker and
  * tinted with the ambient), soft occlusion, local screen light, optional rim. One filter, one raster.
  */
-export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bbox, anatomy, exposure = 'auto', depth = 0.4, ambientTint = 0.55, occlusion = 0.1, rim, local = [], ambient: ambientOverride, keyLight, children }) => {
+export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bbox, anatomy, exposure = 'auto', depth = 0.4, ambientTint = 0.55, occlusion = 0.1, rim, local = [], ambient: ambientOverride, keyLight, faceFloor = 0.75, eyes = [], children }) => {
   const lights = useLights();
   const setAmbient = useAmbient();
   const ambient = ambientOverride ?? setAmbient;
@@ -199,6 +208,19 @@ export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bb
   // head: its own key gradient above the collar (needs anatomy)
   const head = anatomy && key ? { x: anatomy.faceCenter.x, y: anatomy.faceCenter.y, r: anatomy.headRadius * 1.15, split: anatomy.collar.y - anatomy.headRadius * 0.05 } : null;
   const hu = head && key ? toward(head, key) : u;
+  const face =
+    anatomy && anatomy.faceVisible !== false
+      ? {
+          x: anatomy.faceCenter.x,
+          y: anatomy.faceCenter.y,
+          r: anatomy.headRadius,
+          floor: scaleRgb(lit, clamp(faceFloor, 0.5, 1)),
+          // warm cheek / temple on the lit side, from the key light's colour
+          cheek: min1(scaleRgb(key ? mixRgb([1, 1, 1], hueOf(key.color), 0.35) : [1, 1, 1], ex * 1.05)),
+          cx: anatomy.faceCenter.x + hu.x * anatomy.headRadius * 0.45,
+          cy: anatomy.faceCenter.y + hu.y * anatomy.headRadius * 0.45 - anatomy.headRadius * 0.1,
+        }
+      : null;
 
   return (
     <g data-part="character-shade">
@@ -242,6 +264,19 @@ export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bb
             <stop offset={1} stopColor={L.color} stopOpacity={0} />
           </radialGradient>
         ))}
+        {face && (
+          <>
+            <radialGradient id={`${irrId}-facefloor`}>
+              <stop offset={0} stopColor={rgbCss(face.floor)} stopOpacity={1} />
+              <stop offset={0.62} stopColor={rgbCss(face.floor)} stopOpacity={0.9} />
+              <stop offset={1} stopColor={rgbCss(face.floor)} stopOpacity={0} />
+            </radialGradient>
+            <radialGradient id={`${irrId}-cheek`}>
+              <stop offset={0} stopColor={rgbCss(face.cheek)} stopOpacity={0.85} />
+              <stop offset={1} stopColor={rgbCss(face.cheek)} stopOpacity={0} />
+            </radialGradient>
+          </>
+        )}
         {rimSpec && <RimMask id={ids.rimMaskId} bbox={bbox} region={region} rim={rimSpec} />}
         {rimSpec && <RimFilter id={ids.rimFId} rim={rimSpec} region={region} />}
       </defs>
@@ -269,6 +304,13 @@ export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bb
             ))}
           </>
         )}
+        {face && (
+          // face priority: only ever LIFTS the map (lighten), never darkens the lit side
+          <g style={{ mixBlendMode: 'lighten' }}>
+            <ellipse cx={face.x} cy={face.y} rx={face.r * 0.95} ry={face.r * 1.02} fill={`url(#${irrId}-facefloor)`} />
+            <circle cx={face.cx} cy={face.cy} r={face.r * 0.7} fill={`url(#${irrId}-cheek)`} />
+          </g>
+        )}
         {local.map((L, i) => (
           <circle key={i} cx={L.x} cy={L.y} r={L.radius} fill={`url(#${irrId}-local-${i})`} />
         ))}
@@ -278,6 +320,9 @@ export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bb
           <use href={`#${ids.charId}`} filter={`url(#${ids.rimFId})`} />
         </g>
       )}
+      {eyes.map((e, i) => (
+        <circle key={i} cx={e.x} cy={e.y} r={e.r} fill="#FFFFFF" opacity={0.92} data-part="catchlight" />
+      ))}
     </g>
   );
 };

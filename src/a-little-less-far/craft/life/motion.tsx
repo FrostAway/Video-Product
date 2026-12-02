@@ -126,17 +126,20 @@ export interface ClockProps {
   rim?: string;
   hand?: string;
   secondHand?: string;
+  /** Story seconds per real second (1 = real time; 900 = time-lapse, hands spin). Default 1. */
+  rate?: number;
 }
 
 /** Wall clock showing the correct story time; the second hand ticks once per second (30 f) with a 2-frame overshoot. */
-export const Clock: React.FC<ClockProps> = ({ id, x, y, r, city, hanoiHoursAtStart, secondsAtStart = 0, face = '#F6F1E7', rim = '#5A5048', hand = '#2F2A26', secondHand = '#C0392B' }) => {
+export const Clock: React.FC<ClockProps> = ({ id, x, y, r, city, hanoiHoursAtStart, secondsAtStart = 0, face = '#F6F1E7', rim = '#5A5048', hand = '#2F2A26', secondHand = '#C0392B', rate = 1 }) => {
   const frame = useCurrentFrame();
   useLifeMotion(id, 30, { x: x - r, y: y - r, w: r * 2, h: r * 2 });
-  const sec = secondsAtStart + frame / 30;
+  const sec = secondsAtStart + (frame / 30) * rate;
   const whole = Math.floor(sec);
   const inTick = frame % 30;
-  const overshoot = inTick === 0 ? 1.6 : inTick === 1 ? -0.6 : 0; // degrees
-  const secDeg = whole * 6 + overshoot;
+  const overshoot = rate === 1 ? (inTick === 0 ? 1.6 : inTick === 1 ? -0.6 : 0) : 0; // degrees
+  // time-lapse: the second hand sweeps smoothly instead of ticking
+  const secDeg = rate === 1 ? whole * 6 + overshoot : sec * 6;
   const hours = cityHours(hanoiHoursAtStart, city) + sec / 3600;
   const minDeg = ((hours % 1) * 60) * 6;
   const hourDeg = ((((hours % 12) + 12) % 12) / 12) * 360;

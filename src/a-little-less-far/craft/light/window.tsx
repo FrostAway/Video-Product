@@ -1,7 +1,8 @@
 /**
  * craft/light/window — a window is a SECOND light source (cool city / moon light vs the warm lamp).
  *  - WindowLightPatch: the window's shape (panes + mullion shadow bars) thrown onto a floor or wall,
- *    skewed by an affine `transform`, soft-edged (one blurred layer), brightest at the end nearest the glass.
+ *    skewed by an affine `transform`, soft-edged (one blurred layer), brightest at the end nearest the glass;
+ *    `occluder` (drawn black, window coordinates) cuts grille / curtain shadows out of it.
  *  - GlassReflections: one diagonal sheen on the glass + faint reflected glows (e.g. the room's lamp).
  * Declare the window in <LightProvider lights={[{ kind: 'window', … }]}> so characters and props pick up
  * its cool fill.
@@ -26,9 +27,11 @@ export interface WindowLightPatchProps {
   brightEdge?: 'bottom' | 'top' | 'left' | 'right';
   /** Edge softness: Gaussian std in screen px (≤ 6; counts as one blurred layer). 0 = hard. */
   soften?: number;
+  /** Extra shadow casters in WINDOW coordinates (a security grille, a curtain edge): cut out of the patch. */
+  occluder?: React.ReactNode;
 }
 
-export const WindowLightPatch: React.FC<WindowLightPatchProps> = ({ id, window: w, cols = 2, rows = 2, bar = 12, color = '#6C8EBF', intensity = 0.35, transform, brightEdge = 'bottom', soften = 5 }) => {
+export const WindowLightPatch: React.FC<WindowLightPatchProps> = ({ id, window: w, cols = 2, rows = 2, bar = 12, color = '#6C8EBF', intensity = 0.35, transform, brightEdge = 'bottom', soften = 5, occluder }) => {
   const gid = `allf-winpatch-g-${id}`;
   const fid = `allf-winpatch-f-${id}`;
   const pw = (w.w - bar * (cols + 1)) / cols;
@@ -51,6 +54,12 @@ export const WindowLightPatch: React.FC<WindowLightPatchProps> = ({ id, window: 
           <stop offset={0} stopColor={color} stopOpacity={intensity} />
           <stop offset={1} stopColor={color} stopOpacity={intensity * 0.35} />
         </linearGradient>
+        {occluder && (
+          <mask id={`${fid}-occ`} maskUnits="userSpaceOnUse" x={w.x - w.w} y={w.y - w.h} width={w.w * 3} height={w.h * 3}>
+            <rect x={w.x - w.w} y={w.y - w.h} width={w.w * 3} height={w.h * 3} fill="#FFFFFF" />
+            <g style={{ color: '#000000' }}>{occluder}</g>
+          </mask>
+        )}
         {s > 0 && (
           <filter id={fid} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation={s} />
@@ -58,7 +67,7 @@ export const WindowLightPatch: React.FC<WindowLightPatchProps> = ({ id, window: 
         )}
       </defs>
       <g filter={s > 0 ? `url(#${fid})` : undefined}>
-        <g transform={transform}>
+        <g transform={transform} mask={occluder ? `url(#${fid}-occ)` : undefined}>
           {panes.map((p, i) => (
             <rect key={i} x={p.x} y={p.y} width={p.w} height={p.h} fill={`url(#${gid})`} />
           ))}

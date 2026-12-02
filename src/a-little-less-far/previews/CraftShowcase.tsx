@@ -7,7 +7,7 @@ import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { getHeldPropAnchors } from '@pinla/character-kit';
 import { getCharacterWorldSockets } from '@pinla/character-kit/interaction';
-import { castBBox } from '../cast/CastMember';
+import { castBBox, castLightRig } from '../cast/CastMember';
 import { buildHuy, Huy, type HuyProps } from '../cast/Huy';
 import { buildMai, Mai, type MaiProps } from '../cast/Mai';
 import { Phone } from '../cast/props/Phone';
@@ -181,6 +181,7 @@ const NightRoom: React.FC = () => {
         bbox={bbox}
         anatomy={{ collar: sk.collar, faceCenter: sk.faceCenter, headRadius: pr.headRadius * sc, shoulderHalf: (pr.shoulderWidth / 2) * sc, torsoHeight: pr.torsoHeight * sc }}
         depth={0.4}
+        eyes={castLightRig(built).eyes}
         rim
         local={local}
       >
@@ -365,6 +366,7 @@ const Stairwell: React.FC = () => {
         bbox={bbox}
         anatomy={{ collar: sk.collar, faceCenter: sk.faceCenter, headRadius: built.appearance.proportions.headRadius * sc, shoulderHalf: (built.appearance.proportions.shoulderWidth / 2) * sc, torsoHeight: built.appearance.proportions.torsoHeight * sc }}
         depth={0.32}
+        eyes={castLightRig(built).eyes}
         rim
         local={screenLights({ phone: { x: (sk.leftPalm.x + sk.rightPalm.x) / 2, y: (sk.leftPalm.y + sk.rightPalm.y) / 2 }, face: sk.faceCenter, bodyHeight: bbox.h, headRadius: built.appearance.proportions.headRadius * sc, intensity: glow })}
       >

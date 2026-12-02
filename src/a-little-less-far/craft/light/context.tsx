@@ -9,7 +9,7 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
 
-export type LightKind = 'lamp' | 'window' | 'screen' | 'neon' | 'fluorescent' | 'candle';
+export type LightKind = 'lamp' | 'window' | 'screen' | 'monitor' | 'neon' | 'fluorescent' | 'candle';
 
 export interface LightInfo {
   id: string;
