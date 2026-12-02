@@ -35,6 +35,8 @@ import { Episode04 } from './office-english-series/episodes/ep04/Episode04';
 import { EP04_DATA } from './office-english-series/episodes/ep04/scriptData';
 import { Episode05 } from './office-english-series/episodes/ep05/Episode05';
 import { EP05_DATA } from './office-english-series/episodes/ep05/scriptData';
+import { Episode06 } from './office-english-series/episodes/ep06/Episode06';
+import { EP06_DATA } from './office-english-series/episodes/ep06/scriptData';
 import { ALittleLessFar, ALittleLessFarAct } from './a-little-less-far/ALittleLessFar';
 import {
   FPS as ALLF_FPS,
@@ -165,6 +167,14 @@ export const RemotionRoot: React.FC = () => {
           component={Episode05}
           durationInFrames={computeEpisodeDurationInFrames(EP05_DATA)}
           fps={EP05_DATA.fps ?? OFFICE_FPS}
+          width={OFFICE_WIDTH}
+          height={OFFICE_HEIGHT}
+        />
+        <Composition
+          id={EP06_DATA.id}
+          component={Episode06}
+          durationInFrames={computeEpisodeDurationInFrames(EP06_DATA)}
+          fps={EP06_DATA.fps ?? OFFICE_FPS}
           width={OFFICE_WIDTH}
           height={OFFICE_HEIGHT}
         />

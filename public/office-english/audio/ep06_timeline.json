@@ -1,0 +1,798 @@
+{
+  "episode": "ep06",
+  "modelId": "eleven_v4",
+  "totalDurationSec": 63.69,
+  "pauseSec": 0.2,
+  "beats": [
+    {
+      "id": "VO_01",
+      "speakerId": "leo",
+      "startSec": 0,
+      "endSec": 5.88,
+      "durationSec": 5.88,
+      "textEn": "A 'quick five-minute sync' that lasts two hours. Welcome to corporate prison.",
+      "words": [
+        {
+          "word": "A",
+          "startSec": 0,
+          "endSec": 0.16
+        },
+        {
+          "word": "'quick",
+          "startSec": 0.24,
+          "endSec": 0.48
+        },
+        {
+          "word": "five-minute",
+          "startSec": 0.72,
+          "endSec": 1.2
+        },
+        {
+          "word": "sync'",
+          "startSec": 1.36,
+          "endSec": 1.76
+        },
+        {
+          "word": "that",
+          "startSec": 1.92,
+          "endSec": 2.08
+        },
+        {
+          "word": "lasts",
+          "startSec": 2.16,
+          "endSec": 2.64
+        },
+        {
+          "word": "two",
+          "startSec": 2.72,
+          "endSec": 2.88
+        },
+        {
+          "word": "hours.",
+          "startSec": 3.04,
+          "endSec": 3.6
+        },
+        {
+          "word": "Welcome",
+          "startSec": 4.16,
+          "endSec": 4.56
+        },
+        {
+          "word": "to",
+          "startSec": 4.6,
+          "endSec": 4.64
+        },
+        {
+          "word": "corporate",
+          "startSec": 4.8,
+          "endSec": 5.2
+        },
+        {
+          "word": "prison.",
+          "startSec": 5.28,
+          "endSec": 5.84
+        }
+      ]
+    },
+    {
+      "id": "VO_02",
+      "speakerId": "richard",
+      "startSec": 6.68,
+      "endSec": 12.32,
+      "durationSec": 5.64,
+      "textEn": "Thanks for coming, everyone! Let's just touch base for five minutes so we're all on the same page.",
+      "words": [
+        {
+          "word": "Thanks",
+          "startSec": 6.68,
+          "endSec": 6.92
+        },
+        {
+          "word": "for",
+          "startSec": 7,
+          "endSec": 7.08
+        },
+        {
+          "word": "coming,",
+          "startSec": 7.24,
+          "endSec": 7.44
+        },
+        {
+          "word": "everyone!",
+          "startSec": 7.48,
+          "endSec": 8.28
+        },
+        {
+          "word": "Let's",
+          "startSec": 8.36,
+          "endSec": 8.52
+        },
+        {
+          "word": "just",
+          "startSec": 8.6,
+          "endSec": 8.76
+        },
+        {
+          "word": "touch",
+          "startSec": 8.84,
+          "endSec": 9.08
+        },
+        {
+          "word": "base",
+          "startSec": 9.2,
+          "endSec": 9.32
+        },
+        {
+          "word": "for",
+          "startSec": 9.44,
+          "endSec": 9.56
+        },
+        {
+          "word": "five",
+          "startSec": 9.64,
+          "endSec": 9.88
+        },
+        {
+          "word": "minutes",
+          "startSec": 10.08,
+          "endSec": 10.28
+        },
+        {
+          "word": "so",
+          "startSec": 10.36,
+          "endSec": 10.44
+        },
+        {
+          "word": "we're",
+          "startSec": 10.48,
+          "endSec": 10.6
+        },
+        {
+          "word": "all",
+          "startSec": 10.68,
+          "endSec": 10.76
+        },
+        {
+          "word": "on",
+          "startSec": 10.84,
+          "endSec": 10.92
+        },
+        {
+          "word": "the",
+          "startSec": 10.96,
+          "endSec": 11
+        },
+        {
+          "word": "same",
+          "startSec": 11.08,
+          "endSec": 11.32
+        },
+        {
+          "word": "page.",
+          "startSec": 11.76,
+          "endSec": 12.28
+        }
+      ]
+    },
+    {
+      "id": "VO_03",
+      "speakerId": "leo",
+      "startSec": 13.62,
+      "endSec": 19.18,
+      "durationSec": 5.56,
+      "textEn": "Maya, how are you still taking notes? He hasn't said a single real thing.",
+      "words": [
+        {
+          "word": "Maya,",
+          "startSec": 13.62,
+          "endSec": 14.34
+        },
+        {
+          "word": "how",
+          "startSec": 14.42,
+          "endSec": 14.5
+        },
+        {
+          "word": "are",
+          "startSec": 14.58,
+          "endSec": 14.66
+        },
+        {
+          "word": "you",
+          "startSec": 14.78,
+          "endSec": 14.9
+        },
+        {
+          "word": "still",
+          "startSec": 14.98,
+          "endSec": 15.22
+        },
+        {
+          "word": "taking",
+          "startSec": 15.42,
+          "endSec": 15.62
+        },
+        {
+          "word": "notes?",
+          "startSec": 15.7,
+          "endSec": 16.473
+        },
+        {
+          "word": "He",
+          "startSec": 16.527,
+          "endSec": 16.58
+        },
+        {
+          "word": "hasn't",
+          "startSec": 16.66,
+          "endSec": 16.9
+        },
+        {
+          "word": "said",
+          "startSec": 16.98,
+          "endSec": 17.06
+        },
+        {
+          "word": "a",
+          "startSec": 17.22,
+          "endSec": 17.26
+        },
+        {
+          "word": "single",
+          "startSec": 17.3,
+          "endSec": 17.7
+        },
+        {
+          "word": "real",
+          "startSec": 17.78,
+          "endSec": 18.1
+        },
+        {
+          "word": "thing.",
+          "startSec": 18.18,
+          "endSec": 19.22
+        }
+      ]
+    },
+    {
+      "id": "VO_04",
+      "speakerId": "maya",
+      "startSec": 19.68,
+      "endSec": 22.84,
+      "durationSec": 3.16,
+      "textEn": "Oh, these aren't notes. I'm planning my dinner.",
+      "words": [
+        {
+          "word": "Oh,",
+          "startSec": 19.68,
+          "endSec": 20.16
+        },
+        {
+          "word": "these",
+          "startSec": 20.24,
+          "endSec": 20.4
+        },
+        {
+          "word": "aren't",
+          "startSec": 20.44,
+          "endSec": 20.64
+        },
+        {
+          "word": "notes.",
+          "startSec": 20.92,
+          "endSec": 21.36
+        },
+        {
+          "word": "I'm",
+          "startSec": 21.4,
+          "endSec": 21.52
+        },
+        {
+          "word": "planning",
+          "startSec": 21.56,
+          "endSec": 21.84
+        },
+        {
+          "word": "my",
+          "startSec": 21.92,
+          "endSec": 22
+        },
+        {
+          "word": "dinner.",
+          "startSec": 22.107,
+          "endSec": 22.8
+        }
+      ]
+    },
+    {
+      "id": "VO_05",
+      "speakerId": "leo",
+      "startSec": 23.74,
+      "endSec": 29.23,
+      "durationSec": 5.49,
+      "textEn": "Sorry, Richard—we've been here two hours. What are our actual action items?",
+      "words": [
+        {
+          "word": "Sorry,",
+          "startSec": 23.74,
+          "endSec": 24.14
+        },
+        {
+          "word": "Richard—we've",
+          "startSec": 24.34,
+          "endSec": 25.02
+        },
+        {
+          "word": "been",
+          "startSec": 25.1,
+          "endSec": 25.18
+        },
+        {
+          "word": "here",
+          "startSec": 25.3,
+          "endSec": 25.42
+        },
+        {
+          "word": "two",
+          "startSec": 25.5,
+          "endSec": 25.74
+        },
+        {
+          "word": "hours.",
+          "startSec": 25.9,
+          "endSec": 26.78
+        },
+        {
+          "word": "What",
+          "startSec": 26.86,
+          "endSec": 26.94
+        },
+        {
+          "word": "are",
+          "startSec": 27.02,
+          "endSec": 27.1
+        },
+        {
+          "word": "our",
+          "startSec": 27.22,
+          "endSec": 27.34
+        },
+        {
+          "word": "actual",
+          "startSec": 27.58,
+          "endSec": 27.82
+        },
+        {
+          "word": "action",
+          "startSec": 27.9,
+          "endSec": 28.14
+        },
+        {
+          "word": "items?",
+          "startSec": 28.22,
+          "endSec": 29.18
+        }
+      ]
+    },
+    {
+      "id": "VO_06",
+      "speakerId": "richard",
+      "startSec": 29.83,
+      "endSec": 35.32,
+      "durationSec": 5.49,
+      "textEn": "Great question, Leo! That's a bit too detailed... let's take this offline.",
+      "words": [
+        {
+          "word": "Great",
+          "startSec": 29.83,
+          "endSec": 30.07
+        },
+        {
+          "word": "question,",
+          "startSec": 30.15,
+          "endSec": 30.59
+        },
+        {
+          "word": "Leo!",
+          "startSec": 30.63,
+          "endSec": 31.35
+        },
+        {
+          "word": "That's",
+          "startSec": 31.47,
+          "endSec": 31.63
+        },
+        {
+          "word": "a",
+          "startSec": 31.67,
+          "endSec": 31.83
+        },
+        {
+          "word": "bit",
+          "startSec": 31.91,
+          "endSec": 32.07
+        },
+        {
+          "word": "too",
+          "startSec": 32.15,
+          "endSec": 32.39
+        },
+        {
+          "word": "detailed...",
+          "startSec": 32.43,
+          "endSec": 33.51
+        },
+        {
+          "word": "let's",
+          "startSec": 33.59,
+          "endSec": 33.83
+        },
+        {
+          "word": "take",
+          "startSec": 33.91,
+          "endSec": 33.99
+        },
+        {
+          "word": "this",
+          "startSec": 34.07,
+          "endSec": 34.15
+        },
+        {
+          "word": "offline.",
+          "startSec": 34.23,
+          "endSec": 35.35
+        }
+      ]
+    },
+    {
+      "id": "VO_07",
+      "speakerId": "leo",
+      "startSec": 36.12,
+      "endSec": 40.95,
+      "durationSec": 4.83,
+      "textEn": "We're ALREADY offline! This entire meeting could have been an email!",
+      "words": [
+        {
+          "word": "We're",
+          "startSec": 36.12,
+          "endSec": 36.36
+        },
+        {
+          "word": "ALREADY",
+          "startSec": 36.44,
+          "endSec": 37
+        },
+        {
+          "word": "offline!",
+          "startSec": 37.08,
+          "endSec": 38.173
+        },
+        {
+          "word": "This",
+          "startSec": 38.227,
+          "endSec": 38.28
+        },
+        {
+          "word": "entire",
+          "startSec": 38.44,
+          "endSec": 38.84
+        },
+        {
+          "word": "meeting",
+          "startSec": 38.92,
+          "endSec": 39.24
+        },
+        {
+          "word": "could",
+          "startSec": 39.32,
+          "endSec": 39.4
+        },
+        {
+          "word": "have",
+          "startSec": 39.44,
+          "endSec": 39.48
+        },
+        {
+          "word": "been",
+          "startSec": 39.56,
+          "endSec": 39.64
+        },
+        {
+          "word": "an",
+          "startSec": 39.72,
+          "endSec": 39.88
+        },
+        {
+          "word": "email!",
+          "startSec": 39.96,
+          "endSec": 41
+        }
+      ]
+    },
+    {
+      "id": "VO_08",
+      "speakerId": "richard",
+      "startSec": 41.65,
+      "endSec": 46.4,
+      "durationSec": 4.75,
+      "textEn": "Alright, looks like we're out of time! Unless anyone has a quick question...",
+      "words": [
+        {
+          "word": "Alright,",
+          "startSec": 41.65,
+          "endSec": 42.45
+        },
+        {
+          "word": "looks",
+          "startSec": 42.57,
+          "endSec": 42.69
+        },
+        {
+          "word": "like",
+          "startSec": 42.77,
+          "endSec": 42.85
+        },
+        {
+          "word": "we're",
+          "startSec": 42.89,
+          "endSec": 43.01
+        },
+        {
+          "word": "out",
+          "startSec": 43.05,
+          "endSec": 43.09
+        },
+        {
+          "word": "of",
+          "startSec": 43.17,
+          "endSec": 43.25
+        },
+        {
+          "word": "time!",
+          "startSec": 43.45,
+          "endSec": 44.05
+        },
+        {
+          "word": "Unless",
+          "startSec": 44.13,
+          "endSec": 44.37
+        },
+        {
+          "word": "anyone",
+          "startSec": 44.45,
+          "endSec": 44.69
+        },
+        {
+          "word": "has",
+          "startSec": 44.77,
+          "endSec": 44.85
+        },
+        {
+          "word": "a",
+          "startSec": 44.93,
+          "endSec": 45.01
+        },
+        {
+          "word": "quick",
+          "startSec": 45.09,
+          "endSec": 45.33
+        },
+        {
+          "word": "question...",
+          "startSec": 45.41,
+          "endSec": 46.45
+        }
+      ]
+    },
+    {
+      "id": "VO_09",
+      "speakerId": "brad",
+      "startSec": 47,
+      "endSec": 50.97,
+      "durationSec": 3.97,
+      "textEn": "Ooh! Can we book a follow-up meeting... to plan next week's meeting?",
+      "words": [
+        {
+          "word": "Ooh!",
+          "startSec": 47,
+          "endSec": 47.48
+        },
+        {
+          "word": "Can",
+          "startSec": 47.56,
+          "endSec": 47.64
+        },
+        {
+          "word": "we",
+          "startSec": 47.72,
+          "endSec": 47.8
+        },
+        {
+          "word": "book",
+          "startSec": 47.88,
+          "endSec": 47.96
+        },
+        {
+          "word": "a",
+          "startSec": 48.04,
+          "endSec": 48.12
+        },
+        {
+          "word": "follow-up",
+          "startSec": 48.28,
+          "endSec": 48.52
+        },
+        {
+          "word": "meeting...",
+          "startSec": 48.6,
+          "endSec": 49.12
+        },
+        {
+          "word": "to",
+          "startSec": 49.16,
+          "endSec": 49.24
+        },
+        {
+          "word": "plan",
+          "startSec": 49.32,
+          "endSec": 49.56
+        },
+        {
+          "word": "next",
+          "startSec": 49.64,
+          "endSec": 49.88
+        },
+        {
+          "word": "week's",
+          "startSec": 49.96,
+          "endSec": 50.08
+        },
+        {
+          "word": "meeting?",
+          "startSec": 50.12,
+          "endSec": 50.92
+        }
+      ]
+    },
+    {
+      "id": "VO_10",
+      "speakerId": "richard",
+      "startSec": 51.87,
+      "endSec": 57.43,
+      "durationSec": 5.56,
+      "textEn": "Love that initiative, Brad! Everyone, sit back down—let's align our calendars!",
+      "words": [
+        {
+          "word": "Love",
+          "startSec": 51.87,
+          "endSec": 52.19
+        },
+        {
+          "word": "that",
+          "startSec": 52.27,
+          "endSec": 52.35
+        },
+        {
+          "word": "initiative,",
+          "startSec": 52.43,
+          "endSec": 52.95
+        },
+        {
+          "word": "Brad!",
+          "startSec": 52.99,
+          "endSec": 53.71
+        },
+        {
+          "word": "Everyone,",
+          "startSec": 53.79,
+          "endSec": 54.39
+        },
+        {
+          "word": "sit",
+          "startSec": 54.43,
+          "endSec": 54.59
+        },
+        {
+          "word": "back",
+          "startSec": 54.67,
+          "endSec": 54.83
+        },
+        {
+          "word": "down—let's",
+          "startSec": 55.15,
+          "endSec": 55.71
+        },
+        {
+          "word": "align",
+          "startSec": 55.79,
+          "endSec": 56.11
+        },
+        {
+          "word": "our",
+          "startSec": 56.19,
+          "endSec": 56.27
+        },
+        {
+          "word": "calendars!",
+          "startSec": 56.35,
+          "endSec": 57.47
+        }
+      ]
+    },
+    {
+      "id": "VO_11",
+      "speakerId": "maya",
+      "startSec": 58.33,
+      "endSec": 63.32,
+      "durationSec": 4.99,
+      "textEn": "Save these for your next pointless meeting... and sit far away from Brad.",
+      "words": [
+        {
+          "word": "Save",
+          "startSec": 58.33,
+          "endSec": 58.57
+        },
+        {
+          "word": "these",
+          "startSec": 58.65,
+          "endSec": 58.89
+        },
+        {
+          "word": "for",
+          "startSec": 58.97,
+          "endSec": 59.05
+        },
+        {
+          "word": "your",
+          "startSec": 59.17,
+          "endSec": 59.29
+        },
+        {
+          "word": "next",
+          "startSec": 59.45,
+          "endSec": 59.61
+        },
+        {
+          "word": "pointless",
+          "startSec": 59.69,
+          "endSec": 60.09
+        },
+        {
+          "word": "meeting...",
+          "startSec": 60.17,
+          "endSec": 60.97
+        },
+        {
+          "word": "and",
+          "startSec": 61.13,
+          "endSec": 61.29
+        },
+        {
+          "word": "sit",
+          "startSec": 61.53,
+          "endSec": 61.77
+        },
+        {
+          "word": "far",
+          "startSec": 61.93,
+          "endSec": 62.17
+        },
+        {
+          "word": "away",
+          "startSec": 62.29,
+          "endSec": 62.41
+        },
+        {
+          "word": "from",
+          "startSec": 62.49,
+          "endSec": 62.57
+        },
+        {
+          "word": "Brad.",
+          "startSec": 62.65,
+          "endSec": 63.37
+        }
+      ]
+    }
+  ]
+}

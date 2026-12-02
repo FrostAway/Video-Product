@@ -25,3 +25,9 @@ export {
   OfficeHallwayStage,
   type OfficeHallwayStageProps,
 } from './OfficeHallwayStage';
+export {
+  MeetingRoomStage,
+  type MeetingRoomStageProps,
+  type MeetingRoomAngle,
+  type LaptopState,
+} from './MeetingRoomStage';

@@ -686,6 +686,119 @@ export const synthPowerDownFail: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
   return normalizePeak(lowPass(buf, 2200, sr), 0.88);
 };
 
+/** Rapid sped-up mechanical wall clock ticking (1.2s). */
+export const synthClockFastTick: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
+  const duration = 1.2;
+  const len = Math.floor(sr * duration);
+  const buf = new Float32Array(len);
+  const rng = createRng(601);
+  const interval = 0.085;
+  for (let tick = 0; tick * interval < duration - 0.04; tick++) {
+    const startSec = tick * interval;
+    const isTock = tick % 2 === 1;
+    const baseFreq = isTock ? 1450 : 1850;
+    const startIdx = Math.floor(startSec * sr);
+    const tickLen = Math.floor(0.032 * sr);
+    for (let j = 0; j < tickLen && startIdx + j < len; j++) {
+      const lt = j / sr;
+      const env = Math.exp(-lt * 165);
+      const click =
+        Math.sin(2 * Math.PI * baseFreq * lt) * 0.65 +
+        Math.sin(2 * Math.PI * baseFreq * 1.9 * lt) * 0.25 +
+        rng() * 0.22;
+      buf[startIdx + j] += click * env;
+    }
+  }
+  return normalizePeak(highPass(buf, 420, sr), 0.85);
+};
+
+/** Crisp short time-rewind tape swoosh (~0.6s). */
+export const synthRewindWhoosh: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
+  const duration = 0.6;
+  const len = Math.floor(sr * duration);
+  const buf = new Float32Array(len);
+  const rng = createRng(602);
+  let phase = 0;
+  for (let i = 0; i < len; i++) {
+    const t = i / sr;
+    const p = t / duration;
+    const freq = 320 + 1850 * Math.pow(p, 1.4);
+    phase += (2 * Math.PI * freq) / sr;
+    const env = Math.sin(Math.PI * p) * (0.45 + 0.55 * p);
+    const flutter = 0.7 + 0.3 * Math.sin(2 * Math.PI * 38 * t);
+    buf[i] =
+      (Math.sin(phase) * 0.45 + Math.sin(phase * 1.5) * 0.2 + rng() * 0.35) *
+      env *
+      flutter;
+  }
+  return normalizePeak(lowPass(buf, 5200, sr), 0.86);
+};
+
+/** Light rapid ballpoint pen scratching on paper (0.75s). */
+export const synthPenScribble: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
+  const duration = 0.75;
+  const len = Math.floor(sr * duration);
+  const buf = new Float32Array(len);
+  const rng = createRng(603);
+  const strokes = [0.02, 0.14, 0.25, 0.39, 0.51, 0.62];
+  for (const s of strokes) {
+    const startIdx = Math.floor(s * sr);
+    const strokeLen = Math.floor(0.085 * sr);
+    for (let j = 0; j < strokeLen && startIdx + j < len; j++) {
+      const lt = j / sr;
+      const p = lt / 0.085;
+      const env = Math.sin(Math.PI * p) * Math.exp(-lt * 10);
+      const scratch =
+        rng() * 0.65 +
+        Math.sin(2 * Math.PI * (2600 + p * 900) * lt) * 0.25;
+      buf[startIdx + j] += scratch * env;
+    }
+  }
+  return normalizePeak(highPass(lowPass(buf, 5800, sr), 1100, sr), 0.8);
+};
+
+/** Crisp snappy double-laptop lid slam shut (0.55s). */
+export const synthLaptopSlamClose: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
+  const duration = 0.55;
+  const len = Math.floor(sr * duration);
+  const buf = new Float32Array(len);
+  const rng = createRng(604);
+  const slams = [0.02, 0.16];
+  for (const s of slams) {
+    const startIdx = Math.floor(s * sr);
+    const slamLen = Math.floor(0.2 * sr);
+    for (let j = 0; j < slamLen && startIdx + j < len; j++) {
+      const lt = j / sr;
+      const body =
+        Math.sin(2 * Math.PI * (165 * Math.exp(-lt * 18) + 65) * lt) *
+        Math.exp(-lt * 22);
+      const plasticClack =
+        (Math.sin(2 * Math.PI * 1120 * lt) * 0.45 + rng() * 0.55) *
+        Math.exp(-lt * 85);
+      buf[startIdx + j] += body * 0.75 + plasticClack * 0.65;
+    }
+  }
+  return normalizePeak(lowPass(buf, 4500, sr), 0.9);
+};
+
+/** Heavy comedic dull wooden thud when Leo's forehead hits the table (0.55s). */
+export const synthDeskThud: SfxSynthesizer = (sr = SFX_SAMPLE_RATE) => {
+  const duration = 0.55;
+  const len = Math.floor(sr * duration);
+  const buf = new Float32Array(len);
+  const rng = createRng(605);
+  for (let i = 0; i < len; i++) {
+    const t = i / sr;
+    const pitch = 135 * Math.exp(-t * 16) + 52;
+    const thud = Math.sin(2 * Math.PI * pitch * t) * Math.exp(-t * 12);
+    const woodKnock =
+      Math.sin(2 * Math.PI * 240 * t) * Math.exp(-t * 28) * 0.45;
+    const transient = rng() * Math.exp(-t * 95) * 0.35;
+    buf[i] = thud * 0.9 + woodKnock + transient;
+  }
+  return normalizePeak(lowPass(buf, 950, sr), 0.92);
+};
+
 export const STARTER_SFX_GENERATORS: Record<OfficeSfxType, SfxSynthesizer> = {
   alarm_pulse: synthAlarmPulse,
   slack_ping: synthSlackPing,
@@ -717,6 +830,11 @@ export const STARTER_SFX_GENERATORS: Record<OfficeSfxType, SfxSynthesizer> = {
   skid_stop: synthSkidStop,
   slurp_drink: synthSlurpDrink,
   power_down_fail: synthPowerDownFail,
+  clock_fast_tick: synthClockFastTick,
+  rewind_whoosh: synthRewindWhoosh,
+  pen_scribble: synthPenScribble,
+  laptop_slam_close: synthLaptopSlamClose,
+  desk_thud: synthDeskThud,
 };
 
 /**

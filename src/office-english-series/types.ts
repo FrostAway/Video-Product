@@ -35,7 +35,12 @@ export type OfficeSfxType =
   | 'cartoon_sprint_whoosh'
   | 'skid_stop'
   | 'slurp_drink'
-  | 'power_down_fail';
+  | 'power_down_fail'
+  | 'clock_fast_tick'
+  | 'rewind_whoosh'
+  | 'pen_scribble'
+  | 'laptop_slam_close'
+  | 'desk_thud';
 
 export interface CharacterAppearanceOverrides {
   strokeWidth?: number;
