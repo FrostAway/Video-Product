@@ -171,6 +171,11 @@ export interface CharacterShadeProps {
    * limited to `faceFloor` (max 25 % → 0.75) of the lit value, plus a warm cheek/temple term on the lit side.
    */
   faceFloor?: number;
+  /**
+   * 'soft' (default): a gentle terminator across the head. 'split': a tight terminator down the middle of the
+   * face — the half toward the key is lit, the other half drops to `faceFloor` (single-source split lighting).
+   */
+  terminator?: 'soft' | 'split';
   /** Eye catchlights (castLightRig(built).eyes): tiny white dots drawn above the shading, following the gaze. */
   eyes?: ReadonlyArray<{ x: number; y: number; r: number }>;
   children: React.ReactNode;
@@ -180,7 +185,7 @@ export interface CharacterShadeProps {
  * Form shading for a character: multiply by an irradiance map (lit side 0 %, far side `depth` darker and
  * tinted with the ambient), soft occlusion, local screen light, optional rim. One filter, one raster.
  */
-export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bbox, anatomy, exposure = 'auto', depth = 0.4, ambientTint = 0.55, occlusion = 0.1, rim, local = [], ambient: ambientOverride, keyLight, faceFloor = 0.75, eyes = [], children }) => {
+export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bbox, anatomy, exposure = 'auto', depth = 0.4, ambientTint = 0.55, occlusion = 0.1, rim, local = [], ambient: ambientOverride, keyLight, faceFloor = 0.75, terminator = 'soft', eyes = [], children }) => {
   const lights = useLights();
   const setAmbient = useAmbient();
   const ambient = ambientOverride ?? setAmbient;
@@ -238,8 +243,8 @@ export const CharacterShade: React.FC<CharacterShadeProps> = ({ appearanceId, bb
           // the head is a separate form: its own terminator across the face, from the key-light side
           <linearGradient id={`${irrId}-keyhead`} gradientUnits="userSpaceOnUse" x1={head.x + hu.x * head.r} y1={head.y + hu.y * head.r} x2={head.x - hu.x * head.r} y2={head.y - hu.y * head.r}>
             <stop offset={0} stopColor={rgbCss(lit)} stopOpacity={1} />
-            <stop offset={0.4} stopColor={rgbCss(lit)} stopOpacity={0.9} />
-            <stop offset={0.82} stopColor={rgbCss(lit)} stopOpacity={0} />
+            <stop offset={terminator === 'split' ? 0.44 : 0.4} stopColor={rgbCss(lit)} stopOpacity={terminator === 'split' ? 1 : 0.9} />
+            <stop offset={terminator === 'split' ? 0.56 : 0.82} stopColor={rgbCss(lit)} stopOpacity={0} />
           </linearGradient>
         )}
         {fills.map(({ l, k }) => {

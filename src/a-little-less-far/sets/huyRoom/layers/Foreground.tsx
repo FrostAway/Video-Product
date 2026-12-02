@@ -83,13 +83,22 @@ const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string; width: number }> = 
         </g>
       );
     case 'monitorBack':
-      // the out-of-focus back of the monitor we shoot past (frame-left, ≈ 250 × 420 ≈ 5 %), cool spill on its edge
+      // the out-of-focus BACK of the monitor we shoot past (frame-left, ≈ 420 × 330 ≈ 6.7 %): a big soft dark
+      // shape with the screen's cool glow spilling around its edges, so the light source reads
       return (
         <g>
-          <rect x={-50} y={H - 560} width={250} height={250} rx={16} fill={DARK} />
-          <rect x={52} y={H - 312} width={36} height={140} fill={DARK} />
-          <rect x={-40} y={H - 180} width={220} height={40} rx={8} fill={DARK} />
-          <path d={`M 186 ${H - 548} V ${H - 322}`} stroke="#9FB8FF" strokeWidth={4} opacity={0.45} />
+          <defs>
+            <radialGradient id="hr-l5-monglow">
+              <stop offset={0.55} stopColor="#9FB8FF" stopOpacity={0.55} />
+              <stop offset={0.8} stopColor="#9FB8FF" stopOpacity={0.18} />
+              <stop offset={1} stopColor="#9FB8FF" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <ellipse cx={150} cy={H - 500} rx={300} ry={225} fill="url(#hr-l5-monglow)" style={{ mixBlendMode: 'screen' }} />
+          <rect x={-80} y={H - 665} width={420} height={330} rx={30} fill={DARK} />
+          <rect x={100} y={H - 340} width={60} height={150} fill={DARK} />
+          <ellipse cx={130} cy={H - 186} rx={170} ry={26} fill={DARK} />
+          <path d={`M -60 ${H - 664} Q 150 ${H - 676} 330 ${H - 650} Q 346 ${H - 600} 342 ${H - 360}`} stroke="#B8CCFF" strokeWidth={5} fill="none" opacity={0.6} strokeLinecap="round" />
         </g>
       );
   }

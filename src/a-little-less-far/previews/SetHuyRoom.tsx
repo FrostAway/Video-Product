@@ -180,6 +180,7 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
       exposure={dark ? 0.45 : 'auto'}
       ambientTint={dark ? 0.7 : 0.55}
       faceFloor={dark ? 0.45 : 0.75}
+      terminator={dark ? 'split' : 'soft'}
       rim={lying ? { intensity: 0.5 } : true}
       local={local}
       {...(keyLight ? { keyLight } : {})}
@@ -209,24 +210,69 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
         <rect x={p.x + sh * 0.8} y={pelvisY - 268} width={sh * 1.5} height={240} rx={22} fill="#30343E" />
       </Lit>
     ) : null;
-  // … and the desk edge + keyboard in front of him, his hands resting ON the keys (soft focus)
+  // … and the desk in front of him: keyboard under his hands, the desk plane running down toward the
+  // frame bottom (lowered desk line), a cool pool of monitor light on it, keys catching faint highlights,
+  // and a few soft-focus objects (drawing tablet + pen, cable, mug)
   const palms = [rig.sockets.leftPalm, rig.sockets.rightPalm];
   const deskY = Math.max(...palms.map((q) => q.y)) + 6;
   const kx0 = Math.min(...palms.map((q) => q.x)) - 90;
   const kx1 = Math.max(...palms.map((q) => q.x)) + 70;
+  const kw = kx1 - kx0;
+  const front = deskY + 150; // the desk's front edge, low in frame
   const deskFront = p.deskFront ? (
-    <DepthBlur id={`hr-revdesk-${uid}`} std={2.5} rect={{ x: kx0 - 900, y: deskY - 80, w: 2400, h: 900 }}>
-      <Lit id={`hr-revdesk-lit-${uid}`} bbox={{ x: kx0 - 700, y: deskY - 30, w: 1800, h: 600 }} keyGain={0.5}>
-        <path d={`M ${kx0 - 800} ${deskY - 6} L ${kx1 + 420} ${deskY - 6} L ${kx1 + 440} ${deskY + 26} L ${kx0 - 800} ${deskY + 26} Z`} fill="#6A4C32" stroke="#2A1A0E" strokeWidth={4} />
-        <rect x={kx0 - 800} y={deskY + 26} width={kx1 - kx0 + 1260} height={560} fill="#4A3424" />
-        <rect x={kx0} y={deskY - 16} width={kx1 - kx0} height={22} rx={6} fill="#22252E" stroke="#0E1016" strokeWidth={3} />
-        {Array.from({ length: 3 }, (_, r) =>
-          Array.from({ length: 16 }, (_, k) => (
-            <rect key={`${r}-${k}`} x={kx0 + 8 + k * ((kx1 - kx0 - 16) / 16)} y={deskY - 13 + r * 6} width={(kx1 - kx0 - 16) / 16 - 3} height={4} rx={1} fill="#9FB8FF" opacity={0.22} />
-          ))
-        )}
+    <DepthBlur id={`hr-revdesk-${uid}`} std={2.5} rect={{ x: kx0 - 1000, y: deskY - 120, w: 2600, h: 1000 }}>
+      <defs>
+        <linearGradient id={`hr-revdesk-top-${uid}`} x1="0" x2="0" y1="0" y2="1">
+          <stop offset={0} stopColor="#3E2C20" />
+          <stop offset={1} stopColor="#5A4030" />
+        </linearGradient>
+        <radialGradient id={`hr-revdesk-pool-${uid}`}>
+          <stop offset={0} stopColor="#9FB8FF" stopOpacity={dark ? 0.55 : 0.35} />
+          <stop offset={0.6} stopColor="#9FB8FF" stopOpacity={dark ? 0.18 : 0.1} />
+          <stop offset={1} stopColor="#9FB8FF" stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id={`hr-revkeys-${uid}`} x1="0" x2="1" y1="0" y2="0">
+          {/* keys toward the monitor (frame-left) catch more light */}
+          <stop offset={0} stopColor="#C8D6FF" stopOpacity={0.55} />
+          <stop offset={1} stopColor="#9FB8FF" stopOpacity={0.12} />
+        </linearGradient>
+      </defs>
+      <Lit id={`hr-revdesk-lit-${uid}`} bbox={{ x: kx0 - 800, y: deskY - 40, w: 2000, h: 700 }} keyGain={0.45}>
+        {/* desk top plane (back edge behind the keyboard → front edge low in frame) + front face */}
+        <path d={`M ${kx0 - 900} ${deskY - 34} L ${kx1 + 500} ${deskY - 34} L ${kx1 + 560} ${front} L ${kx0 - 900} ${front} Z`} fill={`url(#hr-revdesk-top-${uid})`} stroke="#1E140C" strokeWidth={4} />
+        <path d={`M ${kx0 - 900} ${front} H ${kx1 + 560}`} stroke="#8A6A50" strokeWidth={3} opacity={0.5} />
+        <rect x={kx0 - 900} y={front} width={kw + 1460} height={600} fill="#2E2018" />
+        {/* drawing tablet + pen (frame-left of the keyboard) and its cable */}
+        <path d={`M ${kx0 - 330} ${deskY + 6} L ${kx0 - 90} ${deskY + 4} L ${kx0 - 70} ${deskY + 70} L ${kx0 - 360} ${deskY + 74} Z`} fill="#1E2028" stroke="#0E1016" strokeWidth={3} />
+        <path d={`M ${kx0 - 300} ${deskY + 20} L ${kx0 - 120} ${deskY + 18} L ${kx0 - 108} ${deskY + 58} L ${kx0 - 320} ${deskY + 62} Z`} fill="#2A2E3A" />
+        <line x1={kx0 - 250} y1={deskY + 48} x2={kx0 - 160} y2={deskY + 30} stroke="#3A3E48" strokeWidth={7} strokeLinecap="round" />
+        <path d={`M ${kx0 - 340} ${deskY + 40} Q ${kx0 - 520} ${deskY + 60} ${kx0 - 600} ${deskY + 120} T ${kx0 - 900} ${deskY + 110}`} stroke="#14161C" strokeWidth={5} fill="none" />
+        {/* mug (frame-right of the keyboard) */}
+        <g transform={`translate(${kx1 + 180}, ${deskY + 40})`}>
+          <path d="M -34 -60 L -30 6 Q 0 16 30 6 L 34 -60 Z" fill="#3A4258" stroke="#14161C" strokeWidth={3} />
+          <path d="M 34 -46 q 22 4 20 22 q -2 14 -22 12" fill="none" stroke="#14161C" strokeWidth={5} />
+          <ellipse cx={0} cy={-60} rx={34} ry={7} fill="#1A1E28" stroke="#14161C" strokeWidth={3} />
+          <path d="M -30 -54 L -27 2" stroke="#9FB8FF" strokeWidth={3} opacity={0.5} />
+        </g>
       </Lit>
+      {/* cool pool of monitor light on the desk surface (from frame-left) */}
+      <ellipse cx={kx0 - 40} cy={deskY + 40} rx={kw * 0.9 + 260} ry={95} fill={`url(#hr-revdesk-pool-${uid})`} style={{ mixBlendMode: 'screen' }} />
+      {/* keyboard under his hands; keycaps catch faint highlights */}
+      <rect x={kx0} y={deskY - 16} width={kw} height={24} rx={6} fill="#1A1D26" stroke="#0A0C12" strokeWidth={3} />
+      {Array.from({ length: 3 }, (_, row) =>
+        Array.from({ length: 16 }, (_, k) => (
+          <rect key={`${row}-${k}`} x={kx0 + 8 + k * ((kw - 16) / 16)} y={deskY - 13 + row * 6} width={(kw - 16) / 16 - 3} height={4} rx={1} fill={`url(#hr-revkeys-${uid})`} />
+        ))
+      )}
     </DepthBlur>
+  ) : null;
+  // glasses glint on the LIT lens only (frame-left eye, toward the monitor)
+  const litEye = dark && rig.eyes.length ? [...rig.eyes].sort((a, b) => a.x - b.x)[0] : null;
+  const lensGlint = litEye ? (
+    <g data-part="lens-glint" style={{ mixBlendMode: 'screen' }}>
+      <path d={`M ${litEye.x - R * 0.22} ${litEye.y - R * 0.02} L ${litEye.x - R * 0.06} ${litEye.y - R * 0.2}`} stroke="#DCE6FF" strokeWidth={R * 0.07} strokeLinecap="round" opacity={0.85} />
+      <circle cx={litEye.x - R * 0.02} cy={litEye.y - R * 0.12} r={R * 0.05} fill="#FFFFFF" opacity={0.8} />
+    </g>
   ) : null;
   return (
     <g data-part={`huy-${setup}`}>
@@ -234,6 +280,7 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
       {p.backAO && <ObjectOcclusion id={`hr-backao-${setup}-${uid}`} x={p.backAO.x} y={p.backAO.y} w={p.backAO.w} h={p.backAO.h} spread={20} opacity={0.55} />}
       {!lying && <ContactShadow id={`hr-huy-feet-${setup}-${uid}`} x={p.x} y={(p.floorY ?? 0) + 4} rx={110} opacity={0.42} color="#0B0F1C" />}
       {shaded}
+      {lensGlint}
       {chair}
       {deskFront}
       {phoneProp}
@@ -291,7 +338,7 @@ const Label: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => (
   </g>
 );
 
-const FullClip: React.FC<{ setup: HuyRoomSetup; variant?: HuyRoomVariant }> = ({ setup, variant }) => {
+export const FullClip: React.FC<{ setup: HuyRoomSetup; variant?: HuyRoomVariant }> = ({ setup, variant }) => {
   const s = CAMERA_SETUPS[setup];
   const vName = variant ?? s.mainVariant;
   const v = VARIANTS[vName];

@@ -122,7 +122,7 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     full: { x: 1900, y: 800, zoom: 1.3 },
     half: half(2280, 800, 1),
     mainVariant: 'crack',
-    huy: { pose: 'sit_typing', view: '3/4-frame-left', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.55, y: 0.12 }, key: 'cameraMonitor', warmFromFrameRight: true, glint: 0.85, chair: 'behind', deskFront: true },
+    huy: { pose: 'sit_typing', view: '3/4-frame-left', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.55, y: 0.12 }, key: 'cameraMonitor', warmFromFrameRight: true, glint: 0.25, chair: 'behind', deskFront: true },
     chair: false,
     defocus: 4,
     occluder: { shape: 'monitorBack', side: 'frame-left' },
