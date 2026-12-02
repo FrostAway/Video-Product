@@ -5,15 +5,16 @@
  */
 import type { Ambient, LightInfo } from '../../craft/light';
 import type { Mood } from '../../craft/grade';
-import { BULB, RICE_COOKER, STOVE, WINDOW_CENTER } from './geometry';
+import { BULB, COUNTER, RICE_COOKER, STOVE, WINDOW_CENTER } from './geometry';
 import { bulbSwing } from './motion';
 
 /**
  * The fridge calendar follows the story (December 2026; Mai is back on Friday 18):
- * act 1 (shots 5–6) crossed through the 2nd · shot 25 (act 2) the 8th · act 3 (shots 29–32) the 13th, five
- * days left · shot 33 (rebuild montage) one more red X per beat, 13 → 17.
+ * act 1 (shots 5–6) crossed through the 2nd (today = 3) · shot 25 (act 2) the 8th (today = 9) · act 3
+ * (shots 29–32) the 12th (today = 13, five days left) · shot 33 (rebuild montage) one more red X per
+ * beat, 13 → 17 (ending on 18).
  */
-export const CALENDAR_STORY = { act1: 2, act2: 8, act3: 13, rebuildFrom: 13, rebuildTo: 17 } as const;
+export const CALENDAR_STORY = { act1: 2, act2: 8, act3: 12, rebuildFrom: 13, rebuildTo: 17 } as const;
 
 export type HuyKitchenVariant = 'eveningWarm' | 'nightBright' | 'bottom' | 'dayCycle';
 export const HUY_KITCHEN_VARIANTS: readonly HuyKitchenVariant[] = ['eveningWarm', 'nightBright', 'bottom', 'dayCycle'];
@@ -127,7 +128,7 @@ export const kitchenLights = (L: KitchenLook, frame: number, uid = 'main'): Ligh
   const len = BULB.y - BULB.cordTop;
   const out: LightInfo[] = [{ id: id('window'), kind: 'window', x: WINDOW_CENTER.x, y: WINDOW_CENTER.y, color: L.window.color, intensity: L.window.intensity, radius: 520 }];
   if (L.bulb > 0) out.push({ id: id('bulb'), kind: 'lamp', x: BULB.x + Math.sin(a) * len, y: BULB.cordTop + Math.cos(a) * len, color: '#FFC277', intensity: L.bulb, radius: 620 });
-  if (L.flame > 0) out.push({ id: id('flame'), kind: 'candle', x: STOVE.burners[0], y: 840, color: '#6FA8FF', intensity: 0.5 * L.flame, radius: 170 });
+  if (L.flame > 0) out.push({ id: id('flame'), kind: 'candle', x: STOVE.burners[0], y: COUNTER.topY - 30, color: '#6FA8FF', intensity: 0.5 * L.flame, radius: 170 });
   if (L.riceCooker > 0) out.push({ id: id('rice'), kind: 'candle', x: RICE_COOKER.x + 80, y: RICE_COOKER.y + 50, color: '#FF9A40', intensity: 0.3 * L.riceCooker, radius: 60 });
   return out;
 };

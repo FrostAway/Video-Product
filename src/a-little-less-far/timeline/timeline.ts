@@ -117,7 +117,10 @@ const SHOT_NOTES: Readonly<Record<number, string>> = {
  * Shot-local named beats (frames from the shot's start), read with beat(n, key).
  * Filled in as shots are animated in Phase 5; never put literals in shot files.
  */
-const SHOT_BEATS: Readonly<Record<number, Readonly<Record<string, number>>>> = {};
+const SHOT_BEATS: Readonly<Record<number, Readonly<Record<string, number>>>> = {
+  // Shot 25 (3259..3403): global 3313 (beat 184) is a strong bar downbeat
+  25: { laughAt: 54 },
+};
 
 /** Montage shots: their boundaries must sit on beats (also enforced for every shot). */
 const MONTAGE_SHOTS: ReadonlySet<number> = new Set([25, 26, 27, 28, 33]);

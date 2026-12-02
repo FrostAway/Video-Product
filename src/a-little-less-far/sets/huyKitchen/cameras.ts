@@ -26,8 +26,10 @@ export interface KitchenHuyPlacement {
   gaze?: { x: number; y: number };
   /** bodyLean degrees (+ = frame-right). floorCorner leans toward the seam. */
   lean?: number;
-  /** What he does: stir the pot with chopsticks / lift noodles from the bowl to his mouth (loops). */
-  action?: 'stir' | 'eat';
+  headTilt?: number;
+  faceDownHead?: boolean;
+  /** What he does: stir the pot with chopsticks / sit at the table with forearms resting by the bowl. */
+  action?: 'stir' | 'tableSit';
   /** Phone: leaning against the kettle on the counter, against the cup on the table, or in both hands. */
   phone?: 'kettle' | 'table' | 'both';
   /** Soft contact darkening on the wall his back touches. */
@@ -50,7 +52,7 @@ export const HUY_KITCHEN_SCALE = 1.3;
 /** Half framing: the subject centre at the middle of the frame-left half (screen x 480). */
 const half = (cx: number, y: number, zoom: number) => ({ x: cx + 480 / zoom, y, zoom });
 
-const STOVE_HUY: KitchenHuyPlacement = { pose: 'carry_two_hands', view: '3/4-frame-right', x: 1150, floorY: ROOM.standY, gaze: { x: 0.6, y: 0.55 }, action: 'stir', phone: 'kettle' };
+const STOVE_HUY: KitchenHuyPlacement = { pose: 'carry_two_hands', view: '3/4-frame-right', x: 1150, floorY: ROOM.standY, gaze: { x: 0.55, y: 0.65 }, action: 'stir', phone: 'kettle' };
 
 export const KITCHEN_SETUPS: Readonly<Record<HuyKitchenSetup, HuyKitchenSetupSpec>> = {
   wide: {
@@ -94,14 +96,14 @@ export const KITCHEN_SETUPS: Readonly<Record<HuyKitchenSetup, HuyKitchenSetupSpe
     motions: 'calendar corner 227 · moth shadow · steam wisps at the edge · fridge hum 53',
   },
   tableEat: {
-    label: 'tableEat — Huy on the chair behind the small dining table, eating noodles; phone leaning on the cup',
+    label: 'tableEat — Huy on the chair behind the small dining table, turned toward the phone; chopsticks across the bowl',
     shots: '25',
     full: { x: 1880, y: 800, zoom: 1.4 },
     half: half(2080, 800, 1.3),
     mainVariant: 'nightBright',
-    huy: { pose: 'sit_chair', view: '3/4-frame-right', x: CHAIR.x, floorY: ROOM.standY + 10, gaze: { x: 0.3, y: 0.55 }, action: 'eat', phone: 'table' },
+    huy: { pose: 'sit_chair', view: '3/4-frame-left', x: CHAIR.x, floorY: ROOM.standY + 10, gaze: { x: -0.45, y: 0.65 }, action: 'tableSit', phone: 'table' },
     occluder: { shape: 'dishTowel', side: 'frame-left' },
-    motions: 'bowl steam · noodle loop 61 · towel 127 · gecko · moths 37/41 at the top edge',
+    motions: 'bowl steam · towel 127 · gecko · moths 37/41 at the top edge · bulb 197',
   },
   floorCorner: {
     label: 'floorCorner — Huy sitting ON the floor, back against the wall by the fridge, knees up, phone in both hands; leans toward the seam',
@@ -115,8 +117,10 @@ export const KITCHEN_SETUPS: Readonly<Record<HuyKitchenSetup, HuyKitchenSetupSpe
       view: 'front',
       x: (SIT_GAP.x0 + SIT_GAP.x1) / 2,
       y: ROOM.floorY + 14,
-      gaze: { x: 0.15, y: 0.95 },
+      gaze: { x: 0.05, y: 1 },
       lean: 6,
+      headTilt: 10,
+      faceDownHead: true,
       phone: 'both',
       backAO: { x: SIT_GAP.x0 + 10, y: ROOM.floorY - 330, w: SIT_GAP.x1 - SIT_GAP.x0 - 20, h: 330 },
     },

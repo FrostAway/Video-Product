@@ -152,6 +152,11 @@ export const TableItems: React.FC<{ steam: number; phone: PhoneScreen | null; wa
         <path d={`M ${BOWL.x - 64} ${BOWL.y - 48} Q ${BOWL.x} ${BOWL.y + 14} ${BOWL.x + 64} ${BOWL.y - 48} Z`} fill={warm ? '#F4F0E8' : '#E8E4DC'} stroke="#5A5650" strokeWidth={3} />
         <path d={`M ${BOWL.x - 64} ${BOWL.y - 48} H ${BOWL.x + 64}`} stroke="#3A6AA8" strokeWidth={4} />
         <path d={`M ${BOWL.x - 52} ${BOWL.y - 52} q 20 -12 40 0 t 40 0 t 20 -2`} stroke="#E8C870" strokeWidth={6} fill="none" />
+        {/* chopsticks lying across the bowl rim */}
+        <g data-part="bowl-chopsticks" strokeLinecap="round">
+          <line x1={BOWL.x - 74} y1={BOWL.y - 46} x2={BOWL.x + 78} y2={BOWL.y - 55} stroke="#C8A070" strokeWidth={4} />
+          <line x1={BOWL.x - 72} y1={BOWL.y - 40} x2={BOWL.x + 76} y2={BOWL.y - 51} stroke="#B89060" strokeWidth={4} />
+        </g>
         {/* cup (the phone leans on it) */}
         <path d={`M ${CUP.x - 22} ${CUP.y - 58} L ${CUP.x - 18} ${CUP.y} H ${CUP.x + 18} L ${CUP.x + 22} ${CUP.y - 58} Z`} fill="#3E6A9A" stroke="#1E3450" strokeWidth={3} />
         <ellipse cx={CUP.x} cy={CUP.y - 58} rx={22} ry={5} fill="#2A3E58" />

@@ -9,6 +9,7 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { castArmChains, castBBox, castLightRig } from '../cast/CastMember';
+import { switchEmotion } from '../cast/acting';
 import { buildHuy, Huy, type HuyProps } from '../cast/Huy';
 import { reach } from '../cast/interaction';
 import { Phone } from '../cast/props/Phone';
@@ -22,6 +23,7 @@ import { SplitStage } from '../core/SplitStage';
 import { VirtualCamera } from '../core/VirtualCamera';
 import { FRAMES_PER_BEAT } from '../timeline/beat';
 import { BOWL, HUY_KITCHEN_SCALE, HUY_KITCHEN_VARIANTS, HuyKitchen, KETTLE_PHONE, KITCHEN_SETUPS, POT_TOP, TABLE_PHONE, TABLE_TOP, kitchenLook, type HuyKitchenSetup, type HuyKitchenVariant } from '../sets/huyKitchen';
+import { COUNTER } from '../sets/huyKitchen/geometry';
 
 export const HUY_KITCHEN_CLIP = 180;
 const DAY_CYCLE_BEATS = 8;
@@ -32,12 +34,11 @@ export const HUY_KITCHEN_PREVIEW_LEN = HUY_KITCHEN_CLIP + SHOWN.length * 2 * HUY
 
 /** Pretend the clips sit in chorus 1 (beat reactions). */
 const CHORUS_GLOBAL = 1513;
-const NOODLE_LOOP = 61;
+/** Strong bar downbeat inside the 180-frame preview clip (CHORUS_GLOBAL + 72 = beat 88, bar start). */
+export const TABLE_EAT_LAUGH_AT = 72;
 const STIR_PERIOD = 40;
 
 type Pt = { x: number; y: number };
-const lerpPt = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-const ease = (t: number) => t * t * (3 - 2 * t);
 
 /** Everything about Huy in a setup this frame: props (with the action's arm IK), the built rig, chopsticks. */
 const useKitchenHuy = (setup: HuyKitchenSetup, uid: string) => {
@@ -45,51 +46,60 @@ const useKitchenHuy = (setup: HuyKitchenSetup, uid: string) => {
   const { fps } = useVideoConfig();
   const p = KITCHEN_SETUPS[setup].huy;
   if (!p) return null;
+  const laugh =
+    p.action === 'tableSit'
+      ? f < TABLE_EAT_LAUGH_AT + 12
+        ? switchEmotion(f, TABLE_EAT_LAUGH_AT, 'soft_smile', 'laugh', 'blink')
+        : switchEmotion(f, TABLE_EAT_LAUGH_AT + 24, 'laugh', 'soft_smile', 'blink')
+      : null;
+  const laughChuckle =
+    p.action === 'tableSit' && f >= TABLE_EAT_LAUGH_AT && f <= TABLE_EAT_LAUGH_AT + 24
+      ? Math.sin(((f - TABLE_EAT_LAUGH_AT) / 24) * Math.PI)
+      : 0;
+  const perfOverride = {
+    ...(p.lean !== undefined ? { bodyLean: p.lean } : {}),
+    ...(p.headTilt !== undefined ? { headTilt: p.headTilt } : {}),
+    ...(p.faceDownHead !== undefined ? { faceDownHead: p.faceDownHead } : {}),
+    ...(laugh?.blinkOverride !== undefined ? { blinkOverride: laugh.blinkOverride } : {}),
+    ...(laughChuckle > 0 ? { blushIntensity: 0.15 + 0.18 * laughChuckle, squashY: 1 - 0.025 * Math.abs(Math.sin((f - TABLE_EAT_LAUGH_AT) * 0.65)) * laughChuckle } : {}),
+  };
   const base: HuyProps = {
     id: `hk-${setup}-${uid}`,
     view: p.view,
     pose: p.pose,
-    emotion: setup === 'floorCorner' ? 'sad' : 'neutral',
+    emotion: setup === 'floorCorner' ? 'sad' : laugh ? laugh.emotion : 'neutral',
     x: p.x,
     ...(p.y !== undefined ? { y: p.y } : { floorY: p.floorY }),
     scale: HUY_KITCHEN_SCALE,
     gaze: p.gaze,
     clockFrame: CHORUS_GLOBAL + f,
     ...(p.phone === 'both' ? { handNodes: { both: <Phone screen="chat" width={22} frame={f} /> } } : {}),
-    ...(p.lean !== undefined ? { performance: { bodyLean: p.lean } } : {}),
+    ...(Object.keys(perfOverride).length ? { performance: perfOverride } : {}),
   };
   const built0 = buildHuy(base, f, fps);
-  const rig0 = castLightRig(built0);
   let patch = {};
-  let tips: { from: Pt; to: Pt; noodles: boolean } | null = null;
+  let tips: { from: Pt; to: Pt } | null = null;
   if (p.action === 'stir') {
-    // small circles above the pot; the other hand rests on the counter edge
+    // hand holding chopsticks ABOVE the pot, tips inside; other hand rests on the counter edge
     const a = (f / STIR_PERIOD) * Math.PI * 2;
-    const tip = { x: POT_TOP.x - 8 + Math.cos(a) * 16, y: POT_TOP.y + 8 + Math.sin(a) * 4 };
-    const hand = { x: tip.x - 34, y: tip.y - 58 };
-    patch = { ...reach(built0, 'frameRight', hand, 0.45), ...reach(built0, 'frameLeft', { x: p.x - 10, y: POT_TOP.y + 96 }, 0.4) };
-    tips = { from: hand, to: tip, noodles: false };
-  } else if (p.action === 'eat') {
-    // chopsticks: dip in the bowl → lift the noodles to his mouth → back (loop)
-    const t = (f % NOODLE_LOOP) / NOODLE_LOOP;
-    const lift = t < 0.15 ? 0 : t < 0.5 ? ease((t - 0.15) / 0.35) : t < 0.65 ? 1 : 1 - ease((t - 0.65) / 0.35);
-    const face = rig0.anatomy.faceCenter;
-    const R = rig0.anatomy.headRadius;
-    const bowl = { x: BOWL.x + 12, y: BOWL.y - 52 };
-    const mouth = { x: face.x + R * 0.2, y: face.y + R * 0.62 };
-    const tip = lerpPt(bowl, mouth, lift);
-    const hand = { x: tip.x + R * 0.55, y: tip.y + R * 0.45 + 18 * (1 - lift) };
-    // frame-left forearm rests on the table beside the bowl
-    patch = { ...reach(built0, 'frameRight', hand, 0.55), ...reach(built0, 'frameLeft', { x: BOWL.x - 120, y: TABLE_TOP.back + 10 }, 0.35) };
-    tips = { from: hand, to: tip, noodles: lift > 0.15 };
+    const tip = { x: POT_TOP.x - 8 + Math.cos(a) * 16, y: POT_TOP.y + 10 + Math.sin(a) * 4 };
+    const hand = { x: tip.x - 28, y: tip.y - 52 };
+    patch = { ...reach(built0, 'frameRight', hand, 0.45), ...reach(built0, 'frameLeft', { x: p.x + 35, y: COUNTER.topY + 6 }, 0.4) };
+    tips = { from: hand, to: tip };
+  } else if (p.action === 'tableSit') {
+    // both forearms rest on the table, hands relaxed near the bowl
+    patch = {
+      ...reach(built0, 'frameLeft', { x: BOWL.x - 76, y: TABLE_TOP.back + 12 }, 0.38),
+      ...reach(built0, 'frameRight', { x: BOWL.x + 76, y: TABLE_TOP.back + 14 }, 0.38),
+    };
   }
   const props: HuyProps = { ...base, performance: { ...(base.performance ?? {}), ...patch } };
   const built = Object.keys(patch).length ? buildHuy(props, f, fps) : built0;
   return { p, props, built, tips };
 };
 
-const Chopsticks: React.FC<{ tips: { from: Pt; to: Pt; noodles: boolean } }> = ({ tips }) => {
-  const { from, to, noodles } = tips;
+const Chopsticks: React.FC<{ tips: { from: Pt; to: Pt } }> = ({ tips }) => {
+  const { from, to } = tips;
   const len = Math.hypot(to.x - from.x, to.y - from.y) || 1;
   const nx = (to.x - from.x) / len;
   const ny = (to.y - from.y) / len;
@@ -98,13 +108,6 @@ const Chopsticks: React.FC<{ tips: { from: Pt; to: Pt; noodles: boolean } }> = (
     <g data-part="chopsticks" strokeLinecap="round">
       <line x1={a.x} y1={a.y} x2={to.x} y2={to.y} stroke="#C8A070" strokeWidth={4} />
       <line x1={a.x + 4} y1={a.y - 2} x2={to.x + 3} y2={to.y + 2} stroke="#B89060" strokeWidth={4} />
-      {noodles && (
-        <g stroke="#E8C870" strokeWidth={3} fill="none">
-          <path d={`M ${to.x} ${to.y} q -4 18 2 36`} />
-          <path d={`M ${to.x + 3} ${to.y} q 5 16 -1 32`} />
-          <path d={`M ${to.x + 1} ${to.y} q 0 20 4 40`} />
-        </g>
-      )}
     </g>
   );
 };
@@ -112,7 +115,6 @@ const Chopsticks: React.FC<{ tips: { from: Pt; to: Pt; noodles: boolean } }> = (
 const KitchenHuy: React.FC<{ setup: HuyKitchenSetup; uid: string }> = ({ setup, uid }) => {
   const f = useCurrentFrame();
   const h = useKitchenHuy(setup, uid);
-  useLifeMotion(`hk-noodle-loop-${uid}`, NOODLE_LOOP, undefined, Boolean(h?.p.action === 'eat'));
   useLifeMotion(`hk-phone-pulse-${uid}`, 0, undefined, Boolean(h?.p.phone === 'both'));
   if (!h) return null;
   const { p, props, built, tips } = h;
@@ -145,11 +147,11 @@ const KitchenHuy: React.FC<{ setup: HuyKitchenSetup; uid: string }> = ({ setup, 
   );
 };
 
-/** tableEat: his forearms + hands drawn again ON TOP of the table, then the chopsticks with the noodles. */
+/** tableEat: his forearms + hands drawn again ON TOP of the table (below the bowl/cup/phone). */
 const KitchenHuyOverTable: React.FC<{ setup: HuyKitchenSetup; uid: string }> = ({ setup, uid }) => {
   const h = useKitchenHuy(setup, uid);
-  if (!h || h.p.action !== 'eat') return null;
-  const { props, built, tips } = h;
+  if (!h || h.p.action !== 'tableSit') return null;
+  const { props, built } = h;
   const arms = castArmChains(built);
   const rig = castLightRig(built);
   const s = HUY_KITCHEN_SCALE;
@@ -168,7 +170,6 @@ const KitchenHuyOverTable: React.FC<{ setup: HuyKitchenSetup; uid: string }> = (
           <Huy {...props} id={`${props.id}-arms`} />
         </CharacterShade>
       </g>
-      {tips && <Chopsticks tips={tips} />}
     </g>
   );
 };
@@ -188,7 +189,7 @@ const Kitchen: React.FC<{ setup: HuyKitchenSetup; variant: HuyKitchenVariant; fr
       phoneAtKettle={withHuy && p?.phone === 'kettle' ? 'chat' : null}
       phoneOnTable={withHuy && p?.phone === 'table' ? 'chat' : null}
       characters={withHuy ? <KitchenHuy setup={setup} uid={uid} /> : null}
-      front={withHuy && p?.action === 'eat' ? <KitchenHuyOverTable setup={setup} uid={uid} /> : null}
+      front={withHuy && p?.action === 'tableSit' ? <KitchenHuyOverTable setup={setup} uid={uid} /> : null}
     />
   );
 };

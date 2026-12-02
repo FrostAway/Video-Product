@@ -35,28 +35,28 @@ export const FRIDGE: Rect = { x: 300, y: 620, w: 260, h: 565 };
 export const CALENDAR: Rect = { x: 332, y: 700, w: 196, h: 276 };
 /** Narrow wall between the fridge and the counter: Huy sits here on the floor (floorCorner). */
 export const SIT_GAP = { x0: 560, x1: 720 };
-export const COUNTER = { x: 720, x2: 2080, topY: 960 };
+export const COUNTER = { x: 720, x2: 2080, topY: 1010 };
 export const BACKSPLASH_TOP = 660;
 export const SINK = { x: 760, x2: 1040, tapX: 900 };
-export const RICE_COOKER: Rect = { x: 1050, y: 875, w: 110, h: 85 };
+export const RICE_COOKER: Rect = { x: 1050, y: 925, w: 110, h: 85 };
 export const STOVE = { x: 1180, x2: 1510, burners: [1260, 1430] as const };
-export const POT = { x: 1260, w: 120, h: 78 };
+export const POT = { x: 1260, w: 120, h: 68 };
 /** The kettle stands on the COUNTER (not the stove) — the phone leans against it. */
 export const KETTLE = { x: 1610 };
 export const CUTTING_BOARD = { x: 1680, w: 60 };
 export const DISH_RACK = { x: 1770, x2: 1900 };
 export const SAUCES = { x: 1915 };
 export const CHOPSTICK_HOLDER = { x: 1995 };
-export const TOWEL_HOOK = { x: 2052, y: 860 };
+export const TOWEL_HOOK = { x: 2052, y: 910 };
 export const UTENSIL_RAIL = { x: 1210, x2: 1490, y: 730 };
 export const SPICE_SHELF = { x: 1560, x2: 1760, y: 720 };
 export const WALL_CLOCK = { x: 1360, y: 470, r: 34 };
 export const GARLIC_NAIL = { x: 1255, y: 560 };
 export const CONDUIT_X = 1232;
-export const SOCKET = { x: 1232, y: 905 };
-export const SHELF = { x: 2100, x2: 2320, boards: [580, 740] as const };
-export const DAY_CALENDAR = { x: 2240, y: 360 };
-export const RACKET = { x: 2140, y: 360 };
+export const SOCKET = { x: 1232, y: 955 };
+export const SHELF = { x: 2100, x2: 2320, boards: [470, 600] as const };
+export const DAY_CALENDAR = { x: 2240, y: 240 };
+export const RACKET = { x: 2140, y: 240 };
 /** Small square dining table (≈ 75 cm) in front of the shelf wall; its chair stands behind it. */
 export const TABLE = { x: 1960, x2: 2300, topY: 1060 };
 export const CHAIR = { x: 2140 };
