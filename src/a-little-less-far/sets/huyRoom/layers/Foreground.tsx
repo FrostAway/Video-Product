@@ -33,7 +33,7 @@ const Leaf: React.FC<{ x: number; y: number; r: number; a: number; rim: string }
   </g>
 );
 
-const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string; width: number }> = ({ shape, rim, width }) => {
+const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string; width: number }> = ({ shape, rim }) => {
   const H = HEIGHT;
   switch (shape) {
     case 'pothosLeaves':
@@ -82,25 +82,16 @@ const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string; width: number }> = 
           <path d={`M 52 -60 V ${H + 60}`} stroke={rim} strokeWidth={3} opacity={0.22} />
         </g>
       );
-    case 'monitorBack': {
-      // the back of the monitor we shoot past (frame-left, ≈ 240 × 330) + the desk edge with the keyboard
-      // along the bottom (≈ 64 px strip) — together ≈ 10 % of the frame
-      const strip = 64;
+    case 'monitorBack':
+      // the out-of-focus back of the monitor we shoot past (frame-left, ≈ 250 × 420 ≈ 5 %), cool spill on its edge
       return (
         <g>
-          <rect x={-50} y={H - strip - 360} width={250} height={230} rx={16} fill={DARK} />
-          <rect x={50} y={H - strip - 134} width={36} height={80} fill={DARK} />
-          <path d={`M 186 ${H - strip - 350} V ${H - strip - 140}`} stroke="#9FB8FF" strokeWidth={4} opacity={0.45} />
-          <rect x={-20} y={H - strip} width={width + 40} height={strip + 40} fill={DARK} />
-          <path d={`M -20 ${H - strip} H ${width + 20}`} stroke={rim} strokeWidth={3} opacity={0.28} />
-          {/* keyboard: keycap rows catching a little screen light */}
-          <rect x={width * 0.32} y={H - strip - 16} width={width * 0.36} height={26} rx={6} fill="#141826" />
-          {Array.from({ length: 3 }, (_, r) =>
-            Array.from({ length: 14 }, (_, k) => <rect key={`${r}-${k}`} x={width * 0.32 + 10 + k * ((width * 0.36 - 20) / 14)} y={H - strip - 13 + r * 7} width={(width * 0.36 - 20) / 14 - 3} height={4} rx={1} fill="#9FB8FF" opacity={0.18} />)
-          )}
+          <rect x={-50} y={H - 560} width={250} height={250} rx={16} fill={DARK} />
+          <rect x={52} y={H - 312} width={36} height={140} fill={DARK} />
+          <rect x={-40} y={H - 180} width={220} height={40} rx={8} fill={DARK} />
+          <path d={`M 186 ${H - 548} V ${H - 322}`} stroke="#9FB8FF" strokeWidth={4} opacity={0.45} />
         </g>
       );
-    }
   }
 };
 

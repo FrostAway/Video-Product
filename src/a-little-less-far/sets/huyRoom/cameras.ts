@@ -20,7 +20,7 @@ export type HuyRoomOccluder = 'pothosLeaves' | 'bedPost' | 'chairBack' | 'doorFr
 
 export interface HuyPlacement {
   pose: PosePresetName;
-  /** KR-10 lying preset (kit, authored in a horizontal frame); head toward frame-left on his pillow. */
+  /** Kit lying preset BY NAME (KR-10) — the kit's pose is used unchanged; we only place it. Head toward frame-left. */
   lying?: LyingName;
   view: CastView;
   /** Continuous turn (back-3/4 = view 'back' + turn). */
@@ -44,8 +44,10 @@ export interface HuyPlacement {
   backAO?: { x: number; y: number; w: number; h: number };
   /** Lean toward what he looks at (bodyLean degrees). */
   lean?: number;
-  /** Desk chair drawn under / in front of him (back view: the backrest covers his lower back). */
-  chair?: 'backrest';
+  /** Desk chair: 'backrest' in front of his lower back (back view), 'behind' him (front-3/4 views). */
+  chair?: 'backrest' | 'behind';
+  /** Desk edge + keyboard in the foreground, his hands resting on the keyboard (deskReverse). */
+  deskFront?: boolean;
   /** Glasses glint (screen light on the lenses). */
   glint?: number;
 }
@@ -89,7 +91,7 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     full: { x: 1660, y: 735, zoom: 1.17 },
     half: half(1610, 735, 1.067),
     mainVariant: 'nightWarm',
-    huy: { pose: 'lying_sleep', lying: 'lying_side_phone_up', view: 'front', x: LYING.x, y: LYING.y, gaze: { x: -0.4, y: 0.3 }, inBed: true, phone: 'hand' },
+    huy: { pose: 'lying_sleep', lying: 'lying_side_phone_up', view: 'front', x: LYING.x, y: LYING.y, inBed: true, phone: 'hand' },
     occluder: { shape: 'bedPost', side: 'frame-right' },
     motions: 'curtain 103 · pothos 85 · cables 177 · drip 47 · laundry 67/127/157 · city lights · train',
   },
@@ -99,7 +101,7 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     full: { x: 1380, y: 890, zoom: 2.4 },
     half: half(1360, 890, 2.4),
     mainVariant: 'lateNight',
-    huy: { pose: 'lying_sleep', lying: 'lying_side_facing_camera', view: 'front', x: LYING.x, y: LYING.y, gaze: { x: -0.5, y: 0.4 }, inBed: true, phone: 'besideFace' },
+    huy: { pose: 'lying_sleep', lying: 'lying_side_facing_camera', view: 'front', x: LYING.x, y: LYING.y, inBed: true, phone: 'besideFace' },
     occluder: { shape: 'pothosLeaves', side: 'frame-right' },
     motions: 'pothos trail 85 · window-light curtain shadow 103 · dust in the window light · phone glow',
   },
@@ -115,12 +117,12 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     motions: 'clocks 30 (one group) · monitor flicker · lamp dust · sweep',
   },
   deskReverse: {
-    label: 'deskReverse — from beside the monitor: Huy seated, front-3/4 looking camera-left at the monitor; cool monitor key from frame-left (+ warm lamp from frame-right when on); bed + window behind, out of focus',
+    label: 'deskReverse — MCU from beside the monitor: Huy (~60 % of frame height) on the frame-right third, front-3/4 looking frame-left at the monitor, hands on the keyboard; monitor-only key in crack',
     shots: '18, 20, 25–28 (reverse)',
     full: { x: 1900, y: 800, zoom: 1.3 },
     half: half(2280, 800, 1),
     mainVariant: 'crack',
-    huy: { pose: 'sit_typing', view: '3/4-frame-left', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.55, y: 0.12 }, key: 'cameraMonitor', warmFromFrameRight: true, glint: 0.85 },
+    huy: { pose: 'sit_typing', view: '3/4-frame-left', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.55, y: 0.12 }, key: 'cameraMonitor', warmFromFrameRight: true, glint: 0.85, chair: 'behind', deskFront: true },
     chair: false,
     defocus: 4,
     occluder: { shape: 'monitorBack', side: 'frame-left' },
@@ -160,3 +162,15 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
 
 export const FAN_POS = FAN;
 export const HOOK_POS = HOOK;
+
+/**
+ * Medium close-up framing computed from the character (deskReverse): the head-top → hands span fills ~60 %
+ * of the frame height, head top ~16 % from the top, the face on the frame-right third (full: screen x 1280;
+ * frame-left half: screen x 640) so the lead room stays at frame-left.
+ */
+export function mcuFraming(body: { headTop: number; hands: number; faceX: number }, framing: 'full' | 'half'): Pick<CameraPose, 'x' | 'y' | 'zoom'> {
+  const zoom = (0.6 * 1080) / Math.max(120, body.hands + 30 - body.headTop);
+  const y = body.headTop + (540 - 0.16 * 1080) / zoom;
+  const x = framing === 'full' ? body.faceX - (1280 - 960) / zoom : body.faceX + (960 - 640) / zoom;
+  return { x, y, zoom };
+}

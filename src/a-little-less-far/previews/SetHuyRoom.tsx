@@ -15,11 +15,13 @@ import { HEIGHT, WIDTH } from '../constants';
 import { Snow } from '../craft/atmos';
 import { ColorGrade, MoodSaturation } from '../craft/grade';
 import { LifeOverlay, LifeProvider } from '../craft/life/LifeContext';
+import { DepthBlur } from '../craft/depth';
 import { CharacterShade, ContactShadow, LightProvider, LightSource, Lit, ObjectOcclusion, screenGlowIntensity, screenLights, useLights, type LightInfo, type LocalLight } from '../craft/light';
 import { PaperGrain, Vignette } from '../craft/surface';
 import { SplitStage } from '../core/SplitStage';
 import { VirtualCamera } from '../core/VirtualCamera';
 import type { Rect } from '../core/cameraContext';
+import { mcuFraming } from '../sets/huyRoom/cameras';
 import { CAMERA_SETUPS, HUY_ROOM_SCALE, HUY_ROOM_SETUPS, HUY_ROOM_VARIANTS, HuyRoom, NIGHTSTAND_PHONE, VARIANTS, type HuyRoomSetup, type HuyRoomVariant } from '../sets/huyRoom';
 
 export const HUY_ROOM_CLIP = 180;
@@ -66,7 +68,8 @@ const useHuyForSetup = (setup: HuyRoomSetup, uid: string) => {
     scale: HUY_ROOM_SCALE,
     gaze: p.gaze,
     clockFrame: CHORUS_GLOBAL + f,
-    life: lying ? { intensity: 0.6 } : undefined,
+    // lying: breathing and blinks only — no weight shift / head drift / sway on top of the kit's pose
+    life: lying ? { weight: 0, head: 0, sway: 0 } : undefined,
     ...(p.phone === 'hand' ? { handNodes: { [lying ? lying.freeHand : 'frameRight']: <Phone screen="chat" width={20} frame={f} /> } } : {}),
     ...(p.lean !== undefined || p.glint !== undefined
       ? { performance: { ...(p.lean !== undefined ? { bodyLean: p.lean } : {}), ...(p.glint !== undefined ? { secondary: { glassesGlint: p.glint } } : {}) } }
@@ -76,7 +79,7 @@ const useHuyForSetup = (setup: HuyRoomSetup, uid: string) => {
   return { p, props, built, lying, freePalm: (lying?.freeHand ?? 'frameRight') === 'frameRight' ? 'leftPalm' as const : 'rightPalm' as const };
 };
 
-/** The lying Huy's body sockets (duvet line + contour) for the set's duvet. */
+/** The lying Huy's body sockets (kit KR-10 duvet line + contour + pillow contact) for the set's duvet. */
 const useLyingBody = (setup: HuyRoomSetup, uid: string) => {
   const h = useHuyForSetup(setup, uid);
   return h?.lying ? castLyingSockets(h.built) : undefined;
@@ -156,8 +159,16 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
     const at = rig.anatomy.faceVisible ? { x: face.x + R * 1.3, y: face.y - R * 0.1 } : { x: rig.anatomy.collar.x + rig.anatomy.shoulderHalf, y: rig.anatomy.collar.y + R * 0.2 };
     local = [...local, { x: at.x, y: at.y, color: '#FFC877', intensity: 0.38 * Math.min(1, v.lamp), radius: R * 2.2 }];
   }
-  // monitor as the only key (no lamp): the rest of him falls into darkness
+  // monitor as the only key (no lamp): cool light on the frame-left side of his face, glasses and upper chest;
+  // the frame-right side of his face and body falls into deep shadow
   const dark = p.key === 'cameraMonitor' && v.lamp === 0;
+  if (dark) {
+    local = [
+      ...local,
+      { x: face.x - R * 0.55, y: face.y - R * 0.05, color: '#9FB8FF', intensity: 0.5, radius: R * 1.25 },
+      { x: rig.anatomy.collar.x - rig.anatomy.shoulderHalf * 0.45, y: rig.anatomy.collar.y + R * 0.75, color: '#9FB8FF', intensity: 0.32, radius: R * 1.5 },
+    ];
+  }
   const lying = Boolean(h.lying);
   const shaded = (
     <CharacterShade
@@ -165,8 +176,10 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
       bbox={bbox}
       anatomy={rig.anatomy}
       eyes={pass === 'main' ? rig.eyes : []}
-      depth={dark ? 0.58 : 0.4}
-      exposure={dark ? 0.5 : 'auto'}
+      depth={dark ? 0.6 : 0.4}
+      exposure={dark ? 0.45 : 'auto'}
+      ambientTint={dark ? 0.7 : 0.55}
+      faceFloor={dark ? 0.45 : 0.75}
       rim={lying ? { intensity: 0.5 } : true}
       local={local}
       {...(keyLight ? { keyLight } : {})}
@@ -187,19 +200,59 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
         <path d={`M ${p.x - 70} ${pelvisY - 132} Q ${p.x} ${pelvisY - 142} ${p.x + 70} ${pelvisY - 132}`} stroke="#9FB8FF" strokeWidth={3} opacity={0.35} fill="none" />
       </Lit>
     ) : null;
+  // deskReverse: his chair behind him (his back is toward frame-right) …
+  const sh = rig.anatomy.shoulderHalf;
+  const chairBehind =
+    p.chair === 'behind' ? (
+      <Lit id={`hr-revchair-${uid}`} bbox={{ x: p.x, y: pelvisY - 300, w: sh * 3, h: 340 }} keyGain={0.4}>
+        <rect x={p.x + sh * 0.5} y={pelvisY - 290} width={sh * 2.1} height={300} rx={30} fill="#3A3E4A" stroke="#14161C" strokeWidth={4} />
+        <rect x={p.x + sh * 0.8} y={pelvisY - 268} width={sh * 1.5} height={240} rx={22} fill="#30343E" />
+      </Lit>
+    ) : null;
+  // … and the desk edge + keyboard in front of him, his hands resting ON the keys (soft focus)
+  const palms = [rig.sockets.leftPalm, rig.sockets.rightPalm];
+  const deskY = Math.max(...palms.map((q) => q.y)) + 6;
+  const kx0 = Math.min(...palms.map((q) => q.x)) - 90;
+  const kx1 = Math.max(...palms.map((q) => q.x)) + 70;
+  const deskFront = p.deskFront ? (
+    <DepthBlur id={`hr-revdesk-${uid}`} std={2.5} rect={{ x: kx0 - 900, y: deskY - 80, w: 2400, h: 900 }}>
+      <Lit id={`hr-revdesk-lit-${uid}`} bbox={{ x: kx0 - 700, y: deskY - 30, w: 1800, h: 600 }} keyGain={0.5}>
+        <path d={`M ${kx0 - 800} ${deskY - 6} L ${kx1 + 420} ${deskY - 6} L ${kx1 + 440} ${deskY + 26} L ${kx0 - 800} ${deskY + 26} Z`} fill="#6A4C32" stroke="#2A1A0E" strokeWidth={4} />
+        <rect x={kx0 - 800} y={deskY + 26} width={kx1 - kx0 + 1260} height={560} fill="#4A3424" />
+        <rect x={kx0} y={deskY - 16} width={kx1 - kx0} height={22} rx={6} fill="#22252E" stroke="#0E1016" strokeWidth={3} />
+        {Array.from({ length: 3 }, (_, r) =>
+          Array.from({ length: 16 }, (_, k) => (
+            <rect key={`${r}-${k}`} x={kx0 + 8 + k * ((kx1 - kx0 - 16) / 16)} y={deskY - 13 + r * 6} width={(kx1 - kx0 - 16) / 16 - 3} height={4} rx={1} fill="#9FB8FF" opacity={0.22} />
+          ))
+        )}
+      </Lit>
+    </DepthBlur>
+  ) : null;
   return (
     <g data-part={`huy-${setup}`}>
+      {chairBehind}
       {p.backAO && <ObjectOcclusion id={`hr-backao-${setup}-${uid}`} x={p.backAO.x} y={p.backAO.y} w={p.backAO.w} h={p.backAO.h} spread={20} opacity={0.55} />}
       {!lying && <ContactShadow id={`hr-huy-feet-${setup}-${uid}`} x={p.x} y={(p.floorY ?? 0) + 4} rx={110} opacity={0.42} color="#0B0F1C" />}
       {shaded}
       {chair}
+      {deskFront}
       {phoneProp}
     </g>
   );
 };
 
+/** Camera for a setup: static poses, except deskReverse whose MCU framing is computed from Huy's body. */
+const useSetupCamera = (setup: HuyRoomSetup, framing: 'full' | 'half') => {
+  const h = useHuyForSetup(setup, 'cam');
+  const s = CAMERA_SETUPS[setup];
+  if (setup !== 'deskReverse' || !h) return framing === 'full' ? s.full : s.half;
+  const rig = castLightRig(h.built);
+  const hands = Math.max(rig.sockets.leftPalm.y, rig.sockets.rightPalm.y);
+  return mcuFraming({ headTop: castBBox(h.built).y + rig.anatomy.headRadius * 0.15, hands, faceX: rig.anatomy.faceCenter.x }, framing);
+};
+
 /** One room instance for a setup / variant (used by the full and half clips and the strip). */
-const Room: React.FC<{ setup: HuyRoomSetup; variant: HuyRoomVariant; framing: 'full' | 'half'; uid: string; withHuy: boolean }> = ({ setup, variant, framing, uid, withHuy }) => {
+const Room: React.FC<{ setup: HuyRoomSetup; variant: HuyRoomVariant; framing: 'full' | 'half'; uid: string; withHuy: boolean; cam?: { x: number; y: number } }> = ({ setup, variant, framing, uid, withHuy, cam }) => {
   const f = useCurrentFrame();
   const p = CAMERA_SETUPS[setup].huy;
   const body = useLyingBody(setup, uid);
@@ -208,11 +261,13 @@ const Room: React.FC<{ setup: HuyRoomSetup; variant: HuyRoomVariant; framing: 'f
       variant={variant}
       setup={setup}
       framing={framing}
+      cameraBase={cam}
       uid={uid}
       globalFrame={CHORUS_GLOBAL + f}
       huyInBed={withHuy && Boolean(p?.inBed)}
       duvetBody={withHuy ? body : undefined}
       fairyBokehTop={setup === 'bedClose'}
+      backgroundDim={setup === 'deskReverse' && VARIANTS[variant].lamp === 0 ? 0.5 : 0}
       chair={CAMERA_SETUPS[setup].chair ?? true}
       defocus={CAMERA_SETUPS[setup].defocus}
       phoneOnStand={setup === 'nightstandECU' ? (f % 150 > 90 ? 'incoming' : 'chat') : null}
@@ -240,13 +295,14 @@ const FullClip: React.FC<{ setup: HuyRoomSetup; variant?: HuyRoomVariant }> = ({
   const s = CAMERA_SETUPS[setup];
   const vName = variant ?? s.mainVariant;
   const v = VARIANTS[vName];
+  const cam = useSetupCamera(setup, 'full');
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
         <LifeProvider>
           <MoodSaturation id={`hr-full-${setup}-${vName}`} mood={v.mood}>
-            <VirtualCamera {...s.full}>
-              <Room setup={setup} variant={vName} framing="full" uid={`full-${setup}-${vName}`} withHuy />
+            <VirtualCamera {...cam}>
+              <Room setup={setup} variant={vName} framing="full" uid={`full-${setup}-${vName}`} withHuy cam={cam} />
             </VirtualCamera>
           </MoodSaturation>
           <ColorGrade id={`hr-full-${setup}-${vName}`} mood={v.mood} side="left" />
@@ -277,6 +333,7 @@ const HalfClip: React.FC<{ setup: HuyRoomSetup }> = ({ setup }) => {
   const f = useCurrentFrame();
   const s = CAMERA_SETUPS[setup];
   const v = VARIANTS[s.mainVariant];
+  const halfCam = useSetupCamera(setup, 'half');
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
@@ -285,7 +342,7 @@ const HalfClip: React.FC<{ setup: HuyRoomSetup }> = ({ setup }) => {
             id={`hr-half-${setup}`}
             seam={{ gap: 0, glow: 0.6, crack: v.mood === 'crack' ? 0.5 : 0, tilt: 0 }}
             globalFrame={CHORUS_GLOBAL + f}
-            left={{ mood: v.mood, camera: s.half, children: <Room setup={setup} variant={s.mainVariant} framing="half" uid={`half-${setup}`} withHuy /> }}
+            left={{ mood: v.mood, camera: halfCam, children: <Room setup={setup} variant={s.mainVariant} framing="half" uid={`half-${setup}`} withHuy cam={halfCam} /> }}
             right={{ mood: v.mood === 'reunion' ? 'reunion' : 'warm', camera: { x: 960, y: 540, zoom: 1 }, children: <PlaceholderRight /> }}
           />
           <Vignette strength={0.16} color="#0A0E1C" />

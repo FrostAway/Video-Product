@@ -658,6 +658,8 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 
 **Phase 4A-3: Character staging in HuyRoom.** ✅ Done 2026-12-02 (set approved): KR-10 kit lying presets (`lying_side_facing_camera`, `lying_side_phone_up`, `lying_back_asleep`, authored in a horizontal frame) + `getLyingSockets` (pillow contact, contour, duvet line) — kit `f10e0a9`; bed/bedClose use them via `cast/poses.castLying`, the duvet drapes from the duvet line along the real contour; bedClose/reunion fairy bokeh along the top edge + warm glow on curtain and pillow; phone leaning against the pillow; deskOTS seated in back view behind his chair's backrest, monitor rim + lamp-warm shoulder; deskReverse seated front-3/4 looking camera-left, monitor back + desk edge with keyboard in the foreground, monitor-only key in 'crack' with glasses glint.
 
+**Phase 4A-4.** ✅ Done 2026-12-02 (deskOTS approved): lying poses come from the kit ONLY — bed/bedClose reference KR-10 presets by name (fallback to the kit's first lying preset), no project-side arm/leg/rotation/gaze overrides (life layer: breathing + blinks only); second pillow clearly visible. deskReverse: computed MCU (`mcuFraming`, Huy ~60 % of frame height, frame-right third, lead room frame-left), desk edge + keyboard under his hands (soft focus), chair behind him, monitor back as the L5 occluder; 'crack' = monitor-only key with deep shadow frame-right and a darkened, defocused room.
+
 **Phase 4: Sets.** Eight sets.
 - Each interior set has **≥ 12 storytelling props** with a reason to exist.
 - Each set passes the "≥ 3 in-world motions" check on `SetSheet`.

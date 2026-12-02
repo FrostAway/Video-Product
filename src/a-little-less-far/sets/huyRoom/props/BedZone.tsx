@@ -79,11 +79,16 @@ export const BedBack: React.FC<{ v: HuyRoomVariantSpec; phoneOnStand: PhoneScree
         <rect x={BED.x + 10} y={BED.mattressY} width={BED.x2 - BED.x - 20} height={BED.frameY - BED.mattressY + 4} rx={10} fill={SHEET} stroke="#6A6458" strokeWidth={3} />
         {/* pillows: the far one (second pillow) sits higher on the mattress — neat and flat, untouched
             (dented only in 'reunion', when both are used); Huy's dented pillow in front */}
-        <path d={`M 1232 ${BED.mattressY - 30} Q 1228 856 1262 852 H 1422 Q 1452 856 1448 ${BED.mattressY - 30} Z`} fill="#E2DCCE" stroke="#6A6458" strokeWidth={3} />
+        {/* second pillow: taller and wider than his, so it reads beside / behind his head (top + both ends) */}
+        <path d={`M 1222 ${BED.mattressY - 36} Q 1216 812 1256 804 H 1440 Q 1480 812 1474 ${BED.mattressY - 36} Z`} fill="#E2DCCE" stroke="#6A6458" strokeWidth={3} />
         {v.bothPillows ? (
-          <path d="M 1290 872 Q 1340 896 1394 872" stroke="#A8A294" strokeWidth={3} fill="none" />
+          <path d="M 1280 836 Q 1348 866 1420 836" stroke="#A8A294" strokeWidth={3} fill="none" />
         ) : (
-          <path d="M 1250 866 H 1432" stroke="#F2EEE4" strokeWidth={2} opacity={0.7} />
+          <>
+            {/* untouched: crisp seam + plump, unbroken top */}
+            <path d="M 1240 820 H 1456" stroke="#F2EEE4" strokeWidth={2.5} opacity={0.75} />
+            <path d="M 1232 870 Q 1226 840 1240 822 M 1464 870 Q 1470 840 1456 822" stroke="#B8B2A4" strokeWidth={2} fill="none" />
+          </>
         )}
         <path d={`M 1244 ${BED.mattressY + 2} Q 1236 912 1286 906 Q 1330 924 1372 904 Q 1430 908 1428 ${BED.mattressY + 2} Z`} fill="#EEE8DA" stroke="#6A6458" strokeWidth={3} />
         <path d="M 1296 926 Q 1336 942 1384 924" stroke="#B0AA9C" strokeWidth={2.5} fill="none" />

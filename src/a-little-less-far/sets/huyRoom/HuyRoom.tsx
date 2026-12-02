@@ -38,6 +38,8 @@ export interface HuyRoomProps {
   setup?: HuyRoomSetup;
   /** 'full' or 'half' composition of the setup (the occluder's parallax base). */
   framing?: 'full' | 'half';
+  /** The camera pose actually used, when it differs from the setup's static pose (computed framings). */
+  cameraBase?: { x: number; y: number };
   /** Override / hide the setup's foreground occluder. */
   occluder?: { shape: HuyRoomOccluder; side: 'frame-left' | 'frame-right' } | null;
   /** Hanoi story time at frame 0 (defaults to the variant's). */
@@ -57,6 +59,8 @@ export interface HuyRoomProps {
   chair?: boolean;
   /** Background out of focus: Gaussian std (≤ 6) on the whole set behind the characters (reverse shots). */
   defocus?: number;
+  /** Darken the set behind the characters (0..1) — e.g. deskReverse in 'crack', where the monitor is the only key. */
+  backgroundDim?: number;
   /** Unique per on-screen instance (svg ids). */
   uid?: string;
   /** Characters (lit by the room). */
@@ -65,11 +69,11 @@ export interface HuyRoomProps {
   front?: React.ReactNode;
 }
 
-export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, duvetBody, fairyBokehTop = false, chair = true, defocus = 0, uid = 'main', characters, front }) => {
+export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', cameraBase, occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, duvetBody, fairyBokehTop = false, chair = true, defocus = 0, backgroundDim = 0, uid = 'main', characters, front }) => {
   const v = VARIANTS[variant];
   const spec = CAMERA_SETUPS[setup];
   const occ = occluder === undefined ? spec.occluder : occluder;
-  const base = framing === 'half' ? spec.half : spec.full;
+  const base = cameraBase ?? (framing === 'half' ? spec.half : spec.full);
   return (
     <SetIdProvider uid={uid}>
       <LightProvider ambient={v.ambient} lights={huyRoomLights(v)}>
@@ -86,6 +90,7 @@ export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', frami
             <FloorZone />
             <DeskZone v={v} hanoiHours={hanoiHours ?? v.hanoiHours} chair={chair} />
             <HuyRoomLights v={v} globalFrame={globalFrame} />
+            {backgroundDim > 0 && <rect x={ROOM.minX - 300} y={ROOM.minY - 300} width={ROOM.maxX - ROOM.minX + 600} height={ROOM.maxY - ROOM.minY + 600} fill="#0B0F1C" opacity={backgroundDim} style={{ mixBlendMode: 'multiply' }} />}
           </DepthBlur>
           {characters}
           {huyInBed && <Duvet v={v} body={duvetBody} />}
