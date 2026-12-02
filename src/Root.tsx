@@ -49,6 +49,7 @@ import { CAST_SHEET_PAGE, CAST_SHEET_PAGES, CastSheet as ALLFCastSheet } from '.
 import { CRAFT_VIGNETTES, CRAFT_VIGNETTE_LEN, CraftShowcase as ALLFCraftShowcase } from './a-little-less-far/previews/CraftShowcase';
 import { HUY_ROOM_PREVIEW_LEN, SetHuyRoom as ALLFSetHuyRoom } from './a-little-less-far/previews/SetHuyRoom';
 import { HUY_KITCHEN_PREVIEW_LEN, SetHuyKitchen as ALLFSetHuyKitchen } from './a-little-less-far/previews/SetHuyKitchen';
+import { ARCH_OFFICE_PREVIEW_LEN, SetArchOffice as ALLFSetArchOffice } from './a-little-less-far/previews/SetArchOffice';
 import { GAP_TESTS_TOTAL, GapTests as ALLFGapTests, IDLE_LIFE_LEN, IdleLife as ALLFIdleLife } from './a-little-less-far/previews/GapTests';
 import { ACTS as ALLF_ACTS } from './a-little-less-far/timeline/timeline';
 
@@ -247,6 +248,14 @@ export const RemotionRoot: React.FC = () => {
           id="ALLF-Set-HuyKitchen"
           component={ALLFSetHuyKitchen}
           durationInFrames={HUY_KITCHEN_PREVIEW_LEN}
+          fps={ALLF_FPS}
+          width={ALLF_WIDTH}
+          height={ALLF_HEIGHT}
+        />
+        <Composition
+          id="ALLF-Set-ArchOffice"
+          component={ALLFSetArchOffice}
+          durationInFrames={ARCH_OFFICE_PREVIEW_LEN}
           fps={ALLF_FPS}
           width={ALLF_WIDTH}
           height={ALLF_HEIGHT}
