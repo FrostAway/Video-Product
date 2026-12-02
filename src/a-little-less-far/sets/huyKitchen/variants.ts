@@ -8,6 +8,13 @@ import type { Mood } from '../../craft/grade';
 import { BULB, RICE_COOKER, STOVE, WINDOW_CENTER } from './geometry';
 import { bulbSwing } from './motion';
 
+/**
+ * The fridge calendar follows the story (December 2026; Mai is back on Friday 18):
+ * act 1 (shots 5–6) crossed through the 2nd · shot 25 (act 2) the 8th · act 3 (shots 29–32) the 13th, five
+ * days left · shot 33 (rebuild montage) one more red X per beat, 13 → 17.
+ */
+export const CALENDAR_STORY = { act1: 2, act2: 8, act3: 13, rebuildFrom: 13, rebuildTo: 17 } as const;
+
 export type HuyKitchenVariant = 'eveningWarm' | 'nightBright' | 'bottom' | 'dayCycle';
 export const HUY_KITCHEN_VARIANTS: readonly HuyKitchenVariant[] = ['eveningWarm', 'nightBright', 'bottom', 'dayCycle'];
 
@@ -35,6 +42,8 @@ export interface KitchenLook {
   alleyBulb: number;
   /** Extra saturation / warmth (nightBright). */
   warmBoost: number;
+  /** Last crossed day on the fridge calendar (story-driven, see CALENDAR_STORY). */
+  crossedThrough: number;
   wall: string;
   floor: string;
 }
@@ -52,6 +61,7 @@ const BASE: Omit<KitchenLook, 'label'> = {
   neighbor: 1,
   alleyBulb: 1,
   warmBoost: 0,
+  crossedThrough: 2,
   wall: '#E6DCC4',
   floor: '#B8A48A',
 };
@@ -81,6 +91,7 @@ export const kitchenLook = (variant: HuyKitchenVariant, dayIndex = 0): KitchenLo
         window: { color: '#4E5A98', intensity: 0.3 },
         sky: { top: '#0E1430', bottom: '#28305A' },
         warmBoost: 1,
+        crossedThrough: CALENDAR_STORY.act2,
       };
     case 'bottom':
       return {
@@ -97,10 +108,11 @@ export const kitchenLook = (variant: HuyKitchenVariant, dayIndex = 0): KitchenLo
         sky: { top: '#0C0A1C', bottom: '#221B3A' },
         neighbor: 0,
         alleyBulb: 0.5,
+        crossedThrough: CALENDAR_STORY.act3,
       };
     case 'dayCycle': {
       const phase = dayPhaseOf(dayIndex);
-      return { ...BASE, ...DAY[phase], label: `day cycle · ${phase} (shot 33)` };
+      return { ...BASE, ...DAY[phase], label: `day cycle · ${phase} (shot 33)`, crossedThrough: Math.min(CALENDAR_STORY.rebuildTo, CALENDAR_STORY.rebuildFrom + dayIndex) };
     }
   }
 };

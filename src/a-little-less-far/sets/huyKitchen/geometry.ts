@@ -1,10 +1,12 @@
 /**
- * HuyKitchen — world geometry. The narrow kitchen at the back of the same 4th-floor tube house (≈2.2 m wide):
- * one world canvas (~2800 × 1500 units, drawn −400…3200 × −420…1820). Same scale as HuyRoom
- * (Huy ≈ 660 units tall at scale 1.3 → ≈ 388 units per metre).
- * Layout frame-left → frame-right (wide view): fridge → the narrow wall gap where Huy sits on the floor →
- * counter (gas stove, rice cooker, cutting board, sink under the small alley window, dish rack, sauces)
- * → wall shelf → the corner with the low plastic table and the red stool.
+ * HuyKitchen — world geometry (Phase 4B-2 layout). The narrow kitchen at the back of the 4th-floor tube house.
+ * Drawn −400…3200 × −420…1820; the room itself spans the two back corners (280 … 2330) so the wide view shows
+ * thin side-wall slivers in one-point perspective. Same scale as HuyRoom (Huy ≈ 600 units at scale 1.3); the
+ * counter top sits at his hip so he can reach the pot.
+ *
+ * Frame-left → frame-right: fridge → the narrow wall where Huy sits on the floor → counter: sink under the
+ * (big) louvre window, rice cooker, gas stove, kettle, cutting board, dish rack, sauces → towel hook → shelf
+ * wall with the small dining table and its chair in front.
  */
 import type { Rect } from '../../core/cameraContext';
 
@@ -16,32 +18,57 @@ export const ROOM = {
   ceilingY: 40,
   floorY: 1180,
   standY: 1255,
-  leftCornerX: 40,
-  cornerX: 2760,
+  leftCornerX: 280,
+  cornerX: 2330,
 } as const;
 
-/** One-point perspective toward the alley window. */
-export const VP = { x: 1480, y: 520 };
+export const WINDOW: Rect = { x: 600, y: 270, w: 600, h: 510 };
+export const WINDOW_CENTER = { x: WINDOW.x + WINDOW.w / 2, y: WINDOW.y + WINDOW.h / 2 };
+/** The alley layers are authored around this camera position (the window centre). */
+export const VIEW_ANCHOR = { x: WINDOW_CENTER.x, y: WINDOW_CENTER.y };
+/** One-point perspective toward the window. */
+export const VP = { x: WINDOW_CENTER.x + 200, y: 560 };
 export const alongRay = (x0: number, y0: number, x: number) => ({ x, y: VP.y + (y0 - VP.y) * ((x - VP.x) / (x0 - VP.x)) });
 
-export const FRIDGE: Rect = { x: 120, y: 620, w: 280, h: 565 };
-export const CALENDAR: Rect = { x: 162, y: 716, w: 196, h: 236 };
+export const FRIDGE: Rect = { x: 300, y: 620, w: 260, h: 565 };
+/** Paper calendar on the fridge door (grid + a notes strip at the bottom for "Mai's back!"). */
+export const CALENDAR: Rect = { x: 332, y: 700, w: 196, h: 276 };
 /** Narrow wall between the fridge and the counter: Huy sits here on the floor (floorCorner). */
-export const SIT_GAP = { x0: 400, x1: 640 };
-export const COUNTER = { x: 640, x2: 1920, topY: 855 };
-export const BACKSPLASH_TOP = 560;
-export const WINDOW: Rect = { x: 1280, y: 300, w: 400, h: 340 };
-export const WINDOW_CENTER = { x: WINDOW.x + WINDOW.w / 2, y: WINDOW.y + WINDOW.h / 2 };
-export const VIEW_ANCHOR = { x: 1480, y: 520 };
-export const STOVE = { x: 680, x2: 1010, burners: [760, 930] as const };
-export const POT = { x: 760, w: 120, h: 78 };
-export const KETTLE = { x: 930 };
-export const RICE_COOKER: Rect = { x: 1030, y: 770, w: 110, h: 85 };
-export const SINK = { x: 1330, x2: 1630, tapX: 1480 };
-export const DISH_RACK = { x: 1650, x2: 1800 };
-export const SHELF = { x: 2000, x2: 2420, boards: [520, 720] as const };
-export const TABLE = { x: 2230, x2: 2540, topY: 1110 };
-export const STOOL = { x: 2650, topY: 1150 };
-/** The bare bulb: cord from the ceiling plane, hanging in front of the back wall. */
-export const BULB = { x: 1140, y: 250, cordTop: -300 };
-export const GECKO_ZONE = { x0: 900, x1: 1080, y: 210 };
+export const SIT_GAP = { x0: 560, x1: 720 };
+export const COUNTER = { x: 720, x2: 2080, topY: 960 };
+export const BACKSPLASH_TOP = 660;
+export const SINK = { x: 760, x2: 1040, tapX: 900 };
+export const RICE_COOKER: Rect = { x: 1050, y: 875, w: 110, h: 85 };
+export const STOVE = { x: 1180, x2: 1510, burners: [1260, 1430] as const };
+export const POT = { x: 1260, w: 120, h: 78 };
+/** The kettle stands on the COUNTER (not the stove) — the phone leans against it. */
+export const KETTLE = { x: 1610 };
+export const CUTTING_BOARD = { x: 1680, w: 60 };
+export const DISH_RACK = { x: 1770, x2: 1900 };
+export const SAUCES = { x: 1915 };
+export const CHOPSTICK_HOLDER = { x: 1995 };
+export const TOWEL_HOOK = { x: 2052, y: 860 };
+export const UTENSIL_RAIL = { x: 1210, x2: 1490, y: 730 };
+export const SPICE_SHELF = { x: 1560, x2: 1760, y: 720 };
+export const WALL_CLOCK = { x: 1360, y: 470, r: 34 };
+export const GARLIC_NAIL = { x: 1255, y: 560 };
+export const CONDUIT_X = 1232;
+export const SOCKET = { x: 1232, y: 905 };
+export const SHELF = { x: 2100, x2: 2320, boards: [580, 740] as const };
+export const DAY_CALENDAR = { x: 2240, y: 360 };
+export const RACKET = { x: 2140, y: 360 };
+/** Small square dining table (≈ 75 cm) in front of the shelf wall; its chair stands behind it. */
+export const TABLE = { x: 1960, x2: 2300, topY: 1060 };
+export const CHAIR = { x: 2140 };
+/** Red plastic stool: set dressing under the sink. */
+export const STOOL = { x: 905, topY: 1150 };
+export const RICE_BAG = { x: 1990, w: 90 };
+/** The bare bulb hangs low from the middle of the ceiling. */
+export const BULB = { x: 1305, y: 420, cordTop: -300 };
+/** Gecko spots (per setup the shot picks the one in frame). */
+export const GECKO_ZONES = {
+  bulb: { x0: 1215, x1: 1300, y: 330 },
+  shelfWall: { x0: 2130, x1: 2310, y: 490 },
+  sinkTiles: { x0: 760, x1: 1020, y: 820 },
+} as const;
+export type GeckoZone = keyof typeof GECKO_ZONES;

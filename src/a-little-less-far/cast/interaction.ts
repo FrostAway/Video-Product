@@ -143,3 +143,14 @@ export function drapeSweater(giver: Built, receiver: Built, t: number): DrapeSta
   }
   return { giver: patch, giverHoldsFolded: k < 0.75, receiverDrape: release > 0 ? 0.35 + 0.65 * release : 0 };
 }
+
+/**
+ * Put one hand (wrapper vocabulary) on a WORLD point with the kit's world IK. Returns the performance patch
+ * (pass it as `performance`). frame-left hand = kit RIGHT hand except in the back view (see CastMember).
+ */
+export function reach(b: Built, hand: 'frameLeft' | 'frameRight', world: { x: number; y: number }, elbowBend = 0.5): Patch {
+  const isBack = b.performance.view === 'back';
+  const side: 'left' | 'right' = (hand === 'frameLeft') !== isBack ? 'right' : 'left';
+  const t = solveWorldArmTarget(b.appearance, b.performance, b.transform, side, world, elbowBend);
+  return side === 'left' ? { leftArmTarget: t } : { rightArmTarget: t };
+}

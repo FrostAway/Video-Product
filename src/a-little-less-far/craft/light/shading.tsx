@@ -14,7 +14,7 @@
  * Regions use userSpaceOnUse, 20 % larger than the bbox; ids are suffixed with the instance id.
  */
 import React from 'react';
-import type { Rect } from '../../core/cameraContext';
+import { type Rect, useCamera } from '../../core/cameraContext';
 import {
   type Ambient,
   type LightInfo,
@@ -490,6 +490,36 @@ export const HeroProp: React.FC<{ id: string; bbox: Rect; saturationBoost?: numb
         </filter>
       </defs>
       <g filter={`url(#${fid})`}>{inner}</g>
+    </g>
+  );
+};
+
+// ------------------------------------------------------------------ LensGlint
+/**
+ * A glint on ONE glasses lens (the lens facing a light). Clipped inside the lens shape (a circle of
+ * `lensRadius` around the eye, ≈ 0.27 × head radius for the cast's round glasses); the streak is at most 60 %
+ * of the lens diameter and 2–3 px wide ON SCREEN (stroke width follows the camera zoom).
+ */
+export const LensGlint: React.FC<{ id: string; eye: { x: number; y: number }; headRadius: number; intensity?: number; lensRadius?: number }> = ({ id, eye, headRadius, intensity = 0.85, lensRadius }) => {
+  const cam = useCamera();
+  const r = lensRadius ?? headRadius * 0.27;
+  const len = 2 * r * 0.55; // ≤ 60 % of the lens diameter
+  const w = 2.5 / Math.max(0.1, cam.zoom); // 2.5 px on screen
+  const cx = eye.x - r * 0.25;
+  const cy = eye.y - r * 0.3;
+  const dx = (len / 2) * Math.cos(Math.PI / 4);
+  const cid = `allf-lensglint-${id}`;
+  return (
+    <g data-part="lens-glint" style={{ mixBlendMode: 'screen' }}>
+      <defs>
+        <clipPath id={cid}>
+          <circle cx={eye.x} cy={eye.y} r={r} />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${cid})`} opacity={intensity}>
+        <line x1={cx - dx} y1={cy + dx} x2={cx + dx} y2={cy - dx} stroke="#DCE6FF" strokeWidth={w} strokeLinecap="round" />
+        <circle cx={cx + dx * 0.9} cy={cy - dx * 0.9} r={w * 0.9} fill="#FFFFFF" />
+      </g>
     </g>
   );
 };

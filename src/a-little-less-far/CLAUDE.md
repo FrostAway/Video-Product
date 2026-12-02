@@ -81,6 +81,11 @@
 
 14. **Git:** one commit per phase (see `PLAN.md` §5), so every phase can be rolled back. Never commit `.env`.
 
+15. **All on-screen text is ENGLISH** — every set, prop, sign, label, screen, calendar and handwritten note
+    (no Vietnamese and no unaccented Vietnamese). Names stay as they are (Huy, Mai, Lan). Example: the kitchen
+    calendar reads "DECEMBER", "Lan's Grocery · Alley 42", weekday row MON…SUN, and Huy's note "Mai's back!".
+    Code comments may still name Vietnamese objects (phích nước, hoa sắt) for the art reference.
+
 ## Cast layer (Phase 2) — how shots use characters
 - `<Huy … />` / `<Mai … />` (cast/Huy.tsx, cast/Mai.tsx) are the only way to draw them.
   - Props are in wrapper vocabulary: `view` ('front' | 'back' | '3/4-frame-left' | '3/4-frame-right' | 'profile-frame-left' | 'profile-frame-right').
@@ -112,6 +117,8 @@
 - **Hero props** (yellow sweater, photo-booth strip, fairy lights) go through `<HeroProp saturationBoost={1 / moodSaturation(mood)}>`: they always read as themselves (limited night tint, exempt from desaturating grades).
 - **Foreground occluders (L5)**: only at frame edges, never over a window or a face, ≤ 12 % of the frame, 70 % opacity, recognisable shapes with a faint rim of the nearest light; in Huy's split half always on the outer (frame-left) edge.
 - **Life periods**: every swaying instance gets its own prime period + seeded phase; a motion's reflection/shadow and identical tickers share a `lifeGroup` (one idea = one motion).
+- **Glasses glints**: always `<LensGlint>` (clipped inside the lens, ≤ 60 % of its diameter, 2–3 px on screen) — never a free stroke.
+- **Characters DO the action** in a setup (stir, eat, hold the phone): hands go to world points with `reach()` (cast/interaction); forearms over a table top are redrawn from `castArmChains()`.
 - **Perspective**: sets use gentle one-point perspective (`VP`, `alongRay` in the set's geometry): side-wall slivers, ceiling and floor lines converge near the window.
 - **Off-screen lights still light the scene** (e.g. the desk lamp's spill on the bed); reunion warmth comes from the fairy lights, not from a grade.
 

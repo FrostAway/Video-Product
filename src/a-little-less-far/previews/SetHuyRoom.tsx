@@ -16,7 +16,7 @@ import { Snow } from '../craft/atmos';
 import { ColorGrade, MoodSaturation } from '../craft/grade';
 import { LifeOverlay, LifeProvider } from '../craft/life/LifeContext';
 import { DepthBlur } from '../craft/depth';
-import { CharacterShade, ContactShadow, LightProvider, LightSource, Lit, ObjectOcclusion, screenGlowIntensity, screenLights, useLights, type LightInfo, type LocalLight } from '../craft/light';
+import { CharacterShade, ContactShadow, LensGlint, LightProvider, LightSource, Lit, ObjectOcclusion, screenGlowIntensity, screenLights, useLights, type LightInfo, type LocalLight } from '../craft/light';
 import { PaperGrain, Vignette } from '../craft/surface';
 import { SplitStage } from '../core/SplitStage';
 import { VirtualCamera } from '../core/VirtualCamera';
@@ -268,12 +268,7 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
   ) : null;
   // glasses glint on the LIT lens only (frame-left eye, toward the monitor)
   const litEye = dark && rig.eyes.length ? [...rig.eyes].sort((a, b) => a.x - b.x)[0] : null;
-  const lensGlint = litEye ? (
-    <g data-part="lens-glint" style={{ mixBlendMode: 'screen' }}>
-      <path d={`M ${litEye.x - R * 0.22} ${litEye.y - R * 0.02} L ${litEye.x - R * 0.06} ${litEye.y - R * 0.2}`} stroke="#DCE6FF" strokeWidth={R * 0.07} strokeLinecap="round" opacity={0.85} />
-      <circle cx={litEye.x - R * 0.02} cy={litEye.y - R * 0.12} r={R * 0.05} fill="#FFFFFF" opacity={0.8} />
-    </g>
-  ) : null;
+  const lensGlint = litEye ? <LensGlint id={`hr-glint-${setup}-${uid}`} eye={litEye} headRadius={R} /> : null;
   return (
     <g data-part={`huy-${setup}`}>
       {chairBehind}

@@ -12,7 +12,7 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Character } from '@pinla/character-kit/Character';
 import { recommendedSeatDrop, resolvePoseForView, type PoseConfig, type PosePresetName } from '@pinla/character-kit/presets/poses';
-import { resolveViewParameters } from '@pinla/character-kit/rigMath';
+import { computeCharacterRig, resolveViewParameters } from '@pinla/character-kit/rigMath';
 import { getCharacterWorldSockets, getLyingSockets } from '@pinla/character-kit/interaction';
 import type {
   CharacterAppearance,
@@ -258,4 +258,29 @@ export function castLightRig(built: { appearance: CharacterAppearance; performan
 /** KR-10: lying sockets of a built (lying) character — pillow contact, top contour, duvet line (world). */
 export function castLyingSockets(built: { appearance: CharacterAppearance; performance: CharacterPerformance; transform: { x: number; y: number; scale?: number; rotationDeg?: number } }) {
   return getLyingSockets(built.appearance, built.performance, built.transform);
+}
+
+/**
+ * World positions of both arm chains (shoulder → elbow → wrist) of a built character, in wrapper vocabulary
+ * (frameLeft = kit right arm except in back view). Used to redraw forearms over a table top (mask) etc.
+ */
+export function castArmChains(built: { appearance: CharacterAppearance; performance: CharacterPerformance; transform: { x: number; y: number; scale?: number; rotationDeg?: number } }) {
+  const rig = computeCharacterRig(built.appearance, built.performance);
+  const s = built.transform.scale ?? 1;
+  const rot = ((built.transform.rotationDeg ?? 0) * Math.PI) / 180;
+  const drop = built.performance.seatDrop ?? 0;
+  const w = (p: { x: number; y: number }) => {
+    const lx = p.x;
+    const ly = p.y + drop;
+    return { x: built.transform.x + s * (lx * Math.cos(rot) - ly * Math.sin(rot)), y: built.transform.y + s * (lx * Math.sin(rot) + ly * Math.cos(rot)) };
+  };
+  const chain = (arm: typeof rig.leftArm) => ({
+    shoulder: w(arm.start),
+    elbow: w({ x: 0.25 * arm.start.x + 0.5 * arm.control.x + 0.25 * arm.end.x, y: 0.25 * arm.start.y + 0.5 * arm.control.y + 0.25 * arm.end.y }),
+    wrist: w(arm.end),
+  });
+  const isBack = built.performance.view === 'back';
+  const kitLeft = chain(rig.leftArm);
+  const kitRight = chain(rig.rightArm);
+  return isBack ? { frameLeft: kitLeft, frameRight: kitRight } : { frameLeft: kitRight, frameRight: kitLeft };
 }

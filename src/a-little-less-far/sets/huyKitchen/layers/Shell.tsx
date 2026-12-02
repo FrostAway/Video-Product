@@ -21,6 +21,7 @@ import type { KitchenLook } from '../variants';
 
 const W = WINDOW;
 const { minX, maxX, minY, maxY, ceilingY, floorY, cornerX, leftCornerX } = ROOM;
+// (4B-2) the window is 1.5× bigger and sits over the sink at the frame-left end of the counter
 
 export const LouvreWindow: React.FC<{ L: KitchenLook }> = ({ L }) => {
   const sid = useSid();

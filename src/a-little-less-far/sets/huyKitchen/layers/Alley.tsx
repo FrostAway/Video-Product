@@ -3,7 +3,8 @@
  * L1 [z 0.2] — the alley ("ngõ") from the 4th floor: the opposite house wall 3 m away; its kitchen window lit
  * warm with the silhouette of a neighbour cooking (seeded events every 6–12 s: stirs, lifts a lid); a tiny
  * balcony with potted plants; a sagging cable bundle; a bare bulb dangling in the alley below, throwing its
- * light UP the wall. Both authored around VIEW_ANCHOR (the window centre).
+ * light UP the wall. Both authored around the ORIGINAL window centre (1480, 520) and shifted by AUTHORED_SHIFT to
+ * the current VIEW_ANCHOR (the window moved and grew 1.5× in 4B-2).
  */
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
@@ -16,6 +17,8 @@ import { useSid } from '../ids';
 import { PERIOD, phaseOf } from '../motion';
 import type { KitchenLook } from '../variants';
 
+/** Content is authored around (1480, 520); this moves it to the current window centre. */
+const AUTHORED_SHIFT = { x: VIEW_ANCHOR.x - 1480, y: VIEW_ANCHOR.y - 520 };
 const OPP = { x: 900, y: 392, w: 1200, h: 1300 };
 const NWIN = { x: 1392, y: 430, w: 176, h: 128 };
 const ALLEY_BULB = { x: 1520, y: 700 };
@@ -38,7 +41,7 @@ const NeighbourSilhouette: React.FC<{ on: number }> = ({ on }) => {
   const f = useCurrentFrame();
   const sid = useSid();
   const a = neighbourAction(f);
-  useLifeMotion(sid('neighbour'), 0, NWIN, on > 0 && a.kind !== 'idle');
+  useLifeMotion(sid('neighbour'), 0, { ...NWIN, x: NWIN.x + AUTHORED_SHIFT.x }, on > 0 && a.kind !== 'idle');
   if (on <= 0) return null;
   // arm: stirring circles / lifting a lid
   const ang = a.kind === 'stir' ? Math.sin(a.t * Math.PI * 6) * 18 : a.kind === 'lid' ? -60 * Math.sin(a.t * Math.PI) : 0;
@@ -68,8 +71,10 @@ export const SkyStrip: React.FC<{ L: KitchenLook }> = ({ L }) => {
           <stop offset={1} stopColor={L.sky.bottom} />
         </linearGradient>
       </defs>
-      <rect x={-600} y={-400} width={3600} height={900} fill={`url(#${sid('sky')})`} />
-      <rect x={-600} y={500} width={3600} height={1400} fill={L.sky.bottom} />
+      <g transform={`translate(${AUTHORED_SHIFT.x}, ${AUTHORED_SHIFT.y})`}>
+        <rect x={-600} y={-400} width={3600} height={900} fill={`url(#${sid('sky')})`} />
+        <rect x={-600} y={500} width={3600} height={1400} fill={L.sky.bottom} />
+      </g>
     </ParallaxLayer>
   );
 };
@@ -80,7 +85,7 @@ export const Alley: React.FC<{ L: KitchenLook }> = ({ L }) => {
   const day = L.bulb === 0;
   const wall = day ? '#8A7A70' : '#2E2836';
   return (
-    <ParallaxLayer z={0.2} anchor={VIEW_ANCHOR} atmosphere={0.08} skyColor={L.sky.bottom} rect={{ x: OPP.x - 200, y: OPP.y - 200, w: OPP.w + 400, h: OPP.h + 400 }}>
+    <ParallaxLayer z={0.2} anchor={VIEW_ANCHOR} atmosphere={0.08} skyColor={L.sky.bottom} rect={{ x: OPP.x - 200 + AUTHORED_SHIFT.x, y: OPP.y - 200, w: OPP.w + 400, h: OPP.h + 400 }}>
       <defs>
         <linearGradient id={sid('opp')} x1="0" x2="0" y1="0" y2="1">
           <stop offset={0} stopColor={wall} />
@@ -95,6 +100,7 @@ export const Alley: React.FC<{ L: KitchenLook }> = ({ L }) => {
           <stop offset={1} stopColor="#FFC277" stopOpacity={0} />
         </radialGradient>
       </defs>
+      <g transform={`translate(${AUTHORED_SHIFT.x}, ${AUTHORED_SHIFT.y})`}>
       {/* the opposite house: plaster, stains, its roof line against the sky strip */}
       <rect x={OPP.x} y={OPP.y} width={OPP.w} height={OPP.h} fill={`url(#${sid('opp')})`} />
       <path d={`M ${OPP.x} ${OPP.y} H ${OPP.x + OPP.w}`} stroke="#14121A" strokeWidth={6} />
@@ -119,7 +125,7 @@ export const Alley: React.FC<{ L: KitchenLook }> = ({ L }) => {
         </g>
       ))}
       {/* sagging cable bundle across the alley */}
-      <Sway id={sid('cables')} amplitude={0.3} period={PERIOD.cables} phase={phaseOf('cables', PERIOD.cables)} pivot={{ x: 1480, y: 360 }} bbox={{ x: 900, y: 340, w: 1200, h: 160 }}>
+      <Sway id={sid('cables')} amplitude={0.3} period={PERIOD.cables} phase={phaseOf('cables', PERIOD.cables)} pivot={{ x: 1480, y: 360 }} bbox={{ x: 900 + AUTHORED_SHIFT.x, y: 340, w: 1200, h: 160 }}>
         <g fill="none" stroke="#0E0C14" strokeLinecap="round">
           {Array.from({ length: 7 }, (_, i) => (
             <path key={i} d={`M 900 ${350 + i * 7} Q 1480 ${420 + i * 9 + (i % 2) * 14} 2100 ${342 + i * 8}`} strokeWidth={1.6 + (i % 3) * 0.6} />
@@ -127,13 +133,14 @@ export const Alley: React.FC<{ L: KitchenLook }> = ({ L }) => {
         </g>
       </Sway>
       {/* the bare bulb dangling in the alley below */}
-      <Sway id={sid('alley-bulb')} amplitude={2.4} period={PERIOD.alleyBulb} phase={phaseOf('alley-bulb', PERIOD.alleyBulb)} pivot={{ x: ALLEY_BULB.x, y: 430 }} bbox={{ x: ALLEY_BULB.x - 60, y: 430, w: 120, h: 320 }}>
+      <Sway id={sid('alley-bulb')} amplitude={2.4} period={PERIOD.alleyBulb} phase={phaseOf('alley-bulb', PERIOD.alleyBulb)} pivot={{ x: ALLEY_BULB.x, y: 430 }} bbox={{ x: ALLEY_BULB.x - 60 + AUTHORED_SHIFT.x, y: 430, w: 120, h: 320 }}>
         <line x1={ALLEY_BULB.x} y1={430} x2={ALLEY_BULB.x} y2={ALLEY_BULB.y - 10} stroke="#0E0C14" strokeWidth={2} />
         <circle cx={ALLEY_BULB.x} cy={ALLEY_BULB.y} r={9} fill={L.alleyBulb > 0 ? '#FFE2B0' : '#4A4440'} opacity={0.5 + 0.5 * L.alleyBulb} />
       </Sway>
       {/* lit windows lower down the alley */}
       {L.bulb > 0 &&
         [0, 1].map((i) => <rect key={i} x={1050 + i * 640} y={760 + i * 40} width={90} height={60} fill="#FFD9A0" opacity={0.35 + 0.1 * Math.sin(f / (60 + i * 17))} />)}
+      </g>
     </ParallaxLayer>
   );
 };

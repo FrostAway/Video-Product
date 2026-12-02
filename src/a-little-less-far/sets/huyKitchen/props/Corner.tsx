@@ -1,11 +1,13 @@
 /**
- * Shelf + eating corner (frame-right). Storytelling props:
- * - wall shelf: a Vietnamese vacuum flask ("phích nước", red and white), a stack of instant-noodle packs
- *   (generic — no brand names or logos), a jar of chopsticks, a small radio;
- * - a low plastic table and the RED PLASTIC STOOL ("ghế nhựa đỏ");
- * - a bowl of noodles on the table (steaming `steam` 0..1 — cold and untouched by shot 31 in 'bottom'),
- *   chopsticks across it, and the phone propped against the bowl when the shot needs it.
- * <Bulb>: the bare warm bulb on its cord (the key light), swinging slightly (197 f), two moths circling it.
+ * Shelf wall + dining corner (frame-right). Storytelling props:
+ * - wall shelf: the vacuum flask ("phích nước", red and white), instant-noodle packs (generic, no brands),
+ *   a jar of chopsticks, a small radio; above it a tear-off day calendar (big day number, English month and
+ *   weekday) and a mosquito racket on a nail;
+ * - a small square DINING TABLE at normal height (cream laminate, worn edge, red-and-white checkered plastic
+ *   tablecloth) and a simple WOODEN CHAIR WITH A BACKREST behind it — Huy sits there facing camera.
+ *   Layering: <DiningChair> before the characters, <DiningTable> after them (his lap is behind the table),
+ *   then the shot's `front` slot (his forearms + chopsticks), then <TableItems> (bowl, cup, phone).
+ * <Bulb>: the bare warm bulb on its cord (the key light) swinging slightly (197 f), two moths circling it.
  */
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
@@ -13,89 +15,156 @@ import { Steam } from '../../../craft/atmos';
 import { useLifeMotion } from '../../../craft/life/LifeContext';
 import { LightSource, Lit, ObjectOcclusion } from '../../../craft/light';
 import { rand } from '../../../craft/random';
-import { Phone, type PhoneScreen } from '../../../cast/props/Phone';
-import { BULB, ROOM, SHELF, STOOL, TABLE } from '../geometry';
+import type { PhoneScreen } from '../../../cast/props/Phone';
+import { BULB, CHAIR, DAY_CALENDAR, RACKET, ROOM, SHELF, TABLE } from '../geometry';
 import { useSid } from '../ids';
 import { PERIOD, bulbSwing, phaseOf } from '../motion';
 import type { KitchenLook } from '../variants';
+import { weekdayOf } from './Fridge';
 
-/** The phone propped against the noodle bowl, screen toward the stool (frame-right). */
-export const TABLE_PHONE = { x: TABLE.x + 210, y: TABLE.topY - 26 };
-const BOWL = { x: TABLE.x + 120, y: TABLE.topY };
+/** Table top: back edge / front edge of the top surface (the cloth hangs below the front edge). */
+const TOP_BACK = TABLE.topY - 26;
+export const TABLE_TOP = { back: TOP_BACK, front: TABLE.topY };
+/** The bowl sits on the table right in front of the chair; the phone leans against the cup, screen toward Huy. */
+export const BOWL = { x: CHAIR.x + 6, y: TABLE.topY - 8 };
+export const CUP = { x: CHAIR.x - 110, y: TABLE.topY - 10 };
+export const TABLE_PHONE = { x: CUP.x + 34, y: CUP.y - 26 };
+export const CHAIR_SEAT_Y = TABLE.topY + 40;
 
-export const Shelf: React.FC = () => {
+export const Shelf: React.FC<{ today: number }> = ({ today }) => {
   const sid = useSid();
   const [b1, b2] = SHELF.boards;
+  const x0 = SHELF.x;
   return (
     <g data-part="shelf">
       <ObjectOcclusion id={sid('ao-shelf')} x={SHELF.x} y={b1 - 160} w={SHELF.x2 - SHELF.x} h={b2 - b1 + 170} spread={16} opacity={0.35} />
-      <Lit id={sid('shelf')} bbox={{ x: SHELF.x - 10, y: b1 - 200, w: SHELF.x2 - SHELF.x + 20, h: b2 - b1 + 230 }} keyGain={0.75}>
+      <Lit id={sid('shelf')} bbox={{ x: SHELF.x - 10, y: DAY_CALENDAR.y - 20, w: SHELF.x2 - SHELF.x + 20, h: b2 - DAY_CALENDAR.y + 40 }} keyGain={0.75}>
         {[b1, b2].map((y) => (
           <g key={y}>
-            <rect x={SHELF.x} y={y} width={SHELF.x2 - SHELF.x} height={14} fill="#8A6A48" stroke="#3A2614" strokeWidth={3} />
-            <path d={`M ${SHELF.x + 30} ${y + 14} l 16 26 M ${SHELF.x2 - 30} ${y + 14} l -16 26`} stroke="#3A2614" strokeWidth={4} />
+            <rect x={x0} y={y} width={SHELF.x2 - x0} height={12} fill="#8A6A48" stroke="#3A2614" strokeWidth={3} />
+            <path d={`M ${x0 + 24} ${y + 12} l 14 22 M ${SHELF.x2 - 24} ${y + 12} l -14 22`} stroke="#3A2614" strokeWidth={4} />
           </g>
         ))}
-        {/* phích nước: red body, white cap and base */}
         <g data-part="vacuum-flask">
-          <rect x={SHELF.x + 30} y={b1 - 150} width={56} height={150} rx={14} fill="#C83A30" stroke="#5A1410" strokeWidth={3} />
-          <rect x={SHELF.x + 34} y={b1 - 168} width={48} height={24} rx={8} fill="#F2EEE6" stroke="#5A5650" strokeWidth={3} />
-          <rect x={SHELF.x + 30} y={b1 - 24} width={56} height={24} rx={6} fill="#F2EEE6" stroke="#5A5650" strokeWidth={3} />
-          <path d={`M ${SHELF.x + 44} ${b1 - 120} q 14 -12 28 0 q -14 14 -28 0`} fill="#F2D070" />
+          <rect x={x0 + 10} y={b1 - 140} width={50} height={140} rx={13} fill="#C83A30" stroke="#5A1410" strokeWidth={3} />
+          <rect x={x0 + 14} y={b1 - 156} width={42} height={22} rx={7} fill="#F2EEE6" stroke="#5A5650" strokeWidth={3} />
+          <rect x={x0 + 10} y={b1 - 22} width={50} height={22} rx={6} fill="#F2EEE6" stroke="#5A5650" strokeWidth={3} />
+          <path d={`M ${x0 + 22} ${b1 - 110} q 12 -10 24 0 q -12 12 -24 0`} fill="#F2D070" />
         </g>
-        {/* instant-noodle packs (generic) */}
         {[0, 1, 2, 3, 4].map((i) => (
-          <rect key={i} x={SHELF.x + 120 + (i % 2) * 4} y={b1 - 22 - i * 22} width={110} height={22} rx={4} fill={['#E8B030', '#D8502A', '#E8B030', '#4A8A4A', '#D8502A'][i]} stroke="#5A3410" strokeWidth={2} />
+          <rect key={i} x={x0 + 70 + (i % 2) * 4} y={b1 - 20 - i * 20} width={90} height={20} rx={4} fill={['#E8B030', '#D8502A', '#E8B030', '#4A8A4A', '#D8502A'][i]} stroke="#5A3410" strokeWidth={2} />
         ))}
-        {/* jar of chopsticks + radio */}
-        <rect x={SHELF.x + 270} y={b1 - 70} width={46} height={70} rx={8} fill="#B8C8C0" opacity={0.8} stroke="#4A5A54" strokeWidth={2.5} />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} x1={SHELF.x + 278 + i * 7} y1={b1 - 66} x2={SHELF.x + 276 + i * 8} y2={b1 - 120} stroke="#C8A070" strokeWidth={3} />
+        <rect x={x0 + 170} y={b1 - 66} width={42} height={66} rx={8} fill="#B8C8C0" opacity={0.8} stroke="#4A5A54" strokeWidth={2.5} />
+        {[0, 1, 2, 3].map((i) => (
+          <line key={i} x1={x0 + 178 + i * 8} y1={b1 - 62} x2={x0 + 176 + i * 9} y2={b1 - 112} stroke="#C8A070" strokeWidth={3} />
         ))}
         <g data-part="radio">
-          <rect x={SHELF.x + 60} y={b2 - 70} width={150} height={70} rx={8} fill="#5A4A3A" stroke="#1E1610" strokeWidth={3} />
-          <circle cx={SHELF.x + 100} cy={b2 - 35} r={22} fill="#3A3028" stroke="#1E1610" strokeWidth={2} />
-          <rect x={SHELF.x + 136} y={b2 - 52} width={56} height={16} rx={3} fill="#C8B888" />
-          <line x1={SHELF.x + 190} y1={b2 - 70} x2={SHELF.x + 240} y2={b2 - 150} stroke="#B8B0A0" strokeWidth={3} />
+          <rect x={x0 + 20} y={b2 - 64} width={140} height={64} rx={8} fill="#5A4A3A" stroke="#1E1610" strokeWidth={3} />
+          <circle cx={x0 + 56} cy={b2 - 32} r={20} fill="#3A3028" stroke="#1E1610" strokeWidth={2} />
+          <rect x={x0 + 90} y={b2 - 48} width={56} height={14} rx={3} fill="#C8B888" />
+          <line x1={x0 + 150} y1={b2 - 64} x2={x0 + 196} y2={b2 - 140} stroke="#B8B0A0" strokeWidth={3} />
         </g>
-        <rect x={SHELF.x + 250} y={b2 - 50} width={120} height={50} rx={6} fill="#3E6A9A" stroke="#1E3450" strokeWidth={3} />
+        {/* tear-off day calendar: English month + weekday, big day number */}
+        <g data-part="day-calendar" transform={`translate(${DAY_CALENDAR.x}, ${DAY_CALENDAR.y})`}>
+          <rect x={-34} y={0} width={68} height={86} fill="#F4F0E6" stroke="#6A6458" strokeWidth={2} />
+          <rect x={-34} y={0} width={68} height={18} fill="#C8302A" />
+          <text x={0} y={13} textAnchor="middle" fontSize={10} fontFamily="Arial" fontWeight={700} fill="#FFF4E0">
+            DECEMBER
+          </text>
+          <text x={0} y={62} textAnchor="middle" fontSize={38} fontFamily="Arial Black, Arial" fill="#2A2620">
+            {today}
+          </text>
+          <text x={0} y={80} textAnchor="middle" fontSize={10} fontFamily="Arial" fill={weekdayOf(today) === 'SUN' ? '#C8302A' : '#5A5248'}>
+            {weekdayOf(today)}
+          </text>
+          <path d="M -30 -2 h 60" stroke="#B8B0A0" strokeWidth={3} strokeDasharray="2 3" />
+        </g>
+        {/* mosquito racket on a nail */}
+        <g data-part="mosquito-racket" transform={`translate(${RACKET.x}, ${RACKET.y}) rotate(6)`}>
+          <circle cx={0} cy={-4} r={3} fill="#5A5048" />
+          <rect x={-5} y={0} width={10} height={70} rx={4} fill="#E8B030" stroke="#6A4A10" strokeWidth={2} />
+          <ellipse cx={0} cy={118} rx={36} ry={50} fill="#2A2A2A" opacity={0.15} stroke="#E8B030" strokeWidth={6} />
+          <path d="M -30 100 H 30 M -34 118 H 34 M -30 136 H 30 M -14 72 V 166 M 0 68 V 168 M 14 72 V 166" stroke="#5A5A5A" strokeWidth={1} opacity={0.6} />
+        </g>
       </Lit>
     </g>
   );
 };
 
-export const EatingCorner: React.FC<{ L: KitchenLook; steam: number; phoneOnTable: PhoneScreen | null; stool: boolean }> = ({ L, steam, phoneOnTable, stool }) => {
+/** Wooden chair with a backrest, behind the table — drawn BEFORE the characters. */
+export const DiningChair: React.FC = () => {
+  const sid = useSid();
+  const x = CHAIR.x;
+  const seat = CHAIR_SEAT_Y;
+  return (
+    <Lit id={sid('chair')} bbox={{ x: x - 100, y: seat - 300, w: 200, h: ROOM.standY - seat + 310 }} keyGain={0.7}>
+      <ObjectOcclusion id={sid('ao-chair')} x={x - 80} y={ROOM.standY - 16} w={160} h={30} spread={14} opacity={0.6} />
+      {/* back legs + backrest rails (simple wood) */}
+      <rect x={x - 82} y={seat - 290} width={16} height={ROOM.standY - seat + 290} rx={5} fill="#7A5634" stroke="#2E1C0E" strokeWidth={3} />
+      <rect x={x + 66} y={seat - 290} width={16} height={ROOM.standY - seat + 290} rx={5} fill="#7A5634" stroke="#2E1C0E" strokeWidth={3} />
+      <rect x={x - 84} y={seat - 296} width={168} height={40} rx={10} fill="#8A6440" stroke="#2E1C0E" strokeWidth={3} />
+      <rect x={x - 70} y={seat - 210} width={140} height={14} rx={5} fill="#8A6440" stroke="#2E1C0E" strokeWidth={2.5} />
+      {/* seat (mostly hidden by him and the table) */}
+      <rect x={x - 88} y={seat} width={176} height={18} rx={4} fill="#9A7048" stroke="#2E1C0E" strokeWidth={3} />
+    </Lit>
+  );
+};
+
+/** The table top + checkered plastic tablecloth + legs — drawn AFTER the characters (his lap is behind it). */
+export const DiningTable: React.FC = () => {
+  const sid = useSid();
+  const { x, x2, topY } = TABLE;
+  const cloth = topY + 52;
+  const sq = 22;
+  return (
+    <Lit id={sid('table')} bbox={{ x: x - 20, y: TOP_BACK - 10, w: x2 - x + 40, h: ROOM.standY - TOP_BACK + 20 }} keyGain={0.8}>
+      <ObjectOcclusion id={sid('ao-table')} x={x} y={ROOM.standY - 20} w={x2 - x} h={40} spread={18} opacity={0.6} />
+      {/* legs below the cloth */}
+      {[x + 14, x2 - 30].map((lx) => (
+        <rect key={lx} x={lx} y={cloth - 10} width={16} height={ROOM.standY - cloth + 6} fill="#B8A88A" stroke="#4A3E2C" strokeWidth={3} />
+      ))}
+      {/* the top surface (seen slightly from above) + hanging cloth with a red/white check */}
+      <defs>
+        <pattern id={sid('check')} width={sq * 2} height={sq * 2} patternUnits="userSpaceOnUse">
+          <rect width={sq * 2} height={sq * 2} fill="#F4EEE4" />
+          <rect width={sq} height={sq} fill="#D8443A" opacity={0.85} />
+          <rect x={sq} y={sq} width={sq} height={sq} fill="#D8443A" opacity={0.85} />
+          <rect x={sq} width={sq} height={sq} fill="#E89088" opacity={0.6} />
+          <rect y={sq} width={sq} height={sq} fill="#E89088" opacity={0.6} />
+        </pattern>
+      </defs>
+      <path d={`M ${x + 10} ${TOP_BACK} H ${x2 - 10} L ${x2 + 6} ${topY} H ${x - 6} Z`} fill={`url(#${sid('check')})`} stroke="#6A3A30" strokeWidth={3} />
+      <path d={`M ${x - 6} ${topY} H ${x2 + 6} L ${x2 + 10} ${cloth} Q ${(x + x2) / 2} ${cloth + 8} ${x - 10} ${cloth} Z`} fill={`url(#${sid('check')})`} stroke="#6A3A30" strokeWidth={3} />
+      <path d={`M ${x - 6} ${topY} H ${x2 + 6}`} stroke="#FFFFFF" strokeWidth={2} opacity={0.35} />
+      {/* worn cream laminate edge peeking under the cloth corner */}
+      <path d={`M ${x2 - 40} ${cloth - 2} L ${x2 + 10} ${cloth - 4} L ${x2 + 12} ${cloth + 6} L ${x2 - 30} ${cloth + 8} Z`} fill="#E8DCC0" stroke="#8A7A5A" strokeWidth={2} />
+    </Lit>
+  );
+};
+
+/** On the table: the bowl of noodles (steaming 0..1), a cup, the phone leaning against the cup. */
+export const TableItems: React.FC<{ steam: number; phone: PhoneScreen | null; warm: boolean }> = ({ steam, phone, warm }) => {
   const f = useCurrentFrame();
   const sid = useSid();
-  const warm = L.warmBoost > 0;
   return (
-    <g data-part="eating-corner">
-      <ObjectOcclusion id={sid('ao-table')} x={TABLE.x} y={ROOM.standY - 20} w={TABLE.x2 - TABLE.x} h={40} spread={18} opacity={0.6} />
-      <ObjectOcclusion id={sid('ao-stool')} x={STOOL.x - 60} y={ROOM.standY - 14} w={120} h={30} spread={14} opacity={0.6} />
-      <Lit id={sid('table')} bbox={{ x: TABLE.x - 20, y: TABLE.topY - 120, w: TABLE.x2 - TABLE.x + 40, h: ROOM.standY - TABLE.topY + 140 }} keyGain={0.8}>
-        {/* low plastic table */}
-        <rect x={TABLE.x} y={TABLE.topY} width={TABLE.x2 - TABLE.x} height={16} rx={4} fill="#4E8ABF" stroke="#1E3A58" strokeWidth={3} />
-        <path d={`M ${TABLE.x + 20} ${TABLE.topY + 16} L ${TABLE.x + 10} ${ROOM.standY} M ${TABLE.x2 - 20} ${TABLE.topY + 16} L ${TABLE.x2 - 10} ${ROOM.standY}`} stroke="#3E7AAF" strokeWidth={14} strokeLinecap="round" />
-        {/* bowl of noodles + chopsticks across it */}
-        <path d={`M ${BOWL.x - 62} ${BOWL.y - 46} Q ${BOWL.x} ${BOWL.y + 14} ${BOWL.x + 62} ${BOWL.y - 46} Z`} fill={warm ? '#F4F0E8' : '#E8E4DC'} stroke="#5A5650" strokeWidth={3} />
-        <path d={`M ${BOWL.x - 62} ${BOWL.y - 46} H ${BOWL.x + 62}`} stroke="#3A6AA8" strokeWidth={4} />
-        <path d={`M ${BOWL.x - 50} ${BOWL.y - 50} q 20 -12 40 0 t 40 0 t 20 -2`} stroke="#E8C870" strokeWidth={6} fill="none" />
-        <line x1={BOWL.x - 70} y1={BOWL.y - 58} x2={BOWL.x + 80} y2={BOWL.y - 46} stroke="#C8A070" strokeWidth={4} />
-        <line x1={BOWL.x - 70} y1={BOWL.y - 52} x2={BOWL.x + 80} y2={BOWL.y - 42} stroke="#C8A070" strokeWidth={4} />
+    <g data-part="table-items">
+      <Lit id={sid('table-items')} bbox={{ x: CUP.x - 60, y: BOWL.y - 120, w: BOWL.x - CUP.x + 160, h: 140 }} keyGain={0.8}>
+        <path d={`M ${BOWL.x - 64} ${BOWL.y - 48} Q ${BOWL.x} ${BOWL.y + 14} ${BOWL.x + 64} ${BOWL.y - 48} Z`} fill={warm ? '#F4F0E8' : '#E8E4DC'} stroke="#5A5650" strokeWidth={3} />
+        <path d={`M ${BOWL.x - 64} ${BOWL.y - 48} H ${BOWL.x + 64}`} stroke="#3A6AA8" strokeWidth={4} />
+        <path d={`M ${BOWL.x - 52} ${BOWL.y - 52} q 20 -12 40 0 t 40 0 t 20 -2`} stroke="#E8C870" strokeWidth={6} fill="none" />
+        {/* cup (the phone leans on it) */}
+        <path d={`M ${CUP.x - 22} ${CUP.y - 58} L ${CUP.x - 18} ${CUP.y} H ${CUP.x + 18} L ${CUP.x + 22} ${CUP.y - 58} Z`} fill="#3E6A9A" stroke="#1E3450" strokeWidth={3} />
+        <ellipse cx={CUP.x} cy={CUP.y - 58} rx={22} ry={5} fill="#2A3E58" />
       </Lit>
-      {steam > 0 && <Steam id={sid('bowl-steam')} anchor={{ x: BOWL.x, y: BOWL.y - 52 }} height={160 * steam} ribbons={4} setId="hk-kitchen" />}
-      {phoneOnTable && (
-        <g transform={`translate(${TABLE_PHONE.x}, ${TABLE_PHONE.y}) rotate(12) scale(0.7, 1)`} data-part="phone-on-table">
-          <Phone screen={phoneOnTable} width={22} frame={f} />
+      {steam > 0 && <Steam id={sid('bowl-steam')} anchor={{ x: BOWL.x, y: BOWL.y - 54 }} height={160 * steam} ribbons={4} setId="hk-kitchen" />}
+      {phone && (
+        // leaning against the cup, screen toward Huy — we see the back of the case and a rim of screen light
+        // (`phone` only switches it on; the screen itself faces him)
+        <g transform={`translate(${TABLE_PHONE.x}, ${TABLE_PHONE.y}) rotate(-12)`} data-part="phone-on-table">
+          <rect x={-12} y={-24} width={24} height={46} rx={4} fill="#2B2F3A" stroke="#14161C" strokeWidth={2} />
+          <circle cx={-4} cy={-16} r={2.4} fill="#14161C" />
+          <path d="M 12 -22 V 20" stroke="#CFE3FF" strokeWidth={2} opacity={0.55 + 0.15 * Math.sin(f * 0.35)} />
         </g>
-      )}
-      {stool && (
-        <Lit id={sid('stool')} bbox={{ x: STOOL.x - 80, y: STOOL.topY - 10, w: 160, h: ROOM.standY - STOOL.topY + 20 }} keyGain={0.8}>
-          {/* red plastic stool: round top, splayed legs, the cut-out on the side */}
-          <ellipse cx={STOOL.x} cy={STOOL.topY} rx={64} ry={12} fill="#D8302A" stroke="#5A0E0A" strokeWidth={3} />
-          <path d={`M ${STOOL.x - 60} ${STOOL.topY + 4} L ${STOOL.x - 72} ${ROOM.standY} H ${STOOL.x + 72} L ${STOOL.x + 60} ${STOOL.topY + 4} Z`} fill="#C8261E" stroke="#5A0E0A" strokeWidth={3} />
-          <path d={`M ${STOOL.x - 20} ${ROOM.standY} Q ${STOOL.x} ${STOOL.topY + 50} ${STOOL.x + 20} ${ROOM.standY} Z`} fill="#3A1A18" />
-        </Lit>
       )}
     </g>
   );
@@ -126,16 +195,19 @@ const Moths: React.FC<{ x: number; y: number }> = ({ x, y }) => {
   );
 };
 
+/** Bulb position this frame (it swings on its cord). */
+export const bulbPos = (frame: number) => {
+  const a = (bulbSwing(frame) * Math.PI) / 180;
+  const len = BULB.y - BULB.cordTop;
+  return { x: BULB.x + Math.sin(a) * len, y: BULB.cordTop + Math.cos(a) * len };
+};
+
 /** The bare bulb on its cord — the kitchen's key light. Swings slightly; rare flicker when tired ('bottom'). */
-export const Bulb: React.FC<{ L: KitchenLook; globalFrame: number }> = ({ L }) => {
+export const Bulb: React.FC<{ L: KitchenLook }> = ({ L }) => {
   const f = useCurrentFrame();
   const sid = useSid();
-  const a = (bulbSwing(f) * Math.PI) / 180;
-  const len = BULB.y - BULB.cordTop;
-  const bx = BULB.x + Math.sin(a) * len;
-  const by = BULB.cordTop + Math.cos(a) * len;
+  const { x: bx, y: by } = bulbPos(f);
   useLifeMotion(sid('bulb'), PERIOD.bulb, { x: bx - 60, y: by - 80, w: 120, h: 140 }, L.bulb > 0);
-  // a tired bulb: a rare short dip (seeded windows ~ every 4–9 s)
   const dip = L.bulbFlicker && rand('hk-bulb-dip', Math.floor(f / 18)) < 0.07 ? 0.45 + 0.3 * rand('hk-bulb-dip-k', f) : 1;
   const I = L.bulb * dip * (L.warmBoost > 0 ? 1.1 : 1);
   return (
