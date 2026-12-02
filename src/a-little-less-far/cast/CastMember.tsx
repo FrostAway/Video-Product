@@ -13,7 +13,7 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { Character } from '@pinla/character-kit/Character';
 import { recommendedSeatDrop, resolvePoseForView, type PoseConfig, type PosePresetName } from '@pinla/character-kit/presets/poses';
 import { resolveViewParameters } from '@pinla/character-kit/rigMath';
-import { getCharacterWorldSockets } from '@pinla/character-kit/interaction';
+import { getCharacterWorldSockets, getLyingSockets } from '@pinla/character-kit/interaction';
 import type {
   CharacterAppearance,
   CharacterCustomSlots,
@@ -253,4 +253,9 @@ export function castLightRig(built: { appearance: CharacterAppearance; performan
     }
   }
   return { anatomy, eyes, sockets: sk };
+}
+
+/** KR-10: lying sockets of a built (lying) character — pillow contact, top contour, duvet line (world). */
+export function castLyingSockets(built: { appearance: CharacterAppearance; performance: CharacterPerformance; transform: { x: number; y: number; scale?: number; rotationDeg?: number } }) {
+  return getLyingSockets(built.appearance, built.performance, built.transform);
 }

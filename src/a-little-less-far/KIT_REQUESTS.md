@@ -223,6 +223,19 @@ Status values: `pending` · `approved` · `rejected` · `done`.
 
 ---
 
+### KR-10 Lying poses authored in a horizontal frame + lying sockets
+- **Status:** done — kit `f10e0a9`, demo `KitExt-Lying`, docs `D:\Character-Kit\EXTENSIONS.md` (KR-10)
+- **Need:** Huy lying on his side in bed (shots 3, 10, 11, 12, 17), holding the phone (10, 12), and on his back asleep (base for 38).
+- **Why project-side failed:** a standing pose rotated ~90° (Phase 4A-2) left the upper arm sticking up from the shoulder and the torso did not read as one horizontal body from the neck to the hips under the duvet.
+- **Spec:**
+  - `lying_side_facing_camera`: head on the pillow tilted ~10°, face to camera; shoulders stacked; torso horizontal and continuous; lower hand tucked under the pillow; upper arm along the side, elbow at the waist, hand at the chest/face (can hold a phone); knees bent ~40°, stacked.
+  - `lying_side_phone_up`: same; the upper hand holds the phone in front of the face (25–30 cm), elbow resting on the mattress.
+  - `lying_back_asleep`: on the back, face turned slightly toward the camera, arms relaxed.
+  - Sockets: pillow contact point, the duvet line (where a duvet top edge crosses the body) and the top-surface contour (shoulder, hip, knee bumps).
+- **Kit API:** `resolveLyingPose(name, proportions, head: 'frame-left' | 'frame-right')` → `{ pose, view, rotationDeg }` from `@pinla/character-kit/presets/posesLying` (+ `lyingUpperHand(head)`); `getLyingSockets(appearance, performance, transform)` from `@pinla/character-kit/interaction`. Additive only.
+
+---
+
 ## Watch list (not requests yet)
 These are being solved project-side first. Each one escalates to a KR only if its GapTest fails.
 

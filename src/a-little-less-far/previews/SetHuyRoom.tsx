@@ -6,16 +6,16 @@
  */
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
-import { castBBox, castLightRig } from '../cast/CastMember';
+import { castBBox, castLightRig, castLyingSockets } from '../cast/CastMember';
 import { HUY_LOOKS } from '../cast/looks';
-import { lyingOnSide, lyingUpperArmLocal } from '../cast/poses';
+import { castLying } from '../cast/poses';
 import { buildHuy, Huy, type HuyProps } from '../cast/Huy';
 import { Phone } from '../cast/props/Phone';
 import { HEIGHT, WIDTH } from '../constants';
 import { Snow } from '../craft/atmos';
 import { ColorGrade, MoodSaturation } from '../craft/grade';
 import { LifeOverlay, LifeProvider } from '../craft/life/LifeContext';
-import { CharacterShade, ContactShadow, LightProvider, LightSource, ObjectOcclusion, screenGlowIntensity, screenLights, useLights, type LightInfo, type LocalLight } from '../craft/light';
+import { CharacterShade, ContactShadow, LightProvider, LightSource, Lit, ObjectOcclusion, screenGlowIntensity, screenLights, useLights, type LightInfo, type LocalLight } from '../craft/light';
 import { PaperGrain, Vignette } from '../craft/surface';
 import { SplitStage } from '../core/SplitStage';
 import { VirtualCamera } from '../core/VirtualCamera';
@@ -47,50 +47,59 @@ const rotateBBox = (b: Rect, px: number, py: number, deg: number): Rect => {
   return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
 };
 
-/** Huy placed for a setup: CharacterShade (form, face priority, catchlights, rim), contact shadow, phone light. */
+/** Huy placed for a setup (KR-10 lying presets for the bed setups). */
 const useHuyForSetup = (setup: HuyRoomSetup, uid: string) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = CAMERA_SETUPS[setup].huy;
   if (!p) return null;
+  const lying = p.lying ? castLying(p.lying, HUY_LOOKS.home.proportions, 'frame-left') : null;
   const props: HuyProps = {
     id: `hr-${setup}-${uid}`,
-    view: p.view,
+    view: lying ? lying.view : p.view,
     ...(p.turn !== undefined ? { turn: p.turn } : {}),
-    ...(p.custom === 'lyingSide' ? { poseConfig: lyingOnSide(HUY_LOOKS.home.proportions) } : { pose: p.pose }),
+    ...(lying ? { poseConfig: lying.poseConfig } : { pose: p.pose }),
     emotion: 'longing_gaze',
     x: p.x,
     ...(p.floorY !== undefined ? { floorY: p.floorY } : { y: p.y }),
-    rotation: p.rotation,
+    rotation: lying ? lying.rotation : p.rotation,
     scale: HUY_ROOM_SCALE,
     gaze: p.gaze,
     clockFrame: CHORUS_GLOBAL + f,
-    life: p.rotation ? { intensity: 0.6 } : undefined,
-    ...(p.phone === 'hand' ? { handNodes: { frameRight: <Phone screen="chat" width={20} frame={f} /> } } : {}),
+    life: lying ? { intensity: 0.6 } : undefined,
+    ...(p.phone === 'hand' ? { handNodes: { [lying ? lying.freeHand : 'frameRight']: <Phone screen="chat" width={20} frame={f} /> } } : {}),
+    ...(p.lean !== undefined || p.glint !== undefined
+      ? { performance: { ...(p.lean !== undefined ? { bodyLean: p.lean } : {}), ...(p.glint !== undefined ? { secondary: { glassesGlint: p.glint } } : {}) } }
+      : {}),
   };
-  return { p, props, built: buildHuy(props, f, fps) };
+  const built = buildHuy(props, f, fps);
+  return { p, props, built, lying, freePalm: (lying?.freeHand ?? 'frameRight') === 'frameRight' ? 'leftPalm' as const : 'rightPalm' as const };
 };
 
-/** World mask around the upper arm of a lying Huy (so it can be drawn again ON TOP of the duvet). */
+/** The lying Huy's body sockets (duvet line + contour) for the set's duvet. */
+const useLyingBody = (setup: HuyRoomSetup, uid: string) => {
+  const h = useHuyForSetup(setup, uid);
+  return h?.lying ? castLyingSockets(h.built) : undefined;
+};
+
+/** World mask around the upper (free) arm of a lying Huy, so it is drawn again ON TOP of the duvet. */
 const UpperArmOnDuvet: React.FC<{ setup: HuyRoomSetup; uid: string }> = ({ setup, uid }) => {
   const h = useHuyForSetup(setup, uid);
-  if (!h || h.p.custom !== 'lyingSide') return null;
-  const { built } = h;
+  if (!h || !h.lying) return null;
   const s = HUY_ROOM_SCALE;
-  const px = built.transform.x;
-  const py = built.transform.y;
-  // rotation −90°: local (lx, ly) → world (px + ly·s, py − lx·s)
-  const w = (q: { x: number; y: number }) => ({ x: px + q.y * s, y: py - q.x * s });
-  const arm = lyingUpperArmLocal(HUY_LOOKS.home.proportions);
-  const rig = castLightRig(built);
-  const pts = [w(arm.shoulder), w(arm.elbow), rig.sockets.leftWrist, rig.sockets.leftPalm];
+  const body = castLyingSockets(h.built);
+  const rig = castLightRig(h.built);
+  const wrist = h.freePalm === 'leftPalm' ? rig.sockets.leftWrist : rig.sockets.rightWrist;
+  const palm = rig.sockets[h.freePalm];
+  // shoulder → elbow (at the waist, on the body's top surface) → wrist → palm
+  const pts = [body.contour.shoulder, body.contour.waist, wrist, palm];
   const mid = `hr-arm-mask-${setup}-${uid}`;
   return (
     <g data-part="upper-arm-on-duvet">
       <defs>
-        <mask id={mid} maskUnits="userSpaceOnUse" x={px - 600} y={py - 400} width={1200} height={800}>
+        <mask id={mid} maskUnits="userSpaceOnUse" x={h.built.transform.x - 700} y={h.built.transform.y - 500} width={1400} height={1000}>
           <path d={pts.map((q, i) => `${i ? 'L' : 'M'} ${q.x} ${q.y}`).join(' ')} stroke="#FFFFFF" strokeWidth={34 * s} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          {phoneMaskCircle(h.p.phone, rig.sockets.leftPalm, s)}
+          {h.p.phone === 'hand' && <circle cx={palm.x} cy={palm.y} r={30 * s} fill="#FFFFFF" />}
         </mask>
       </defs>
       <g mask={`url(#${mid})`}>
@@ -100,31 +109,30 @@ const UpperArmOnDuvet: React.FC<{ setup: HuyRoomSetup; uid: string }> = ({ setup
   );
 };
 
-/** Keep the phone in the hand visible over the duvet too. */
-const phoneMaskCircle = (phone: unknown, palm: { x: number; y: number }, s: number) => (phone === 'hand' ? <circle cx={palm.x} cy={palm.y} r={30 * s} fill="#FFFFFF" /> : null);
-
-const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'arm' }> = ({ setup, uid, pass = 'main' }) => {
+const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'arm'; variant?: HuyRoomVariant }> = ({ setup, uid, pass = 'main', variant }) => {
   const f = useCurrentFrame();
   const lights = useLights();
   const h = useHuyForSetup(setup, uid);
   if (!h) return null;
   const { p, props, built } = h;
+  const v = VARIANTS[variant ?? CAMERA_SETUPS[setup].mainVariant];
   const phoneLevel = screenGlowIntensity('chat', f);
   const rig = castLightRig(built);
   const upright = castBBox(built);
-  const bbox = p.rotation ? rotateBBox(upright, built.transform.x, built.transform.y, p.rotation) : upright;
+  const rotation = built.transform.rotationDeg ?? 0;
+  const bbox = rotation ? rotateBBox(upright, built.transform.x, built.transform.y, rotation) : upright;
   const R = rig.anatomy.headRadius;
   const face = rig.anatomy.faceCenter;
   let local: LocalLight[] = [];
   let phoneProp: React.ReactNode = null;
   if (p.phone === 'hand') {
-    local = screenLights({ phone: rig.sockets.leftPalm, face, bodyHeight: upright.h, headRadius: R, intensity: phoneLevel });
+    local = screenLights({ phone: rig.sockets[h.freePalm], face, bodyHeight: upright.h, headRadius: R, intensity: phoneLevel });
   } else if (p.phone === 'besideFace') {
-    // on the pillow beside his face (frame-left of it, lower), screen turned toward him — never over the face
-    const ph = { x: face.x - R * 1.7, y: face.y + R * 0.75 };
-    local = screenLights({ phone: { x: ph.x + 10, y: ph.y }, face, bodyHeight: upright.h, headRadius: R, intensity: phoneLevel });
+    // leaning against the pillow beside his face at ~35° (never upright, never over the face), screen toward him
+    const ph = { x: face.x - R * 1.75, y: face.y + R * 0.8 };
+    local = screenLights({ phone: { x: ph.x + 12, y: ph.y - 4 }, face, bodyHeight: upright.h, headRadius: R, intensity: phoneLevel });
     phoneProp = (
-      <g transform={`translate(${ph.x}, ${ph.y}) rotate(-14) scale(0.6, 1)`} data-part="phone-beside-face">
+      <g transform={`translate(${ph.x}, ${ph.y}) rotate(-55) scale(0.5, 1)`} data-part="phone-beside-face">
         <Phone screen="chat" width={22} frame={f} />
       </g>
     );
@@ -143,19 +151,48 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
   } else if (p.key === 'cameraMonitor') {
     keyLight = { id: 'hr-cam-monitor', kind: 'monitor', x: face.x - R * 2.6, y: face.y + R * 0.5, color: '#9FB8FF', intensity: 0.9, radius: 320 };
   }
-  if (p.warmFromFrameRight) local = [...local, { x: face.x + R * 1.3, y: face.y - R * 0.1, color: '#FFC877', intensity: 0.42, radius: R * 2.3 }];
-  const lying = Boolean(p.rotation);
+  // the lamp (frame-right) warms his face, or his frame-right shoulder when seen from the back — only when on
+  if (v.lamp > 0 && (p.warmFromFrameRight || p.key === 'monitor')) {
+    const at = rig.anatomy.faceVisible ? { x: face.x + R * 1.3, y: face.y - R * 0.1 } : { x: rig.anatomy.collar.x + rig.anatomy.shoulderHalf, y: rig.anatomy.collar.y + R * 0.2 };
+    local = [...local, { x: at.x, y: at.y, color: '#FFC877', intensity: 0.38 * Math.min(1, v.lamp), radius: R * 2.2 }];
+  }
+  // monitor as the only key (no lamp): the rest of him falls into darkness
+  const dark = p.key === 'cameraMonitor' && v.lamp === 0;
+  const lying = Boolean(h.lying);
   const shaded = (
-    <CharacterShade appearanceId={`${built.appearance.id}${pass === 'arm' ? '-arm' : ''}`} bbox={bbox} anatomy={rig.anatomy} eyes={pass === 'main' ? rig.eyes : []} depth={0.4} rim={lying ? { intensity: 0.5 } : true} local={local} {...(keyLight ? { keyLight } : {})}>
+    <CharacterShade
+      appearanceId={`${built.appearance.id}${pass === 'arm' ? '-arm' : ''}`}
+      bbox={bbox}
+      anatomy={rig.anatomy}
+      eyes={pass === 'main' ? rig.eyes : []}
+      depth={dark ? 0.58 : 0.4}
+      exposure={dark ? 0.5 : 'auto'}
+      rim={lying ? { intensity: 0.5 } : true}
+      local={local}
+      {...(keyLight ? { keyLight } : {})}
+    >
       <Huy {...props} id={pass === 'arm' ? `${props.id}-arm` : props.id} />
     </CharacterShade>
   );
   if (pass === 'arm') return shaded;
+  // deskOTS: his chair's backrest in front of his lower back (we look over it)
+  const pelvisY = built.transform.y + (built.performance.seatDrop ?? 0) * HUY_ROOM_SCALE;
+  const chair =
+    p.chair === 'backrest' ? (
+      <Lit id={`hr-otschair-${uid}`} bbox={{ x: p.x - 110, y: pelvisY - 150, w: 220, h: (p.floorY ?? pelvisY) - pelvisY + 170 }} keyGain={0.6}>
+        <rect x={p.x - 8} y={pelvisY + 20} width={16} height={(p.floorY ?? pelvisY) - pelvisY - 40} fill="#22242C" />
+        <path d={`M ${p.x - 80} ${(p.floorY ?? pelvisY) - 6} L ${p.x} ${(p.floorY ?? pelvisY) - 26} L ${p.x + 80} ${(p.floorY ?? pelvisY) - 6}`} fill="none" stroke="#22242C" strokeWidth={9} strokeLinecap="round" />
+        <rect x={p.x - 92} y={pelvisY - 140} width={184} height={150} rx={26} fill="#454A58" stroke="#16181E" strokeWidth={4} />
+        <rect x={p.x - 74} y={pelvisY - 124} width={148} height={112} rx={18} fill="#3A3E4A" />
+        <path d={`M ${p.x - 70} ${pelvisY - 132} Q ${p.x} ${pelvisY - 142} ${p.x + 70} ${pelvisY - 132}`} stroke="#9FB8FF" strokeWidth={3} opacity={0.35} fill="none" />
+      </Lit>
+    ) : null;
   return (
     <g data-part={`huy-${setup}`}>
       {p.backAO && <ObjectOcclusion id={`hr-backao-${setup}-${uid}`} x={p.backAO.x} y={p.backAO.y} w={p.backAO.w} h={p.backAO.h} spread={20} opacity={0.55} />}
       {!lying && <ContactShadow id={`hr-huy-feet-${setup}-${uid}`} x={p.x} y={(p.floorY ?? 0) + 4} rx={110} opacity={0.42} color="#0B0F1C" />}
       {shaded}
+      {chair}
       {phoneProp}
     </g>
   );
@@ -165,6 +202,7 @@ const HuyInRoom: React.FC<{ setup: HuyRoomSetup; uid: string; pass?: 'main' | 'a
 const Room: React.FC<{ setup: HuyRoomSetup; variant: HuyRoomVariant; framing: 'full' | 'half'; uid: string; withHuy: boolean }> = ({ setup, variant, framing, uid, withHuy }) => {
   const f = useCurrentFrame();
   const p = CAMERA_SETUPS[setup].huy;
+  const body = useLyingBody(setup, uid);
   return (
     <HuyRoom
       variant={variant}
@@ -173,10 +211,12 @@ const Room: React.FC<{ setup: HuyRoomSetup; variant: HuyRoomVariant; framing: 'f
       uid={uid}
       globalFrame={CHORUS_GLOBAL + f}
       huyInBed={withHuy && Boolean(p?.inBed)}
+      duvetBody={withHuy ? body : undefined}
+      fairyBokehTop={setup === 'bedClose'}
       chair={CAMERA_SETUPS[setup].chair ?? true}
       defocus={CAMERA_SETUPS[setup].defocus}
       phoneOnStand={setup === 'nightstandECU' ? (f % 150 > 90 ? 'incoming' : 'chat') : null}
-      characters={withHuy ? <HuyInRoom setup={setup} uid={uid} /> : null}
+      characters={withHuy ? <HuyInRoom setup={setup} uid={uid} variant={variant} /> : null}
       front={withHuy && p?.inBed ? <UpperArmOnDuvet setup={setup} uid={uid} /> : null}
     />
   );
@@ -212,7 +252,7 @@ const FullClip: React.FC<{ setup: HuyRoomSetup; variant?: HuyRoomVariant }> = ({
           <ColorGrade id={`hr-full-${setup}-${vName}`} mood={v.mood} side="left" />
           <Vignette strength={0.16} color="#0A0E1C" />
           <LifeOverlay label={`huyroom-${setup}-full`} />
-          <Label text={`${setup} · full · ${vName}`} sub={`${s.label} — shots ${s.shots} · L5: ${s.occluder.shape} (${s.occluder.side})`} />
+          <Label text={`${setup} · full · ${vName}`} sub={`${s.label} — shots ${s.shots} · L5: ${s.occluder ? `${s.occluder.shape} (${s.occluder.side})` : 'chair backrest (in scene)'}`} />
         </LifeProvider>
       </svg>
       <PaperGrain />

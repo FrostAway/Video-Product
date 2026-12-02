@@ -132,6 +132,8 @@ export const HuyRoomAfterLights: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) =
           <ellipse cx={1894} cy={560} rx={130} ry={330} fill={`url(#${sid('fairy-pool')})`} />
           <ellipse cx={1600} cy={WINDOW.y + WINDOW.h + 110} rx={420} ry={110} fill={`url(#${sid('fairy-pool')})`} />
           <ellipse cx={1620} cy={960} rx={560} ry={130} fill={`url(#${sid('fairy-pool')})`} opacity={0.8} />
+          {/* from above onto the pillows (bedClose under the lights) */}
+          <ellipse cx={1340} cy={880} rx={220} ry={90} fill={`url(#${sid('fairy-pool')})`} opacity={0.9} />
         </>
       )}
     </g>

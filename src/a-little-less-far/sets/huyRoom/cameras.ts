@@ -10,6 +10,7 @@ import type { CameraPose } from '../../core/VirtualCamera';
 import type { CastView } from '../../cast/CastMember';
 import type { PosePresetName } from '@pinla/character-kit/presets/poses';
 import type { HuyRoomVariant } from './variants';
+import type { LyingName } from '../../cast/poses';
 import { BED, FAN, HOOK, LYING, NIGHTSTAND, ROOM } from './geometry';
 
 export type HuyRoomSetup = 'wide' | 'bed' | 'bedClose' | 'deskOTS' | 'deskReverse' | 'door' | 'floorByBed' | 'nightstandECU';
@@ -19,8 +20,8 @@ export type HuyRoomOccluder = 'pothosLeaves' | 'bedPost' | 'chairBack' | 'doorFr
 
 export interface HuyPlacement {
   pose: PosePresetName;
-  /** 'lyingSide': lying on his side, lower arm under the pillow, upper arm on the duvet, hand near the face. */
-  custom?: 'lyingSide';
+  /** KR-10 lying preset (kit, authored in a horizontal frame); head toward frame-left on his pillow. */
+  lying?: LyingName;
   view: CastView;
   /** Continuous turn (back-3/4 = view 'back' + turn). */
   turn?: number;
@@ -41,6 +42,12 @@ export interface HuyPlacement {
   warmFromFrameRight?: boolean;
   /** Soft contact darkening on what his back leans on (world rect, drawn behind him). */
   backAO?: { x: number; y: number; w: number; h: number };
+  /** Lean toward what he looks at (bodyLean degrees). */
+  lean?: number;
+  /** Desk chair drawn under / in front of him (back view: the backrest covers his lower back). */
+  chair?: 'backrest';
+  /** Glasses glint (screen light on the lenses). */
+  glint?: number;
 }
 
 export interface HuyRoomSetupSpec {
@@ -54,7 +61,8 @@ export interface HuyRoomSetupSpec {
   chair?: boolean;
   /** Background out of focus (DepthBlur std on the set behind the characters). */
   defocus?: number;
-  occluder: { shape: HuyRoomOccluder; side: 'frame-left' | 'frame-right' };
+  /** L5 piece, or null when an in-scene object already frames the shot (deskOTS: his chair's backrest). */
+  occluder: { shape: HuyRoomOccluder; side: 'frame-left' | 'frame-right' } | null;
   motions: string;
 }
 
@@ -81,7 +89,7 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     full: { x: 1660, y: 735, zoom: 1.17 },
     half: half(1610, 735, 1.067),
     mainVariant: 'nightWarm',
-    huy: { pose: 'lying_sleep', custom: 'lyingSide', view: 'front', x: LYING.x, y: LYING.y, rotation: -90, gaze: { x: -0.4, y: 0.3 }, inBed: true, phone: 'hand' },
+    huy: { pose: 'lying_sleep', lying: 'lying_side_phone_up', view: 'front', x: LYING.x, y: LYING.y, gaze: { x: -0.4, y: 0.3 }, inBed: true, phone: 'hand' },
     occluder: { shape: 'bedPost', side: 'frame-right' },
     motions: 'curtain 103 · pothos 85 · cables 177 · drip 47 · laundry 67/127/157 · city lights · train',
   },
@@ -91,28 +99,28 @@ export const CAMERA_SETUPS: Readonly<Record<HuyRoomSetup, HuyRoomSetupSpec>> = {
     full: { x: 1380, y: 890, zoom: 2.4 },
     half: half(1360, 890, 2.4),
     mainVariant: 'lateNight',
-    huy: { pose: 'lying_sleep', custom: 'lyingSide', view: 'front', x: LYING.x, y: LYING.y, rotation: -90, gaze: { x: -0.5, y: 0.4 }, inBed: true, phone: 'besideFace' },
+    huy: { pose: 'lying_sleep', lying: 'lying_side_facing_camera', view: 'front', x: LYING.x, y: LYING.y, gaze: { x: -0.5, y: 0.4 }, inBed: true, phone: 'besideFace' },
     occluder: { shape: 'pothosLeaves', side: 'frame-right' },
     motions: 'pothos trail 85 · window-light curtain shadow 103 · dust in the window light · phone glow',
   },
   deskOTS: {
-    label: 'deskOTS — over the shoulder: Huy back-3/4 at frame-left, monitor / lamp / clocks frame-right',
+    label: 'deskOTS — over the shoulder: Huy seated in BACK view slightly frame-left of centre; monitor, lamp, clocks clear at frame-right',
     shots: '18, 20, 25–28',
-    full: { x: 3020, y: 790, zoom: 1.3 },
-    half: half(2880, 790, 1.3),
+    full: { x: 3040, y: 790, zoom: 1.3 },
+    half: half(2900, 790, 1.3),
     mainVariant: 'nightWarm',
-    huy: { pose: 'sit_typing', view: 'back', turn: 0.55, x: 2760, floorY: ROOM.standY, gaze: { x: 0.6, y: 0.1 }, key: 'monitor' },
+    huy: { pose: 'sit_typing', view: 'back', x: 2790, floorY: ROOM.standY, gaze: { x: 0.6, y: 0.1 }, key: 'monitor', lean: 4, chair: 'backrest' },
     chair: false,
-    occluder: { shape: 'chairBack', side: 'frame-left' },
+    occluder: null,
     motions: 'clocks 30 (one group) · monitor flicker · lamp dust · sweep',
   },
   deskReverse: {
-    label: 'deskReverse — from beside the monitor: his face, cool monitor key, warm lamp from frame-right; bed + window behind, out of focus',
+    label: 'deskReverse — from beside the monitor: Huy seated, front-3/4 looking camera-left at the monitor; cool monitor key from frame-left (+ warm lamp from frame-right when on); bed + window behind, out of focus',
     shots: '18, 20, 25–28 (reverse)',
     full: { x: 1900, y: 800, zoom: 1.3 },
     half: half(2280, 800, 1),
     mainVariant: 'crack',
-    huy: { pose: 'sit_typing', view: 'front', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.25, y: 0.15 }, key: 'cameraMonitor', warmFromFrameRight: true },
+    huy: { pose: 'sit_typing', view: '3/4-frame-left', x: 2230, floorY: ROOM.standY + 20, gaze: { x: -0.55, y: 0.12 }, key: 'cameraMonitor', warmFromFrameRight: true, glint: 0.85 },
     chair: false,
     defocus: 4,
     occluder: { shape: 'monitorBack', side: 'frame-left' },

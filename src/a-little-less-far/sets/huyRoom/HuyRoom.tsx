@@ -16,7 +16,8 @@ import type { PhoneScreen } from '../../cast/props/Phone';
 import { LightProvider } from '../../craft/light';
 import { CAMERA_SETUPS, type HuyRoomOccluder, type HuyRoomSetup } from './cameras';
 import { SetIdProvider } from './ids';
-import { ForegroundL5 } from './layers/Foreground';
+import { FairyBokehTop, ForegroundL5 } from './layers/Foreground';
+import type { LyingSockets } from '@pinla/character-kit/interaction';
 import { HuyRoomAfterLights, HuyRoomLights } from './layers/Lights';
 import { DepthBlur } from '../../craft/depth';
 import { ROOM } from './geometry';
@@ -46,8 +47,12 @@ export interface HuyRoomProps {
   sweater?: SweaterOnHook;
   /** Phone lying on the nightstand (shot 39) and its screen, or null. */
   phoneOnStand?: PhoneScreen | null;
-  /** Huy lies in bed: the duvet is drawn over the `characters` slot. */
+  /** Huy lies in bed: the duvet is drawn over the `characters` slot … */
   huyInBed?: boolean;
+  /** … draped along his body (kit KR-10 getLyingSockets of the lying character). */
+  duvetBody?: LyingSockets;
+  /** Close shots under lit fairy lights: warm out-of-focus bokeh along the top edge of the frame. */
+  fairyBokehTop?: boolean;
   /** Desk chair visible. */
   chair?: boolean;
   /** Background out of focus: Gaussian std (≤ 6) on the whole set behind the characters (reverse shots). */
@@ -60,7 +65,7 @@ export interface HuyRoomProps {
   front?: React.ReactNode;
 }
 
-export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, chair = true, defocus = 0, uid = 'main', characters, front }) => {
+export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, duvetBody, fairyBokehTop = false, chair = true, defocus = 0, uid = 'main', characters, front }) => {
   const v = VARIANTS[variant];
   const spec = CAMERA_SETUPS[setup];
   const occ = occluder === undefined ? spec.occluder : occluder;
@@ -77,15 +82,16 @@ export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', frami
             <WindowL3 v={v} />
             <DoorZone v={v} sweater={sweater} />
             <BedBack v={v} phoneOnStand={phoneOnStand} />
-            {!huyInBed && <Duvet v={v} over={false} />}
+            {!huyInBed && <Duvet v={v} />}
             <FloorZone />
             <DeskZone v={v} hanoiHours={hanoiHours ?? v.hanoiHours} chair={chair} />
             <HuyRoomLights v={v} globalFrame={globalFrame} />
           </DepthBlur>
           {characters}
-          {huyInBed && <Duvet v={v} over />}
+          {huyInBed && <Duvet v={v} body={duvetBody} />}
           {front}
           <HuyRoomAfterLights v={v} />
+          {fairyBokehTop && v.fairy > 0 && <FairyBokehTop intensity={v.fairy} />}
           {occ && <ForegroundL5 shape={occ.shape} side={occ.side} base={base} framing={framing} rim={v.lamp > 0 ? '#FFC877' : v.fairy > 0 ? '#FFB86B' : '#9FB8FF'} />}
         </g>
       </LightProvider>

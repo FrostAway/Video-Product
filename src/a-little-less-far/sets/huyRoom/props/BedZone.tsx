@@ -15,6 +15,7 @@ import { useLifeMotion } from '../../../craft/life/LifeContext';
 import { Lit, ObjectOcclusion } from '../../../craft/light';
 import { smoothNoise } from '../../../craft/random';
 import { Phone, type PhoneScreen } from '../../../cast/props/Phone';
+import type { LyingSockets } from '@pinla/character-kit/interaction';
 import { BED, NIGHTSTAND, ROOM, RUG } from '../geometry';
 import { useSid } from '../ids';
 import type { HuyRoomVariantSpec } from '../variants';
@@ -91,51 +92,79 @@ export const BedBack: React.FC<{ v: HuyRoomVariantSpec; phoneOnStand: PhoneScree
   );
 };
 
+/** Smooth path through points (Catmull-Rom → cubic Béziers). */
+const smoothThrough = (pts: ReadonlyArray<{ x: number; y: number }>): string => {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    d += ` C ${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`;
+  }
+  return d;
+};
+
 /**
- * Rumpled duvet. `over` = Huy lies under it on his side (pelvis LYING, head frame-left): the cover drapes
- * over his body contour — shoulder, hip and bent-knee bumps — with soft folds and a folded-back top edge at
- * the chest; his upper arm is drawn again on top of it by the shot. Not over: loosely spread, a few humps.
+ * Rumpled duvet.
+ * - `body` given (kit KR-10 getLyingSockets of the lying character): the duvet starts at the DUVET LINE
+ *   (chest), drapes along the body's top contour — shoulder, hip and bent-knee bumps, lifted by the
+ *   duvet's thickness — then falls to the footboard; 4 soft folds run from the bumps to the hem and the
+ *   top edge is folded back at the chest. Drawn in front of the character.
+ * - no body: loosely spread over the empty bed, a few humps.
  */
-export const Duvet: React.FC<{ v: HuyRoomVariantSpec; over: boolean }> = ({ over }) => {
+export const Duvet: React.FC<{ v: HuyRoomVariantSpec; body?: LyingSockets }> = ({ body }) => {
   const sid = useSid();
   const F = BED.frameY;
-  // top contour along the body (x → y), from the folded edge at the chest to the footboard
-  const contour = over
-    ? 'M 1478 832 C 1496 818 1520 822 1540 838 C 1560 852 1578 830 1606 826 C 1640 822 1668 846 1700 850 C 1730 852 1744 818 1772 816 C 1806 814 1824 846 1856 852 C 1890 856 1906 842 1934 848 C 1984 860 2040 900 2088 930'
-    : 'M 1462 948 C 1520 926 1560 938 1600 940 C 1650 944 1700 952 1760 930 C 1820 912 1880 930 1930 938 C 2000 950 2050 944 2088 944';
-  const startX = over ? 1478 : 1462;
-  const startY = over ? 832 : 948;
+  const T = 9; // duvet thickness over the body
+  let top: string;
+  let startX: number;
+  let folds: number[][];
+  if (body) {
+    const c = body.contour;
+    const lift = (p: { x: number; y: number }, k = 1) => ({ x: p.x, y: p.y - T * k });
+    const pts = [lift(body.duvetLine.top, 0.6), lift(c.waist), lift(c.hip), lift({ x: (c.hip.x + c.knee.x) / 2, y: Math.max(c.hip.y, c.knee.y) + 6 }), lift(c.knee), lift(c.ankle), { x: c.ankle.x + 60, y: c.ankle.y + 24 }, { x: BED.x2 - 14, y: BED.mattressY - 6 }];
+    top = smoothThrough(pts);
+    startX = body.duvetLine.top.x;
+    folds = [
+      [c.waist.x, c.waist.y, c.waist.x - 14, F + 20],
+      [c.hip.x + 30, c.hip.y + 4, c.hip.x + 44, F + 24],
+      [c.knee.x, c.knee.y - 4, c.knee.x + 18, F + 26],
+      [c.ankle.x + 30, c.ankle.y + 8, c.ankle.x + 24, F + 20],
+    ];
+  } else {
+    top = 'M 1462 948 C 1520 926 1560 938 1600 940 C 1650 944 1700 952 1760 930 C 1820 912 1880 930 1930 938 C 2000 950 2050 944 2088 944';
+    startX = 1462;
+    folds = [
+      [1560, 944, 1546, F + 18],
+      [1780, 930, 1800, F + 24],
+      [1960, 944, 1972, F + 16],
+    ];
+  }
   return (
-    <Lit id={sid(over ? 'duvet-over' : 'duvet')} bbox={{ x: 1450, y: 800, w: 670, h: 280 }} keyGain={0.75}>
-      <path d={`${contour} L 2098 ${F + 8} Q 1790 ${F + 34} ${startX + 4} ${F + 22} L ${startX} ${startY} Z`} fill={DUVET} stroke={DUVET_DARK} strokeWidth={3.5} strokeLinejoin="round" />
-      {/* soft folds falling from the bumps to the hem (shadow line + highlight beside it) */}
-      {(over
-        ? [
-            [1548, 846, 1530, F + 18],
-            [1690, 852, 1708, F + 24],
-            [1786, 826, 1812, F + 26],
-            [1870, 856, 1858, F + 22],
-            [1990, 878, 2010, F + 14],
-          ]
-        : [
-            [1560, 944, 1546, F + 18],
-            [1780, 930, 1800, F + 24],
-            [1960, 944, 1972, F + 16],
-          ]
-      ).map(([x1, y1, x2, y2], i) => (
+    <Lit id={sid(body ? 'duvet-over' : 'duvet')} bbox={{ x: 1400, y: 780, w: 720, h: 300 }} keyGain={0.75}>
+      <path d={`${top} L ${BED.x2 - 2} ${F + 8} Q 1790 ${F + 34} ${startX + 4} ${F + 22} Z`} fill={DUVET} stroke={DUVET_DARK} strokeWidth={3.5} strokeLinejoin="round" />
+      {folds.map(([x1, y1, x2, y2], i) => (
         <g key={i} fill="none" strokeLinecap="round">
-          <path d={`M ${x1} ${y1 + 6} Q ${(x1 + x2) / 2 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2} ${y2}`} stroke={DUVET_DARK} strokeWidth={3} opacity={0.45} />
-          <path d={`M ${x1 + 8} ${y1 + 10} Q ${(x1 + x2) / 2 + 8 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2 + 8} ${y2 - 4}`} stroke="#93A4C8" strokeWidth={2.5} opacity={0.35} />
+          <path d={`M ${x1} ${y1 + 8} Q ${(x1 + x2) / 2 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2} ${y2}`} stroke={DUVET_DARK} strokeWidth={3} opacity={0.45} />
+          <path d={`M ${x1 + 8} ${y1 + 12} Q ${(x1 + x2) / 2 + 8 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2 + 8} ${y2 - 4}`} stroke="#93A4C8" strokeWidth={2.5} opacity={0.35} />
         </g>
       ))}
-      {over && (
-        // folded-back top edge at the chest: the lighter cover lining turned over
-        <path d={`M 1474 834 C 1492 820 1512 824 1528 836 L 1522 ${F + 20} Q 1500 ${F + 22} 1480 ${F + 20} Z`} fill="#D8D2C4" stroke={DUVET_DARK} strokeWidth={3} strokeLinejoin="round" />
+      {body && (
+        // folded-back top edge at the chest (duvet line): the lighter lining turned over
+        <path
+          d={`M ${body.duvetLine.top.x - 4} ${body.duvetLine.top.y - T * 0.6} Q ${body.duvetLine.top.x + 14} ${body.duvetLine.top.y - T} ${body.duvetLine.top.x + 26} ${body.duvetLine.top.y - T * 0.4} L ${body.duvetLine.top.x + 30} ${F + 20} Q ${body.duvetLine.top.x + 12} ${F + 24} ${body.duvetLine.top.x - 2} ${F + 20} Z`}
+          fill="#D8D2C4"
+          stroke={DUVET_DARK}
+          strokeWidth={3}
+          strokeLinejoin="round"
+        />
       )}
       {/* the hem hanging over the bed frame */}
-      <path d={`M ${startX + 6} ${F + 18} Q 1790 ${F + 32} 2098 ${F + 6} L 2098 ${F + 34} Q 1790 ${F + 58} ${startX + 10} ${F + 44} Z`} fill="#5E6E92" stroke={DUVET_DARK} strokeWidth={3} />
+      <path d={`M ${startX + 6} ${F + 18} Q 1790 ${F + 32} ${BED.x2 - 2} ${F + 6} L ${BED.x2 - 2} ${F + 34} Q 1790 ${F + 58} ${startX + 10} ${F + 44} Z`} fill="#5E6E92" stroke={DUVET_DARK} strokeWidth={3} />
       {/* book face-down on the duvet (by his feet) */}
-      <g transform={`translate(2010, ${over ? 892 : 940}) rotate(${over ? 10 : -6})`} data-part="book">
+      <g transform={`translate(2030, ${body ? body.contour.ankle.y + 20 : 940}) rotate(${body ? 10 : -6})`} data-part="book">
         <path d="M -44 0 L 0 -14 L 44 0 L 40 6 L 0 -6 L -40 6 Z" fill="#B85A3E" stroke="#4A2010" strokeWidth={2.5} />
         <path d="M -40 6 L 0 -6 L 40 6" stroke="#E8E0CC" strokeWidth={2} fill="none" />
       </g>

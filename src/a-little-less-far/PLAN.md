@@ -656,6 +656,8 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 
 **Phase 4A-2: HuyRoom fixes.** ✅ Done 2026-12-02: day/night clocks (TO cream + sun, HN navy + moon; identical tickers = one life group), HeroProp (yellow sweater, photo strip, fairy lights: limited night tint, exempt from desaturating grades), fairy lights fully off except 'reunion', deskOTS + deskReverse replace 'desk', floorByBed back against the bed rail on the rug, lying-on-side pose (cast/poses.ts) with the upper arm redrawn over a contoured duvet, phone beside the face in bedClose, off-screen lamp spill, distinct lateNight / dawn / reunion lighting (reunion grade has no global orange wash), one-point perspective (side-wall slivers, ceiling + floor lines to a VP at the window), L5 occluder rules, per-instance prime life periods + life groups.
 
+**Phase 4A-3: Character staging in HuyRoom.** ✅ Done 2026-12-02 (set approved): KR-10 kit lying presets (`lying_side_facing_camera`, `lying_side_phone_up`, `lying_back_asleep`, authored in a horizontal frame) + `getLyingSockets` (pillow contact, contour, duvet line) — kit `f10e0a9`; bed/bedClose use them via `cast/poses.castLying`, the duvet drapes from the duvet line along the real contour; bedClose/reunion fairy bokeh along the top edge + warm glow on curtain and pillow; phone leaning against the pillow; deskOTS seated in back view behind his chair's backrest, monitor rim + lamp-warm shoulder; deskReverse seated front-3/4 looking camera-left, monitor back + desk edge with keyboard in the foreground, monitor-only key in 'crack' with glasses glint.
+
 **Phase 4: Sets.** Eight sets.
 - Each interior set has **≥ 12 storytelling props** with a reason to exist.
 - Each set passes the "≥ 3 in-world motions" check on `SetSheet`.

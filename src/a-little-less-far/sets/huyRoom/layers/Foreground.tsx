@@ -12,6 +12,9 @@ import React from 'react';
 import { DepthBlur } from '../../../craft/depth';
 import { useCamera } from '../../../core/cameraContext';
 import { HEIGHT, WIDTH } from '../../../constants';
+import { useCurrentFrame } from 'remotion';
+import { useLifeMotion } from '../../../craft/life/LifeContext';
+import { smoothNoise } from '../../../craft/random';
 import { useSid } from '../ids';
 import type { HuyRoomOccluder } from '../cameras';
 
@@ -30,7 +33,7 @@ const Leaf: React.FC<{ x: number; y: number; r: number; a: number; rim: string }
   </g>
 );
 
-const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string }> = ({ shape, rim }) => {
+const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string; width: number }> = ({ shape, rim, width }) => {
   const H = HEIGHT;
   switch (shape) {
     case 'pothosLeaves':
@@ -79,17 +82,25 @@ const Shape: React.FC<{ shape: HuyRoomOccluder; rim: string }> = ({ shape, rim }
           <path d={`M 52 -60 V ${H + 60}`} stroke={rim} strokeWidth={3} opacity={0.22} />
         </g>
       );
-    case 'monitorBack':
-      // the back of the monitor + desk edge we shoot past (≈ 280 × 420 px ≈ 5.7 %), cool screen spill on its rim
+    case 'monitorBack': {
+      // the back of the monitor we shoot past (frame-left, ≈ 240 × 330) + the desk edge with the keyboard
+      // along the bottom (≈ 64 px strip) — together ≈ 10 % of the frame
+      const strip = 64;
       return (
         <g>
-          <rect x={-60} y={H - 520} width={300} height={260} rx={18} fill={DARK} />
-          <rect x={60} y={H - 262} width={40} height={120} fill={DARK} />
-          <rect x={-60} y={H - 150} width={360} height={200} rx={10} fill={DARK} />
-          <path d={`M 236 ${H - 510} V ${H - 270}`} stroke="#9FB8FF" strokeWidth={4} opacity={0.4} />
-          <path d={`M -40 ${H - 146} H 290`} stroke={rim} strokeWidth={3} opacity={0.25} />
+          <rect x={-50} y={H - strip - 360} width={250} height={230} rx={16} fill={DARK} />
+          <rect x={50} y={H - strip - 134} width={36} height={80} fill={DARK} />
+          <path d={`M 186 ${H - strip - 350} V ${H - strip - 140}`} stroke="#9FB8FF" strokeWidth={4} opacity={0.45} />
+          <rect x={-20} y={H - strip} width={width + 40} height={strip + 40} fill={DARK} />
+          <path d={`M -20 ${H - strip} H ${width + 20}`} stroke={rim} strokeWidth={3} opacity={0.28} />
+          {/* keyboard: keycap rows catching a little screen light */}
+          <rect x={width * 0.32} y={H - strip - 16} width={width * 0.36} height={26} rx={6} fill="#141826" />
+          {Array.from({ length: 3 }, (_, r) =>
+            Array.from({ length: 14 }, (_, k) => <rect key={`${r}-${k}`} x={width * 0.32 + 10 + k * ((width * 0.36 - 20) / 14)} y={H - strip - 13 + r * 7} width={(width * 0.36 - 20) / 14 - 3} height={4} rx={1} fill="#9FB8FF" opacity={0.18} />)
+          )}
         </g>
       );
+    }
   }
 };
 
@@ -111,9 +122,37 @@ export const ForegroundL5: React.FC<{ shape: HuyRoomOccluder; side: 'frame-left'
     <g transform={`translate(${cam.x}, ${cam.y}) scale(${1 / cam.zoom}) translate(${-WIDTH / 2}, ${-HEIGHT / 2})`} data-part={`l5-${shape}`} pointerEvents="none">
       <DepthBlur id={sid('l5')} std={5} rect={{ x: sx0 - 400, y: -200, w: sx1 - sx0 + 800, h: HEIGHT + 400 }}>
         <g transform={`translate(${ax + px}, ${py}) scale(${flip}, 1)`} opacity={OPACITY}>
-          <Shape shape={shape} rim={rim} />
+          <Shape shape={shape} rim={rim} width={sx1 - sx0} />
         </g>
       </DepthBlur>
+    </g>
+  );
+};
+
+/**
+ * Lit fairy lights just ABOVE frame (close shots in 'reunion'): soft warm out-of-focus bokeh dots along the
+ * top edge (screen space, gentle twinkle). They are gradients, not blur; ≈ 4 % of the frame.
+ */
+export const FairyBokehTop: React.FC<{ intensity: number }> = ({ intensity }) => {
+  const sid = useSid();
+  const cam = useCamera();
+  const f = useCurrentFrame();
+  const sx0 = (cam.view.x - cam.x) * cam.zoom + WIDTH / 2;
+  const sw = cam.view.w * cam.zoom;
+  const dots = Array.from({ length: 9 }, (_, i) => ({ x: sx0 + sw * ((i + 0.5) / 9) + (i % 2 ? 18 : -12), y: 8 + (i % 3) * 16, r: 34 + (i % 4) * 10 }));
+  useLifeMotion(sid('fairy-bokeh'), 0, cam.view, intensity > 0);
+  return (
+    <g transform={`translate(${cam.x}, ${cam.y}) scale(${1 / cam.zoom}) translate(${-WIDTH / 2}, ${-HEIGHT / 2})`} style={{ mixBlendMode: 'screen' }} pointerEvents="none" data-part="fairy-bokeh-top">
+      <defs>
+        <radialGradient id={sid('fairy-bokeh')}>
+          <stop offset={0} stopColor="#FFC98A" stopOpacity={0.55} />
+          <stop offset={0.7} stopColor="#FFB86B" stopOpacity={0.3} />
+          <stop offset={1} stopColor="#FFB86B" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {dots.map((d, i) => (
+        <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={`url(#${sid('fairy-bokeh')})`} opacity={intensity * (0.6 + 0.4 * smoothNoise(f * 0.07, 'hr-fbokeh', i))} />
+      ))}
     </g>
   );
 };

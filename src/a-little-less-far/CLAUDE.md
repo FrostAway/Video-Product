@@ -122,6 +122,8 @@
   - Switch `emotion` on a blink or an occlusion.
   - Tween `tearLevel`, `blushIntensity`, `blinkOverride`, `browAngleOffset` and `eyeLookX/Y` instead.
 - Set `blinkOverride` explicitly for asleep or dozing shots. The kit auto-blinks every 90 frames otherwise.
+- Lying in bed: always the KR-10 presets through `castLying(name, proportions, head)` (never a rotated standing pose); drape duvets with `castLyingSockets(built)` (duvet line + contour) and redraw the free upper arm over the duvet.
+- The kit has no back-3/4 view: where a back-3/4 is needed, use the back view.
 
 ## Performance
 - No full-frame blur filters per frame. Glows are radial gradients. At most 2 blurred layers per frame, with `stdDeviation <= 6`.
