@@ -13,7 +13,7 @@ import { Sway, flicker } from '../../../craft/life/motion';
 import { randRange } from '../../../craft/random';
 import { VIEW_ANCHOR } from '../geometry';
 import { useSid } from '../ids';
-import { PERIOD } from '../motion';
+import { PERIOD, phaseOf } from '../motion';
 import type { HuyRoomVariantSpec } from '../variants';
 
 const WALL = { x: 1700, y: 120, w: 1100, h: 1400 };
@@ -79,17 +79,17 @@ export const NeighborWall: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
       <ellipse cx={AC.x + 70} cy={dripY} rx={dripR * 0.7} ry={dripR} fill="#9FB8E0" opacity={0.7} />
       {/* laundry line, 3 shirts */}
       <path d="M 1380 452 Q 1540 486 1700 458" stroke="#2A2E40" strokeWidth={1.6} fill="none" />
-      <Sway id={sid('shirt-a')} amplitude={3} period={PERIOD.shirtA} pivot={{ x: 1440, y: 466 }}>
+      <Sway id={sid('shirt-a')} amplitude={3} period={PERIOD.shirts[0]} phase={phaseOf('shirt-a', PERIOD.shirts[0])} pivot={{ x: 1440, y: 466 }}>
         <g transform="translate(1440, 466)">
           <Shirt color={night ? '#4A5070' : '#C9B9A0'} />
         </g>
       </Sway>
-      <Sway id={sid('shirt-b')} amplitude={2.4} period={PERIOD.shirtB} phase={31} pivot={{ x: 1530, y: 474 }}>
+      <Sway id={sid('shirt-b')} amplitude={2.4} period={PERIOD.shirts[1]} phase={phaseOf('shirt-b', PERIOD.shirts[1])} pivot={{ x: 1530, y: 474 }}>
         <g transform="translate(1530, 474)">
           <Shirt color={night ? '#5A3A44' : '#B86A60'} />
         </g>
       </Sway>
-      <Sway id={sid('shirt-c')} amplitude={3.6} period={PERIOD.shirtC} phase={57} pivot={{ x: 1620, y: 470 }}>
+      <Sway id={sid('shirt-c')} amplitude={3.6} period={PERIOD.shirts[2]} phase={phaseOf('shirt-c', PERIOD.shirts[2])} pivot={{ x: 1620, y: 470 }}>
         <g transform="translate(1620, 470)">
           <Shirt color={night ? '#3C4A44' : '#7E9A86'} sleeve={false} />
         </g>

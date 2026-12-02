@@ -109,6 +109,11 @@
 - Every set: `EdgeOcclusion` along ceiling line, wall/floor junction and corners, `ObjectOcclusion` under/behind furniture — near-black (#0B0F1C range) accents in every night frame.
 - Characters: `castLightRig(built)` → `anatomy` + `eyes` for `CharacterShade` (face priority: face darkening ≤ 25 %, warm cheek on the lit side, catchlights).
 - Several instances of one set on screen need distinct `uid`s (svg ids).
+- **Hero props** (yellow sweater, photo-booth strip, fairy lights) go through `<HeroProp saturationBoost={1 / moodSaturation(mood)}>`: they always read as themselves (limited night tint, exempt from desaturating grades).
+- **Foreground occluders (L5)**: only at frame edges, never over a window or a face, ≤ 12 % of the frame, 70 % opacity, recognisable shapes with a faint rim of the nearest light; in Huy's split half always on the outer (frame-left) edge.
+- **Life periods**: every swaying instance gets its own prime period + seeded phase; a motion's reflection/shadow and identical tickers share a `lifeGroup` (one idea = one motion).
+- **Perspective**: sets use gentle one-point perspective (`VP`, `alongRay` in the set's geometry): side-wall slivers, ceiling and floor lines converge near the window.
+- **Off-screen lights still light the scene** (e.g. the desk lamp's spill on the bed); reunion warmth comes from the fairy lights, not from a grade.
 
 ## Kit usage notes (details in PLAN.md §2)
 - `<Character>` renders a `<g>`, so it must sit inside an `<svg>`. Its origin is the **pelvis**, not the feet.

@@ -17,7 +17,9 @@ import { LightProvider } from '../../craft/light';
 import { CAMERA_SETUPS, type HuyRoomOccluder, type HuyRoomSetup } from './cameras';
 import { SetIdProvider } from './ids';
 import { ForegroundL5 } from './layers/Foreground';
-import { HuyRoomLights } from './layers/Lights';
+import { HuyRoomAfterLights, HuyRoomLights } from './layers/Lights';
+import { DepthBlur } from '../../craft/depth';
+import { ROOM } from './geometry';
 import { NeighborWall } from './layers/NeighborWall';
 import { RoomShell } from './layers/RoomShell';
 import { Sky } from './layers/Sky';
@@ -48,6 +50,8 @@ export interface HuyRoomProps {
   huyInBed?: boolean;
   /** Desk chair visible. */
   chair?: boolean;
+  /** Background out of focus: Gaussian std (≤ 6) on the whole set behind the characters (reverse shots). */
+  defocus?: number;
   /** Unique per on-screen instance (svg ids). */
   uid?: string;
   /** Characters (lit by the room). */
@@ -56,7 +60,7 @@ export interface HuyRoomProps {
   front?: React.ReactNode;
 }
 
-export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, chair = true, uid = 'main', characters, front }) => {
+export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', framing = 'full', occluder, hanoiHours, globalFrame = 0, sweater = 'hanging', phoneOnStand = null, huyInBed = false, chair = true, defocus = 0, uid = 'main', characters, front }) => {
   const v = VARIANTS[variant];
   const spec = CAMERA_SETUPS[setup];
   const occ = occluder === undefined ? spec.occluder : occluder;
@@ -65,21 +69,24 @@ export const HuyRoom: React.FC<HuyRoomProps> = ({ variant, setup = 'wide', frami
     <SetIdProvider uid={uid}>
       <LightProvider ambient={v.ambient} lights={huyRoomLights(v)}>
         <g data-part={`huy-room-${variant}`}>
-          <Sky v={v} />
-          <Skyline v={v} />
-          <NeighborWall v={v} />
-          <RoomShell v={v} />
-          <WindowL3 v={v} />
-          <DoorZone v={v} sweater={sweater} />
-          <BedBack v={v} phoneOnStand={phoneOnStand} />
-          {!huyInBed && <Duvet v={v} over={false} />}
-          <FloorZone />
-          <DeskZone v={v} hanoiHours={hanoiHours ?? v.hanoiHours} chair={chair} />
-          <HuyRoomLights v={v} globalFrame={globalFrame} />
+          <DepthBlur id={`hr-${uid}-defocus`} std={defocus} rect={{ x: ROOM.minX - 300, y: ROOM.minY - 300, w: ROOM.maxX - ROOM.minX + 600, h: ROOM.maxY - ROOM.minY + 600 }}>
+            <Sky v={v} />
+            <Skyline v={v} />
+            <NeighborWall v={v} />
+            <RoomShell v={v} />
+            <WindowL3 v={v} />
+            <DoorZone v={v} sweater={sweater} />
+            <BedBack v={v} phoneOnStand={phoneOnStand} />
+            {!huyInBed && <Duvet v={v} over={false} />}
+            <FloorZone />
+            <DeskZone v={v} hanoiHours={hanoiHours ?? v.hanoiHours} chair={chair} />
+            <HuyRoomLights v={v} globalFrame={globalFrame} />
+          </DepthBlur>
           {characters}
           {huyInBed && <Duvet v={v} over />}
           {front}
-          {occ && <ForegroundL5 shape={occ.shape} side={occ.side} base={base} rim={v.lamp > 0 ? '#FFC877' : v.fairy > 0 ? '#FFB86B' : '#9FB8FF'} />}
+          <HuyRoomAfterLights v={v} />
+          {occ && <ForegroundL5 shape={occ.shape} side={occ.side} base={base} framing={framing} rim={v.lamp > 0 ? '#FFC877' : v.fairy > 0 ? '#FFB86B' : '#9FB8FF'} />}
         </g>
       </LightProvider>
     </SetIdProvider>

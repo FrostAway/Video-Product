@@ -19,6 +19,11 @@ export interface LifeMotion {
   id: string;
   /** Frames; 0 = aperiodic. */
   period: number;
+  /**
+   * Motions that are ONE idea (two identical clock tickers, a curtain and its reflection / shadow) share a
+   * group: they count once and are never flagged as a multiple-period clash.
+   */
+  group?: string;
 }
 
 class LifeRegistry {
@@ -36,12 +41,12 @@ export const LifeProvider: React.FC<{ children: React.ReactNode }> = ({ children
 };
 
 /** Register an in-world motion for the dead-frame detector. bbox is in world coordinates. */
-export const useLifeMotion = (id: string, period: number, bbox?: Rect, active = true): void => {
+export const useLifeMotion = (id: string, period: number, bbox?: Rect, active = true, group?: string): void => {
   const reg = useContext(LifeContext);
   const cam = useCamera();
   if (!reg || !active) return;
   if (bbox && !intersects(bbox, cam.view)) return;
-  if (!reg.motions.has(id)) reg.motions.set(id, { id, period: Math.max(0, period) });
+  if (!reg.motions.has(id)) reg.motions.set(id, { id, period: Math.max(0, period), ...(group ? { group } : {}) });
 };
 
 /**
@@ -62,7 +67,15 @@ export interface LifeSummary {
   multiplePairs: Array<[string, string]>;
 }
 
-export const summarizeLife = (motions: LifeMotion[]): LifeSummary => {
+export const summarizeLife = (all: LifeMotion[]): LifeSummary => {
+  // one idea = one motion (see LifeMotion.group)
+  const seen = new Set<string>();
+  const motions = all.filter((m) => {
+    if (!m.group) return true;
+    if (seen.has(m.group)) return false;
+    seen.add(m.group);
+    return true;
+  });
   const periodic = motions.filter((m) => m.period > 0);
   const aperiodic = motions.filter((m) => m.period <= 0);
   const parent = periodic.map((_, i) => i);
@@ -77,7 +90,7 @@ export const summarizeLife = (motions: LifeMotion[]): LifeSummary => {
     }
   }
   const groups = new Set(periodic.map((_, i) => find(i))).size;
-  return { independent: groups + aperiodic.length, motions, multiplePairs: pairs };
+  return { independent: groups + aperiodic.length, motions: all, multiplePairs: pairs };
 };
 
 /** Dev overlay. Place as the LAST child inside <LifeProvider>. `logLow` prints frames with < 3 motions to the console. */

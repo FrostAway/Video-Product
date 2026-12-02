@@ -10,13 +10,12 @@ import React, { useMemo } from 'react';
 import { useAmbient, EdgeOcclusion, ObjectOcclusion, TrafficSweep } from '../../../craft/light';
 import { FillTexture } from '../../../craft/surface';
 import { BoilPath } from '../../../craft/life/motion';
-import { POSTER_PATCH, ROOM, TUBE, WINDOW } from '../geometry';
+import { POSTER_PATCH, ROOM, TUBE, VP, WINDOW, alongRay } from '../geometry';
 import { useSid } from '../ids';
 import { paint } from '../paint';
 import type { HuyRoomVariantSpec } from '../variants';
 
-const { minX, maxX, minY, maxY, ceilingY, floorY, cornerX } = ROOM;
-const VP = { x: 1800, y: 420 };
+const { minX, maxX, minY, maxY, ceilingY, floorY, cornerX, leftCornerX } = ROOM;
 const ROWS = [1180, 1206, 1238, 1278, 1328, 1392, 1474, 1580, 1700];
 const PATTERN_TO_X = 1000;
 
@@ -33,16 +32,22 @@ export const RoomShell: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
   const grout = paint('#7A6E5E', amb, 0.8);
   const tileA = paint('#A85A3E', amb, 0.95);
   const tileB = paint('#3E6A66', amb, 0.95);
-  const cols = useMemo(() => Array.from({ length: 50 }, (_, i) => -400 + i * 92), []);
+  // floor tile columns between the two back corners; their lines converge on VP (near the window)
+  const cols = useMemo(() => Array.from({ length: 37 }, (_, i) => ROOM.leftCornerX + i * 92).filter((x) => x <= ROOM.cornerX), []);
   const night = v.dawn === 0;
   return (
     <g data-part="room-shell">
-      {/* ceiling */}
-      <rect x={minX} y={minY} width={cornerX - minX} height={ceilingY - minY} fill={ceiling} />
-      <path d={`M ${cornerX} ${ceilingY} L ${maxX} ${minY - 40} L ${minX} ${minY - 40} L ${minX} ${ceilingY} Z`} fill={ceiling} />
-      {/* back wall with the window opening */}
-      <path d={`M ${minX} ${ceilingY} H ${cornerX} V ${floorY} H ${minX} Z M ${WINDOW.x} ${WINDOW.y} V ${WINDOW.y + WINDOW.h} H ${WINDOW.x + WINDOW.w} V ${WINDOW.y} Z`} fill={wall} fillRule="evenodd" />
-      <FillTexture id={sid('wall-tex')} rect={{ x: minX, y: ceilingY, w: cornerX - minX, h: floorY - ceilingY }} top="#FFFFFF" bottom="#000000" speckle="#2A2418" speckleOpacity={0.05} />
+      {/* ceiling (one-point perspective: its edges run along rays from VP) */}
+      <rect x={minX - 200} y={minY - 200} width={maxX - minX + 400} height={ceilingY - minY + 200} fill={ceiling} />
+      <g stroke={paint('#5A5040', amb)} strokeWidth={2} opacity={0.35}>
+        {[300, 800, 1300, 1900, 2500, 3000].map((x) => {
+          const far = alongRay(x, ceilingY, x + (x - VP.x) * 0.9);
+          return <line key={x} x1={x} y1={ceilingY} x2={far.x} y2={far.y} />;
+        })}
+      </g>
+      {/* back wall (between the two corners) with the window opening */}
+      <path d={`M ${leftCornerX} ${ceilingY} H ${cornerX} V ${floorY} H ${leftCornerX} Z M ${WINDOW.x} ${WINDOW.y} V ${WINDOW.y + WINDOW.h} H ${WINDOW.x + WINDOW.w} V ${WINDOW.y} Z`} fill={wall} fillRule="evenodd" />
+      <FillTexture id={sid('wall-tex')} rect={{ x: leftCornerX, y: ceilingY, w: cornerX - leftCornerX, h: floorY - ceilingY }} top="#FFFFFF" bottom="#000000" speckle="#2A2418" speckleOpacity={0.05} />
       {/* poster removed: cleaner, slightly brighter patch + tape marks */}
       <rect x={POSTER_PATCH.x} y={POSTER_PATCH.y} width={POSTER_PATCH.w} height={POSTER_PATCH.h} fill={paint('#E8DFC8', amb)} opacity={0.55} />
       {[
@@ -60,13 +65,27 @@ export const RoomShell: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
       </g>
       <ellipse cx={560} cy={1150} rx={260} ry={70} fill={paint('#8A7A58', amb)} opacity={0.25} />
       <ellipse cx={2900} cy={1160} rx={300} ry={50} fill={paint('#8A7A58', amb)} opacity={0.2} />
-      {/* frame-right side wall receding from the corner */}
-      <path d={`M ${cornerX} ${ceilingY} L ${maxX} ${minY - 40} L ${maxX} ${maxY} L ${cornerX} ${floorY} Z`} fill={wallSide} />
-      {/* skirting board */}
-      <rect x={minX} y={floorY - 22} width={cornerX - minX} height={22} fill={paint('#8A6E52', amb)} />
-      <path d={`M ${cornerX} ${floorY - 22} L ${maxX} ${floorY - 22 + (maxX - cornerX) * 0.9} L ${maxX} ${floorY + (maxX - cornerX) * 0.95} L ${cornerX} ${floorY} Z`} fill={paint('#7A5E44', amb)} />
-      {/* floor */}
-      <path d={`M ${minX} ${floorY} H ${cornerX} L ${maxX} ${maxY} H ${minX} Z`} fill={floor} />
+      {/* side wall slivers receding toward the viewer: frame-left and frame-right */}
+      {(() => {
+        const rTop = alongRay(cornerX, ceilingY, maxX + 200);
+        const rBot = alongRay(cornerX, floorY, maxX + 200);
+        const lTop = alongRay(leftCornerX, ceilingY, minX - 200);
+        const lBot = alongRay(leftCornerX, floorY, minX - 200);
+        const rSkTop = alongRay(cornerX, floorY - 22, maxX + 200);
+        const lSkTop = alongRay(leftCornerX, floorY - 22, minX - 200);
+        return (
+          <>
+            <path d={`M ${cornerX} ${ceilingY} L ${rTop.x} ${rTop.y} L ${rBot.x} ${rBot.y} L ${cornerX} ${floorY} Z`} fill={wallSide} />
+            <path d={`M ${leftCornerX} ${ceilingY} L ${lTop.x} ${lTop.y} L ${lBot.x} ${lBot.y} L ${leftCornerX} ${floorY} Z`} fill={wallSide} />
+            {/* skirting board along the back wall and both side walls */}
+            <rect x={leftCornerX} y={floorY - 22} width={cornerX - leftCornerX} height={22} fill={paint('#8A6E52', amb)} />
+            <path d={`M ${cornerX} ${floorY - 22} L ${rSkTop.x} ${rSkTop.y} L ${rBot.x} ${rBot.y} L ${cornerX} ${floorY} Z`} fill={paint('#7A5E44', amb)} />
+            <path d={`M ${leftCornerX} ${floorY - 22} L ${lSkTop.x} ${lSkTop.y} L ${lBot.x} ${lBot.y} L ${leftCornerX} ${floorY} Z`} fill={paint('#7A5E44', amb)} />
+            {/* floor between the side walls */}
+            <path d={`M ${leftCornerX} ${floorY} H ${cornerX} L ${rBot.x} ${rBot.y} L ${maxX + 200} ${maxY + 200} H ${minX - 200} L ${lBot.x} ${lBot.y} Z`} fill={floor} />
+          </>
+        );
+      })()}
       <g data-part="cement-tiles">
         {ROWS.slice(0, -1).map((y, r) =>
           cols
@@ -93,7 +112,7 @@ export const RoomShell: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
       </g>
       <g stroke={grout} strokeWidth={2} opacity={0.6}>
         {ROWS.map((y) => (
-          <line key={y} x1={minX} x2={cornerX + (y - floorY) * 0.65} y1={y} y2={y} />
+          <line key={y} x1={minX - 200} x2={maxX + 200} y1={y} y2={y} />
         ))}
         {cols.map((x) => (
           <line key={x} x1={x} y1={floorY} x2={floorX(x, maxY)} y2={maxY} />
@@ -106,14 +125,17 @@ export const RoomShell: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
         <path d={`M ${(TUBE.x + TUBE.x2) / 2} ${TUBE.y - 14} V ${minY}`} stroke={paint('#3A3630', amb)} strokeWidth={2} />
       </g>
       {/* headlights sweeping the ceiling and the upper wall (never on the glass) */}
-      {night && <TrafficSweep id={sid('sweep')} rect={{ x: minX, y: minY, w: cornerX - minX, h: 760 }} exclude={[WINDOW]} firstAt={1.2} opacity={0.17} band={0.05} />}
+      {night && <TrafficSweep id={sid('sweep')} rect={{ x: leftCornerX, y: minY, w: cornerX - leftCornerX, h: 760 }} exclude={[WINDOW]} firstAt={1.2} opacity={0.17} band={0.05} />}
       {/* ambient occlusion: ceiling line, wall/floor junction, corner — true darks */}
-      <EdgeOcclusion id={sid('ao-ceiling')} x1={minX} y1={ceilingY} x2={cornerX} y2={ceilingY} width={90} toward={-1} opacity={0.5} />
-      <EdgeOcclusion id={sid('ao-ceiling-up')} x1={minX} y1={ceilingY} x2={cornerX} y2={ceilingY} width={60} toward={1} opacity={0.45} />
-      <EdgeOcclusion id={sid('ao-floor-wall')} x1={minX} y1={floorY} x2={cornerX} y2={floorY} width={120} toward={1} opacity={0.62} />
-      <EdgeOcclusion id={sid('ao-floor')} x1={minX} y1={floorY} x2={cornerX} y2={floorY} width={70} toward={-1} opacity={0.5} />
+      <EdgeOcclusion id={sid('ao-ceiling')} x1={leftCornerX} y1={ceilingY} x2={cornerX} y2={ceilingY} width={90} toward={-1} opacity={0.5} />
+      <EdgeOcclusion id={sid('ao-ceiling-up')} x1={leftCornerX} y1={ceilingY} x2={cornerX} y2={ceilingY} width={60} toward={1} opacity={0.45} />
+      <EdgeOcclusion id={sid('ao-floor-wall')} x1={leftCornerX} y1={floorY} x2={cornerX} y2={floorY} width={120} toward={1} opacity={0.62} />
+      <EdgeOcclusion id={sid('ao-floor')} x1={leftCornerX} y1={floorY} x2={cornerX} y2={floorY} width={70} toward={-1} opacity={0.5} />
       <EdgeOcclusion id={sid('ao-corner-back')} x1={cornerX} y1={ceilingY} x2={cornerX} y2={floorY} width={110} toward={1} opacity={0.6} />
       <EdgeOcclusion id={sid('ao-corner-side')} x1={cornerX} y1={floorY} x2={cornerX} y2={ceilingY} width={90} toward={1} opacity={0.55} />
+      <EdgeOcclusion id={sid('ao-lcorner-back')} x1={leftCornerX} y1={floorY} x2={leftCornerX} y2={ceilingY} width={110} toward={-1} opacity={0.6} />
+      <EdgeOcclusion id={sid('ao-lcorner-side')} x1={leftCornerX} y1={ceilingY} x2={leftCornerX} y2={floorY} width={90} toward={-1} opacity={0.55} />
+      <ObjectOcclusion id={sid('ao-lcorner-foot')} x={leftCornerX - 60} y={floorY - 80} w={120} h={110} spread={40} opacity={0.75} />
       <ObjectOcclusion id={sid('ao-corner-foot')} x={cornerX - 60} y={floorY - 80} w={120} h={110} spread={40} opacity={0.75} />
       <ObjectOcclusion id={sid('ao-corner-head')} x={cornerX - 50} y={ceilingY - 40} w={100} h={90} spread={30} opacity={0.6} />
     </g>

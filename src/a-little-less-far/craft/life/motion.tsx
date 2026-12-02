@@ -36,9 +36,9 @@ export const swayAngle = (frame: number, p: SwayParams): number => {
 };
 
 /** Rotates children around a pivot (world coords): curtains, cables, leaves, signs, tags. */
-export const Sway: React.FC<SwayParams & { id: string; pivot: { x: number; y: number }; bbox?: Rect; children: React.ReactNode }> = ({ id, pivot, bbox, children, ...p }) => {
+export const Sway: React.FC<SwayParams & { id: string; pivot: { x: number; y: number }; bbox?: Rect; lifeGroup?: string; children: React.ReactNode }> = ({ id, pivot, bbox, lifeGroup, children, ...p }) => {
   const frame = useCurrentFrame();
-  useLifeMotion(id, p.period, bbox);
+  useLifeMotion(id, p.period, bbox, true, lifeGroup);
   return <g transform={`rotate(${swayAngle(frame, p)}, ${pivot.x}, ${pivot.y})`}>{children}</g>;
 };
 
@@ -128,12 +128,16 @@ export interface ClockProps {
   secondHand?: string;
   /** Story seconds per real second (1 = real time; 900 = time-lapse, hands spin). Default 1. */
   rate?: number;
+  /** Life-counter group: identical tickers on one wall are ONE motion. */
+  lifeGroup?: string;
+  /** Day/night icon on the dial (Toronto day = sun, Hanoi night = moon). */
+  icon?: 'sun' | 'moon';
 }
 
 /** Wall clock showing the correct story time; the second hand ticks once per second (30 f) with a 2-frame overshoot. */
-export const Clock: React.FC<ClockProps> = ({ id, x, y, r, city, hanoiHoursAtStart, secondsAtStart = 0, face = '#F6F1E7', rim = '#5A5048', hand = '#2F2A26', secondHand = '#C0392B', rate = 1 }) => {
+export const Clock: React.FC<ClockProps> = ({ id, x, y, r, city, hanoiHoursAtStart, secondsAtStart = 0, face = '#F6F1E7', rim = '#5A5048', hand = '#2F2A26', secondHand = '#C0392B', rate = 1, lifeGroup, icon }) => {
   const frame = useCurrentFrame();
-  useLifeMotion(id, 30, { x: x - r, y: y - r, w: r * 2, h: r * 2 });
+  useLifeMotion(id, 30, { x: x - r, y: y - r, w: r * 2, h: r * 2 }, true, lifeGroup);
   const sec = secondsAtStart + (frame / 30) * rate;
   const whole = Math.floor(sec);
   const inTick = frame % 30;
@@ -146,6 +150,15 @@ export const Clock: React.FC<ClockProps> = ({ id, x, y, r, city, hanoiHoursAtSta
   return (
     <g transform={`translate(${x}, ${y})`} data-part={`clock-${city}`}>
       <circle r={r} fill={face} stroke={rim} strokeWidth={Math.max(2, r * 0.1)} />
+      {icon === 'sun' && (
+        <g transform={`translate(0, ${r * 0.36})`} data-part="clock-sun">
+          <circle r={r * 0.1} fill="#E8A030" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <line key={i} x1={0} y1={-r * 0.14} x2={0} y2={-r * 0.2} stroke="#E8A030" strokeWidth={Math.max(1, r * 0.03)} strokeLinecap="round" transform={`rotate(${i * 45})`} />
+          ))}
+        </g>
+      )}
+      {icon === 'moon' && <path transform={`translate(0, ${r * 0.36})`} d={`M ${r * 0.06} ${-r * 0.13} A ${r * 0.13} ${r * 0.13} 0 1 0 ${r * 0.06} ${r * 0.13} A ${r * 0.1} ${r * 0.1} 0 1 1 ${r * 0.06} ${-r * 0.13} Z`} fill="#F2E6B0" data-part="clock-moon" />}
       {Array.from({ length: 12 }, (_, i) => (
         <line key={i} x1={0} y1={-r * 0.82} x2={0} y2={-r * (i % 3 === 0 ? 0.66 : 0.74)} stroke={rim} strokeWidth={i % 3 === 0 ? 2.4 : 1.4} transform={`rotate(${i * 30})`} />
       ))}

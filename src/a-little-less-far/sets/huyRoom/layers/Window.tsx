@@ -11,11 +11,13 @@ import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
 import { useLifeMotion } from '../../../craft/life/LifeContext';
 import { Sway } from '../../../craft/life/motion';
-import { GlassReflections, Lit } from '../../../craft/light';
+import { GlassReflections, HeroProp, Lit, useAmbient } from '../../../craft/light';
+import { moodSaturation } from '../../../craft/grade';
+import { paint } from '../paint';
 import { smoothNoise } from '../../../craft/random';
 import { ROD_Y, WINDOW } from '../geometry';
 import { useSid } from '../ids';
-import { PERIOD, fanGust } from '../motion';
+import { PERIOD, fanGust, phaseOf } from '../motion';
 import type { HuyRoomVariantSpec } from '../variants';
 
 const W = WINDOW;
@@ -88,7 +90,7 @@ const Pothos: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
         <Leaf key={i} x={x} y={y} r={15} a={a + 180} color={green} />
       ))}
       {trail.map((t, k) => (
-        <Sway key={k} id={sid(`pothos-${k}`)} amplitude={2.2 + 4 * gust} period={PERIOD.pothos} phase={k * 23} pivot={{ x: t.x0, y: 826 }} bbox={{ x: 1380, y: 760, w: 140, h: 300 }}>
+        <Sway key={k} id={sid(`pothos-${k}`)} amplitude={2.2 + 4 * gust} period={PERIOD.pothos[k]} phase={phaseOf(`pothos-${k}`, PERIOD.pothos[k])} pivot={{ x: t.x0, y: 826 }} bbox={{ x: 1380, y: 760, w: 140, h: 300 }}>
           <path d={`M ${t.x0} 826 q ${8 - k * 6} ${t.len * 0.5} ${-4 + k * 3} ${t.len}`} stroke="#2E4A30" strokeWidth={2.4} fill="none" />
           {Array.from({ length: t.n }, (_, i) => {
             const s = (i + 1) / t.n;
@@ -116,10 +118,16 @@ const CurtainPanel: React.FC<{ x: number; w: number; side: 'frame-left' | 'frame
   );
 };
 
-/** Fairy lights wrapped on the rod. Off: dull bulbs. On: warm dots + soft glow, gentle twinkle. */
+/**
+ * Fairy lights wrapped on the rod. OFF in every variant except 'reunion': dull grey-amber bulbs lit only by
+ * the room's ambient, no glow, no bokeh. ON (reunion): warm dots + soft glow along the rod, gentle twinkle.
+ */
 const FairyLights: React.FC<{ on: number }> = ({ on }) => {
   const f = useCurrentFrame();
   const sid = useSid();
+  const amb = useAmbient();
+  const dullBulb = paint('#8A8274', amb, 0.9);
+  const dullWire = paint('#4A443C', amb);
   useLifeMotion(sid('fairy'), 0, { x: 1240, y: ROD_Y - 20, w: 720, h: 60 }, on > 0);
   const bulbs = useMemo(() => {
     const out: Array<{ x: number; y: number }> = [];
@@ -138,7 +146,7 @@ const FairyLights: React.FC<{ on: number }> = ({ on }) => {
           <stop offset={1} stopColor="#FFB86B" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <path d={wire} stroke="#2A2620" strokeWidth={1.6} fill="none" />
+      <path d={wire} stroke={on > 0 ? '#2A2620' : dullWire} strokeWidth={1.6} fill="none" />
       {on > 0 && (
         <g style={{ mixBlendMode: 'screen' }}>
           <ellipse cx={1600} cy={ROD_Y + 14} rx={420} ry={70} fill={`url(#${sid('fairy-glow')})`} opacity={0.55 * on} />
@@ -148,7 +156,7 @@ const FairyLights: React.FC<{ on: number }> = ({ on }) => {
         </g>
       )}
       {bulbs.map((b, i) => (
-        <circle key={i} cx={b.x} cy={b.y + 2} r={3.2} fill={on > 0 ? '#FFE2B0' : '#6A5E48'} opacity={on > 0 ? 0.75 + 0.25 * smoothNoise(f * 0.09, 'hr-fairy', i) : 0.9} stroke="#2A2620" strokeWidth={0.8} />
+        <circle key={i} cx={b.x} cy={b.y + 2} r={3.2} fill={on > 0 ? '#FFE2B0' : dullBulb} opacity={on > 0 ? 0.75 + 0.25 * smoothNoise(f * 0.09, 'hr-fairy', i) : 1} stroke={on > 0 ? '#2A2620' : dullWire} strokeWidth={0.8} />
       ))}
     </g>
   );
@@ -193,13 +201,15 @@ export const WindowL3: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
       </Lit>
       {/* rod, fairy lights, curtain panels */}
       <rect x={1230} y={ROD_Y - 5} width={740} height={9} rx={4} fill="#5A4A3A" stroke="#2A2018" strokeWidth={2} />
-      <Sway id={sid('curtain-l')} amplitude={1.1 + 2.6 * gust} period={PERIOD.curtain} pivot={{ x: 1310, y: ROD_Y }} bbox={{ x: 1240, y: ROD_Y, w: 140, h: 680 }}>
+      <Sway id={sid('curtain-l')} amplitude={1.1 + 2.6 * gust} period={PERIOD.curtainL} phase={phaseOf('curtain-l', PERIOD.curtainL)} lifeGroup={sid('curtain-l')} pivot={{ x: 1310, y: ROD_Y }} bbox={{ x: 1240, y: ROD_Y, w: 140, h: 680 }}>
         <CurtainPanel x={1252} w={108} side="frame-left" v={v} gradId={sid('curtain')} />
       </Sway>
-      <Sway id={sid('curtain-r')} amplitude={0.9 + 2.2 * gust} period={PERIOD.curtain} phase={19} pivot={{ x: 1890, y: ROD_Y }} bbox={{ x: 1830, y: ROD_Y, w: 140, h: 680 }}>
+      <Sway id={sid('curtain-r')} amplitude={0.9 + 2.2 * gust} period={PERIOD.curtainR} phase={phaseOf('curtain-r', PERIOD.curtainR)} pivot={{ x: 1890, y: ROD_Y }} bbox={{ x: 1830, y: ROD_Y, w: 140, h: 680 }}>
         <CurtainPanel x={1838} w={110} side="frame-right" v={v} gradId={sid('curtain')} />
       </Sway>
-      <FairyLights on={v.fairy} />
+      <HeroProp id={sid('fairy')} bbox={{ x: 1240, y: ROD_Y - 30, w: 720, h: 80 }} saturationBoost={v.fairy > 0 ? 1 / moodSaturation(v.mood) : 1} emissive>
+        <FairyLights on={v.fairy} />
+      </HeroProp>
     </g>
   );
 };

@@ -11,8 +11,8 @@ export const ROOM = {
   /** Drawn extents (beyond the visible room so wide shots never see an edge). */
   minX: -400,
   maxX: 3700,
-  minY: -300,
-  maxY: 1700,
+  minY: -420,
+  maxY: 1820,
   /** Ceiling meets the back wall. */
   ceilingY: 40,
   /** Back wall meets the floor. */
@@ -21,7 +21,15 @@ export const ROOM = {
   standY: 1255,
   /** Back corner where the frame-right side wall starts receding. */
   cornerX: 3360,
+  /** Back corner where the frame-left side wall starts receding. */
+  leftCornerX: 40,
 } as const;
+
+/** One-point perspective: side walls, ceiling and floor lines converge here (near the window). */
+export const VP = { x: 1600, y: 560 };
+
+/** Point at x along the ray from VP through (x0, y0) — for side-wall / ceiling / floor edges. */
+export const alongRay = (x0: number, y0: number, x: number) => ({ x, y: VP.y + (y0 - VP.y) * ((x - VP.x) / (x0 - VP.x)) });
 
 export const WINDOW: Rect = { x: 1340, y: 300, w: 520, h: 520 };
 export const WINDOW_CENTER = { x: WINDOW.x + WINDOW.w / 2, y: WINDOW.y + WINDOW.h / 2 };
@@ -35,7 +43,10 @@ export const MIRROR: Rect = { x: 760, y: 410, w: 96, h: 140 };
 export const SHELF = { x: 720, y: 860, w: 190 };
 export const NIGHTSTAND: Rect = { x: 1040, y: 1010, w: 130, h: 175 };
 export const BED = { x: 1200, x2: 2110, mattressY: 960, frameY: 1040, headTop: 860, footTop: 975 };
-export const RUG: Rect = { x: 1250, y: 1225, w: 800, h: 100 };
+/** Rug from under the bed's front rail forward (Huy sits ON it in floorByBed). */
+export const RUG: Rect = { x: 1250, y: 1150, w: 800, h: 170 };
+/** Huy lying on his side in bed (pelvis; rotated −90°, head toward frame-left on his pillow). */
+export const LYING = { x: 1600, y: 890 };
 export const FAN = { x: 2330, headY: 800, r: 84 };
 export const DESK = { x: 2620, x2: 3300, topY: 880 };
 export const MONITOR: Rect = { x: 2880, y: 640, w: 280, h: 200 };

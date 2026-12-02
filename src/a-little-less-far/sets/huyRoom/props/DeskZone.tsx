@@ -14,7 +14,8 @@ import { useCurrentFrame } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Caveat';
 import { useLifeMotion } from '../../../craft/life/LifeContext';
 import { Clock } from '../../../craft/life/motion';
-import { Lit, ObjectOcclusion } from '../../../craft/light';
+import { HeroProp, Lit, ObjectOcclusion } from '../../../craft/light';
+import { moodSaturation } from '../../../craft/grade';
 import { smoothNoise } from '../../../craft/random';
 import { CLOCKS, CORKBOARD, DESK, LAMP, MONITOR, ROOM } from '../geometry';
 import { useSid } from '../ids';
@@ -26,7 +27,7 @@ const WOOD = '#9A7048';
 const WOOD_DARK = '#3E2614';
 
 /** Monitor screen brightness this frame (0 = off). Shared with the light that it throws. */
-export const monitorLevel = (v: HuyRoomVariantSpec, frame: number) => (v.monitor > 0 ? v.monitor * (0.96 + 0.04 * smoothNoise(frame * 0.6, 'hr-monitor')) : 0);
+export const monitorLevel = (v: HuyRoomVariantSpec, frame: number) => (v.monitor > 0 && v.monitorMode !== 'off' ? v.monitor * (0.96 + 0.04 * smoothNoise(frame * 0.6, 'hr-monitor')) : 0);
 
 const StickyLabel: React.FC<{ x: number; y: number; text: string; color: string; rot: number }> = ({ x, y, text, color, rot }) => (
   <g transform={`translate(${x}, ${y}) rotate(${rot})`}>
@@ -76,7 +77,23 @@ export const DeskZone: React.FC<{ v: HuyRoomVariantSpec; hanoiHours: number; cha
           <g key={k}>
             <ObjectOcclusion id={sid(`ao-clock-${k}`)} x={c.x - CLOCKS.r} y={c.y - CLOCKS.r} w={CLOCKS.r * 2} h={CLOCKS.r * 2} spread={10} opacity={0.35} />
             <Lit id={sid(`clock-${k}`)} bbox={{ x: c.x - 60, y: c.y - 60, w: 120, h: 160 }} keyGain={0.6} wrap={0.05}>
-              <Clock id={sid(`clock-${k}`)} x={c.x} y={c.y} r={CLOCKS.r} city={k === 'hn' ? 'hanoi' : 'toronto'} hanoiHoursAtStart={hanoiHours} secondsAtStart={k === 'hn' ? 7 : 7} rate={v.clockRate} />
+              {/* day/night readable: Toronto = cream face + sun, Hanoi = navy face, light hands + moon */}
+              <Clock
+                id={sid(`clock-${k}`)}
+                lifeGroup={sid('clocks')}
+                x={c.x}
+                y={c.y}
+                r={CLOCKS.r}
+                city={k === 'hn' ? 'hanoi' : 'toronto'}
+                hanoiHoursAtStart={hanoiHours}
+                secondsAtStart={7}
+                rate={v.clockRate}
+                icon={k === 'hn' ? 'moon' : 'sun'}
+                face={k === 'hn' ? '#1E2A4A' : '#F3EBDD'}
+                rim={k === 'hn' ? '#9AA8CC' : '#5A5048'}
+                hand={k === 'hn' ? '#E8ECF6' : '#2F2A26'}
+                secondHand={k === 'hn' ? '#F08070' : '#C0392B'}
+              />
               <StickyLabel x={c.x} y={c.y + 84} text={k === 'hn' ? 'HN' : 'TO'} color={k === 'hn' ? '#F2E27A' : '#F2A8B8'} rot={k === 'hn' ? -5 : 4} />
             </Lit>
           </g>
@@ -108,7 +125,11 @@ export const DeskZone: React.FC<{ v: HuyRoomVariantSpec; hanoiHours: number; cha
       {/* screen (emissive: not lit, but its own brightness) */}
       <g data-part="monitor-screen">
         <rect x={M.x} y={M.y} width={M.w} height={M.h} fill={lvl > 0 ? '#1A2640' : '#0C0E14'} />
-        {lvl > 0 && (
+        {lvl > 0 && v.monitorMode === 'screensaver' && (
+          // asleep: dark screen, one dim drifting blob
+          <circle cx={M.x + M.w / 2 + Math.sin(f / 97) * 80} cy={M.y + M.h / 2 + Math.cos(f / 131) * 50} r={26} fill="#5A6E9E" opacity={0.35} />
+        )}
+        {lvl > 0 && v.monitorMode === 'design' && (
           <g opacity={0.55 + lvl * 0.8}>
             <rect x={M.x} y={M.y} width={M.w} height={18} fill="#2E3A58" />
             <rect x={M.x} y={M.y + 18} width={36} height={M.h - 18} fill="#26324E" />
@@ -122,7 +143,7 @@ export const DeskZone: React.FC<{ v: HuyRoomVariantSpec; hanoiHours: number; cha
         )}
       </g>
       {/* photo-booth strip taped to the bezel: 4 frames of Huy (navy) and Mai (warm) */}
-      <Lit id={sid('photostrip')} bbox={{ x: M.x + M.w + 2, y: M.y - 10, w: 34, h: 170 }} keyGain={0.7}>
+      <HeroProp id={sid('photostrip')} bbox={{ x: M.x + M.w + 2, y: M.y - 10, w: 34, h: 170 }} saturationBoost={1 / moodSaturation(v.mood)}>
         <g transform={`translate(${M.x + M.w + 6}, ${M.y - 4}) rotate(3)`} data-part="photo-booth-strip">
           <rect width={26} height={150} fill="#F4F0E6" stroke="#6A6458" strokeWidth={1.5} />
           {[0, 1, 2, 3].map((i) => (
@@ -136,7 +157,7 @@ export const DeskZone: React.FC<{ v: HuyRoomVariantSpec; hanoiHours: number; cha
           ))}
           <rect x={4} y={-6} width={18} height={9} fill="#E8E2C8" opacity={0.8} />
         </g>
-      </Lit>
+      </HeroProp>
       {/* desk items: cactus, pen mug, tablet + pen, cold coffee, lamp */}
       <Lit id={sid('desk-items')} bbox={{ x: DESK.x, y: LAMP.headY - 40, w: DESK.x2 - DESK.x, h: topY - LAMP.headY + 44 }} keyGain={0.85}>
         <g data-part="cactus">

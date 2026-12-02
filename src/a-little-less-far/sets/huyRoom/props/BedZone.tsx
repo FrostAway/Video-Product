@@ -76,30 +76,66 @@ export const BedBack: React.FC<{ v: HuyRoomVariantSpec; phoneOnStand: PhoneScree
         <rect x={BED.x2 - 70} y={BED.frameY + 70} width={22} height={ROOM.floorY - BED.frameY - 66} fill="#6A4A2C" stroke={WOOD_DARK} strokeWidth={3} />
         {/* mattress + sheet */}
         <rect x={BED.x + 10} y={BED.mattressY} width={BED.x2 - BED.x - 20} height={BED.frameY - BED.mattressY + 4} rx={10} fill={SHEET} stroke="#6A6458" strokeWidth={3} />
-        {/* pillows: the far one (unused, neat and flat) behind; Huy's dented one in front */}
-        <path d={`M 1236 ${BED.mattressY - 4} Q 1232 922 1262 918 H 1416 Q 1444 922 1440 ${BED.mattressY - 4} Z`} fill="#E6E0D2" stroke="#6A6458" strokeWidth={3} />
-        {v.bothPillows && <path d="M 1300 930 Q 1336 944 1372 930" stroke="#A8A294" strokeWidth={3} fill="none" />}
-        <path d={`M 1248 ${BED.mattressY + 2} Q 1240 908 1290 904 Q 1330 922 1372 902 Q 1426 906 1424 ${BED.mattressY + 2} Z`} fill="#EEE8DA" stroke="#6A6458" strokeWidth={3} />
-        <path d="M 1300 924 Q 1336 940 1380 922" stroke="#B0AA9C" strokeWidth={2.5} fill="none" />
+        {/* pillows: the far one (second pillow) sits higher on the mattress — neat and flat, untouched
+            (dented only in 'reunion', when both are used); Huy's dented pillow in front */}
+        <path d={`M 1232 ${BED.mattressY - 30} Q 1228 856 1262 852 H 1422 Q 1452 856 1448 ${BED.mattressY - 30} Z`} fill="#E2DCCE" stroke="#6A6458" strokeWidth={3} />
+        {v.bothPillows ? (
+          <path d="M 1290 872 Q 1340 896 1394 872" stroke="#A8A294" strokeWidth={3} fill="none" />
+        ) : (
+          <path d="M 1250 866 H 1432" stroke="#F2EEE4" strokeWidth={2} opacity={0.7} />
+        )}
+        <path d={`M 1244 ${BED.mattressY + 2} Q 1236 912 1286 906 Q 1330 924 1372 904 Q 1430 908 1428 ${BED.mattressY + 2} Z`} fill="#EEE8DA" stroke="#6A6458" strokeWidth={3} />
+        <path d="M 1296 926 Q 1336 942 1384 924" stroke="#B0AA9C" strokeWidth={2.5} fill="none" />
       </Lit>
     </g>
   );
 };
 
-/** Rumpled duvet. `over` = Huy lies under it (taller bump over his body, drawn in front of him). */
+/**
+ * Rumpled duvet. `over` = Huy lies under it on his side (pelvis LYING, head frame-left): the cover drapes
+ * over his body contour — shoulder, hip and bent-knee bumps — with soft folds and a folded-back top edge at
+ * the chest; his upper arm is drawn again on top of it by the shot. Not over: loosely spread, a few humps.
+ */
 export const Duvet: React.FC<{ v: HuyRoomVariantSpec; over: boolean }> = ({ over }) => {
   const sid = useSid();
-  const top = over
-    ? `M 1500 ${BED.frameY + 6} L 1496 902 Q 1540 860 1620 858 Q 1700 852 1760 872 Q 1840 896 1930 906 Q 2010 912 2070 930 L 2096 ${BED.frameY + 6} Z`
-    : `M 1460 ${BED.frameY + 6} L 1462 948 Q 1520 926 1600 940 Q 1690 952 1760 930 Q 1840 918 1930 938 Q 2010 950 2074 944 L 2096 ${BED.frameY + 6} Z`;
+  const F = BED.frameY;
+  // top contour along the body (x → y), from the folded edge at the chest to the footboard
+  const contour = over
+    ? 'M 1478 832 C 1496 818 1520 822 1540 838 C 1560 852 1578 830 1606 826 C 1640 822 1668 846 1700 850 C 1730 852 1744 818 1772 816 C 1806 814 1824 846 1856 852 C 1890 856 1906 842 1934 848 C 1984 860 2040 900 2088 930'
+    : 'M 1462 948 C 1520 926 1560 938 1600 940 C 1650 944 1700 952 1760 930 C 1820 912 1880 930 1930 938 C 2000 950 2050 944 2088 944';
+  const startX = over ? 1478 : 1462;
+  const startY = over ? 832 : 948;
   return (
-    <Lit id={sid(over ? 'duvet-over' : 'duvet')} bbox={{ x: 1450, y: 840, w: 670, h: 220 }} keyGain={0.75}>
-      <path d={top} fill={DUVET} stroke={DUVET_DARK} strokeWidth={3.5} strokeLinejoin="round" />
-      {/* folds + the edge hanging over the frame */}
-      <path d={over ? 'M 1560 900 Q 1600 960 1580 1030 M 1780 900 Q 1760 960 1800 1030 M 1960 926 Q 1940 980 1970 1036' : 'M 1560 950 Q 1600 990 1580 1030 M 1780 940 Q 1760 990 1800 1030 M 1960 948 Q 1940 990 1970 1036'} stroke={DUVET_DARK} strokeWidth={3} fill="none" opacity={0.6} />
-      <path d={`M 1470 ${BED.frameY} Q 1700 ${BED.frameY + 26} 2096 ${BED.frameY + 2} L 2096 ${BED.frameY + 30} Q 1700 ${BED.frameY + 52} 1474 ${BED.frameY + 26} Z`} fill="#5E6E92" stroke={DUVET_DARK} strokeWidth={3} />
-      {/* book face-down on the duvet */}
-      <g transform={`translate(1990, ${over ? 912 : 940}) rotate(-6)`} data-part="book">
+    <Lit id={sid(over ? 'duvet-over' : 'duvet')} bbox={{ x: 1450, y: 800, w: 670, h: 280 }} keyGain={0.75}>
+      <path d={`${contour} L 2098 ${F + 8} Q 1790 ${F + 34} ${startX + 4} ${F + 22} L ${startX} ${startY} Z`} fill={DUVET} stroke={DUVET_DARK} strokeWidth={3.5} strokeLinejoin="round" />
+      {/* soft folds falling from the bumps to the hem (shadow line + highlight beside it) */}
+      {(over
+        ? [
+            [1548, 846, 1530, F + 18],
+            [1690, 852, 1708, F + 24],
+            [1786, 826, 1812, F + 26],
+            [1870, 856, 1858, F + 22],
+            [1990, 878, 2010, F + 14],
+          ]
+        : [
+            [1560, 944, 1546, F + 18],
+            [1780, 930, 1800, F + 24],
+            [1960, 944, 1972, F + 16],
+          ]
+      ).map(([x1, y1, x2, y2], i) => (
+        <g key={i} fill="none" strokeLinecap="round">
+          <path d={`M ${x1} ${y1 + 6} Q ${(x1 + x2) / 2 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2} ${y2}`} stroke={DUVET_DARK} strokeWidth={3} opacity={0.45} />
+          <path d={`M ${x1 + 8} ${y1 + 10} Q ${(x1 + x2) / 2 + 8 + (i % 2 ? 14 : -14)} ${(y1 + y2) / 2} ${x2 + 8} ${y2 - 4}`} stroke="#93A4C8" strokeWidth={2.5} opacity={0.35} />
+        </g>
+      ))}
+      {over && (
+        // folded-back top edge at the chest: the lighter cover lining turned over
+        <path d={`M 1474 834 C 1492 820 1512 824 1528 836 L 1522 ${F + 20} Q 1500 ${F + 22} 1480 ${F + 20} Z`} fill="#D8D2C4" stroke={DUVET_DARK} strokeWidth={3} strokeLinejoin="round" />
+      )}
+      {/* the hem hanging over the bed frame */}
+      <path d={`M ${startX + 6} ${F + 18} Q 1790 ${F + 32} 2098 ${F + 6} L 2098 ${F + 34} Q 1790 ${F + 58} ${startX + 10} ${F + 44} Z`} fill="#5E6E92" stroke={DUVET_DARK} strokeWidth={3} />
+      {/* book face-down on the duvet (by his feet) */}
+      <g transform={`translate(2010, ${over ? 892 : 940}) rotate(${over ? 10 : -6})`} data-part="book">
         <path d="M -44 0 L 0 -14 L 44 0 L 40 6 L 0 -6 L -40 6 Z" fill="#B85A3E" stroke="#4A2010" strokeWidth={2.5} />
         <path d="M -40 6 L 0 -6 L 40 6" stroke="#E8E0CC" strokeWidth={2} fill="none" />
       </g>

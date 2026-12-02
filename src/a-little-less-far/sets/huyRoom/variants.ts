@@ -19,7 +19,15 @@ export interface HuyRoomVariantSpec {
   /** Lamp breathes on chorus downbeats (pulse). */
   lampBreath: boolean;
   monitor: number;
+  /** What the monitor shows: a design file, a dim sleeping screensaver, or nothing. */
+  monitorMode: 'design' | 'screensaver' | 'off';
   window: { color: string; intensity: number };
+  /** Strength of the window patch on bed/floor (× base) and its dust colour. */
+  patch: { gain: number; core?: string; dust: string };
+  /** Fraction of the far city's lit windows that are on (lateNight: 1/3). */
+  cityLit: number;
+  /** Faint warm falloff of the (possibly off-screen) desk lamp over the frame-right wall and the bed. */
+  lampSpill: number;
   neighborTV: number;
   fairy: number;
   sky: { top: string; horizon: string; glow: string };
@@ -46,6 +54,10 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
     lamp: 1.1,
     lampBreath: true,
     monitor: 0.5,
+    monitorMode: 'design',
+    patch: { gain: 1, dust: '#C8D8F0' },
+    cityLit: 1,
+    lampSpill: 0.09,
     window: { color: '#6C8EBF', intensity: 0.4 },
     neighborTV: 0.5,
     fairy: 0,
@@ -61,12 +73,16 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
   },
   lateNight: {
     label: 'late night · time-lapse (10–12)',
-    ambient: { color: '#3E4F80', level: 0.36 },
+    ambient: { color: '#4A5F92', level: 0.374 },
     mood: 'warm',
-    lamp: 0.72,
+    lamp: 0.66,
     lampBreath: false,
-    monitor: 0.38,
-    window: { color: '#6C8EBF', intensity: 0.32 },
+    monitor: 0.12,
+    monitorMode: 'screensaver',
+    patch: { gain: 0.85, dust: '#B8C8E4' },
+    cityLit: 0.33,
+    lampSpill: 0.05,
+    window: { color: '#6C8EBF', intensity: 0.34 },
     neighborTV: 0.35,
     fairy: 0,
     sky: { top: '#0A1026', horizon: '#18223E', glow: '#2C3A62' },
@@ -81,12 +97,16 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
   },
   dawn: {
     label: 'dawn (17)',
-    ambient: { color: '#8A86AE', level: 0.56 },
+    ambient: { color: '#8E86B4', level: 0.5 },
     mood: 'warm',
     lamp: 0.5,
     lampBreath: false,
     monitor: 0.18,
-    window: { color: '#F2C9A0', intensity: 0.5 },
+    monitorMode: 'screensaver',
+    patch: { gain: 2.3, core: '#FFDDB0', dust: '#FFE2C0' },
+    cityLit: 0.25,
+    lampSpill: 0.03,
+    window: { color: '#F2C9A0', intensity: 0.6 },
     neighborTV: 0,
     fairy: 0,
     sky: { top: '#3A4A78', horizon: '#F2C9A0', glow: '#F7D8B4' },
@@ -106,6 +126,10 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
     lamp: 0,
     lampBreath: false,
     monitor: 0.55,
+    monitorMode: 'design',
+    patch: { gain: 1, dust: '#C8D0DC' },
+    cityLit: 0.8,
+    lampSpill: 0,
     window: { color: '#8496B0', intensity: 0.38 },
     neighborTV: 0.3,
     fairy: 0,
@@ -126,6 +150,10 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
     lamp: 0.3,
     lampBreath: false,
     monitor: 0.22,
+    monitorMode: 'design',
+    patch: { gain: 0.9, dust: '#B8B0D8' },
+    cityLit: 0.6,
+    lampSpill: 0.02,
     window: { color: '#5E5A90', intensity: 0.3 },
     neighborTV: 0.2,
     fairy: 0,
@@ -141,12 +169,17 @@ export const VARIANTS: Readonly<Record<HuyRoomVariant, HuyRoomVariantSpec>> = {
   },
   reunion: {
     label: 'reunion · fairy lights (38–39)',
-    ambient: { color: '#F2A07B', level: 0.5 },
+    // night navy with a 12 % warm tint (#4A5F92 → #F2A07B); the warmth comes FROM the fairy lights
+    ambient: { color: '#5E6790', level: 0.42 },
     mood: 'reunion',
     lamp: 0,
     lampBreath: false,
     monitor: 0,
-    window: { color: '#6C8EBF', intensity: 0.2 },
+    monitorMode: 'off',
+    patch: { gain: 0.8, dust: '#C8D8F0' },
+    cityLit: 0.9,
+    lampSpill: 0,
+    window: { color: '#6C8EBF', intensity: 0.26 },
     neighborTV: 0.25,
     fairy: 0.95,
     sky: { top: '#141A36', horizon: '#3A3050', glow: '#5A4060' },

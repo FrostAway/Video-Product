@@ -369,6 +369,8 @@ export interface LitProps {
   keyGain?: number;
   /** Key light reaching the far side (0 = hard terminator, 1 = flat). */
   wrap?: number;
+  /** Hero prop: limited tint + luminance floor (use <HeroProp>). */
+  hero?: boolean;
   children: React.ReactNode;
 }
 
@@ -377,15 +379,17 @@ export interface LitProps {
  * Inside a pool → lit; outside → ambient only (a white clock at night is dim blue-grey, warm on the lamp side).
  * Emissive things (lamp bulbs, screens, neon) are NOT wrapped.
  */
-export const Lit: React.FC<LitProps> = ({ id, bbox, exposure = 1, keyGain = 0.7, wrap = 0.12, children }) => {
+export const Lit: React.FC<LitProps> = ({ id, bbox, exposure = 1, keyGain = 0.7, wrap = 0.12, hero = false, children }) => {
   const lights = useLights();
   const ambient = useAmbient();
   const c = { x: bbox.x + bbox.w / 2, y: bbox.y + bbox.h / 2 };
   const key = strongestLight(lights, c.x, c.y);
   const base = ambientRgb(ambient);
   const kc = key ? scaleRgb(hexRgb(key.color), key.intensity * falloff(Math.hypot(key.x - c.x, key.y - c.y), key.radius) * keyGain) : ([0, 0, 0] as RGB);
-  const lit = min1(scaleRgb(addRgb(base, kc), exposure));
-  const far = min1(scaleRgb(addRgb(base, scaleRgb(kc, wrap)), exposure));
+  const lit0 = min1(scaleRgb(addRgb(base, kc), exposure));
+  const far0 = min1(scaleRgb(addRgb(base, scaleRgb(kc, wrap)), exposure));
+  const lit = hero ? heroIrradiance(lit0) : lit0;
+  const far = hero ? heroIrradiance(far0) : far0;
   const u = key ? toward(c, key) : { x: 1, y: 0, d: 1 };
   const ext = (Math.abs(u.x) * bbox.w + Math.abs(u.y) * bbox.h) / 2;
   const region = padRect(bbox, 0.1);
@@ -444,4 +448,43 @@ export const screenGlowIntensity = (state: ScreenLightState, frame: number): num
     default:
       return 0.6 + 0.03 * Math.sin(frame * 0.9);
   }
+};
+
+// ------------------------------------------------------------------ HeroProp
+/**
+ * HERO PROPS (the yellow sweater, the photo-booth strip, the fairy lights) must always read as themselves:
+ *  - night tinting is limited: the irradiance keeps only 35 % of the ambient hue and never drops below
+ *    a luminance of 0.66 (the prop stays clearly above the wall value behind it);
+ *  - desaturating grades are cancelled: pass `saturationBoost = 1 / moodSaturation(mood)` — the prop is
+ *    pre-saturated by that factor, so the half's feColorMatrix leaves it at full colour.
+ * `emissive` props (lights) skip the lighting part and only get the saturation compensation.
+ */
+export const heroIrradiance = (c: RGB): RGB => {
+  const L = Math.max(1e-3, luminance(c));
+  const m = mixRgb([L, L, L], c, 0.35);
+  const lm = Math.max(1e-3, luminance(m));
+  return min1(lm < 0.66 ? scaleRgb(m, 0.66 / lm) : m);
+};
+
+export const HeroProp: React.FC<{ id: string; bbox: Rect; saturationBoost?: number; emissive?: boolean; keyGain?: number; children: React.ReactNode }> = ({ id, bbox, saturationBoost = 1, emissive = false, keyGain = 0.7, children }) => {
+  const fid = `allf-hero-sat-${id}`;
+  const region = padRect(bbox, 0.25);
+  const inner = emissive ? (
+    children
+  ) : (
+    <Lit id={`hero-${id}`} bbox={bbox} keyGain={keyGain} hero>
+      {children}
+    </Lit>
+  );
+  if (Math.abs(saturationBoost - 1) < 0.01) return <g data-part={`hero-${id}`}>{inner}</g>;
+  return (
+    <g data-part={`hero-${id}`}>
+      <defs>
+        <filter id={fid} filterUnits="userSpaceOnUse" x={region.x} y={region.y} width={region.w} height={region.h} colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values={saturationBoost.toFixed(3)} />
+        </filter>
+      </defs>
+      <g filter={`url(#${fid})`}>{inner}</g>
+    </g>
+  );
 };

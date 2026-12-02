@@ -25,7 +25,8 @@ const BASE: Record<Mood, GradeSpec> = {
   warm: { shadow: '#3B2A40', shadowOpacity: 0.16, highlight: '#FFE2B0', highlightOpacity: 0.1, saturation: 1 },
   crack: { shadow: '#2F3540', shadowOpacity: 0.22, highlight: '#CFD6DE', highlightOpacity: 0.06, saturation: 0.6 },
   bottom: { shadow: '#1E2433', shadowOpacity: 0.28, highlight: '#8FA3C2', highlightOpacity: 0.05, saturation: 0.72 },
-  reunion: { shadow: '#5A3A3A', shadowOpacity: 0.12, highlight: '#FFD9A8', highlightOpacity: 0.15, saturation: 1.05 },
+  // Phase 4A-2: no global orange wash — reunion warmth comes from motivated light (fairy lights)
+  reunion: { shadow: '#3A2A3A', shadowOpacity: 0.1, highlight: '#FFD9A8', highlightOpacity: 0.05, saturation: 1.05 },
 };
 
 /** Golden rule: Huy's half leans cool, Mai's half leans warm (until the reunion, where both are warm). */

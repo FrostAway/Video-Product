@@ -12,11 +12,12 @@ import { useCurrentFrame } from 'remotion';
 import { DustMotes } from '../../../craft/atmos';
 import { useLifeMotion } from '../../../craft/life/LifeContext';
 import { Sway, swayAngle } from '../../../craft/life/motion';
-import { Lit, ObjectOcclusion } from '../../../craft/light';
+import { HeroProp, Lit, ObjectOcclusion } from '../../../craft/light';
+import { moodSaturation } from '../../../craft/grade';
 import { SweaterHanging, SweaterHeap } from '../../../cast/props/YellowSweater';
 import { DOOR, HOOK, MIRROR, ROOM, SHELF } from '../geometry';
 import { useSid } from '../ids';
-import { PERIOD, fanGust } from '../motion';
+import { PERIOD, fanGust, phaseOf } from '../motion';
 import type { HuyRoomVariantSpec } from '../variants';
 
 export type SweaterOnHook = 'hanging' | 'fallen' | 'none';
@@ -26,8 +27,9 @@ export const DoorZone: React.FC<{ v: HuyRoomVariantSpec; sweater: SweaterOnHook 
   const sid = useSid();
   const gust = fanGust(f);
   const D = DOOR;
-  const curtain = swayAngle(f, { amplitude: 1.2, period: PERIOD.curtain });
-  useLifeMotion(sid('mirror'), PERIOD.curtain, MIRROR);
+  // the mirror shows the frame-left curtain: its reflection is the same motion (same group)
+  const curtain = swayAngle(f, { amplitude: 1.2, period: PERIOD.curtainL, phase: phaseOf('curtain-l', PERIOD.curtainL) });
+  useLifeMotion(sid('mirror'), PERIOD.curtainL, MIRROR, true, sid('curtain-l'));
   const hall = v.mood === 'reunion' ? 0.9 : 0.65;
   return (
     <g data-part="door-zone">
@@ -81,11 +83,12 @@ export const DoorZone: React.FC<{ v: HuyRoomVariantSpec; sweater: SweaterOnHook 
       </Lit>
       {/* hook + yellow sweater */}
       {sweater === 'hanging' && (
-        <Lit id={sid('sweater')} bbox={{ x: HOOK.x - 70, y: HOOK.y - 30, w: 140, h: 190 }} keyGain={0.7}>
-          <Sway id={sid('sweater')} amplitude={0.6 + 2.4 * gust} period={PERIOD.sweater} pivot={HOOK} bbox={{ x: HOOK.x - 60, y: HOOK.y, w: 120, h: 160 }}>
+        // hero prop: always reads as yellow (limited night tint, exempt from desaturating grades)
+        <HeroProp id={sid('sweater')} bbox={{ x: HOOK.x - 70, y: HOOK.y - 30, w: 140, h: 190 }} saturationBoost={1 / moodSaturation(v.mood)}>
+          <Sway id={sid('sweater')} amplitude={0.6 + 2.4 * gust} period={PERIOD.sweater} phase={phaseOf('sweater', PERIOD.sweater)} pivot={HOOK} bbox={{ x: HOOK.x - 60, y: HOOK.y, w: 120, h: 160 }}>
             <SweaterHanging x={HOOK.x} y={HOOK.y} scale={1.3} sway={0.3 * gust} />
           </Sway>
-        </Lit>
+        </HeroProp>
       )}
       {sweater !== 'hanging' && (
         <g transform={`translate(${HOOK.x}, ${HOOK.y}) scale(1.3)`}>
@@ -93,9 +96,9 @@ export const DoorZone: React.FC<{ v: HuyRoomVariantSpec; sweater: SweaterOnHook 
         </g>
       )}
       {sweater === 'fallen' && (
-        <Lit id={sid('sweater-heap')} bbox={{ x: HOOK.x - 90, y: ROOM.standY - 70, w: 180, h: 80 }} keyGain={0.7}>
+        <HeroProp id={sid('sweater-heap')} bbox={{ x: HOOK.x - 90, y: ROOM.standY - 70, w: 180, h: 80 }} saturationBoost={1 / moodSaturation(v.mood)}>
           <SweaterHeap x={HOOK.x + 10} y={ROOM.standY - 30} scale={1.3} />
-        </Lit>
+        </HeroProp>
       )}
       {/* sneakers + backpack */}
       <ObjectOcclusion id={sid('ao-backpack')} x={880} y={1020} w={130} h={170} spread={18} opacity={0.5} />

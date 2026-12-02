@@ -168,7 +168,8 @@ export const Skyline: React.FC<{ v: HuyRoomVariantSpec }> = ({ v }) => {
             </g>
           )}
           {h.windows.map((w, j) => {
-            let on = w.lit;
+            // cityLit: the share of lit windows that are on in this variant (lateNight: a third)
+            let on = w.lit && (w.toggle >= 0 || rand('hr-win-keep', i, j) < v.cityLit);
             if (w.toggle >= 0) on = (rand('hr-win-dir', i, j) < 0.5) === f >= w.toggle;
             if (v.cityLightsOff && w.lit) on = f < w.offAt;
             return on ? <rect key={j} x={w.x} y={w.y} width={Math.max(4, w.w)} height={w.h} fill={w.color} opacity={0.8} /> : null;
