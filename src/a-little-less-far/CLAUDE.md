@@ -136,6 +136,7 @@
 - Typecheck: `npx tsc --noEmit`
 - Studio: `npm run dev` (folder `a-little-less-far`)
 - Frame check: `npx remotion still ALittleLessFar out/check.png --frame=<N>`
+- After a kit change: `node_modules/@pinla/character-kit` is a COPY (file: dependency), and webpack caches node_modules by package version. Run `npm install`, delete `node_modules/.cache/webpack`, restart the Studio, and render CLI stills with `--bundle-cache=false` — otherwise the old kit code is used (e.g. "getLyingSockets is not a function").
 
 ## Code style
 TypeScript strict. Single quotes, 2-space indent, semicolons. No `any` without a comment explaining why.
