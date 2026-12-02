@@ -13,11 +13,11 @@ import { buildMai, Mai, type MaiProps } from '../cast/Mai';
 import { Phone } from '../cast/props/Phone';
 import { HEIGHT, WIDTH } from '../constants';
 import { Bokeh, DustMotes, Haze, Rain, RainOnGlass, Snow, Steam } from '../craft/atmos';
-import { ParallaxLayer, ForegroundOccluder } from '../craft/depth';
+import { DepthBlur, ForegroundOccluder, ParallaxLayer } from '../craft/depth';
 import { LifeOverlay, LifeProvider, useLifeMotion } from '../craft/life/LifeContext';
 import { BoilPath, Clock, Drift, Sway, blink, flicker, neonDropout } from '../craft/life/motion';
 import { wind } from '../craft/life/wind';
-import { CharacterTint, ContactShadow, LightCone, LightProvider, LightSource, RimLight, ScreenGlow, TrafficSweep, screenGlowIntensity } from '../craft/light';
+import { CharacterShade, CharacterTint, ContactShadow, GlassReflections, Lit, LightCone, LightProvider, LightSource, TrafficSweep, WindowLightPatch, screenGlowIntensity, screenLights, type Ambient, type LightInfo } from '../craft/light';
 import { PaperGrain, Vignette } from '../craft/surface';
 import { SplitStage } from '../core/SplitStage';
 import { VirtualCamera } from '../core/VirtualCamera';
@@ -38,11 +38,11 @@ export interface CraftShowcaseProps {
 /** Pretend each vignette sits in chorus 1 so beat/energy reactions are visible. */
 const CHORUS_GLOBAL = 1513;
 
-const Stage: React.FC<{ id: string; overlay: boolean; logLow: boolean; grain: 'pattern' | 'turbulence'; vignette?: string; children: React.ReactNode }> = ({ id, overlay, logLow, grain, vignette = '#120E16', children }) => (
+const Stage: React.FC<{ id: string; overlay: boolean; logLow: boolean; grain: 'pattern' | 'turbulence'; vignette?: string; ambient?: Ambient; lights?: LightInfo[]; children: React.ReactNode }> = ({ id, overlay, logLow, grain, vignette = '#120E16', ambient, lights, children }) => (
   <AbsoluteFill style={{ backgroundColor: '#000' }}>
     <svg width={WIDTH} height={HEIGHT} viewBox={`0 0 ${WIDTH} ${HEIGHT}`}>
       <LifeProvider>
-        <LightProvider>
+        <LightProvider ambient={ambient} lights={lights}>
           {children}
           <Vignette strength={0.15} color={vignette} />
           {overlay && <LifeOverlay logLow={logLow} label={id} />}
@@ -54,8 +54,44 @@ const Stage: React.FC<{ id: string; overlay: boolean; logLow: boolean; grain: 'p
 );
 
 // ------------------------------------------------------------------------------------------------
-// 1. Night room corner (Huy): lamp pool, window with city bokeh, TrafficSweep, dust in the lamp cone,
-//    curtain sway, ticking clock. Huy with CharacterTint, ContactShadow, RimLight, ScreenGlow.
+// 1. Night room corner (Huy). Phase 3b lighting: warm lamp (key) vs cool window (second source, #6C8EBF).
+//    Layers: z0.15 sky · z0.35 city · z0.85 back wall (window, curtain, bookshelf, clock) · z1 desk + Huy ·
+//    z1.35 out-of-focus chair back (frame-left). Huy: CharacterShade (form shading toward the lamp, cool
+//    ambient shadow side, chin/armpit occlusion, rim) + phone light that starts AT the phone.
+//    Set objects are <Lit>: dim blue-grey outside the lamp pool, warm only on the side facing the lamp.
+const NIGHT_AMBIENT = { color: '#4A5F92', level: 0.42 };
+const NIGHT_LAMP = { x: 1330, y: 560 };
+const NIGHT_WINDOW = { x: 250, y: 160, w: 520, h: 460 };
+const NIGHT_LIGHTS = [
+  { id: 'lamp', kind: 'lamp' as const, x: NIGHT_LAMP.x, y: NIGHT_LAMP.y + 14, color: '#FFC27A', intensity: 1.1, radius: 330 },
+  { id: 'window', kind: 'window' as const, x: 510, y: 430, color: '#6C8EBF', intensity: 0.42, radius: 520 },
+];
+
+const BOOK_COLORS = ['#5A4636', '#3E5068', '#6B4A4A', '#4D5A3E', '#5E5470', '#7A6248'];
+const Bookshelf: React.FC = () => {
+  // frame-left of the window, against the back wall; books are seeded once
+  const x0 = 40;
+  const shelves = [380, 560, 740, 920];
+  return (
+    <g data-part="bookshelf">
+      <rect x={x0} y={210} width={170} height={750} fill="#2A2C3E" stroke="#171826" strokeWidth={4} />
+      <rect x={x0} y={200} width={170} height={12} fill="#3A3448" stroke="#171826" strokeWidth={2} />
+      {shelves.map((sy, i) => (
+        <g key={sy}>
+          {Array.from({ length: 9 }, (_, j) => {
+            const w = 12 + ((i * 7 + j * 5) % 9);
+            const h = 96 + ((i * 11 + j * 13) % 56);
+            const lean = j === 7 && i % 2 === 0 ? -9 : 0;
+            const bx = x0 + 10 + j * 17.5;
+            return <rect key={j} x={bx} y={sy - h} width={w} height={h} fill={BOOK_COLORS[(i * 3 + j) % BOOK_COLORS.length]} stroke="#171826" strokeWidth={1.5} transform={lean ? `rotate(${lean} ${bx} ${sy})` : undefined} />;
+          })}
+          <rect x={x0} y={sy} width={170} height={10} fill="#3A3448" stroke="#171826" strokeWidth={2} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
 const NightRoom: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -66,53 +102,95 @@ const NightRoom: React.FC = () => {
   const sk = getCharacterWorldSockets(built.appearance, built.performance, built.transform);
   const glow = screenGlowIntensity('chat', f);
   const bbox = castBBox(built);
-  const lamp = { x: 1330, y: 560 };
+  const sc = built.transform.scale ?? 1;
+  const pr = built.appearance.proportions;
+  const lamp = NIGHT_LAMP;
+  const W = NIGHT_WINDOW;
+  // the phone is held in the frame-right hand = the kit's LEFT hand in this 3/4-frame-right view
+  const phone = { x: sk.leftPalm.x, y: sk.leftPalm.y };
+  const local = screenLights({ phone, face: sk.faceCenter, bodyHeight: bbox.h, headRadius: pr.headRadius * sc, intensity: glow });
   return (
     <VirtualCamera x={960 + Math.sin(f / 150) * 8} y={540} zoom={1.02}>
-      {/* far: night sky + city through the window */}
-      <ParallaxLayer z={0.2}>
+      {/* z0.15 — night sky */}
+      <ParallaxLayer z={0.15}>
         <rect x={-200} y={-200} width={2400} height={1500} fill="#0D1426" />
-        <g>
-          <rect x={250} y={160} width={520} height={460} fill="#1A2744" />
-          <path d="M 250 520 L 300 470 L 330 500 L 380 430 L 430 470 L 470 400 L 540 460 L 590 420 L 640 480 L 700 440 L 770 500 L 770 620 L 250 620 Z" fill="#141D33" />
-          <Bokeh id="night-city" rect={{ x: 260, y: 360, w: 500, h: 250 }} count={24} maxR={14} />
-          <Drift id="plane" x0={250} x1={770} speed={0.9} y={230}>
-            <circle r={3} fill="#FF6B6B" opacity={blink(f, 41, 4)} />
-          </Drift>
-        </g>
+        <rect x={W.x} y={W.y} width={W.w} height={W.h} fill="#1A2744" />
+        <Drift id="plane" x0={250} x1={770} speed={0.9} y={230}>
+          <circle r={3} fill="#FF6B6B" opacity={blink(f, 41, 4)} />
+        </Drift>
       </ParallaxLayer>
-      {/* mid / set: wall, window frame, curtain, desk, lamp */}
-      <ParallaxLayer z={1}>
-        <path d="M -200 -200 L 250 -200 L 250 1300 L -200 1300 Z M 770 -200 L 2200 -200 L 2200 1300 L 770 1300 Z M 250 -200 L 770 -200 L 770 160 L 250 160 Z M 250 620 L 770 620 L 770 1300 L 250 1300 Z" fill="#26324F" />
-        <rect x={-200} y={960} width={2400} height={400} fill="#1C2338" />
+      {/* z0.35 — city through the window */}
+      <ParallaxLayer z={0.35}>
+        <path d="M 240 520 L 300 470 L 330 500 L 380 430 L 430 470 L 470 400 L 540 460 L 590 420 L 640 480 L 700 440 L 780 500 L 780 630 L 240 630 Z" fill="#141D33" />
+        <Bokeh id="night-city" rect={{ x: 260, y: 360, w: 500, h: 250 }} count={32} maxR={14} />
+      </ParallaxLayer>
+      {/* z0.85 — back wall: window, glass, curtain (backlit), bookshelf, clock, sweep, window light on the wall */}
+      <ParallaxLayer z={0.85}>
+        <path d="M -400 -300 L 2400 -300 L 2400 1400 L -400 1400 Z M 250 160 L 250 620 L 770 620 L 770 160 Z" fill="#26324F" fillRule="evenodd" />
+        <TrafficSweep id="night-ceiling" rect={{ x: -100, y: -40, w: 2100, h: 620 }} exclude={[W]} firstAt={1.1} opacity={0.2} band={0.09} />
+        <GlassReflections id="night-glass" rect={W} sheen={{ angle: 30, at: 0.34, width: 110, opacity: 0.06 }} glows={[{ x: 735, y: 575, r: 70, color: '#FFC27A', opacity: 0.16 }]} />
         <BoilPath id="win-frame" d="M 246 156 L 774 156 L 774 624 L 246 624 Z M 510 156 L 510 624 M 246 390 L 774 390" fill="none" stroke="#141B2E" strokeWidth={10} />
+        <rect x={232} y={620} width={556} height={16} fill="#2E3550" stroke="#161B2C" strokeWidth={3} />
+        {/* the window's cool light thrown onto the wall beside it (mullion bars = shadow) */}
+        <WindowLightPatch id="night-wall" window={W} cols={2} rows={2} bar={10} color="#6C8EBF" intensity={0.2} brightEdge="left" transform="matrix(0.5 0.22 0 0.78 775 318)" soften={5} />
+        <Lit id="night-shelf" bbox={{ x: 40, y: 200, w: 170, h: 760 }} keyGain={0.9}>
+          <Bookshelf />
+        </Lit>
         <Sway id="curtain" amplitude={1.6} period={103} pivot={{ x: 820, y: 120 }} windSet="room-night" windGain={1.2} bbox={{ x: 760, y: 120, w: 140, h: 620 }}>
-          <path d="M 780 120 L 880 120 Q 870 400, 890 740 L 790 740 Q 800 400, 780 120 Z" fill="#33406A" stroke="#1D2540" strokeWidth={3} />
+          <defs>
+            <linearGradient id="allf-night-curtain" x1="0" x2="1" y1="0" y2="0">
+              {/* backlit: the edge over the glass glows, the body is dark */}
+              <stop offset="0" stopColor="#5C74A8" />
+              <stop offset="0.16" stopColor="#2E3A60" />
+              <stop offset="0.85" stopColor="#222B48" />
+              <stop offset="1" stopColor="#2A3456" />
+            </linearGradient>
+          </defs>
+          <path d="M 780 120 L 880 120 Q 870 400, 890 740 L 790 740 Q 800 400, 780 120 Z" fill="url(#allf-night-curtain)" stroke="#161C30" strokeWidth={3} />
+          {/* folds: light shows through the thin crests */}
+          <path d="M 812 126 Q 806 420 818 736" stroke="#4C6293" strokeWidth={5} fill="none" opacity={0.55} strokeLinecap="round" />
+          <path d="M 846 126 Q 842 420 856 736" stroke="#3E5180" strokeWidth={4} fill="none" opacity={0.45} strokeLinecap="round" />
+          <path d="M 829 130 Q 826 420 836 734" stroke="#151A2C" strokeWidth={6} fill="none" opacity={0.4} strokeLinecap="round" />
+          <path d="M 785 124 Q 796 420 792 738" stroke="#8FA6D6" strokeWidth={2} fill="none" opacity={0.5} />
         </Sway>
-        <Clock id="clock-hn" x={1600} y={300} r={46} city="hanoi" hanoiHoursAtStart={22.5} secondsAtStart={12} />
-        <rect x={1180} y={740} width={520} height={26} fill="#3A2E2A" stroke="#22191A" strokeWidth={3} />
-        <rect x={1210} y={766} width={18} height={194} fill="#2E2422" />
-        <rect x={1650} y={766} width={18} height={194} fill="#2E2422" />
-        <BoilPath id="lamp-stem" d={`M 1400 740 L 1400 640 L ${lamp.x + 8} ${lamp.y + 6}`} fill="none" stroke="#4A2E14" strokeWidth={6} strokeLinecap="round" />
-        <rect x={1370} y={732} width={60} height={10} rx={4} fill="#4A2E14" />
-        <BoilPath id="lamp-shade" d={`M ${lamp.x - 40} ${lamp.y - 22} L ${lamp.x + 30} ${lamp.y - 22} L ${lamp.x + 18} ${lamp.y + 10} L ${lamp.x - 28} ${lamp.y + 10} Z`} fill="#C88A3A" stroke="#4A2E14" strokeWidth={4} />
-        <TrafficSweep id="night-ceiling" rect={{ x: 0, y: 0, w: 1920, h: 150 }} />
+        <Lit id="night-clock" bbox={{ x: 1550, y: 250, w: 100, h: 100 }} keyGain={0.55} wrap={0.05}>
+          <Clock id="clock-hn" x={1600} y={300} r={46} city="hanoi" hanoiHoursAtStart={22.5} secondsAtStart={12} />
+        </Lit>
       </ParallaxLayer>
+      {/* z1 — floor, window light on the floor, desk, lamp, Huy */}
+      <rect x={-200} y={960} width={2400} height={400} fill="#1C2338" />
+      <WindowLightPatch id="night-floor" window={W} cols={2} rows={2} bar={10} color="#6C8EBF" intensity={0.26} brightEdge="bottom" transform="matrix(1 0 -0.42 -0.2 262 1092)" soften={4} />
+      <Lit id="night-desk" bbox={{ x: 1180, y: 740, w: 520, h: 220 }} keyGain={0.8}>
+        <rect x={1180} y={740} width={520} height={26} fill="#5A463E" stroke="#22191A" strokeWidth={3} />
+        <rect x={1210} y={766} width={18} height={194} fill="#4A3A34" stroke="#22191A" strokeWidth={2} />
+        <rect x={1650} y={766} width={18} height={194} fill="#4A3A34" stroke="#22191A" strokeWidth={2} />
+        <rect x={1240} y={766} width={400} height={40} fill="#4E3D36" stroke="#22191A" strokeWidth={2} />
+        <rect x={1560} y={704} width={70} height={36} rx={3} fill="#8C8578" stroke="#3A332C" strokeWidth={2} />
+        <rect x={1566} y={696} width={64} height={10} rx={2} fill="#A59C8C" stroke="#3A332C" strokeWidth={2} />
+      </Lit>
+      <BoilPath id="lamp-stem" d={`M 1400 740 L 1400 640 L ${lamp.x + 8} ${lamp.y + 6}`} fill="none" stroke="#6A4A26" strokeWidth={6} strokeLinecap="round" />
+      <rect x={1370} y={732} width={60} height={10} rx={4} fill="#5A3E1E" />
+      <BoilPath id="lamp-shade" d={`M ${lamp.x - 40} ${lamp.y - 22} L ${lamp.x + 30} ${lamp.y - 22} L ${lamp.x + 18} ${lamp.y + 10} L ${lamp.x - 28} ${lamp.y + 10} Z`} fill="#C88A3A" stroke="#4A2E14" strokeWidth={4} />
       <LightSource id="lamp" kind="lamp" x={lamp.x} y={lamp.y + 14} color="#FFC27A" intensity={1.1} radius={330} boost={lampBoost} core={10} pool={{ y: 742, rx: 240, ry: 22, opacity: 0.7 }} />
       <LightCone id="lamp-cone" apex={{ x: lamp.x, y: lamp.y + 12 }} apexHalf={22} base={{ y: 740, x0: 1180, x1: 1480 }} color="#FFD49A" intensity={0.22}>
-        <DustMotes id="lamp-dust" rect={{ x: 1180, y: lamp.y, w: 300, h: 190 }} count={26} hot={{ x: lamp.x, y: lamp.y + 60, r: 90 }} />
+        <DustMotes id="lamp-dust" rect={{ x: 1180, y: lamp.y, w: 300, h: 190 }} count={40} hot={{ x: lamp.x, y: lamp.y + 60, r: 90 }} />
       </LightCone>
-      {/* character */}
-      <ContactShadow id="huy-feet" x={huyP.x} y={962} rx={95} />
-      <RimLight appearanceId={built.appearance.id} bbox={bbox} light={{ ...lamp, color: '#FFC27A' }} intensity={0.85}>
-        <CharacterTint appearanceId={built.appearance.id} bbox={bbox} color="#6C8EBF" amount={0.16}>
-          <Huy {...huyP} performance={{ secondary: { glassesGlint: glow * 0.9 } }} />
-        </CharacterTint>
-      </RimLight>
-      <ScreenGlow id="huy-phone" face={{ x: sk.faceCenter.x, y: sk.faceCenter.y }} radius={90} intensity={glow} />
-      {/* foreground occluder */}
-      <ParallaxLayer z={1.3}>
-        <ForegroundOccluder id="night-fg" shape="windowFrame" side="frame-left" />
+      <ContactShadow id="huy-feet" x={huyP.x} y={962} rx={95} opacity={0.4} />
+      <CharacterShade
+        appearanceId={built.appearance.id}
+        bbox={bbox}
+        anatomy={{ collar: sk.collar, faceCenter: sk.faceCenter, headRadius: pr.headRadius * sc, shoulderHalf: (pr.shoulderWidth / 2) * sc, torsoHeight: pr.torsoHeight * sc }}
+        depth={0.4}
+        rim
+        local={local}
+      >
+        <Huy {...huyP} performance={{ secondary: { glassesGlint: glow * 0.5 } }} />
+      </CharacterShade>
+      {/* z1.35 — out-of-focus chair back, frame-left edge */}
+      <ParallaxLayer z={1.35}>
+        <DepthBlur id="night-fg" std={6} rect={{ x: -200, y: 500, w: 600, h: 700 }}>
+          <ForegroundOccluder id="night-fg" shape="chairBack" side="frame-left" color="#0C0E18" rim="#FFC27A" />
+        </DepthBlur>
       </ParallaxLayer>
     </VirtualCamera>
   );
@@ -144,7 +222,7 @@ const RainyOffice: React.FC = () => {
         {/* window mullions + sill + desk silhouette (interior) */}
         <path d="M -100 -100 L 2020 -100 L 2020 80 L -100 80 Z M -100 900 L 2020 900 L 2020 1200 L -100 1200 Z M -100 -100 L 140 -100 L 140 1200 L -100 1200 Z M 1780 -100 L 2020 -100 L 2020 1200 L 1780 1200 Z" fill="#3C4552" />
         <rect x={950} y={80} width={20} height={820} fill="#3C4552" />
-        <RainOnGlass id="office-glass" rect={{ x: 140, y: 80, w: 1640, h: 820 }} count={32} />
+        <RainOnGlass id="office-glass" rect={{ x: 140, y: 80, w: 1640, h: 820 }} count={72} />
         <Sway id="office-plant" amplitude={1.2} period={53} pivot={{ x: 1620, y: 900 }} bbox={{ x: 1500, y: 640, w: 260, h: 260 }}>
           <path d="M 1620 900 Q 1560 760, 1500 700 Q 1590 740, 1620 900 Q 1650 720, 1740 660 Q 1680 780, 1620 900 Z" fill="#46604A" />
         </Sway>
@@ -251,6 +329,7 @@ const Stairwell: React.FC = () => {
   const seatY = built.transform.y + (built.performance.seatDrop ?? 0) * (built.transform.scale ?? 1) + 16;
   const exitDrop = neonDropout(f, 'exit', 4);
   const glow = screenGlowIntensity('chat', f) * 0.7;
+  const sc = built.transform.scale ?? 1;
   useLifeMotion('exit-neon', 0, { x: 420, y: 220, w: 160, h: 60 });
   return (
     <VirtualCamera x={980} y={560} zoom={1.03} shake={1.2} seed="stairs">
@@ -281,10 +360,16 @@ const Stairwell: React.FC = () => {
       </LightCone>
       <ContactShadow id="mai-seat" x={maiP.x - 10} y={seatY + 2} rx={110} opacity={0.36} />
       <ContactShadow id="mai-feet" x={maiP.x - 70} y={982} rx={90} opacity={0.3} />
-      <CharacterTint appearanceId={built.appearance.id} bbox={bbox} color="#D8F0DE" amount={0.18}>
+      <CharacterShade
+        appearanceId={built.appearance.id}
+        bbox={bbox}
+        anatomy={{ collar: sk.collar, faceCenter: sk.faceCenter, headRadius: built.appearance.proportions.headRadius * sc, shoulderHalf: (built.appearance.proportions.shoulderWidth / 2) * sc, torsoHeight: built.appearance.proportions.torsoHeight * sc }}
+        depth={0.32}
+        rim
+        local={screenLights({ phone: { x: (sk.leftPalm.x + sk.rightPalm.x) / 2, y: (sk.leftPalm.y + sk.rightPalm.y) / 2 }, face: sk.faceCenter, bodyHeight: bbox.h, headRadius: built.appearance.proportions.headRadius * sc, intensity: glow })}
+      >
         <Mai {...maiP} />
-      </CharacterTint>
-      <ScreenGlow id="mai-phone" face={{ x: sk.faceCenter.x, y: sk.faceCenter.y }} radius={80} intensity={glow} />
+      </CharacterShade>
     </VirtualCamera>
   );
 };
@@ -337,20 +422,20 @@ const SeamDemo: React.FC<{ saturation?: 'filter' | 'baked' }> = ({ saturation = 
   );
 };
 
-const VIGNETTES: Array<{ id: string; title: string; C: React.FC<{ saturation?: 'filter' | 'baked' }>; vignette?: string }> = [
-  { id: 'night-room', title: '1 · Night room corner', C: NightRoom, vignette: '#0A0E1C' },
+const VIGNETTES: Array<{ id: string; title: string; C: React.FC<{ saturation?: 'filter' | 'baked' }>; vignette?: string; ambient?: Ambient; lights?: LightInfo[] }> = [
+  { id: 'night-room', title: '1 · Night room corner', C: NightRoom, vignette: '#0A0E1C', ambient: NIGHT_AMBIENT, lights: NIGHT_LIGHTS },
   { id: 'rainy-office', title: '2 · Rainy office window', C: RainyOffice, vignette: '#1A1E24' },
   { id: 'kitchen', title: '3 · Kitchen steam', C: Kitchen, vignette: '#1C120C' },
   { id: 'snow-window', title: '4 · Snowy window', C: SnowWindow, vignette: '#0C1020' },
-  { id: 'stairwell', title: '5 · Fluorescent stairwell', C: Stairwell, vignette: '#101814' },
+  { id: 'stairwell', title: '5 · Fluorescent stairwell', C: Stairwell, vignette: '#101814', ambient: { color: '#CFE8D6', level: 0.62 } },
   { id: 'seam', title: '6 · Seam demo', C: SeamDemo },
 ];
 
-export const CraftShowcase: React.FC<CraftShowcaseProps> = ({ grain = 'pattern', overlay = true, logLow = false, saturation = 'filter' }) => (
+export const CraftShowcase: React.FC<CraftShowcaseProps> = ({ grain = 'turbulence', overlay = true, logLow = false, saturation = 'filter' }) => (
   <AbsoluteFill>
     {VIGNETTES.map((v, i) => (
       <Sequence key={v.id} from={i * CRAFT_VIGNETTE_LEN} durationInFrames={CRAFT_VIGNETTE_LEN} name={v.title}>
-        <Stage id={v.id} overlay={overlay} logLow={logLow} grain={grain} vignette={v.vignette}>
+        <Stage id={v.id} overlay={overlay} logLow={logLow} grain={grain} vignette={v.vignette} ambient={v.ambient} lights={v.lights}>
           <v.C saturation={saturation} />
         </Stage>
       </Sequence>

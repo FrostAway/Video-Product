@@ -221,7 +221,7 @@ export const RemotionRoot: React.FC = () => {
           fps={ALLF_FPS}
           width={ALLF_WIDTH}
           height={ALLF_HEIGHT}
-          defaultProps={{ grain: 'pattern' as const, overlay: true, logLow: false }}
+          defaultProps={{ grain: 'turbulence' as const, overlay: true, logLow: false }}
         />
         <Composition
           id="ALLF-IdleLife"

@@ -9,11 +9,12 @@ import type { Rect } from '../../core/cameraContext';
 import { rand, randRange } from '../random';
 
 /**
- * Paper grain as an HTML overlay above the stage. Mode 'turbulence' renders feTurbulence on a ¼-size
- * SVG and scales it up; mode 'pattern' tiles a seeded 256 px speckle tile and shifts it (cheapest).
+ * Paper grain as an HTML overlay above the stage. Mode 'turbulence' (DEFAULT since Phase 3b) renders
+ * feTurbulence on a ¼-size SVG and scales it up; mode 'pattern' tiles a seeded 256 px speckle tile and
+ * shifts it (cheaper option, ~14 ms/frame less).
  * Reseeded / shifted every 3 frames, 3–5 % opacity, multiply.
  */
-export const PaperGrain: React.FC<{ opacity?: number; mode?: 'turbulence' | 'pattern' }> = ({ opacity = 0.045, mode = 'pattern' }) => {
+export const PaperGrain: React.FC<{ opacity?: number; mode?: 'turbulence' | 'pattern' }> = ({ opacity = 0.045, mode = 'turbulence' }) => {
   const frame = useCurrentFrame();
   const step = Math.floor(frame / 3);
   const tile = useMemo(

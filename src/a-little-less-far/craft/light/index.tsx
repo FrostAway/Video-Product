@@ -3,58 +3,22 @@
  * neon, fluorescent tube, candle). Light has colour, falloff and a source you can point to.
  * Glows are radial gradients with mix-blend-mode screen (no blur filters).
  *
- * Character filters (RimLight, CharacterTint) use filterUnits="userSpaceOnUse" with a region 20 % larger
- * than the character bbox on every side, and ids suffixed with the character's appearance.id.
+ * Ambient, light registry and colour maths: ./context. Form shading for characters (CharacterShade,
+ * RimLight, screenLights) and set objects (Lit): ./shading. Window light: ./window.
+ * CharacterTint (a flat ambient multiply) stays for quick tests; finished shots use CharacterShade.
  */
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { useContext } from 'react';
 import { useCurrentFrame } from 'remotion';
 import type { Rect } from '../../core/cameraContext';
 import { useLifeMotion } from '../life/LifeContext';
 import { FLICKER_PERIOD, flicker, type FlickerProfile } from '../life/motion';
 import { rand, randRange } from '../random';
+import { LightCtx, hexRgb, type LightKind } from './context';
+import { padRect } from './shading';
 
-export type LightKind = 'lamp' | 'window' | 'screen' | 'neon' | 'fluorescent' | 'candle';
-
-export interface LightInfo {
-  id: string;
-  kind: LightKind;
-  x: number;
-  y: number;
-  color: string;
-  /** Effective intensity this frame (after flicker / beat). */
-  intensity: number;
-  radius: number;
-}
-
-class LightRegistry {
-  lights = new Map<string, LightInfo>();
-}
-const LightCtx = createContext<LightRegistry | null>(null);
-
-/** Wrap a set: lights register here (render lights BEFORE the characters that read them). */
-export const LightProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const frame = useCurrentFrame();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const reg = useMemo(() => new LightRegistry(), [frame]);
-  return <LightCtx.Provider value={reg}>{children}</LightCtx.Provider>;
-};
-
-export const useLights = (): LightInfo[] => [...(useContext(LightCtx)?.lights.values() ?? [])];
-
-/** The light that contributes most at (x, y): intensity / (1 + d²/r²). */
-export const strongestLight = (lights: LightInfo[], x: number, y: number): LightInfo | null => {
-  let best: LightInfo | null = null;
-  let score = -1;
-  for (const l of lights) {
-    const d2 = (l.x - x) ** 2 + (l.y - y) ** 2;
-    const s = l.intensity / (1 + d2 / (l.radius * l.radius));
-    if (s > score) {
-      score = s;
-      best = l;
-    }
-  }
-  return best;
-};
+export * from './context';
+export * from './shading';
+export * from './window';
 
 // ------------------------------------------------------------------ LightSource
 export interface LightSourceProps {
@@ -168,14 +132,6 @@ export const LightCone: React.FC<LightConeProps> = ({ id, apex, apexHalf, base, 
 };
 
 // ------------------------------------------------------------------ character filters
-/** Pads a bbox by `k` (0.2 = 20 % of its size on every side). */
-export const padRect = (r: Rect, k = 0.2): Rect => ({ x: r.x - r.w * k, y: r.y - r.h * k, w: r.w * (1 + 2 * k), h: r.h * (1 + 2 * k) });
-
-const hexRgb = (hex: string) => {
-  const n = parseInt(hex.replace('#', ''), 16);
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-};
-
 /**
  * Multiplies a character by the ambient light colour at 8–20 % so they sit IN the scene
  * (cool blue at night in HuyRoom, warm in MaiApartment, green-white under fluorescent tubes).
@@ -193,68 +149,6 @@ export const CharacterTint: React.FC<{ appearanceId: string; bbox: Rect; color: 
         </filter>
       </defs>
       <g filter={`url(#${fid})`}>{children}</g>
-    </g>
-  );
-};
-
-/**
- * Hero shots only: a flood-filled copy of the character, offset 2–3 px TOWARD the light and composited
- * BEHIND it, so a thin coloured edge shows on the lit side. Renders the character twice.
- */
-export const RimLight: React.FC<{ appearanceId: string; bbox: Rect; light: { x: number; y: number; color: string }; intensity?: number; offset?: number; children: React.ReactNode }> = ({ appearanceId, bbox, light, intensity = 0.8, offset = 2.5, children }) => {
-  const cx = bbox.x + bbox.w / 2;
-  const cy = bbox.y + bbox.h * 0.35;
-  const dx = light.x - cx;
-  const dy = light.y - cy;
-  const len = Math.max(1, Math.hypot(dx, dy));
-  const reg = padRect(bbox);
-  const fid = `allf-rim-${appearanceId}`;
-  return (
-    <g>
-      <defs>
-        <filter id={fid} filterUnits="userSpaceOnUse" x={reg.x} y={reg.y} width={reg.w} height={reg.h}>
-          <feFlood floodColor={light.color} floodOpacity={Math.max(0, Math.min(1, intensity))} />
-          <feComposite in2="SourceAlpha" operator="in" />
-          <feOffset dx={(dx / len) * offset} dy={(dy / len) * offset} />
-        </filter>
-      </defs>
-      <g filter={`url(#${fid})`}>{children}</g>
-      {children}
-    </g>
-  );
-};
-
-// ------------------------------------------------------------------ ScreenGlow
-export type ScreenLightState = 'off' | 'on' | 'incoming' | 'call' | 'chat' | 'voice';
-
-/** Face-light intensity for a phone state (incoming calls pulse); also use it ×0.9 as Huy's glassesGlint. */
-export const screenGlowIntensity = (state: ScreenLightState, frame: number): number => {
-  switch (state) {
-    case 'off':
-      return 0;
-    case 'incoming':
-      return 0.35 + 0.35 * (0.5 + 0.5 * Math.sin(frame * 0.35));
-    default:
-      return 0.6 + 0.03 * Math.sin(frame * 0.9);
-  }
-};
-
-/** Phone light on a face: a soft radial gradient of the screen colour, screen-blended over the face area. */
-export const ScreenGlow: React.FC<{ id: string; face: { x: number; y: number }; radius: number; intensity: number; color?: string }> = ({ id, face, radius, intensity, color = '#DDE8FF' }) => {
-  const reg = useContext(LightCtx);
-  if (reg && intensity > 0) reg.lights.set(`screen:${id}`, { id: `screen:${id}`, kind: 'screen', x: face.x, y: face.y, color, intensity, radius });
-  if (intensity <= 0) return null;
-  const gid = `allf-screenglow-${id}`;
-  return (
-    <g style={{ mixBlendMode: 'screen' }} data-part="screen-glow">
-      <defs>
-        <radialGradient id={gid}>
-          <stop offset="0" stopColor={color} stopOpacity={0.55 * intensity} />
-          <stop offset="0.5" stopColor={color} stopOpacity={0.22 * intensity} />
-          <stop offset="1" stopColor={color} stopOpacity={0} />
-        </radialGradient>
-      </defs>
-      <circle cx={face.x} cy={face.y} r={radius} fill={`url(#${gid})`} />
     </g>
   );
 };
@@ -287,12 +181,13 @@ export const CastShadow: React.FC<{ d: string; base: { x: number; y: number }; s
 // ------------------------------------------------------------------ TrafficSweep
 /**
  * Headlights sweeping across a ceiling/wall at night: seeded events every 4–11 s, each a soft skewed band
- * that crosses `rect` in ~2.6 s with a slow ease; warm or cool. Registers as life only while a sweep is on.
+ * that crosses `rect` in ~2.6 s with a slow ease; warm or cool. `firstAt` pins the first sweep (seconds); `exclude` cuts out windows. Registers as life only while a sweep is on.
  */
-export const TrafficSweep: React.FC<{ id: string; rect: Rect; fps?: number; opacity?: number }> = ({ id, rect, fps = 30, opacity = 0.28 }) => {
+export const TrafficSweep: React.FC<{ id: string; rect: Rect; fps?: number; opacity?: number; firstAt?: number; band?: number; exclude?: Rect[] }> = ({ id, rect, fps = 30, opacity = 0.28, firstAt, band = 0.22, exclude = [] }) => {
   const frame = useCurrentFrame();
   const dur = Math.round(2.6 * fps);
-  let at = Math.round(randRange(0.5, 3, 'sweep', id, 'first') * fps);
+  // firstAt (seconds): pin the first sweep so a short shot is guaranteed to show one
+  let at = Math.round((firstAt ?? randRange(0.5, 3, 'sweep', id, 'first')) * fps);
   let i = 0;
   let active: { start: number; i: number } | null = null;
   while (at <= frame) {
@@ -307,7 +202,7 @@ export const TrafficSweep: React.FC<{ id: string; rect: Rect; fps?: number; opac
   const ltr = rand('sweep', id, 'dir', active.i) < 0.5;
   const warm = rand('sweep', id, 'warm', active.i) < 0.55;
   const color = warm ? '#FFD9A0' : '#CFE3FF';
-  const bandW = rect.w * 0.22;
+  const bandW = rect.w * band;
   const x = ltr ? rect.x - bandW + (rect.w + bandW * 2) * e : rect.x + rect.w + bandW - (rect.w + bandW * 2) * e;
   const fade = Math.sin(t * Math.PI);
   const cid = `allf-sweep-clip-${id}`;
@@ -316,7 +211,8 @@ export const TrafficSweep: React.FC<{ id: string; rect: Rect; fps?: number; opac
     <g style={{ mixBlendMode: 'screen' }} data-part="traffic-sweep">
       <defs>
         <clipPath id={cid}>
-          <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} />
+          {/* the sweep lands on walls / ceiling only: window glass and other `exclude` rects are cut out */}
+          <path clipRule="evenodd" d={[rect, ...exclude].map((r) => `M ${r.x} ${r.y} h ${r.w} v ${r.h} h ${-r.w} Z`).join(' ')} />
         </clipPath>
         <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={color} stopOpacity={0} />

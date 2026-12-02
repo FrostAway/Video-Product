@@ -1,7 +1,8 @@
 /**
  * craft/atmos — weather and air. Particle positions are seeded once (random(seed) in useMemo);
- * motion is a pure formula of the frame. Hard caps (PLAN §6): rain ≤ 80, dust ≤ 40, snow ≤ 60,
- * steam ≤ 5 ribbons per source, glass drops ≤ 36, bokeh ≤ 40. No blur filters.
+ * motion is a pure formula of the frame (RainOnGlass: a deterministic simulation, see below).
+ * Hard caps (PLAN §6, doubled in Phase 3b): rain ≤ 160, dust ≤ 80, snow ≤ 120, steam ≤ 10 ribbons per
+ * source, glass drops ≤ 72, bokeh ≤ 80. No blur filters.
  */
 import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
@@ -10,7 +11,7 @@ import { useLifeMotion } from '../life/LifeContext';
 import { wind } from '../life/wind';
 import { rand, randRange, smoothNoise } from '../random';
 
-const CAP = { rain: 80, snow: 60, dust: 40, steam: 5, drops: 36, bokeh: 40 } as const;
+const CAP = { rain: 160, snow: 120, dust: 80, steam: 10, drops: 72, bokeh: 80 } as const;
 const capCounts = (counts: number[], cap: number) => {
   const total = counts.reduce((a, b) => a + b, 0);
   if (total <= cap) return counts;
@@ -21,7 +22,7 @@ const capCounts = (counts: number[], cap: number) => {
 export interface RainProps {
   id: string;
   rect: Rect;
-  /** Streaks per band [far, mid, near]; capped at 80 total. */
+  /** Streaks per band [far, mid, near]; capped at 160 total. */
   counts?: [number, number, number];
   /** Base angle in degrees (+ leans toward frame-right as it falls). */
   angle?: number;
@@ -81,50 +82,154 @@ export const Rain: React.FC<RainProps> = ({ id, rect, counts = [34, 26, 16], ang
 
 // ------------------------------------------------------------------ RainOnGlass
 /**
- * Droplets on a window: each drop appears, grows, sits, and some slide down leaving a thin fading trail,
- * then the cycle restarts elsewhere. Each drop: darker body, small bright highlight top-left, tiny shadow
- * bottom-right. (Merging is approximated: a sliding drop absorbs nothing, it just grows while it slides.)
+ * Droplets on a window with REAL merging. Drops condense, grow, and once heavy enough slide down; drops
+ * that touch combine into one larger drop (area is conserved) which then slides FASTER, leaving a thin
+ * trail up to 140 px. Each drop: darker body, bright highlight top-left, tiny shadow bottom-right.
+ *
+ * Determinism: the glass is a simulation stepped frame by frame from a warm-up before frame 0, with every
+ * random choice seeded by (id, frame, slot). Snapshots are cached every 30 frames per instance, so any frame
+ * — rendered in any order, in any tab — produces exactly the same state.
  */
-export const RainOnGlass: React.FC<{ id: string; rect: Rect; count?: number; tint?: string }> = ({ id, rect, count = 30, tint = '#1C2A38' }) => {
+interface GlassDrop {
+  k: number;
+  x: number;
+  y: number;
+  r: number;
+  rmax: number;
+  grow: number;
+  v: number;
+  sliding: boolean;
+  trailTop: number;
+  wob: number;
+}
+const DROP_WARMUP = 360;
+const SNAP_EVERY = 30;
+const SLIDE_R = 5.2;
+const TRAIL_MAX = 140;
+const glassCache = new Map<string, Map<number, GlassDrop[]>>();
+
+const stepGlass = (drops: GlassDrop[], t: number, id: string, rect: Rect, cap: number): GlassDrop[] => {
+  // rain hitting the glass: ~cap / 120 hits per frame. A hit on free glass makes a new drop; once the glass
+  // is full, the hit lands on an existing resting drop and feeds it (so drops keep reaching sliding size).
+  const hitP = cap / 120 / 3;
+  for (let j = 0; j < 3; j++) {
+    if (rand('glass', id, t, j, 'spawn') >= hitP) continue;
+    if (drops.length >= cap) {
+      const resting = drops.filter((d) => !d.sliding);
+      if (resting.length) {
+        const d = resting[Math.floor(rand('glass', id, t, j, 'feed') * resting.length)];
+        d.r = Math.min(9, Math.sqrt(d.r * d.r + 1.4));
+        d.rmax = Math.max(d.rmax, d.r);
+      }
+      continue;
+    }
+    const big = rand('glass', id, t, j, 'big') < 0.15;
+    drops.push({
+      k: t * 4 + j,
+      x: rect.x + rand('glass', id, t, j, 'x') * rect.w,
+      y: rect.y + rand('glass', id, t, j, 'y') * rect.h * 0.9,
+      r: randRange(0.8, 1.6, 'glass', id, t, j, 'r0'),
+      rmax: big ? randRange(5.2, 7.5, 'glass', id, t, j, 'rmax') : randRange(2.2, 5, 'glass', id, t, j, 'rmax'),
+      grow: randRange(0.015, 0.05, 'glass', id, t, j, 'g'),
+      v: 0,
+      sliding: false,
+      trailTop: 0,
+      wob: rand('glass', id, t, j, 'wob') * 100,
+    });
+  }
+  // grow / slide
+  for (const d of drops) {
+    if (!d.sliding) {
+      d.r = Math.min(d.rmax, d.r + d.grow);
+      if (d.r >= SLIDE_R) {
+        d.sliding = true;
+        d.trailTop = d.y;
+        d.v = 0.4;
+      }
+    } else {
+      // heavier drops accelerate harder; glass friction caps the speed
+      const target = 2 + (d.r - SLIDE_R) * 2.2;
+      d.v += (target - d.v) * 0.08;
+      // stick-slip: drops sometimes hesitate
+      if (smoothNoise(t * 0.08, 'glass-stick', id, d.k) > 0.72) d.v *= 0.6;
+      d.y += d.v;
+      d.x += Math.sin((t + d.wob) * 0.21) * 0.18;
+      d.r = Math.max(SLIDE_R * 0.85, d.r - 0.006 * d.v);
+      d.trailTop = Math.max(d.trailTop, d.y - TRAIL_MAX);
+    }
+  }
+  // merge drops that touch (area conserving: r = √(r1² + r2²)); the merged drop slides faster
+  drops.sort((a, b) => a.x - b.x);
+  const dead = new Set<number>();
+  for (let i = 0; i < drops.length; i++) {
+    const a = drops[i];
+    if (dead.has(a.k)) continue;
+    for (let j = i + 1; j < drops.length; j++) {
+      const b = drops[j];
+      if (b.x - a.x > 24) break;
+      if (dead.has(b.k)) continue;
+      // a sliding drop wobbles and sweeps a wider path, collecting the beads it passes
+      const touch = (a.r + b.r) * (a.sliding || b.sliding ? 1.6 : 0.85);
+      if (Math.abs(b.y - a.y) > touch || Math.hypot(b.x - a.x, b.y - a.y) > touch) continue;
+      const A = a.r * a.r;
+      const B = b.r * b.r;
+      const keep = a.sliding || !b.sliding ? a : b;
+      const lose = keep === a ? b : a;
+      keep.x = (a.x * A + b.x * B) / (A + B);
+      keep.y = Math.max(a.y, b.y);
+      keep.r = Math.min(9, Math.sqrt(A + B));
+      keep.rmax = Math.max(keep.rmax, keep.r);
+      if (keep.r >= SLIDE_R || a.sliding || b.sliding) {
+        if (!keep.sliding) keep.trailTop = keep.y;
+        keep.sliding = true;
+        keep.v = Math.max(a.v, b.v) + 1.5;
+        keep.trailTop = Math.min(keep.trailTop, lose.sliding ? lose.trailTop : keep.trailTop);
+      }
+      dead.add(lose.k);
+    }
+  }
+  return drops.filter((d) => !dead.has(d.k) && d.y - d.r < rect.y + rect.h);
+};
+
+const glassAt = (frame: number, id: string, rect: Rect, cap: number): GlassDrop[] => {
+  const key = `${id}|${rect.x},${rect.y},${rect.w},${rect.h}|${cap}`;
+  let snaps = glassCache.get(key);
+  if (!snaps) {
+    snaps = new Map();
+    glassCache.set(key, snaps);
+  }
+  const start = -DROP_WARMUP;
+  let base = start;
+  for (const f of snaps.keys()) if (f <= frame && f > base) base = f;
+  let drops: GlassDrop[] = (snaps.get(base) ?? []).map((d) => ({ ...d }));
+  for (let t = base; t < frame; t++) {
+    drops = stepGlass(drops, t, id, rect, cap);
+    if ((t + 1 - start) % SNAP_EVERY === 0 && !snaps.has(t + 1)) snaps.set(t + 1, drops.map((d) => ({ ...d })));
+  }
+  return drops;
+};
+
+export const RainOnGlass: React.FC<{ id: string; rect: Rect; count?: number; tint?: string }> = ({ id, rect, count = 48, tint = '#1C2A38' }) => {
   const frame = useCurrentFrame();
   useLifeMotion(`glass:${id}`, 0, rect);
-  const n = Math.min(CAP.drops, count);
-  const drops = useMemo(
-    () =>
-      Array.from({ length: n }, (_, i) => ({
-        L: Math.round(randRange(150, 320, 'drop', id, i, 'L')),
-        off: Math.round(randRange(0, 320, 'drop', id, i, 'off')),
-        rmax: randRange(2.5, 7, 'drop', id, i, 'r'),
-        slides: rand('drop', id, i, 'slide') < 0.45,
-      })),
-    [id, n]
-  );
+  const cap = Math.min(CAP.drops, count);
+  const drops = glassAt(frame, id, rect, cap);
   return (
     <g data-part="rain-on-glass">
-      {drops.map((d, i) => {
-        const cyc = Math.floor((frame + d.off) / d.L);
-        const t = (frame + d.off) % d.L;
-        const x0 = rect.x + rand('drop', id, i, cyc, 'x') * rect.w;
-        const y0 = rect.y + rand('drop', id, i, cyc, 'y') * rect.h * 0.8;
-        const grow = d.L * 0.35;
-        const sitEnd = d.L * 0.65;
-        const r = d.rmax * Math.min(1, t / grow);
-        let y = y0;
-        let trail: React.ReactNode = null;
-        if (d.slides && t > sitEnd) {
-          const st = t - sitEnd;
-          y = y0 + st * st * 0.04;
-          // thin trail behind the sliding drop, fading over its last ~60 px
-          trail = <line x1={x0} y1={Math.max(y0, y - 60)} x2={x0 + Math.sin(st * 0.2) * 1.2} y2={y - r} stroke={tint} strokeWidth={Math.max(0.6, r * 0.35)} opacity={0.18} strokeLinecap="round" />;
-        }
-        if (y > rect.y + rect.h) return null;
-        const rr = d.slides && t > sitEnd ? r * 1.1 : r;
+      {drops.map((d) => {
+        const rr = d.r;
+        const trailLen = d.sliding ? d.y - rr - d.trailTop : 0;
         return (
-          <g key={i}>
-            {trail}
-            <ellipse cx={x0} cy={y} rx={rr * 0.9} ry={rr} fill={tint} opacity={0.22} />
-            <path d={`M ${x0 + rr * 0.2} ${y + rr * 0.85} q ${rr * 0.6} -0.2 ${rr * 0.7} -0.9`} stroke="#0B1118" strokeWidth={0.8} fill="none" opacity={0.35} />
-            <circle cx={x0 - rr * 0.35} cy={y - rr * 0.4} r={Math.max(0.6, rr * 0.28)} fill="#FFFFFF" opacity={0.75} />
+          <g key={d.k}>
+            {trailLen > 2 && (
+              <>
+                <line x1={d.x} y1={d.trailTop} x2={d.x} y2={d.trailTop + trailLen * 0.5} stroke={tint} strokeWidth={Math.max(0.6, rr * 0.28)} opacity={0.08} strokeLinecap="round" />
+                <line x1={d.x} y1={d.trailTop + trailLen * 0.5} x2={d.x} y2={d.y - rr} stroke={tint} strokeWidth={Math.max(0.7, rr * 0.36)} opacity={0.18} strokeLinecap="round" />
+              </>
+            )}
+            <ellipse cx={d.x} cy={d.y} rx={rr * 0.9} ry={rr * (d.sliding ? 1.12 : 1)} fill={tint} opacity={0.22} />
+            <path d={`M ${d.x + rr * 0.2} ${d.y + rr * 0.85} q ${rr * 0.6} -0.2 ${rr * 0.7} -0.9`} stroke="#0B1118" strokeWidth={0.8} fill="none" opacity={0.35} />
+            <circle cx={d.x - rr * 0.35} cy={d.y - rr * 0.4} r={Math.max(0.6, rr * 0.28)} fill="#FFFFFF" opacity={0.75} />
           </g>
         );
       })}

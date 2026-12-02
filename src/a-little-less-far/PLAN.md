@@ -421,9 +421,12 @@ The kit has **no lighting**: no filters, rim light, cast shadow or tint. All lig
 
 | Effect | Technique |
 |---|---|
-| Tint / grade | Wrap the `<Character>` in a `<g filter>` with a single `feColorMatrix` |
-| Rim light | A duplicate character, recolored and offset 2–3px away from the light, drawn behind the main pass |
-| Cast shadow | Silhouette duplicate with `skewX` + `scaleY` on the ground plane at low opacity |
+| Ambient + exposure (Phase 3b) | Every set declares `ambient {color, level}` and its lights on `<LightProvider>`. What you see = painted colour × irradiance (ambient + clamped inverse-square light falloff) × per-object exposure. |
+| Form shading (Phase 3b) | `CharacterShade`: the character is drawn once in `<defs>` and shown with `<use>`; an irradiance map (shadow side 30–45 % darker tinted with the ambient, gradient toward the key light, a separate terminator across the head, fills from other lights, 8–12 % occlusion under the chin / at the armpits, local phone light) is multiplied on top, masked to the silhouette (`mask-type: alpha`). No `feImage` (Chrome ignores element references and loads data-URI images asynchronously). |
+| Rim light | A 1.5–2 px inner band on the edges facing the key light, cut from the silhouette (`feOffset`/`feComposite` on `SourceAlpha`), colour = light pushed 20 % toward white, clamped inverse-square falloff, fading out over the lower 25 % of the body unless the source is low. Allowed in every medium and close shot. |
+| Phone light | Local light starting AT the phone (`screenLights`): screen + faint spill on hand/chest/chin underside; face under-lighting only when the phone is within 0.35 × body height of the face. |
+| Props / set objects | `<Lit>`: same multiply technique; dim ambient outside light pools, warm only on the side facing the lamp. Emissive things (bulbs, screens, neon) are not wrapped. |
+| Window light | `WindowLightPatch` (skewed pane shapes with mullion shadow bars on floor / wall, softened) + `GlassReflections` (diagonal sheen, reflected lamp glow). |
 | Contact shadow | Radial-gradient ellipse at the feet |
 
 ### 2.11 Limitations (what the kit cannot do)
@@ -582,7 +585,7 @@ src/a-little-less-far/
 │  ├─ VirtualCamera.tsx                 # pan / zoom / dolly / handheld, standard easing
 │  └─ transitions/                      # PhonePortal, MatchCut, Flash, SeamBloom
 ├─ craft/
-│  ├─ light/                            # LightSource, RimLight, GlowBloom, ShadowLayer, LightCone, CharacterLight
+│  ├─ light/                            # context (ambient, lights), shading (CharacterShade, RimLight, Lit, screenLights), window, LightSource, LightCone, shadows
 │  ├─ atmos/                            # Rain, RainOnGlass, Snow, DustMotes, Steam, Fog
 │  ├─ life/                             # Sway, Flicker, Blink, Drift, Breathe, LineBoil
 │  ├─ surface/                          # PaperGrain, Noise, Vignette, ChromaticFringe
@@ -647,6 +650,8 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 
 **Phase 3: Craft and core.** ✅ Done 2026-12-02: craft/light, atmos, life (incl. life registry + dead-frame overlay), surface, grade, depth; core VirtualCamera, Seam, SplitStage, transitions; precomputed audio energy (`npm run allf:energy`); ALLF-CraftShowcase. `HandwrittenText` moves to Phase 5 (ui/), next to the shots that use it.
 
+**Phase 3b: Lighting refinement.** ✅ Done 2026-12-02: budget policy (below), ambient + exposure on every set, CharacterShade (form shading + occlusion + exposure), new RimLight, phone light from the phone, `<Lit>` for props/set objects, window as second light source (WindowLightPatch, GlassReflections), RainOnGlass with real merging, doubled particle caps, turbulence grain by default, CraftShowcase vignette 1 rebuilt with full layering.
+
 **Phase 4: Sets.** Eight sets.
 - Each interior set has **≥ 12 storytelling props** with a reason to exist.
 - Each set passes the "≥ 3 in-world motions" check on `SetSheet`.
@@ -661,15 +666,16 @@ Each phase ends in **exactly one commit**, so any phase can be rolled back.
 | Risk | Mitigation |
 |---|---|
 | **Blur filters** (`feGaussianBlur`, CSS `blur()`, DepthBlur, Bloom) | Never blur a full-frame layer per frame. Glows are radial gradients. DOF only on far background layers, at most 2 blurred layers per frame, `stdDeviation ≤ 6`. Bloom is faked with additive gradient sprites on known light sources. |
-| **Full-frame noise** (`feTurbulence`) | Render it on a ¼-size `<svg>` scaled up; reseed every 2–3 frames; opacity ≤ 0.05. |
-| **Particles** | Caps: rain ≤ 80, dust ≤ 40, snow ≤ 60, steam ≤ 12 puffs. Seeds from `random(seed)` in `useMemo`; positions are pure formulas. |
+| **Full-frame noise** (`feTurbulence`) | Default paper grain since Phase 3b. Render it on a ¼-size `<svg>` scaled up; reseed every 2–3 frames; opacity ≤ 0.05. |
+| **Particles** | Caps (doubled in Phase 3b): rain ≤ 160, dust ≤ 80, snow ≤ 120, steam ≤ 10 ribbons per source, glass drops ≤ 72, bokeh ≤ 80. Seeds from `random(seed)` in `useMemo`; positions are pure formulas. RainOnGlass is a deterministic simulation (seeded per frame/slot, stepped from a warm-up, snapshots cached every 30 frames) so drops can really merge. |
 | **SVG node count** | One kit character is several hundred nodes. Crowds are flat silhouettes, never `<Character>`. SplitStage only renders what each camera sees. Static set layers are memoized. |
-| **Character lighting duplicates** | Hero shots only, for the main characters; one `feColorMatrix` per pass; simplified cast shadows on wide shots. |
+| **Character lighting duplicates** | `CharacterShade` rasterises a character 2–3× (`<use>` for the picture, the silhouette mask and the rim). Use it on every main character in medium and close shots; wide shots may drop the rim. Simplified cast shadows on wide shots. |
 | **Two worlds at once** | Each world rendered once and clipped; transitions crossfade at most 2 worlds. |
 | **Expensive CSS filters** on big groups | Color grading happens once per act at the composition level. |
 | **Handwritten text** | The Caveat stroke reveal uses `strokeDasharray` / `strokeDashoffset` on glyph paths, not masks or clip animations. Glyph paths are computed once and memoized. |
-| **Render time** | **Target: at most ~1.0 s render time per frame at 1920×1080** (single-threaded measurement). Aim lower (≈400 ms) for heavy shots so concurrency stays useful. Measure per-frame time as (t[90 f] − t[30 f]) / 60 with `--concurrency=1`, on the heaviest stretch of each shot, then per-act renders before the full render. |
-| **Phase 3 measurements** (2026-12-02, CraftShowcase, `--concurrency=1`) | night room (Huy + RimLight + tint + lamp cone + dust + sweep + bokeh) 106 ms · rainy office 81 ms · kitchen steam (Huy) 84 ms · snowy window 107 ms · stairwell (Mai) 92 ms · seam demo with feColorMatrix saturation 137 ms (baked palettes: 118 ms, so the filter costs ≈ 19 ms and stays the default). Turbulence paper grain adds ≈ 14 ms over the tiled pattern grain (pattern is the default). |
+| **Render time** | **Budget policy (Phase 3b): typical target 400 ms/frame, hard max 1.0 s/frame at 1920×1080** (single-threaded measurement). The Phase 3 toolkit ran at ~0.1 s/frame, so the headroom is spent on quality: RimLight in all medium/close shots, feTurbulence grain by default (pattern grain stays as an option), doubled particle caps. Measure per-frame time as (t[90 f] − t[30 f]) / 60 with `--concurrency=1`, on the heaviest stretch of each shot, then per-act renders before the full render. |
+| **Phase 3 measurements** (2026-12-02, CraftShowcase, `--concurrency=1`) | night room (Huy + RimLight + tint + lamp cone + dust + sweep + bokeh) 106 ms · rainy office 81 ms · kitchen steam (Huy) 84 ms · snowy window 107 ms · stairwell (Mai) 92 ms · seam demo with feColorMatrix saturation 137 ms (baked palettes: 118 ms, so the filter costs ≈ 19 ms and stays the default). Turbulence paper grain adds ≈ 14 ms over the tiled pattern grain. |
+| **Phase 3b measurements** (2026-12-02, same method, turbulence grain on) | night room rebuilt (5 parallax layers, CharacterShade + rim + phone light, 4 `<Lit>` objects, window light on floor + wall, glass reflections, blurred chair back, sweep) **159 ms** (was 106) · rainy office with merging RainOnGlass (72 drops) 109 ms · stairwell with CharacterShade 153 ms. |
 
 ---
 

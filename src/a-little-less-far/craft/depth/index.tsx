@@ -47,13 +47,16 @@ export const DepthBlur: React.FC<{ id: string; std: number; rect?: Rect; childre
   );
 };
 
-export type OccluderShape = 'windowFrame' | 'leaf' | 'pole' | 'passerby';
+export type OccluderShape = 'windowFrame' | 'leaf' | 'pole' | 'passerby' | 'chairBack';
 
 /**
  * Dark out-of-focus shapes at frame edges ("shot through the world"). Use inside a ParallaxLayer with z > 1.
- * Soft edges come from radial/linear gradients, not blur. 'passerby' walks across (registers as life).
+ * Soft edges come from gradients; for a true out-of-focus look wrap it in <DepthBlur> (one blurred layer).
+ * Every shape is soft on ALL sides — never a hard band glued to the frame edge.
+ * 'passerby' walks across (registers as life). 'chairBack' = the back of a chair close to camera
+ * (frame-left / frame-right bottom corner); `rim` adds a faint edge light on the side facing the room light.
  */
-export const ForegroundOccluder: React.FC<{ id: string; shape: OccluderShape; side: 'frame-left' | 'frame-right'; color?: string; passPeriod?: number }> = ({ id, shape, side, color = '#0E0C10', passPeriod = 241 }) => {
+export const ForegroundOccluder: React.FC<{ id: string; shape: OccluderShape; side: 'frame-left' | 'frame-right'; color?: string; passPeriod?: number; rim?: string }> = ({ id, shape, side, color = '#0E0C10', passPeriod = 241, rim }) => {
   const frame = useCurrentFrame();
   const left = side === 'frame-left';
   const gid = `allf-occ-${id}`;
@@ -66,12 +69,24 @@ export const ForegroundOccluder: React.FC<{ id: string; shape: OccluderShape; si
           <stop offset="0.55" stopColor={color} stopOpacity={1} />
           <stop offset="1" stopColor={color} stopOpacity={0} />
         </radialGradient>
-        <linearGradient id={`${gid}-lin`} x1={left ? '0' : '1'} x2={left ? '1' : '0'} y1="0" y2="0">
-          <stop offset="0.6" stopColor={color} stopOpacity={1} />
+        <linearGradient id={`${gid}-lin`} x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor={color} stopOpacity={0} />
+          <stop offset="0.3" stopColor={color} stopOpacity={0.85} />
+          <stop offset="0.7" stopColor={color} stopOpacity={0.85} />
           <stop offset="1" stopColor={color} stopOpacity={0} />
         </linearGradient>
       </defs>
-      {shape === 'windowFrame' && <rect x={left ? -60 : WIDTH - 120} y={-50} width={180} height={HEIGHT + 100} fill={`url(#${gid}-lin)`} />}
+      {shape === 'windowFrame' && <rect x={left ? 20 : WIDTH - 150} y={-50} width={130} height={HEIGHT + 100} fill={`url(#${gid}-lin)`} />}
+      {shape === 'chairBack' && (
+        <g transform={left ? 'translate(-30, 610)' : `translate(${WIDTH + 30}, 610) scale(-1, 1)`}>
+          {/* top rail, two stiles, a slat — rounded wood, seen from behind, close to camera */}
+          <path d="M 0 40 Q 0 0 60 -6 L 250 -18 Q 300 -20 302 30 L 300 70 Q 298 96 262 98 L 70 104 Q 30 106 30 140 L 30 560 L -40 560 L -40 80 Q -40 44 0 40 Z" fill={color} />
+          <path d="M 228 96 L 290 94 L 300 560 L 238 560 Z" fill={color} />
+          <path d="M 30 220 L 238 210 L 238 252 L 30 262 Z" fill={color} opacity={0.95} />
+          {rim && <path d="M 18 30 Q 40 2 80 -2 L 250 -14 Q 296 -16 300 28" fill="none" stroke={rim} strokeWidth={5} strokeLinecap="round" opacity={0.35} />}
+          {rim && <path d="M 296 100 L 304 560" fill="none" stroke={rim} strokeWidth={4} opacity={0.22} />}
+        </g>
+      )}
       {shape === 'pole' && <rect x={left ? 60 : WIDTH - 170} y={-50} width={110} height={HEIGHT + 100} fill={`url(#${gid}-lin)`} />}
       {shape === 'leaf' && (
         <g transform={`translate(${left ? 40 : WIDTH - 40}, ${HEIGHT - 40}) rotate(${left ? -30 : 210})`}>

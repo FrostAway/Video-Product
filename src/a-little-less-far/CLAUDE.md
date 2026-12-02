@@ -93,10 +93,12 @@
 - Crowds: cast/crowd (`<Crowd>`, `jostle()`); never kit characters.
 
 ## Craft toolkit (Phase 3) — every set and shot
-- **Motivated light**: wrap the stage in `<LightProvider>`; declare every source with `<LightSource kind …>` (glow + floor/wall pool), god rays with `<LightCone>` (+ `<DustMotes>` inside). Characters: always `<ContactShadow>`, `<CharacterTint>` with the ambient colour (8–20 %); `<RimLight>` and `<ScreenGlow>` for hero/phone moments. Night rooms get `<TrafficSweep>`.
+- **Motivated light**: wrap the stage in `<LightProvider ambient={{ color, level }} lights={[…]}>` — every set declares its ambient colour + level and its lights (static values, so objects drawn before their `<LightSource>` are still lit). Draw sources with `<LightSource kind …>` (glow + pool), god rays with `<LightCone>` (+ `<DustMotes>` inside). Windows are a second source: declare them (`kind: 'window'`), throw `<WindowLightPatch>` on floor/wall, add `<GlassReflections>`. Night rooms get `<TrafficSweep>` (with `exclude` for the glass).
+- **Characters obey the light**: always `<ContactShadow>` + `<CharacterShade>` (form shading toward the key light, ambient-tinted shadow side 30–45 % darker, chin/armpit occlusion, `exposure` per character per shot — `'auto'` by default). `rim` is on for every medium and close shot. Phone light: `local={screenLights({ phone, face, … })}` — never a glow behind the head. Night-interior rule: no part of a character brighter than the brightest light pool near them.
+- **Props and set objects obey the light**: wrap them in `<Lit>` (dim ambient outside pools, warm only on the side facing the lamp). Emissive things (bulbs, screens, neon) stay unwrapped. A white object in a dark room is never white.
 - **Depth**: ≥ 5 `<ParallaxLayer z>` (0 far … 1 set … >1 foreground); far layers use `atmosphere` toward the sky colour; `<ForegroundOccluder>` for "shot through the world".
 - **Life**: wrap in `<LifeProvider>`; moving things register via `useLifeMotion` (built into Sway, Drift, Clock, atmos, flicker lights, Seam). Use non-multiple periods (e.g. 37, 53, 89, 103). Check with `<LifeOverlay/>` (dev only, never in final renders).
-- **Imperfection**: `<PaperGrain>` overlay + `<Vignette>`; `<BoilPath>` on set linework only (never characters).
+- **Imperfection**: `<PaperGrain>` overlay (feTurbulence by default) + a soft elliptical `<Vignette>` only — never a hard dark band on a frame edge; `<BoilPath>` on set linework only (never characters).
 - **Music**: `energy(globalFrame, band)` and `pulse()` from timeline/beat.ts — small reactions only (a lamp breathes on chorus downbeats, particles speed up with high-band energy). Regenerate energy with `npm run allf:energy`.
 - **Split shots**: `<SplitStage>` (per-half camera, mood grade, seam on top); full-frame shots use `<VirtualCamera>` directly.
 
@@ -110,7 +112,8 @@
 
 ## Performance
 - No full-frame blur filters per frame. Glows are radial gradients. At most 2 blurred layers per frame, with `stdDeviation <= 6`.
-- Particle caps: rain ≤ 80, dust ≤ 40, snow ≤ 60. Positions come from `random(seed)` inside `useMemo` and are animated by formula.
+- Budget: typical 400 ms/frame, hard max 1.0 s/frame (PLAN §6). Spend headroom on quality, not on savings.
+- Particle caps: rain ≤ 160, dust ≤ 80, snow ≤ 120, glass drops ≤ 72, bokeh ≤ 80. Positions come from `random(seed)` inside `useMemo` and are animated by formula (RainOnGlass: deterministic cached simulation).
 - Crowds are flat silhouettes from `cast/crowd`, never kit characters.
 - The handwriting reveal uses `strokeDasharray` on memoized glyph paths, not masks.
 
