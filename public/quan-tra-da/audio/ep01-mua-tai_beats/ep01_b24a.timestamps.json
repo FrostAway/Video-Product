@@ -1,0 +1,59 @@
+{
+  "id": "ep01_b24a",
+  "speakerId": "hung",
+  "voiceId": "wPgxFwKcmada0fdCo6vh",
+  "voiceName": "Tra Bo - Chill",
+  "modelId": "eleven_v4",
+  "hash": "2cb3991f0eb7c1fb",
+  "textVn": "Cúp gì hả chú?",
+  "alignment": {
+    "characters": [
+      "C",
+      "ú",
+      "p",
+      " ",
+      "g",
+      "ì",
+      " ",
+      "h",
+      "ả",
+      " ",
+      "c",
+      "h",
+      "ú",
+      "?"
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.04,
+      0.08,
+      0.16,
+      0.24,
+      0.32,
+      0.347,
+      0.373,
+      0.4,
+      0.48,
+      0.56,
+      0.6,
+      0.64,
+      0.8
+    ],
+    "character_end_times_seconds": [
+      0.04,
+      0.08,
+      0.16,
+      0.24,
+      0.32,
+      0.347,
+      0.373,
+      0.4,
+      0.48,
+      0.56,
+      0.6,
+      0.64,
+      0.8,
+      0.96
+    ]
+  }
+}

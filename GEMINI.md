@@ -12,9 +12,10 @@
 | Stay Close to Me (MV) | `src/stay-close-to-me/` | 16:9 horizontal | `1920x1080` | 30 | `timeline.ts` (`MV_CONFIG`) |
 | Stay Close to Me — thumbnail | `src/stay-close-to-me/Thumbnail.tsx` | 16:9 still | `1280x720` | — | `src/Root.tsx` |
 | A Little Less Far (MV) | `src/a-little-less-far/` | 16:9 horizontal | `1920x1080` | 30 | `constants.ts` (`WIDTH`, `HEIGHT`, `FPS`) |
+| Quán Trà Đá (Comedy Shorts) | `src/quan-tra-da/` | 9:16 vertical | `1080x1920` | 30 | `series.config.ts` (`WIDTH`, `HEIGHT`, `FPS`) |
 | Rig demos / showcases | `src/compositions/` | 16:9 horizontal | `1920x1080` | 30 | `src/Root.tsx` |
 
-- Vertical Shorts series: voiceover + bilingual EN/VI subtitles; keep text inside the series' safe-zone margins.
+- Vertical Shorts series: voiceover + subtitles; keep text inside the series' safe-zone margins. Every Quán Trà Đá episode composition must accept `SeriesEpisodeProps` (`showSubtitles?: boolean`, `defaultProps={{ showSubtitles: true }}`) so subtitles can be toggled in Remotion Studio and when rendering (`--props='{"showSubtitles":false}'`).
 - New series: add a row here and define `WIDTH`/`HEIGHT`/`FPS` in the series' own config before building any scene.
 
 ## Directory Map

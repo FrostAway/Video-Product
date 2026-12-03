@@ -1,0 +1,38 @@
+{
+  "id": "ep01_b27",
+  "speakerId": "chu_bay",
+  "voiceId": "JIw0J1t1tVtpqNoepZ8C",
+  "voiceName": "Vu NgocHa - Deep Northern",
+  "modelId": "eleven_v4",
+  "hash": "400b69611c5c1d74",
+  "textVn": "Ừ đúng.",
+  "alignment": {
+    "characters": [
+      "Ừ",
+      " ",
+      "đ",
+      "ú",
+      "n",
+      "g",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.32,
+      0.56,
+      0.64,
+      0.72,
+      0.8,
+      0.88
+    ],
+    "character_end_times_seconds": [
+      0.32,
+      0.56,
+      0.64,
+      0.72,
+      0.8,
+      0.88,
+      1.12
+    ]
+  }
+}

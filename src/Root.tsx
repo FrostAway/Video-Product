@@ -52,6 +52,7 @@ import { HUY_KITCHEN_PREVIEW_LEN, SetHuyKitchen as ALLFSetHuyKitchen } from './a
 import { ARCH_OFFICE_PREVIEW_LEN, SetArchOffice as ALLFSetArchOffice } from './a-little-less-far/previews/SetArchOffice';
 import { GAP_TESTS_TOTAL, GapTests as ALLFGapTests, IDLE_LIFE_LEN, IdleLife as ALLFIdleLife } from './a-little-less-far/previews/GapTests';
 import { ACTS as ALLF_ACTS } from './a-little-less-far/timeline/timeline';
+import { QuanTraDaCompositions } from './quan-tra-da';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -277,6 +278,8 @@ export const RemotionRoot: React.FC = () => {
           height={ALLF_HEIGHT}
         />
       </Folder>
+
+      <QuanTraDaCompositions />
     </>
   );
 };

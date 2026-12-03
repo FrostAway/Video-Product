@@ -9,6 +9,8 @@
     "still": "remotion still RigShowcase out/frame.png",
     "typecheck": "tsc --noEmit",
     "voice:gen": "node scripts/generate-office-voice.ts",
+    "voice:quantrada": "node scripts/generate-quan-tra-da-voice.ts",
+    "audio:quantrada": "node src/quan-tra-da/shared/audio/generateAudioAssets.ts",
     "upgrade": "remotion upgrade",
     "studio:cozy": "remotion studio src/cozy-shorts/index.ts",
     "render:cozy": "remotion render src/cozy-shorts/index.ts",

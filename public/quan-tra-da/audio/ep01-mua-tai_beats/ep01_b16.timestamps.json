@@ -1,0 +1,62 @@
+{
+  "id": "ep01_b16",
+  "speakerId": "luc",
+  "voiceId": "1hnuv14srL5mY1wpKVVZ",
+  "voiceName": "Trung Hieu - Honest & friendly",
+  "modelId": "eleven_v4",
+  "hash": "5cafbefd4547bd60",
+  "textVn": "Ừ đ… …ừ… không.",
+  "alignment": {
+    "characters": [
+      "Ừ",
+      " ",
+      "đ",
+      "…",
+      " ",
+      "…",
+      "ừ",
+      "…",
+      " ",
+      "k",
+      "h",
+      "ô",
+      "n",
+      "g",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.24,
+      0.4,
+      0.64,
+      1.04,
+      1.12,
+      1.2,
+      1.44,
+      1.84,
+      1.92,
+      1.96,
+      2,
+      2.08,
+      2.16,
+      2.24
+    ],
+    "character_end_times_seconds": [
+      0.24,
+      0.4,
+      0.64,
+      1.04,
+      1.12,
+      1.2,
+      1.44,
+      1.84,
+      1.92,
+      1.96,
+      2,
+      2.08,
+      2.16,
+      2.24,
+      2.64
+    ]
+  }
+}

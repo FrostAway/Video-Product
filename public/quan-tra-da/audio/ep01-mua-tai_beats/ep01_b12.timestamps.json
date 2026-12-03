@@ -1,0 +1,29 @@
+{
+  "id": "ep01_b12",
+  "speakerId": "tuan",
+  "voiceId": "WYdz7LBdwIso2xqRNUCr",
+  "voiceName": "Hiep - Warm Storyteller",
+  "modelId": "eleven_v4",
+  "hash": "098928112fb7ec30",
+  "textVn": "…Hả?",
+  "alignment": {
+    "characters": [
+      "…",
+      "H",
+      "ả",
+      "?"
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.08,
+      0.16,
+      0.32
+    ],
+    "character_end_times_seconds": [
+      0.08,
+      0.16,
+      0.32,
+      0.56
+    ]
+  }
+}

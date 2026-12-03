@@ -1,0 +1,625 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import type {
+  DialogueBeat,
+  EpisodeScript,
+  GeneratedBeatTiming,
+  GeneratedEpisodeTimeline,
+  WordTimestamp,
+} from '../src/quan-tra-da/shared/types.ts';
+import {
+  ELEVENLABS_MODEL_ID,
+  getVoiceSettingsForMood,
+  QUAN_TRA_DA_VOICES,
+  type ElevenLabsVoiceSettings,
+} from '../src/quan-tra-da/voiceConfig.ts';
+
+interface CliArgs {
+  ep: string;
+  only?: string;
+  force: boolean;
+  dryRun: boolean;
+}
+
+interface AlignmentData {
+  characters: string[];
+  character_start_times_seconds: number[];
+  character_end_times_seconds: number[];
+}
+
+function parseArgs(argv: string[]): CliArgs {
+  let ep = '';
+  let only: string | undefined;
+  let force = false;
+  let dryRun = false;
+  let rebuildOnly = false;
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--ep' && argv[i + 1]) {
+      ep = argv[++i];
+    } else if (arg === '--only' && argv[i + 1]) {
+      only = argv[++i];
+    } else if (arg === '--force') {
+      force = true;
+    } else if (arg === '--dry-run') {
+      dryRun = true;
+    } else if (arg === '--rebuild-only') {
+      rebuildOnly = true;
+    }
+  }
+
+  if (!ep) {
+    console.error(
+      'Usage: node scripts/generate-quan-tra-da-voice.ts --ep <ep01-mua-tai|ep01|1> [--only <beatId>] [--force] [--dry-run] [--rebuild-only]'
+    );
+    process.exit(1);
+  }
+
+  return { ep, only, force, dryRun, rebuildOnly };
+}
+
+function resolveEpisodeDir(epArg: string): { epDir: string; epSlug: string } {
+  const episodesRoot = path.resolve(
+    process.cwd(),
+    'src/quan-tra-da/episodes'
+  );
+  const direct = path.join(episodesRoot, epArg);
+  if (fs.existsSync(direct) && fs.statSync(direct).isDirectory()) {
+    return { epDir: direct, epSlug: epArg };
+  }
+
+  const prefix = /^\d+$/.test(epArg)
+    ? `ep${epArg.padStart(2, '0')}`
+    : epArg.toLowerCase();
+
+  const entries = fs.readdirSync(episodesRoot);
+  const match = entries.find(
+    (name) =>
+      name.toLowerCase() === prefix ||
+      name.toLowerCase().startsWith(`${prefix}-`)
+  );
+  if (!match) {
+    throw new Error(
+      `Episode folder not found for "${epArg}" inside ${episodesRoot}`
+    );
+  }
+  return { epDir: path.join(episodesRoot, match), epSlug: match };
+}
+
+function loadApiKey(): string {
+  if (process.env.ELEVENLABS_API_KEY) {
+    return process.env.ELEVENLABS_API_KEY.trim();
+  }
+  const envPath = path.resolve(process.cwd(), '.env');
+  if (!fs.existsSync(envPath)) {
+    throw new Error('.env file not found and ELEVENLABS_API_KEY is not set.');
+  }
+  const envText = fs.readFileSync(envPath, 'utf8');
+  const match = envText.match(/^ELEVENLABS_API_KEY\s*=\s*(.+)$/m);
+  if (!match) {
+    throw new Error('ELEVENLABS_API_KEY not found inside .env');
+  }
+  return match[1].trim().replace(/^['"]|['"]$/g, '');
+}
+
+function findFfmpeg(): string {
+  const candidates = [
+    'ffmpeg',
+    path.resolve(
+      process.cwd(),
+      'node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe'
+    ),
+    path.resolve(
+      process.cwd(),
+      'node_modules/@remotion/compositor-darwin-arm64/ffmpeg'
+    ),
+    path.resolve(
+      process.cwd(),
+      'node_modules/@remotion/compositor-darwin-x64/ffmpeg'
+    ),
+    path.resolve(
+      process.cwd(),
+      'node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg'
+    ),
+  ];
+
+  for (const bin of candidates) {
+    if (bin === 'ffmpeg') {
+      try {
+        execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' });
+        return 'ffmpeg';
+      } catch {
+        continue;
+      }
+    }
+    if (fs.existsSync(bin)) {
+      return bin;
+    }
+  }
+
+  throw new Error(
+    'ffmpeg not found on PATH or in node_modules/@remotion/compositor-*'
+  );
+}
+
+function getAudioDurationSec(ffmpegBin: string, filePath: string): number {
+  const res = spawnSync(ffmpegBin, ['-i', filePath, '-f', 'null', '-'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'ignore', 'pipe'],
+  });
+  const stderr = res.stderr ?? '';
+  const match = stderr.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
+  if (!match) return 0;
+  return (
+    Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3])
+  );
+}
+
+function computeBeatHash(
+  textVn: string,
+  voiceId: string,
+  modelId: string,
+  settings: ElevenLabsVoiceSettings
+): string {
+  const payload = JSON.stringify({ textVn, voiceId, modelId, settings });
+  return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 16);
+}
+
+function extractWordTimestamps(alignment?: AlignmentData): WordTimestamp[] {
+  if (!alignment || !alignment.characters?.length) return [];
+  const words: WordTimestamp[] = [];
+  let currentWord = '';
+  let wordStart: number | null = null;
+  let wordEnd = 0;
+
+  for (let i = 0; i < alignment.characters.length; i++) {
+    const ch = alignment.characters[i];
+    const start = alignment.character_start_times_seconds[i] ?? 0;
+    const end = alignment.character_end_times_seconds[i] ?? start;
+
+    if (/\s/.test(ch)) {
+      if (currentWord.length > 0 && wordStart !== null) {
+        words.push({ word: currentWord, startSec: wordStart, endSec: wordEnd });
+        currentWord = '';
+        wordStart = null;
+      }
+    } else {
+      if (wordStart === null) wordStart = start;
+      currentWord += ch;
+      wordEnd = end;
+    }
+  }
+  if (currentWord.length > 0 && wordStart !== null) {
+    words.push({ word: currentWord, startSec: wordStart, endSec: wordEnd });
+  }
+  return words;
+}
+
+async function loadEpisodeScript(epDir: string): Promise<EpisodeScript> {
+  const scriptPath = path.join(epDir, 'script.ts');
+  if (!fs.existsSync(scriptPath)) {
+    throw new Error(`Episode script not found: ${scriptPath}`);
+  }
+  const require = createRequire(import.meta.url);
+  const esbuild = require('esbuild') as typeof import('esbuild');
+  const result = await esbuild.build({
+    entryPoints: [scriptPath],
+    bundle: true,
+    write: false,
+    format: 'cjs',
+    platform: 'node',
+    logLevel: 'silent',
+  });
+  const mod = { exports: {} as Record<string, unknown> };
+  const fn = new Function(
+    'exports',
+    'require',
+    'module',
+    result.outputFiles[0].text
+  );
+  fn(mod.exports, require, mod);
+  const episode =
+    (mod.exports.EPISODE as EpisodeScript | undefined) ??
+    (mod.exports.default as EpisodeScript | undefined) ??
+    (Object.values(mod.exports).find(
+      (v) =>
+        typeof v === 'object' &&
+        v !== null &&
+        'beats' in v &&
+        Array.isArray((v as EpisodeScript).beats)
+    ) as EpisodeScript | undefined);
+
+  if (!episode) {
+    throw new Error(`No EpisodeScript export found in ${scriptPath}`);
+  }
+  return episode;
+}
+
+async function generateBeatAudio(
+  apiKey: string,
+  beat: DialogueBeat,
+  hash: string,
+  prevText: string | undefined,
+  nextText: string | undefined,
+  outMp3Path: string,
+  outAlignPath: string
+): Promise<void> {
+  const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
+  if (!profile || profile.voiceId.startsWith('TODO_')) {
+    throw new Error(
+      `Voice ID for "${beat.speakerId}" is missing or placeholder. Update src/quan-tra-da/voiceConfig.ts first.`
+    );
+  }
+
+  const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
+  const voiceSettings = getVoiceSettingsForMood(profile, beat.mood);
+
+  const res = await fetch(
+    `https://api.elevenlabs.io/v1/text-to-speech/${profile.voiceId}/with-timestamps?output_format=mp3_44100_128`,
+    {
+      method: 'POST',
+      headers: {
+        'xi-api-key': apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        text: beat.textVn,
+        model_id: modelId,
+        language_code: 'vi',
+        voice_settings: voiceSettings,
+        previous_text: prevText,
+        next_text: nextText,
+      }),
+    }
+  );
+
+  if (!res.ok) {
+    const errBody = await res.text();
+    throw new Error(
+      `ElevenLabs TTS failed for ${beat.id} (${profile.voiceName} / ${profile.voiceId}): ${res.status} ${errBody}`
+    );
+  }
+
+  const data = (await res.json()) as {
+    audio_base64: string;
+    alignment?: AlignmentData;
+  };
+
+  fs.writeFileSync(outMp3Path, Buffer.from(data.audio_base64, 'base64'));
+  fs.writeFileSync(
+    outAlignPath,
+    JSON.stringify(
+      {
+        id: beat.id,
+        speakerId: beat.speakerId,
+        voiceId: profile.voiceId,
+        voiceName: profile.voiceName,
+        modelId,
+        hash,
+        textVn: beat.textVn,
+        alignment: data.alignment ?? null,
+      },
+      null,
+      2
+    )
+  );
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const { epDir, epSlug } = resolveEpisodeDir(args.ep);
+  const episode = await loadEpisodeScript(epDir);
+  const beats = episode.beats;
+
+  if (!beats.length) {
+    console.log(`No beats found in ${epSlug}.`);
+    return;
+  }
+
+  console.log(
+    `[Quán Trà Đá TTS] Episode=${epSlug} ("${episode.title}") | Model=${ELEVENLABS_MODEL_ID} | Beats=${beats.length}`
+  );
+
+  if (args.dryRun) {
+    for (const beat of beats) {
+      if (args.only && beat.id !== args.only) continue;
+      const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
+      const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
+      const settings = getVoiceSettingsForMood(profile, beat.mood);
+      const hash = computeBeatHash(beat.textVn, profile.voiceId, modelId, settings);
+      const simTag = beat.simultaneousWith
+        ? ` [sim:${beat.simultaneousWith}]`
+        : '';
+      const extraTag = beat.extraGapAfterSec
+        ? ` (+${beat.extraGapAfterSec}s gap)`
+        : '';
+      console.log(
+        `  - ${beat.id}${simTag} | ${beat.speakerId} (${profile.voiceName}) | mood="${beat.mood}" | pause=${beat.pauseAfterSec}s${extraTag} | hash=${hash} | "${beat.textVn}"`
+      );
+    }
+    return;
+  }
+
+  const ffmpegBin = findFfmpeg();
+
+  const beatsDir = path.resolve(
+    process.cwd(),
+    `public/quan-tra-da/audio/${epSlug}_beats`
+  );
+  fs.mkdirSync(beatsDir, { recursive: true });
+
+  // 1. Generate (or reuse cached) per-beat audio + alignment JSON
+  if (!args.rebuildOnly) {
+    const apiKey = loadApiKey();
+    for (let i = 0; i < beats.length; i++) {
+      const beat = beats[i];
+      if (args.only && beat.id !== args.only) continue;
+
+      const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
+      const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
+      const settings = getVoiceSettingsForMood(profile, beat.mood);
+      const hash = computeBeatHash(beat.textVn, profile.voiceId, modelId, settings);
+
+      const rawMp3 = path.join(beatsDir, `${beat.id}.mp3`);
+      const alignJson = path.join(beatsDir, `${beat.id}.timestamps.json`);
+
+      if (
+        !args.force &&
+        !args.only &&
+        fs.existsSync(rawMp3) &&
+        fs.existsSync(alignJson)
+      ) {
+        try {
+          const cached = JSON.parse(fs.readFileSync(alignJson, 'utf8')) as {
+            hash?: string;
+          };
+          if (cached.hash === hash) {
+            console.log(`  [cache] ${beat.id} unchanged (hash=${hash}), skipping`);
+            continue;
+          }
+        } catch {
+          // Regenerate if metadata is malformed
+        }
+      }
+
+      const prevText = i > 0 ? beats[i - 1].textVn : undefined;
+      const nextText = i < beats.length - 1 ? beats[i + 1].textVn : undefined;
+
+      console.log(
+        `  [tts] ${beat.id} (${beat.speakerId} -> ${profile.voiceName}, hash=${hash})...`
+      );
+      await generateBeatAudio(
+        apiKey,
+        beat,
+        hash,
+        prevText,
+        nextText,
+        rawMp3,
+        alignJson
+      );
+    }
+  }
+
+  // 2. Decode every beat to 48 kHz PCM WAV (trimmed -50 dBFS, <=20ms head/tail),
+  //    measure exact duration from sample count, and round timeline to 30fps frames.
+  const FPS = 30;
+  const roundToFrameSec = (sec: number): number =>
+    Number((Math.round(sec * FPS) / FPS).toFixed(3));
+
+  const trimWavSilence = (
+    wavPath: string,
+    thresholdDbfs = -50,
+    maxPadSec = 0.02
+  ): number => {
+    const buf = fs.readFileSync(wavPath);
+    let offset = 12;
+    let sampleRate = 48000;
+    let dataOffset = -1;
+    let dataSize = 0;
+    while (offset + 8 <= buf.length) {
+      const id = buf.toString('ascii', offset, offset + 4);
+      const size = buf.readUInt32LE(offset + 4);
+      if (id === 'fmt ' && size >= 16) {
+        sampleRate = buf.readUInt32LE(offset + 12);
+      } else if (id === 'data') {
+        dataOffset = offset + 8;
+        dataSize = size;
+        break;
+      }
+      offset += 8 + size + (size % 2);
+    }
+    if (dataOffset < 0 || dataSize <= 0) {
+      throw new Error(`Invalid WAV header in ${wavPath}`);
+    }
+
+    const totalSamples = Math.floor(dataSize / 2);
+    const ampThreshold = Math.round(32768 * Math.pow(10, thresholdDbfs / 20));
+    let firstActive = -1;
+    let lastActive = -1;
+    for (let s = 0; s < totalSamples; s++) {
+      const val = Math.abs(buf.readInt16LE(dataOffset + s * 2));
+      if (val >= ampThreshold) {
+        if (firstActive < 0) firstActive = s;
+        lastActive = s;
+      }
+    }
+
+    if (firstActive >= 0 && lastActive >= firstActive) {
+      const padSamples = Math.round(sampleRate * maxPadSec);
+      const startSample = Math.max(0, firstActive - padSamples);
+      const endSample = Math.min(totalSamples, lastActive + 1 + padSamples);
+      const trimmedBytes = (endSample - startSample) * 2;
+      const header = Buffer.from(buf.subarray(0, dataOffset));
+      const body = buf.subarray(
+        dataOffset + startSample * 2,
+        dataOffset + endSample * 2
+      );
+      const out = Buffer.concat([header, body]);
+      out.writeUInt32LE(out.length - 8, 4); // RIFF chunk size
+      out.writeUInt32LE(trimmedBytes, dataOffset - 4); // data chunk size
+      fs.writeFileSync(wavPath, out);
+      return (endSample - startSample) / sampleRate;
+    }
+    return totalSamples / sampleRate;
+  };
+
+  const timelineBeats: GeneratedBeatTiming[] = [];
+  const beatStartById = new Map<string, number>();
+  const wavFiles: Array<{ file: string; startSec: number }> = [];
+
+  let cursorSec = 0;
+
+  for (let i = 0; i < beats.length; i++) {
+    const beat = beats[i];
+    const phoneWav = path.join(beatsDir, `${beat.id}_phone.wav`);
+    const rawMp3 = path.join(beatsDir, `${beat.id}.mp3`);
+    const sourceAudio =
+      beat.voiceFx === 'phone' && fs.existsSync(phoneWav) ? phoneWav : rawMp3;
+    const outWav = path.join(beatsDir, `${beat.id}.wav`);
+    const alignJson = path.join(beatsDir, `${beat.id}.timestamps.json`);
+
+    if (!fs.existsSync(sourceAudio)) {
+      throw new Error(`Missing beat audio: ${sourceAudio}`);
+    }
+
+    if (args.force || !fs.existsSync(outWav)) {
+      execFileSync(
+        ffmpegBin,
+        [
+          '-y',
+          '-i',
+          sourceAudio,
+          '-af',
+          'loudnorm=I=-16:TP=-1.5:LRA=11',
+          '-ar',
+          '48000',
+          '-ac',
+          '1',
+          '-c:a',
+          'pcm_s16le',
+          outWav,
+        ],
+        { stdio: 'ignore' }
+      );
+    }
+
+    const dur = trimWavSilence(outWav, -50, 0.02);
+    const rawStartSec =
+      beat.simultaneousWith && beatStartById.has(beat.simultaneousWith)
+        ? beatStartById.get(beat.simultaneousWith)!
+        : cursorSec;
+    const startSec = roundToFrameSec(rawStartSec);
+    const endSec = roundToFrameSec(startSec + dur);
+    beatStartById.set(beat.id, startSec);
+
+    const alignPayload = fs.existsSync(alignJson)
+      ? (JSON.parse(fs.readFileSync(alignJson, 'utf8')) as {
+          hash?: string;
+          alignment?: AlignmentData;
+        })
+      : {};
+
+    const words = extractWordTimestamps(alignPayload.alignment).map((w) => ({
+      word: w.word,
+      startSec: Number((startSec + w.startSec).toFixed(3)),
+      endSec: Number((startSec + w.endSec).toFixed(3)),
+    }));
+
+    timelineBeats.push({
+      id: beat.id,
+      speakerId: beat.speakerId,
+      mood: beat.mood,
+      textVn: beat.textVn,
+      hash: alignPayload.hash ?? '',
+      ...(beat.simultaneousWith
+        ? { simultaneousWith: beat.simultaneousWith }
+        : {}),
+      startSec,
+      endSec,
+      durationSec: Number(dur.toFixed(3)),
+      words,
+    });
+
+    wavFiles.push({ file: outWav, startSec });
+
+    const gapSec = (beat.pauseAfterSec ?? 0) + (beat.extraGapAfterSec ?? 0);
+    cursorSec = roundToFrameSec(Math.max(cursorSec, endSec) + gapSec);
+  }
+
+  const totalDurationSec = Number(cursorSec.toFixed(3));
+
+  // 3. Build reference/export master_voice.wav using adelay in one filter_complex (no MP3 concat)
+  const masterOut = path.resolve(
+    process.cwd(),
+    `public/quan-tra-da/audio/${epSlug}_master_voice.wav`
+  );
+  const ffmpegInputs: string[] = ['-y'];
+  const filterParts: string[] = [];
+  for (let i = 0; i < wavFiles.length; i++) {
+    ffmpegInputs.push('-i', wavFiles[i].file);
+    const delayMs = Math.round(wavFiles[i].startSec * 1000);
+    filterParts.push(`[${i}:a]adelay=${delayMs}|${delayMs}[a${i}]`);
+  }
+  const mixInputs = wavFiles.map((_, i) => `[a${i}]`).join('');
+  filterParts.push(
+    `${mixInputs}amix=inputs=${wavFiles.length}:duration=longest:normalize=0[out]`
+  );
+
+  execFileSync(
+    ffmpegBin,
+    [
+      ...ffmpegInputs,
+      '-filter_complex',
+      filterParts.join(';'),
+      '-map',
+      '[out]',
+      '-ar',
+      '48000',
+      '-ac',
+      '1',
+      '-c:a',
+      'pcm_s16le',
+      masterOut,
+    ],
+    { stdio: 'ignore' }
+  );
+
+  const masterDur = trimWavSilence(masterOut, -120, 0);
+  const timelineOut = path.resolve(
+    process.cwd(),
+    `public/quan-tra-da/audio/${epSlug}_timeline.json`
+  );
+  const timelinePayload: GeneratedEpisodeTimeline = {
+    episode: epSlug,
+    modelId: ELEVENLABS_MODEL_ID,
+    totalDurationSec: Number(Math.max(totalDurationSec, masterDur).toFixed(3)),
+    beats: timelineBeats,
+  };
+  fs.writeFileSync(timelineOut, JSON.stringify(timelinePayload, null, 2));
+
+  // 4. Write measured frame-rounded startSec/endSec back to script.ts
+  const scriptPath = path.join(epDir, 'script.ts');
+  let scriptSrc = fs.readFileSync(scriptPath, 'utf8');
+  for (const tb of timelineBeats) {
+    const beatPattern = new RegExp(
+      `(id:\\s*'${tb.id}'[\\s\\S]*?startSec:\\s*)[0-9.]+(,[\\s\\S]*?endSec:\\s*)[0-9.]+`,
+      'm'
+    );
+    scriptSrc = scriptSrc.replace(beatPattern, `$1${tb.startSec}$2${tb.endSec}`);
+  }
+  fs.writeFileSync(scriptPath, scriptSrc, 'utf8');
+
+  console.log('\nDone!');
+  console.log(`  Master Audio: ${masterOut} (${masterDur.toFixed(3)}s)`);
+  console.log(`  Timeline:     ${timelineOut}`);
+  console.log(`  Script:       ${scriptPath}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
