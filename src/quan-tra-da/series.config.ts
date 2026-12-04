@@ -10,7 +10,7 @@
  */
 
 export const SERIES_ID = 'quan-tra-da';
-export const SERIES_TITLE = 'Quán Trà Đá';
+export const SERIES_TITLE = 'Peace Bóng Đá';
 
 /** Main and only format: 9:16 vertical YouTube Shorts (1080x1920 @ 30fps). */
 export const WIDTH = 1080;

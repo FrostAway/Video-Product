@@ -54,7 +54,8 @@ export function resolveAnchorSec(
 export function atKeyword(
   beats: readonly DialogueBeat[],
   beatId: string,
-  keyword: string
+  keyword: string,
+  occurrence: number = 0
 ): number {
   const beat = findBeat(beats, beatId, `atKeyword("${beatId}", "${keyword}")`);
   const startSec = beat.startSec!;
@@ -66,15 +67,20 @@ export function atKeyword(
     return startSec;
   }
 
-  const exactIdx = text.indexOf(keyword);
-  const idx =
-    exactIdx >= 0
-      ? exactIdx
-      : text.toLowerCase().indexOf(keyword.toLowerCase());
+  const lowerText = text.toLowerCase();
+  const lowerKw = keyword.toLowerCase();
+  let searchFrom = 0;
+  let idx = -1;
+  for (let n = 0; n <= occurrence; n++) {
+    const exact = text.indexOf(keyword, searchFrom);
+    idx = exact >= 0 ? exact : lowerText.indexOf(lowerKw, searchFrom);
+    if (idx < 0) break;
+    searchFrom = idx + keyword.length;
+  }
 
   if (idx < 0) {
     throw new Error(
-      `[shots] Keyword "${keyword}" not found in beat "${beatId}" textVn ("${text}").`
+      `[shots] Keyword "${keyword}" (occurrence=${occurrence}) not found in beat "${beatId}" textVn ("${text}").`
     );
   }
 
@@ -85,8 +91,8 @@ export function atKeyword(
  * Curried helper bound to a specific episode's beats array.
  */
 export function createAtKeyword(beats: readonly DialogueBeat[]) {
-  return (beatId: string, keyword: string): number =>
-    atKeyword(beats, beatId, keyword);
+  return (beatId: string, keyword: string, occurrence: number = 0): number =>
+    atKeyword(beats, beatId, keyword, occurrence);
 }
 
 const EDGE_TOLERANCE_SEC = 0.05;

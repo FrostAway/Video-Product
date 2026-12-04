@@ -1,4 +1,4 @@
-import type { EmotionType } from '@pinla/character-kit/types';
+import type { EmotionType, MouthShape } from '@pinla/character-kit/types';
 import type { CharacterId } from '../../characters';
 
 export interface MappedExpression {
@@ -6,6 +6,8 @@ export interface MappedExpression {
   eyeLookX?: number;
   eyeLookY?: number;
   blinkOverride?: number;
+  mouthOverride?: MouthShape;
+  blushIntensity?: number;
   showSweatDrop?: boolean;
 }
 
@@ -32,6 +34,11 @@ export const CHARACTER_EXPRESSION_MAP: Record<
     startled: { emotion: 'surprised' },
     glare: { emotion: 'suspicious', eyeLookX: -0.75, eyeLookY: -0.22 },
     speechless: { emotion: 'speechless', showSweatDrop: true },
+    excited: { emotion: 'excited_emotional' },
+    deflated: { emotion: 'wistful_sad' },
+    lecturing: { emotion: 'smug' },
+    'hyped fast': { emotion: 'excited_emotional' },
+    proud: { emotion: 'happy_bright' },
   },
   luc: {
     'sleepy agreeing': { emotion: 'sleepy_heavy', blinkOverride: 0.28 },
@@ -65,6 +72,40 @@ export const CHARACTER_EXPRESSION_MAP: Record<
     surprised: { emotion: 'surprised' },
     'secretive whisper': { emotion: 'suspicious' },
     speechless: { emotion: 'speechless', showSweatDrop: true },
+    'flat bored': { emotion: 'tired_monday', blinkOverride: 0.38 },
+  },
+  minh: {
+    proud_chanting: { emotion: 'radiant_happy', blushIntensity: 0.65 },
+    'proud chanting': { emotion: 'radiant_happy', blushIntensity: 0.65 },
+    amused: {
+      emotion: 'happy_bright',
+      blinkOverride: 0.45,
+      mouthOverride: 'talk_a',
+      blushIntensity: 0,
+    },
+    curious: { emotion: 'surprised' },
+    neutral: { emotion: 'neutral' },
+  },
+  khai: {
+    businesslike_approving: { emotion: 'smug' },
+    'businesslike approving': { emotion: 'smug' },
+    smug_neutral: { emotion: 'smug' },
+    amused: { emotion: 'happy' },
+  },
+  ong_sau: {
+    grumpy: { emotion: 'angry' },
+    'grumpy old man': { emotion: 'angry' },
+    listening: { emotion: 'relaxed_closed' },
+    disapproving: { emotion: 'tired_monday', blinkOverride: 1 },
+    neutral: { emotion: 'cold_pro' },
+  },
+  bac_tai: {
+    neutral_grumpy: { emotion: 'suspicious' },
+    curious_hopeful: { emotion: 'happy' },
+    'curious hopeful': { emotion: 'happy' },
+    squint: { emotion: 'suspicious' },
+    deadpan: { emotion: 'speechless' },
+    'far fading': { emotion: 'suspicious' },
   },
 };
 
@@ -73,6 +114,10 @@ const FALLBACK_EXPRESSION: Record<CharacterId, MappedExpression> = {
   tuan: { emotion: 'angry' },
   luc: { emotion: 'sleepy_heavy' },
   chu_bay: { emotion: 'cold_pro' },
+  minh: { emotion: 'neutral' },
+  khai: { emotion: 'smug' },
+  ong_sau: { emotion: 'cold_pro' },
+  bac_tai: { emotion: 'suspicious' },
 };
 
 /**

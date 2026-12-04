@@ -19,6 +19,7 @@ import type {
   EmotionType,
   HandGesture,
   HandGripMode,
+  MouthShape,
   SecondaryMotion,
   TshirtPrintConfig,
 } from '@pinla/character-kit/types';
@@ -63,6 +64,8 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   backPocketSlot?: React.ReactNode;
   emotion?: SeriesEmotion;
   gesture?: SeriesGesture;
+  /** Optional anatomical arm side ('left' | 'right') for single-arm K27/K27b poses. */
+  poseSide?: 'left' | 'right';
   view?: CharacterView;
   x?: number;
   y?: number;
@@ -96,8 +99,11 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   seatDropOverride?: number;
   /** Additive vertical squash/stretch multiplier delta around 1.0 (e.g. ±0.03 ≈ ±5.5 px shoulder pulse; pelvis stays locked). */
   squashYOffset?: number;
+  /** Optional cheek blush intensity (0..1, e.g. Minh in proud_chanting). */
+  blushIntensity?: number;
   showSweatDrop?: boolean;
   secondary?: SecondaryMotion;
+  mouthOverride?: MouthShape;
   mouthParams?: MouthParams;
   speechCoupling?: SpeechCouplingSample;
   blinkOverride?: number;
@@ -121,6 +127,9 @@ const SEATED_POSES: ReadonlySet<PosePresetName> = new Set([
   'squat',
   'table_slap_raise',
   'table_slap_down',
+  'hunched',
+  'sit_sideways_crossed',
+  'ride_straddle',
 ]);
 
 /** Maps series-level emotion aliases onto native `@pinla/character-kit` EmotionType values. */
@@ -225,6 +234,14 @@ export function buildCharacterAppearance(
       outfitStyle: mergedOutfit.top ?? base.styles.outfitStyle,
       bottomStyle: mergedOutfit.bottom ?? base.styles.bottomStyle,
       shorts: mergedOutfit.shorts ?? base.styles.shorts,
+      poloShirt: mergedOutfit.poloShirt ?? base.styles.poloShirt,
+      trackPants: mergedOutfit.trackPants ?? base.styles.trackPants,
+      tshirtStripes:
+        mergedOutfit.tshirtStripes !== undefined
+          ? mergedOutfit.tshirtStripes
+          : base.styles.tshirtStripes,
+      layeredTeeStripes:
+        mergedOutfit.layeredTeeStripes ?? base.styles.layeredTeeStripes,
       footwearStyle: mergedOutfit.footwear ?? base.styles.footwearStyle,
       footwear: mergedOutfit.footwearConfig ?? base.styles.footwear,
       coatOpen: mergedOutfit.coatOpen ?? base.styles.coatOpen,
@@ -239,6 +256,23 @@ export function buildCharacterAppearance(
       plaidColors: mergedOutfit.plaidColors ?? base.styles.plaidColors,
       rolledSleeves: mergedOutfit.rolledSleeves ?? base.styles.rolledSleeves,
       openInnerTop: mergedOutfit.openInnerTop ?? base.styles.openInnerTop,
+      insideOut: mergedOutfit.insideOut ?? base.styles.insideOut,
+      mustache:
+        mergedOutfit.mustache !== undefined
+          ? mergedOutfit.mustache
+          : base.styles.mustache,
+      windbreaker: mergedOutfit.windbreaker ?? base.styles.windbreaker,
+      layeredTeeOuterState:
+        mergedOutfit.layeredTeeOuterState ?? base.styles.layeredTeeOuterState,
+      layeredTeeHalfSide:
+        mergedOutfit.layeredTeeHalfSide ?? base.styles.layeredTeeHalfSide,
+      layeredTeePoofProgress:
+        mergedOutfit.layeredTeePoofProgress ?? base.styles.layeredTeePoofProgress,
+      soot: mergedOutfit.soot ?? base.styles.soot,
+      hairFrazzled: mergedOutfit.hairFrazzled ?? base.styles.hairFrazzled,
+      faceFlush: mergedOutfit.faceFlush ?? base.styles.faceFlush,
+      faceFlushColor:
+        mergedOutfit.faceFlushColor ?? base.styles.faceFlushColor,
     },
     accessories: {
       ...base.accessories,
@@ -247,6 +281,7 @@ export function buildCharacterAppearance(
         mergedOutfit.headwear !== undefined
           ? mergedOutfit.headwear
           : base.accessories.hat,
+      halfHelmet: mergedOutfit.halfHelmet ?? base.accessories.halfHelmet,
       capBackwards: mergedOutfit.capBackwards ?? base.accessories.capBackwards,
       hatColor: mergedOutfit.hatColor ?? base.accessories.hatColor,
       hatTilt: mergedOutfit.hatTilt ?? base.accessories.hatTilt,
@@ -260,14 +295,27 @@ export function buildCharacterAppearance(
           : base.accessories.glasses,
       glassesPosition:
         mergedOutfit.glassesPosition ?? base.accessories.glassesPosition,
+      glassesAskewSide:
+        mergedOutfit.glassesAskewSide ?? base.accessories.glassesAskewSide,
+      faceMask:
+        mergedOutfit.faceMask !== undefined
+          ? mergedOutfit.faceMask
+          : base.accessories.faceMask,
       scarf:
         mergedOutfit.scarf !== undefined
           ? mergedOutfit.scarf
           : base.accessories.scarf,
+      scarfWrap: mergedOutfit.scarfWrap ?? base.accessories.scarfWrap,
+      scarfTailSide:
+        mergedOutfit.scarfTailSide ?? base.accessories.scarfTailSide,
       scarfStripes:
         mergedOutfit.scarfStripes !== undefined
           ? mergedOutfit.scarfStripes
           : base.accessories.scarfStripes,
+      scarfCheckered:
+        mergedOutfit.scarfCheckered !== undefined
+          ? mergedOutfit.scarfCheckered
+          : base.accessories.scarfCheckered,
       shoulderTowel:
         mergedOutfit.shoulderTowel !== undefined
           ? mergedOutfit.shoulderTowel
@@ -327,8 +375,11 @@ export function buildCastState<TVariant extends string>(
     farArmOverFarLeg,
     seatDropOverride,
     squashYOffset = 0,
+    poseSide,
+    blushIntensity,
     showSweatDrop,
     secondary,
+    mouthOverride,
     mouthParams,
     speechCoupling,
     blinkOverride,
@@ -371,7 +422,8 @@ export function buildCastState<TVariant extends string>(
     turnX,
     appearance.proportions,
     isBack,
-    appearance.accessories
+    appearance.accessories,
+    poseSide ? { side: poseSide } : undefined
   );
 
   const seatDrop =
@@ -386,11 +438,13 @@ export function buildCastState<TVariant extends string>(
     ...pose,
     view,
     emotion: resolvedEmotion,
+    mouthOverride,
     mouthParams,
     speechCoupling,
     blinkOverride,
     eyeLookX,
     eyeLookY,
+    blushIntensity,
     bodyLean: pose.bodyLean + bodyLeanOffset,
     headTilt: pose.headTilt + headTiltOffset,
     headPitchOffset,

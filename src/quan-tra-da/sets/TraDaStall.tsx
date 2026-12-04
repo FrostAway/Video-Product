@@ -52,6 +52,7 @@ export interface TraDaStallLayerProps {
   stools?: readonly StallStoolPlacement[];
   counterLayout?: CounterItemsLayout;
   hideTeapotOnCounter?: boolean;
+  showForegroundBike?: boolean;
 }
 
 const DEFAULT_STOOL_SCALE = 1.3;
@@ -319,11 +320,12 @@ const NearLayer: React.FC<TraDaStallLayerProps> = ({
 const ForegroundLayer: React.FC<TraDaStallLayerProps> = ({
   lighting = 'day',
   camera,
+  showForegroundBike = true,
 }) => {
   const transform = getParallaxTransform(camera, PARALLAX_FACTORS.foreground);
   return (
     <g data-layer="tra_da_stall_foreground" transform={transform}>
-      <ForegroundBike lighting={lighting} />
+      <ForegroundBike lighting={lighting} showBike={showForegroundBike} />
     </g>
   );
 };
@@ -472,6 +474,7 @@ const TraDaStallBase: React.FC<
   camera,
   showAnchors = false,
   hideDefaultFurniture = false,
+  showForegroundBike = true,
   children,
 }) => {
   return (
@@ -503,7 +506,11 @@ const TraDaStallBase: React.FC<
             stools={stools}
           />
           {children}
-          <ForegroundLayer lighting={lighting} camera={camera} />
+          <ForegroundLayer
+            lighting={lighting}
+            camera={camera}
+            showForegroundBike={showForegroundBike}
+          />
         </>
       ) : (
         <>

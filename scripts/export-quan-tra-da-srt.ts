@@ -164,14 +164,19 @@ interface SrtCue {
   endSec: number;
 }
 
-function buildEpisodeEnCues(epSlug: string, beats: readonly DialogueBeat[]): SrtCue[] {
+function buildEpisodeCues(
+  epSlug: string,
+  beats: readonly DialogueBeat[],
+  lang: 'en' | 'vn'
+): SrtCue[] {
   const cues: SrtCue[] = [];
 
   for (const beat of beats) {
     if (beat.simultaneousWith) continue;
     if (beat.startSec === undefined || beat.endSec === undefined) continue;
 
-    const chunks = splitEnglishSubtitleChunks(beat.textEn, 32, 2);
+    const rawText = lang === 'vn' ? beat.textVn : (beat.textEn ?? '');
+    const chunks = splitEnglishSubtitleChunks(rawText, 32, 2);
     if (chunks.length === 0) continue;
 
     const totalChars = chunks.reduce((sum, c) => sum + c.join(' ').length, 0);
@@ -229,15 +234,25 @@ async function main() {
   const argv = process.argv.slice(2);
   let ep = 'ep01-mua-tai';
   let outArg = '';
+  let lang: 'en' | 'vn' = 'en';
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--ep' && argv[i + 1]) ep = argv[++i];
     else if (argv[i] === '--out' && argv[i + 1]) outArg = argv[++i];
+    else if (argv[i] === '--lang' && argv[i + 1]) {
+      const val = argv[++i].toLowerCase();
+      lang = val === 'vn' || val === 'vi' ? 'vn' : 'en';
+    }
   }
 
   const { epDir, epSlug } = resolveEpisodeDir(ep);
-  const scriptUrl = pathToFileURL(path.join(epDir, 'script.ts')).href;
+  const scriptCandidate = path.join(epDir, 'script.ts');
+  const dialogueCandidate = path.join(epDir, 'dialogue.ts');
+  const scriptFile = fs.existsSync(scriptCandidate)
+    ? scriptCandidate
+    : dialogueCandidate;
+  const scriptUrl = pathToFileURL(scriptFile).href;
   const mod = (await import(scriptUrl)) as { EPISODE: EpisodeScript };
-  const cues = buildEpisodeEnCues(epSlug, mod.EPISODE.beats);
+  const cues = buildEpisodeCues(epSlug, mod.EPISODE.beats, lang);
 
   const srtText =
     cues
@@ -247,9 +262,10 @@ async function main() {
       )
       .join('\n\n') + '\n';
 
+  const ext = lang === 'vn' ? 'vi.srt' : 'en.srt';
   const outPath = outArg
     ? path.resolve(process.cwd(), outArg)
-    : path.resolve(process.cwd(), `out/quan-tra-da/${epSlug}.en.srt`);
+    : path.resolve(process.cwd(), `out/quan-tra-da/${epSlug}.${ext}`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, srtText, 'utf8');
 

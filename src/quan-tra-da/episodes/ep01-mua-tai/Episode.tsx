@@ -61,13 +61,13 @@ import {
   type ShotRenderContext,
 } from '../../shared/shots';
 import type { DialogueBeat, SeriesEpisodeProps } from '../../shared/types';
-import { CannonPrint } from './prints/CannonPrint';
-import { DevilFacePrint } from './prints/DevilFacePrint';
-import { DebtLedger } from './props/DebtLedger';
-import { HandFan } from './props/HandFan';
-import { InstallmentNotebook } from './props/InstallmentNotebook';
-import { PhoneCase13 } from './props/PhoneCase13';
-import { SeedShells, SunflowerSeeds } from './props/SunflowerSeeds';
+import { CannonPrint } from '../../shared/prints/CannonPrint';
+import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';
+import { DebtLedger } from '../../shared/props/DebtLedger';
+import { HandFan } from '../../shared/props/HandFan';
+import { InstallmentNotebook } from '../../shared/props/InstallmentNotebook';
+import { PhoneCase13 } from '../../shared/props/PhoneCase13';
+import { SeedShells, SunflowerSeeds } from '../../shared/props/SunflowerSeeds';
 import { TeaOverflow, TeaPuddle, TeaStream } from './props/TeaStream';
 import { EP01_SCENE1_SHOTS } from './scene1';
 import { EP01_SCENE2_SHOTS } from './scene2';
@@ -110,8 +110,10 @@ const EP01_TAG_START_SEC = resolveAnchorSec(
   'ep01.tagStart'
 );
 
+type Ep01CharacterId = 'hung' | 'tuan' | 'luc' | 'chu_bay';
+
 /** Stage anchors used by `computeShotCamera` to frame WS/MS/MCU/CU/TWO_SHOT. */
-const EP01_STAGE_ANCHORS: Record<CharacterId, CharacterStageAnchor> = {
+const EP01_STAGE_ANCHORS: Record<Ep01CharacterId, CharacterStageAnchor> = {
   hung: {
     x: EP01_STAGING.characters.hung.x,
     y: EP01_STAGING.characters.hung.y,
@@ -209,8 +211,8 @@ function resolvePerformancesWithContinuity(
   activeIdx: number,
   liveCtx: ShotRenderContext,
   fps: number
-): Record<CharacterId, CharacterPerformanceState> {
-  const states: Record<CharacterId, CharacterPerformanceState> = {
+): Record<Ep01CharacterId, CharacterPerformanceState> {
+  const states: Record<Ep01CharacterId, CharacterPerformanceState> = {
     hung: { mood: 'smug', gesture: 'lean_back_feet_up' },
     tuan: {
       mood: 'angry',
@@ -252,7 +254,7 @@ function resolvePerformancesWithContinuity(
           atKeyword: EP01_AT_KEYWORD,
         };
 
-    for (const id of EP01_CAST_IDS) {
+    for (const id of EP01_CAST_IDS as readonly Ep01CharacterId[]) {
       const spec = perfs[id];
       if (!spec) continue;
       const patch = typeof spec === 'function' ? spec(evalCtx) : spec;
@@ -359,7 +361,7 @@ export const Episode01: React.FC<SeriesEpisodeProps> = ({
     ];
   }, []);
 
-  const visemeTracks = useMemo<Record<CharacterId, VisemeTrack>>(
+  const visemeTracks = useMemo<Record<Ep01CharacterId, VisemeTrack>>(
     () => ({
       hung: buildCharacterVisemeTrack('hung', EPISODE.beats),
       tuan: buildCharacterVisemeTrack('tuan', EPISODE.beats),
@@ -456,7 +458,7 @@ export const Episode01: React.FC<SeriesEpisodeProps> = ({
   const chuBayExpr = resolveCharacterMood('chu_bay', perf.chu_bay.mood);
 
   // Automatic lip-sync: active speaker only; silent or frozen characters keep resting mouth
-  const lipSyncFor = (id: CharacterId, frozen: boolean | undefined) => {
+  const lipSyncFor = (id: Ep01CharacterId, frozen: boolean | undefined) => {
     if (frozen || !isCharacterSpeakingAt(id, EPISODE.beats, timeSec)) {
       return { mouthParams: undefined, speechCoupling: undefined };
     }

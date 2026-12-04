@@ -3,24 +3,31 @@ import type { PosePresetName } from '@pinla/character-kit/presets/poses';
 import type {
   CharacterAppearance,
   EmotionType,
+  FaceMaskConfig,
   FootwearConfig,
+  HalfHelmetConfig,
+  HatBadgeConfig,
   HeldProp,
+  MustacheConfig,
+  PoloShirtConfig,
+  ScarfCheckeredConfig,
   ScarfStripesConfig,
   ShortsConfig,
   ShoulderTowelConfig,
+  TrackPantsConfig,
   TshirtPrintConfig,
+  VerticalStripesConfig,
+  WindbreakerConfig,
 } from '@pinla/character-kit/types';
 import type { CharacterId } from '../characters';
 
 /**
  * Offscreen / voice-only speakers (not rendered on the stall set).
- * Extend this union as new offscreen speakers appear.
  */
 export type OffscreenSpeakerId = 'tong_dai';
 
 /**
  * Extensible speaker ID union covering all on-screen characters + offscreen speakers.
- * Currently: `"hung" | "tuan" | "luc" | "chu_bay" | "tong_dai"`.
  */
 export type SpeakerId = CharacterId | OffscreenSpeakerId;
 
@@ -60,6 +67,14 @@ export interface OutfitSpec {
   bottom?: CharacterAppearance['styles']['bottomStyle'];
   /** K18: Shorts garment params when `bottom === 'shorts'`. */
   shorts?: ShortsConfig;
+  /** K21: Polo shirt params when `top === 'polo_shirt'`. */
+  poloShirt?: PoloShirtConfig;
+  /** K24: Track pants params when `bottom === 'track_pants'`. */
+  trackPants?: TrackPantsConfig;
+  /** K25: Vertical stripes pattern for T-shirts. */
+  tshirtStripes?: VerticalStripesConfig | null;
+  /** K25: Per-layer vertical stripes for layered_tee. */
+  layeredTeeStripes?: Array<VerticalStripesConfig | null>;
   /** Footwear style (shoes, knit_socks, honeycomb_sandals, slides, flip_flops). */
   footwear?: CharacterAppearance['styles']['footwearStyle'];
   /** K19: Optional color params for Vietnamese sandals. */
@@ -84,31 +99,75 @@ export interface OutfitSpec {
   rolledSleeves?: boolean;
   /** K4: inner top visible in open_jacket front gap ('tshirt' | 'tank_top'). */
   openInnerTop?: 'tshirt' | 'tank_top';
+  /** K33: wear tshirt / oversized_tee inside-out. */
+  insideOut?: boolean;
+  /** K36: independent mustache parameters. */
+  mustache?: MustacheConfig | null;
+  /** K39: windbreaker jacket parameters when top === 'windbreaker'. */
+  windbreaker?: WindbreakerConfig;
+  /** K43: outer layer state on layered_tee ('on' | 'off' | 'half'). */
+  layeredTeeOuterState?: 'on' | 'off' | 'half';
+  /** K43: character-relative arm remaining inside outer sleeve when 'half'. */
+  layeredTeeHalfSide?: 'left' | 'right';
+  /** K43: cartoon dust "poof" transition progress (0..1). */
+  layeredTeePoofProgress?: number;
+  /** K44: facial soot intensity (0..1). */
+  soot?: number;
+  /** K44: spiky frazzled hair tufts intensity (0..1). */
+  hairFrazzled?: number;
+  /** K45: red face flush level (0..1). */
+  faceFlush?: number;
+  /** K45: flush tint color. */
+  faceFlushColor?: string;
   /** Headwear (set to `null` to remove default hat). */
   headwear?: CharacterAppearance['accessories']['hat'];
+  /** K37: half-face helmet options when headwear === 'half_helmet'. */
+  halfHelmet?: HalfHelmetConfig;
   /** K5: wear cap backwards. */
   capBackwards?: boolean;
   /** K6: hat dome color override. */
   hatColor?: string;
   /** K6: hat tilt in degrees (e.g. tilted pith_helmet). */
   hatTilt?: number;
-  /** K6: optional badge ReactNode on pith_helmet. */
-  hatBadge?: ReactNode;
+  /** K6 / K31: optional badge ReactNode or HatBadgeConfig on pith_helmet. */
+  hatBadge?: ReactNode | HatBadgeConfig | null;
   /** Eyewear (set to `null` to remove default glasses). */
   glasses?: CharacterAppearance['accessories']['glasses'];
-  /** K9: glasses sitting position ('normal' | 'low'). */
-  glassesPosition?: 'normal' | 'low';
+  /** K9 / K35: glasses sitting position ('normal' | 'low' | 'askew'). */
+  glassesPosition?: 'normal' | 'low' | 'askew';
+  /** K35: character-relative ear side that the temple arm slipped off when 'askew'. */
+  glassesAskewSide?: 'left' | 'right';
+  /** K34: face mask accessory ('on' | 'chin'). */
+  faceMask?: FaceMaskConfig | null;
   /** Neck scarf (set to `null` to remove default scarf). */
   scarf?: CharacterAppearance['accessories']['scarf'];
+  /** K38: scarf wrap style ('two_tails' | 'single_tail'). */
+  scarfWrap?: 'two_tails' | 'single_tail';
+  /** K38: character-relative side for hanging tail when 'single_tail'. */
+  scarfTailSide?: 'left' | 'right';
   /** K7: two-color stripe config for scarf_knit. */
   scarfStripes?: ScarfStripesConfig | null;
+  /** K38: checkered pattern config for scarf_knit. */
+  scarfCheckered?: ScarfCheckeredConfig | null;
   /** K8: small towel draped over one shoulder. */
   shoulderTowel?: ShoulderTowelConfig | null;
-  /** Additional accessories (necklace, wrist, backpack, etc.). */
+  /** Additional accessories (necklace, wrist, rings, glasses lens/frame, scarf mode/fringe, backpack, etc.). */
   accessories?: Partial<
     Pick<
       CharacterAppearance['accessories'],
-      'earring' | 'earbud' | 'necklace' | 'backpack' | 'leftWrist' | 'rightWrist'
+      | 'earring'
+      | 'earbud'
+      | 'necklace'
+      | 'goldChainThickness'
+      | 'backpack'
+      | 'leftWrist'
+      | 'rightWrist'
+      | 'leftRing'
+      | 'rightRing'
+      | 'glassesLens'
+      | 'glassesFrameColor'
+      | 'scarfMode'
+      | 'scarfFringeColor'
     >
   >;
   /** Held props in left/right/both hands. */
@@ -160,18 +219,29 @@ export type DialogueBeat = {
   speakerId: SpeakerId;
   /** English mood hint used for voice delivery and default expression hint. */
   mood: string;
-  /** Exact Vietnamese text to speak (TTS & `atKeyword` timing). */
+  /** Exact Vietnamese text for timeline, word cues, name tags, and subtitles. */
   textVn: string;
-  /** English subtitle text displayed on screen. */
-  textEn: string;
+  /** Optional text sent to ElevenLabs TTS (e.g. with English Audio Tags in `[...]`); never stripped before sending and never shown in subtitles. */
+  ttsText?: string;
+  /** Optional English subtitle text (used when rendering/exporting EN subtitles). */
+  textEn?: string;
+  /** True for inner monologue beats (reverb + slight low-pass, NO lip-sync). */
+  inner?: boolean;
+  /** Playback of an existing beat from another episode (not a TTS beat). */
+  playbackOf?: {
+    episode: string;
+    beatId: string;
+    trimStartSec?: number;
+    trimDurationSec?: number;
+  };
   /** Pause in seconds after this beat finishes. */
   pauseAfterSec: number;
   /** Optional extra transition gap (e.g. 0.8s fade-to-night) added after `pauseAfterSec`. */
   extraGapAfterSec?: number;
   /** Optional: start at the same time as another beat ID (mixed simultaneously in master audio). */
   simultaneousWith?: string;
-  /** Optional voice FX applied post-TTS (e.g. 'phone' band-pass 300–3400 Hz + faint line noise). */
-  voiceFx?: 'phone';
+  /** Optional voice FX applied post-TTS ('phone' band-pass, 'inner' reverb+lowpass, 'far_fade' large reverb+fade-out). */
+  voiceFx?: 'phone' | 'inner' | 'far_fade';
   /** Filled from the generated timeline JSON. */
   startSec?: number;
   /** Filled from the generated timeline JSON. */
@@ -187,6 +257,8 @@ export interface EpisodeScript {
   title: string;
   /** Optional logline in Vietnamese. */
   logline?: string;
+  /** Optional opening duration (in seconds) before beat 1 starts. */
+  openingDurationSec?: number;
   /** Ordered list of dialogue beats. */
   beats: readonly DialogueBeat[];
 }

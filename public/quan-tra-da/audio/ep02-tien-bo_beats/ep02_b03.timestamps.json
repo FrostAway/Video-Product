@@ -1,0 +1,59 @@
+{
+  "id": "ep02_b03",
+  "speakerId": "tuan",
+  "voiceId": "WYdz7LBdwIso2xqRNUCr",
+  "voiceName": "Hiep - Warm Storyteller",
+  "modelId": "eleven_v4",
+  "hash": "fba111afeada5a6c",
+  "textVn": "…Thua hai một.",
+  "alignment": {
+    "characters": [
+      "…",
+      "T",
+      "h",
+      "u",
+      "a",
+      " ",
+      "h",
+      "a",
+      "i",
+      " ",
+      "m",
+      "ộ",
+      "t",
+      "."
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.04,
+      0.06,
+      0.08,
+      0.16,
+      0.24,
+      0.32,
+      0.4,
+      0.48,
+      0.56,
+      0.64,
+      0.72,
+      0.84,
+      0.96
+    ],
+    "character_end_times_seconds": [
+      0.04,
+      0.06,
+      0.08,
+      0.16,
+      0.24,
+      0.32,
+      0.4,
+      0.48,
+      0.56,
+      0.64,
+      0.72,
+      0.84,
+      0.96,
+      1.12
+    ]
+  }
+}

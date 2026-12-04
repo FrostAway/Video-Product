@@ -97,6 +97,54 @@ export const QUAN_TRA_DA_VOICES: Record<SpeakerId, QuanTraDaVoiceProfile> = {
     directionNote:
       'Female, Northern Vietnamese, polite, clear, slightly robotic telecom operator voice (phone-line filter applied later in mix).',
   },
+  minh: {
+    speakerId: 'minh',
+    voiceId: '3IFH0asSGeaS6l7GSPkp',
+    voiceName: 'Anh Duy - Playful & Confident',
+    voiceLabel: 'Minh',
+    stability: 0.34,
+    similarityBoost: 0.78,
+    style: 0.52,
+    useSpeakerBoost: true,
+    directionNote:
+      'Young male, Northern Vietnamese, loud, energetic football chanter.',
+  },
+  khai: {
+    speakerId: 'khai',
+    voiceId: 'XolLxOOJgILOYLdPPksM',
+    voiceName: 'Nguyen Vu - Calm Inspirational Narrator',
+    voiceLabel: 'Khải',
+    stability: 0.72,
+    similarityBoost: 0.8,
+    style: 0.22,
+    useSpeakerBoost: true,
+    directionNote:
+      'Middle-aged male, Northern Vietnamese, slow, deep baritone, self-satisfied rich-boss tone.',
+  },
+  ong_sau: {
+    speakerId: 'ong_sau',
+    voiceId: 'DCdt5iLtRpl9QTZD8I9F',
+    voiceName: 'Nguyen Tue - Zen Master',
+    voiceLabel: 'Ông Sáu',
+    stability: 0.62,
+    similarityBoost: 0.8,
+    style: 0.28,
+    useSpeakerBoost: true,
+    directionNote:
+      'Elderly male, Central Vietnamese accent, gruff, slow-paced, grumpy old man.',
+  },
+  bac_tai: {
+    speakerId: 'bac_tai',
+    voiceId: 'qLk6yIwQI3GT5JfYLzBU',
+    voiceName: 'Ngoc Ngan - Vietnamese Storyteller',
+    voiceLabel: 'Bác Tài',
+    stability: 0.5,
+    similarityBoost: 0.78,
+    style: 0.25,
+    useSpeakerBoost: true,
+    directionNote:
+      'Male in his late 50s, hoarse, slow, a bit curt, street motorbike-taxi driver.',
+  },
 };
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));

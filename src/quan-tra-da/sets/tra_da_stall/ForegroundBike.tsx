@@ -3,6 +3,8 @@ import { STALL_STYLE, type StallLighting } from './anchors';
 
 export interface ForegroundBikeProps {
   lighting?: StallLighting;
+  /** When false, hides the generic motorbike while keeping scattered sidewalk seed shells (default `true`). */
+  showBike?: boolean;
 }
 
 /**
@@ -16,6 +18,7 @@ export interface ForegroundBikeProps {
  */
 export const ForegroundBike: React.FC<ForegroundBikeProps> = ({
   lighting = 'day',
+  showBike = true,
 }) => {
   const isNight = lighting === 'night';
   const stroke = STALL_STYLE.strokeColor;
@@ -62,6 +65,7 @@ export const ForegroundBike: React.FC<ForegroundBikeProps> = ({
 
       {/* Generic Vietnamese underbone motorbike parked diagonally at bottom-right.
           Origin (1055, 1795) = front wheel hub. Everything in 0..1080 stays at x >= 860, y >= 1440. */}
+      {showBike && (
       <g transform="translate(1055, 1795)">
         {/* Soft ground shadow on tiles under front wheel & extending right under leg shield */}
         {!isNight && (
@@ -485,6 +489,7 @@ export const ForegroundBike: React.FC<ForegroundBikeProps> = ({
           />
         </g>
       </g>
+      )}
     </g>
   );
 };

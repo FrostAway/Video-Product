@@ -24,16 +24,16 @@ import { TeaGlass } from '../../sets/tra_da_stall/TeaGlass';
 import { getTeapotSpoutTip, Teapot } from '../../sets/Teapot';
 import { TraDaStall } from '../../sets/TraDaStall';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';
-import { CannonPrint } from './prints/CannonPrint';
-import { DevilFacePrint } from './prints/DevilFacePrint';
-import { DebtLedger } from './props/DebtLedger';
-import { HandFan } from './props/HandFan';
+import { CannonPrint } from '../../shared/prints/CannonPrint';
+import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';
+import { DebtLedger } from '../../shared/props/DebtLedger';
+import { HandFan } from '../../shared/props/HandFan';
 import {
   InstallmentNotebook,
   InstallmentNotebookCloseUp,
-} from './props/InstallmentNotebook';
-import { PhoneCase13 } from './props/PhoneCase13';
-import { SeedShells, SunflowerSeeds } from './props/SunflowerSeeds';
+} from '../../shared/props/InstallmentNotebook';
+import { PhoneCase13 } from '../../shared/props/PhoneCase13';
+import { SeedShells, SunflowerSeeds } from '../../shared/props/SunflowerSeeds';
 import { TeaStream } from './props/TeaStream';
 
 export const PROP_SHOWCASE_DURATION = 360; // 12s @ 30fps

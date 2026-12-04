@@ -154,7 +154,7 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({
       if (beat.startSec === undefined || beat.endSec === undefined) continue;
 
       const textChunks = splitEnglishSubtitleChunks(
-        beat.textEn,
+        beat.textEn ?? '',
         maxCharsPerLine,
         maxLines
       );

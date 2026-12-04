@@ -114,6 +114,17 @@ export function clampCameraToLayerBounds(
   };
 }
 
+function requireAnchor(
+  anchors: Partial<Record<CharacterId, CharacterStageAnchor>>,
+  id: CharacterId
+): CharacterStageAnchor {
+  const anchor = anchors[id];
+  if (!anchor) {
+    throw new Error(`[framing] Missing stage anchor for character "${id}"`);
+  }
+  return anchor;
+}
+
 /**
  * Computes `StallCamera` (`x`, `y`, `zoom`) + `farBlur` for a shot's framing preset,
  * clamped across all parallax layers so no set edge is ever exposed.
@@ -121,7 +132,7 @@ export function clampCameraToLayerBounds(
 export function computeShotCamera(
   framing: ShotFraming,
   cameraOptions: ShotCameraOptions | undefined,
-  anchors: Record<CharacterId, CharacterStageAnchor>,
+  anchors: Partial<Record<CharacterId, CharacterStageAnchor>>,
   shotTimeSec: number,
   shotDurationSec: number
 ): ComputedCameraState {
@@ -148,8 +159,8 @@ export function computeShotCamera(
     desiredScreenY = FRAME_CY;
     defaultFarBlur = 0;
   } else if (framing.preset === 'TWO_SHOT') {
-    const a = anchors[framing.targets[0]];
-    const b = anchors[framing.targets[1]];
+    const a = requireAnchor(anchors, framing.targets[0]);
+    const b = requireAnchor(anchors, framing.targets[1]);
     const aY = a.y - (a.chestOffsetY ?? 105) * a.scale;
     const bY = b.y - (b.chestOffsetY ?? 105) * b.scale;
     targetX = (a.x + b.x) * 0.5;
@@ -161,7 +172,7 @@ export function computeShotCamera(
     targetParallax = PARALLAX_FACTORS.near;
     defaultFarBlur = 2.5;
   } else {
-    const anchor = anchors[framing.target];
+    const anchor = requireAnchor(anchors, framing.target);
     const isSmallBackgroundChar = anchor.scale < 0.8;
     targetParallax = anchor.parallaxFactor;
     desiredScreenX = SAFE_SUBJECT_SCREEN_X;
@@ -249,7 +260,7 @@ export interface FramingValidationWarning {
  */
 export function validateShotFramings(
   resolvedShots: readonly ResolvedShot[],
-  anchors: Record<CharacterId, CharacterStageAnchor>,
+  anchors: Partial<Record<CharacterId, CharacterStageAnchor>>,
   maxOffCenterRatio: number = 0.2
 ): FramingValidationWarning[] {
   const warnings: FramingValidationWarning[] = [];
@@ -276,8 +287,8 @@ export function validateShotFramings(
     let targetLabel: string;
 
     if (shot.framing.preset === 'TWO_SHOT') {
-      const a = anchors[shot.framing.targets[0]];
-      const b = anchors[shot.framing.targets[1]];
+      const a = requireAnchor(anchors, shot.framing.targets[0]);
+      const b = requireAnchor(anchors, shot.framing.targets[1]);
       targetX = (a.x + b.x) * 0.5;
       targetY =
         ((a.y - (a.chestOffsetY ?? 105) * a.scale) +
@@ -287,7 +298,7 @@ export function validateShotFramings(
       targetParallax = PARALLAX_FACTORS.near;
       targetLabel = `${shot.framing.targets[0]}+${shot.framing.targets[1]}`;
     } else {
-      const a = anchors[shot.framing.target];
+      const a = requireAnchor(anchors, shot.framing.target);
       targetX = a.x;
       targetY =
         a.y -

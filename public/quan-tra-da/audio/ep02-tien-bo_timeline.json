@@ -1,0 +1,1285 @@
+{
+  "episode": "ep02-tien-bo",
+  "modelId": "eleven_v4",
+  "totalDurationSec": 77.133,
+  "beats": [
+    {
+      "id": "ep02_b01",
+      "speakerId": "tuan",
+      "mood": "excited",
+      "textVn": "Anh em ơi! Đêm qua MU tiến bộ vượt bậc!",
+      "hash": "d52ba8a89cd68a35",
+      "startSec": 0,
+      "endSec": 3.067,
+      "durationSec": 3.06,
+      "words": [
+        {
+          "word": "Anh",
+          "startSec": 0,
+          "endSec": 0.213
+        },
+        {
+          "word": "em",
+          "startSec": 0.267,
+          "endSec": 0.32
+        },
+        {
+          "word": "ơi!",
+          "startSec": 0.44,
+          "endSec": 0.64
+        },
+        {
+          "word": "Đêm",
+          "startSec": 0.96,
+          "endSec": 1.12
+        },
+        {
+          "word": "qua",
+          "startSec": 1.2,
+          "endSec": 1.44
+        },
+        {
+          "word": "MU",
+          "startSec": 1.6,
+          "endSec": 1.92
+        },
+        {
+          "word": "tiến",
+          "startSec": 2,
+          "endSec": 2.16
+        },
+        {
+          "word": "bộ",
+          "startSec": 2.24,
+          "endSec": 2.4
+        },
+        {
+          "word": "vượt",
+          "startSec": 2.48,
+          "endSec": 2.72
+        },
+        {
+          "word": "bậc!",
+          "startSec": 2.76,
+          "endSec": 3.2
+        }
+      ]
+    },
+    {
+      "id": "ep02_b02",
+      "speakerId": "hung",
+      "mood": "flat bored",
+      "textVn": "Thắng à?",
+      "hash": "c59a7d78193b7cf2",
+      "startSec": 3.467,
+      "endSec": 4.1,
+      "durationSec": 0.644,
+      "words": [
+        {
+          "word": "Thắng",
+          "startSec": 3.467,
+          "endSec": 3.707
+        },
+        {
+          "word": "à?",
+          "startSec": 3.787,
+          "endSec": 4.187
+        }
+      ]
+    },
+    {
+      "id": "ep02_b03",
+      "speakerId": "tuan",
+      "mood": "deflated",
+      "textVn": "…Thua hai một.",
+      "hash": "fba111afeada5a6c",
+      "startSec": 4.5,
+      "endSec": 5.633,
+      "durationSec": 1.12,
+      "words": [
+        {
+          "word": "…Thua",
+          "startSec": 4.5,
+          "endSec": 4.74
+        },
+        {
+          "word": "hai",
+          "startSec": 4.82,
+          "endSec": 5.06
+        },
+        {
+          "word": "một.",
+          "startSec": 5.14,
+          "endSec": 5.62
+        }
+      ]
+    },
+    {
+      "id": "ep02_b04",
+      "speakerId": "tuan",
+      "mood": "lecturing",
+      "textVn": "Các ông nhìn đây này. Trận trước nữa thua bốn không…",
+      "hash": "5775921b6910f6eb",
+      "startSec": 6.833,
+      "endSec": 10.2,
+      "durationSec": 3.364,
+      "words": [
+        {
+          "word": "Các",
+          "startSec": 6.833,
+          "endSec": 6.913
+        },
+        {
+          "word": "ông",
+          "startSec": 6.993,
+          "endSec": 7.073
+        },
+        {
+          "word": "nhìn",
+          "startSec": 7.153,
+          "endSec": 7.313
+        },
+        {
+          "word": "đây",
+          "startSec": 7.393,
+          "endSec": 7.473
+        },
+        {
+          "word": "này.",
+          "startSec": 7.553,
+          "endSec": 7.993
+        },
+        {
+          "word": "Trận",
+          "startSec": 8.193,
+          "endSec": 8.433
+        },
+        {
+          "word": "trước",
+          "startSec": 8.513,
+          "endSec": 8.753
+        },
+        {
+          "word": "nữa",
+          "startSec": 8.793,
+          "endSec": 9.073
+        },
+        {
+          "word": "thua",
+          "startSec": 9.153,
+          "endSec": 9.393
+        },
+        {
+          "word": "bốn",
+          "startSec": 9.473,
+          "endSec": 9.713
+        },
+        {
+          "word": "không…",
+          "startSec": 9.793,
+          "endSec": 10.273
+        }
+      ]
+    },
+    {
+      "id": "ep02_b05",
+      "speakerId": "hung",
+      "mood": "mocking",
+      "textVn": "Trận trước thua bốn không, ngay sân nhà!",
+      "hash": "a24d98af108f9029",
+      "startSec": 10.4,
+      "endSec": 13.033,
+      "durationSec": 2.626,
+      "words": [
+        {
+          "word": "Trận",
+          "startSec": 10.4,
+          "endSec": 10.64
+        },
+        {
+          "word": "trước",
+          "startSec": 10.68,
+          "endSec": 10.88
+        },
+        {
+          "word": "thua",
+          "startSec": 10.96,
+          "endSec": 11.2
+        },
+        {
+          "word": "bốn",
+          "startSec": 11.28,
+          "endSec": 11.52
+        },
+        {
+          "word": "không,",
+          "startSec": 11.6,
+          "endSec": 12.08
+        },
+        {
+          "word": "ngay",
+          "startSec": 12.12,
+          "endSec": 12.32
+        },
+        {
+          "word": "sân",
+          "startSec": 12.36,
+          "endSec": 12.48
+        },
+        {
+          "word": "nhà!",
+          "startSec": 12.56,
+          "endSec": 13.12
+        }
+      ]
+    },
+    {
+      "id": "ep02_b06",
+      "speakerId": "tuan",
+      "mood": "hyped fast",
+      "textVn": "…Đêm qua thua hai một. Thủng lưới giảm một nửa! Ghi bàn từ không lên một, tức là tăng vô cực phần trăm!",
+      "hash": "5190437dcde7917b",
+      "startSec": 13.333,
+      "endSec": 19.933,
+      "durationSec": 6.606,
+      "words": [
+        {
+          "word": "…Đêm",
+          "startSec": 13.333,
+          "endSec": 13.573
+        },
+        {
+          "word": "qua",
+          "startSec": 13.653,
+          "endSec": 13.893
+        },
+        {
+          "word": "thua",
+          "startSec": 13.973,
+          "endSec": 14.213
+        },
+        {
+          "word": "hai",
+          "startSec": 14.293,
+          "endSec": 14.453
+        },
+        {
+          "word": "một.",
+          "startSec": 14.533,
+          "endSec": 15.013
+        },
+        {
+          "word": "Thủng",
+          "startSec": 15.173,
+          "endSec": 15.333
+        },
+        {
+          "word": "lưới",
+          "startSec": 15.413,
+          "endSec": 15.653
+        },
+        {
+          "word": "giảm",
+          "startSec": 15.733,
+          "endSec": 15.893
+        },
+        {
+          "word": "một",
+          "startSec": 15.933,
+          "endSec": 16.053
+        },
+        {
+          "word": "nửa!",
+          "startSec": 16.133,
+          "endSec": 16.533
+        },
+        {
+          "word": "Ghi",
+          "startSec": 16.933,
+          "endSec": 17.013
+        },
+        {
+          "word": "bàn",
+          "startSec": 17.093,
+          "endSec": 17.253
+        },
+        {
+          "word": "từ",
+          "startSec": 17.333,
+          "endSec": 17.493
+        },
+        {
+          "word": "không",
+          "startSec": 17.573,
+          "endSec": 17.733
+        },
+        {
+          "word": "lên",
+          "startSec": 17.813,
+          "endSec": 17.973
+        },
+        {
+          "word": "một,",
+          "startSec": 18.013,
+          "endSec": 18.453
+        },
+        {
+          "word": "tức",
+          "startSec": 18.493,
+          "endSec": 18.573
+        },
+        {
+          "word": "là",
+          "startSec": 18.613,
+          "endSec": 18.693
+        },
+        {
+          "word": "tăng",
+          "startSec": 18.773,
+          "endSec": 18.933
+        },
+        {
+          "word": "vô",
+          "startSec": 19.013,
+          "endSec": 19.173
+        },
+        {
+          "word": "cực",
+          "startSec": 19.253,
+          "endSec": 19.333
+        },
+        {
+          "word": "phần",
+          "startSec": 19.413,
+          "endSec": 19.533
+        },
+        {
+          "word": "trăm!",
+          "startSec": 19.573,
+          "endSec": 19.973
+        }
+      ]
+    },
+    {
+      "id": "ep02_b07",
+      "speakerId": "minh",
+      "mood": "proud chanting",
+      "textVn": "Cái bốn không đầu tiên là tụi tao cho đấy nhé!",
+      "hash": "e0998b07e34600cd",
+      "startSec": 20.233,
+      "endSec": 22.467,
+      "durationSec": 2.229,
+      "words": [
+        {
+          "word": "Cái",
+          "startSec": 20.233,
+          "endSec": 20.393
+        },
+        {
+          "word": "bốn",
+          "startSec": 20.433,
+          "endSec": 20.553
+        },
+        {
+          "word": "không",
+          "startSec": 20.633,
+          "endSec": 20.793
+        },
+        {
+          "word": "đầu",
+          "startSec": 20.873,
+          "endSec": 21.033
+        },
+        {
+          "word": "tiên",
+          "startSec": 21.113,
+          "endSec": 21.273
+        },
+        {
+          "word": "là",
+          "startSec": 21.353,
+          "endSec": 21.433
+        },
+        {
+          "word": "tụi",
+          "startSec": 21.473,
+          "endSec": 21.593
+        },
+        {
+          "word": "tao",
+          "startSec": 21.673,
+          "endSec": 21.793
+        },
+        {
+          "word": "cho",
+          "startSec": 21.833,
+          "endSec": 22.073
+        },
+        {
+          "word": "đấy",
+          "startSec": 22.113,
+          "endSec": 22.233
+        },
+        {
+          "word": "nhé!",
+          "startSec": 22.273,
+          "endSec": 22.633
+        }
+      ]
+    },
+    {
+      "id": "ep02_b08",
+      "speakerId": "tuan",
+      "mood": "proud",
+      "textVn": "Lại còn kiểm soát bóng sáu mươi phần trăm. Áp đảo hoàn toàn!",
+      "hash": "ab888592db20d816",
+      "startSec": 22.767,
+      "endSec": 26.4,
+      "durationSec": 3.646,
+      "words": [
+        {
+          "word": "Lại",
+          "startSec": 22.767,
+          "endSec": 22.927
+        },
+        {
+          "word": "còn",
+          "startSec": 22.98,
+          "endSec": 23.087
+        },
+        {
+          "word": "kiểm",
+          "startSec": 23.167,
+          "endSec": 23.327
+        },
+        {
+          "word": "soát",
+          "startSec": 23.407,
+          "endSec": 23.567
+        },
+        {
+          "word": "bóng",
+          "startSec": 23.647,
+          "endSec": 23.887
+        },
+        {
+          "word": "sáu",
+          "startSec": 23.967,
+          "endSec": 24.154
+        },
+        {
+          "word": "mươi",
+          "startSec": 24.207,
+          "endSec": 24.314
+        },
+        {
+          "word": "phần",
+          "startSec": 24.367,
+          "endSec": 24.447
+        },
+        {
+          "word": "trăm.",
+          "startSec": 24.527,
+          "endSec": 25.167
+        },
+        {
+          "word": "Áp",
+          "startSec": 25.247,
+          "endSec": 25.367
+        },
+        {
+          "word": "đảo",
+          "startSec": 25.407,
+          "endSec": 25.647
+        },
+        {
+          "word": "hoàn",
+          "startSec": 25.727,
+          "endSec": 25.887
+        },
+        {
+          "word": "toàn!",
+          "startSec": 25.967,
+          "endSec": 26.447
+        }
+      ]
+    },
+    {
+      "id": "ep02_b09",
+      "speakerId": "hung",
+      "mood": "smug",
+      "textVn": "Thì sao nào? Bóng thì giữ, điểm thì không.",
+      "hash": "f2b14893b4a3d40b",
+      "startSec": 26.7,
+      "endSec": 29.8,
+      "durationSec": 3.102,
+      "words": [
+        {
+          "word": "Thì",
+          "startSec": 26.7,
+          "endSec": 26.78
+        },
+        {
+          "word": "sao",
+          "startSec": 26.86,
+          "endSec": 27.02
+        },
+        {
+          "word": "nào?",
+          "startSec": 27.06,
+          "endSec": 27.66
+        },
+        {
+          "word": "Bóng",
+          "startSec": 27.7,
+          "endSec": 27.9
+        },
+        {
+          "word": "thì",
+          "startSec": 27.94,
+          "endSec": 28.06
+        },
+        {
+          "word": "giữ,",
+          "startSec": 28.14,
+          "endSec": 28.7
+        },
+        {
+          "word": "điểm",
+          "startSec": 28.78,
+          "endSec": 29.02
+        },
+        {
+          "word": "thì",
+          "startSec": 29.06,
+          "endSec": 29.18
+        },
+        {
+          "word": "không.",
+          "startSec": 29.26,
+          "endSec": 29.82
+        }
+      ]
+    },
+    {
+      "id": "ep02_b10",
+      "speakerId": "tuan",
+      "mood": "visionary",
+      "textVn": "Hiệu số âm bốn, âm bốn, rồi âm một. Cứ đà này, thứ Bảy gặp Coventry là thắng hai không. Tháng Mười Chín vô địch!",
+      "hash": "a0b79702ee45eacc",
+      "startSec": 30.4,
+      "endSec": 39.033,
+      "durationSec": 8.62,
+      "words": [
+        {
+          "word": "Hiệu",
+          "startSec": 30.4,
+          "endSec": 30.56
+        },
+        {
+          "word": "số",
+          "startSec": 30.64,
+          "endSec": 30.88
+        },
+        {
+          "word": "âm",
+          "startSec": 31,
+          "endSec": 31.12
+        },
+        {
+          "word": "bốn,",
+          "startSec": 31.16,
+          "endSec": 31.76
+        },
+        {
+          "word": "âm",
+          "startSec": 31.88,
+          "endSec": 32
+        },
+        {
+          "word": "bốn,",
+          "startSec": 32.04,
+          "endSec": 32.64
+        },
+        {
+          "word": "rồi",
+          "startSec": 32.72,
+          "endSec": 33.04
+        },
+        {
+          "word": "âm",
+          "startSec": 33.12,
+          "endSec": 33.28
+        },
+        {
+          "word": "một.",
+          "startSec": 33.32,
+          "endSec": 34.08
+        },
+        {
+          "word": "Cứ",
+          "startSec": 34.12,
+          "endSec": 34.24
+        },
+        {
+          "word": "đà",
+          "startSec": 34.28,
+          "endSec": 34.48
+        },
+        {
+          "word": "này,",
+          "startSec": 34.52,
+          "endSec": 35.12
+        },
+        {
+          "word": "thứ",
+          "startSec": 35.16,
+          "endSec": 35.28
+        },
+        {
+          "word": "Bảy",
+          "startSec": 35.32,
+          "endSec": 35.52
+        },
+        {
+          "word": "gặp",
+          "startSec": 35.56,
+          "endSec": 35.76
+        },
+        {
+          "word": "Coventry",
+          "startSec": 35.84,
+          "endSec": 36.4
+        },
+        {
+          "word": "là",
+          "startSec": 36.48,
+          "endSec": 36.56
+        },
+        {
+          "word": "thắng",
+          "startSec": 36.6,
+          "endSec": 36.8
+        },
+        {
+          "word": "hai",
+          "startSec": 36.92,
+          "endSec": 37.04
+        },
+        {
+          "word": "không.",
+          "startSec": 37.08,
+          "endSec": 37.76
+        },
+        {
+          "word": "Tháng",
+          "startSec": 37.8,
+          "endSec": 37.92
+        },
+        {
+          "word": "Mười",
+          "startSec": 38,
+          "endSec": 38.16
+        },
+        {
+          "word": "Chín",
+          "startSec": 38.2,
+          "endSec": 38.32
+        },
+        {
+          "word": "vô",
+          "startSec": 38.56,
+          "endSec": 38.68
+        },
+        {
+          "word": "địch!",
+          "startSec": 38.72,
+          "endSec": 39.44
+        }
+      ]
+    },
+    {
+      "id": "ep02_b11",
+      "speakerId": "khai",
+      "mood": "businesslike approving",
+      "textVn": "Về mặt kế toán thì cậu ấy nói cũng có lý.",
+      "hash": "9e57b6b7d5067b24",
+      "startSec": 39.533,
+      "endSec": 42.567,
+      "durationSec": 3.04,
+      "words": [
+        {
+          "word": "Về",
+          "startSec": 39.533,
+          "endSec": 39.653
+        },
+        {
+          "word": "mặt",
+          "startSec": 39.693,
+          "endSec": 39.853
+        },
+        {
+          "word": "kế",
+          "startSec": 39.893,
+          "endSec": 40.013
+        },
+        {
+          "word": "toán",
+          "startSec": 40.093,
+          "endSec": 40.413
+        },
+        {
+          "word": "thì",
+          "startSec": 40.493,
+          "endSec": 40.733
+        },
+        {
+          "word": "cậu",
+          "startSec": 40.813,
+          "endSec": 40.973
+        },
+        {
+          "word": "ấy",
+          "startSec": 41.053,
+          "endSec": 41.133
+        },
+        {
+          "word": "nói",
+          "startSec": 41.173,
+          "endSec": 41.373
+        },
+        {
+          "word": "cũng",
+          "startSec": 41.453,
+          "endSec": 41.613
+        },
+        {
+          "word": "có",
+          "startSec": 41.693,
+          "endSec": 41.773
+        },
+        {
+          "word": "lý.",
+          "startSec": 41.813,
+          "endSec": 42.573
+        }
+      ]
+    },
+    {
+      "id": "ep02_b12",
+      "speakerId": "ong_sau",
+      "mood": "grumpy old man",
+      "textVn": "Hồi tao còn xem ở sân Vinh, thua là thua, không có \"tiến bộ\" gì sất.",
+      "hash": "3d889984c800ed96",
+      "startSec": 42.967,
+      "endSec": 48,
+      "durationSec": 5.038,
+      "words": [
+        {
+          "word": "Hồi",
+          "startSec": 42.967,
+          "endSec": 43.207
+        },
+        {
+          "word": "tao",
+          "startSec": 43.287,
+          "endSec": 43.407
+        },
+        {
+          "word": "còn",
+          "startSec": 43.447,
+          "endSec": 43.607
+        },
+        {
+          "word": "xem",
+          "startSec": 43.687,
+          "endSec": 43.847
+        },
+        {
+          "word": "ở",
+          "startSec": 43.927,
+          "endSec": 44.007
+        },
+        {
+          "word": "sân",
+          "startSec": 44.047,
+          "endSec": 44.167
+        },
+        {
+          "word": "Vinh,",
+          "startSec": 44.247,
+          "endSec": 44.887
+        },
+        {
+          "word": "thua",
+          "startSec": 44.967,
+          "endSec": 45.207
+        },
+        {
+          "word": "là",
+          "startSec": 45.287,
+          "endSec": 45.447
+        },
+        {
+          "word": "thua,",
+          "startSec": 45.527,
+          "endSec": 46.167
+        },
+        {
+          "word": "không",
+          "startSec": 46.247,
+          "endSec": 46.407
+        },
+        {
+          "word": "có",
+          "startSec": 46.487,
+          "endSec": 46.567
+        },
+        {
+          "word": "\"tiến",
+          "startSec": 46.594,
+          "endSec": 46.807
+        },
+        {
+          "word": "bộ\"",
+          "startSec": 46.887,
+          "endSec": 47.087
+        },
+        {
+          "word": "gì",
+          "startSec": 47.127,
+          "endSec": 47.247
+        },
+        {
+          "word": "sất.",
+          "startSec": 47.287,
+          "endSec": 48.007
+        }
+      ]
+    },
+    {
+      "id": "ep02_b13",
+      "speakerId": "tuan",
+      "mood": "accusing",
+      "textVn": "Lực! Mày là fan MU mà!",
+      "hash": "c4551c02dc49f0fe",
+      "startSec": 48.6,
+      "endSec": 50.767,
+      "durationSec": 2.165,
+      "words": [
+        {
+          "word": "Lực!",
+          "startSec": 48.6,
+          "endSec": 49.32
+        },
+        {
+          "word": "Mày",
+          "startSec": 49.36,
+          "endSec": 49.48
+        },
+        {
+          "word": "là",
+          "startSec": 49.56,
+          "endSec": 49.64
+        },
+        {
+          "word": "fan",
+          "startSec": 49.76,
+          "endSec": 49.88
+        },
+        {
+          "word": "MU",
+          "startSec": 49.96,
+          "endSec": 50.28
+        },
+        {
+          "word": "mà!",
+          "startSec": 50.36,
+          "endSec": 51.16
+        }
+      ]
+    },
+    {
+      "id": "ep02_b14",
+      "speakerId": "luc",
+      "mood": "sleepy honest",
+      "textVn": "Ừ đúng. Đến phút ba mươi.",
+      "hash": "fc10b4ffbcf95554",
+      "startSec": 51.067,
+      "endSec": 53.2,
+      "durationSec": 2.131,
+      "words": [
+        {
+          "word": "Ừ",
+          "startSec": 51.067,
+          "endSec": 51.307
+        },
+        {
+          "word": "đúng.",
+          "startSec": 51.547,
+          "endSec": 51.947
+        },
+        {
+          "word": "Đến",
+          "startSec": 52.347,
+          "endSec": 52.427
+        },
+        {
+          "word": "phút",
+          "startSec": 52.507,
+          "endSec": 52.587
+        },
+        {
+          "word": "ba",
+          "startSec": 52.667,
+          "endSec": 52.747
+        },
+        {
+          "word": "mươi.",
+          "startSec": 52.827,
+          "endSec": 53.307
+        }
+      ]
+    },
+    {
+      "id": "ep02_b15",
+      "speakerId": "tuan",
+      "mood": "suspicious",
+      "textVn": "Thế sau phút ba mươi?",
+      "hash": "69ab49b30452f8c5",
+      "startSec": 53.6,
+      "endSec": 55.133,
+      "durationSec": 1.518,
+      "words": [
+        {
+          "word": "Thế",
+          "startSec": 53.6,
+          "endSec": 53.92
+        },
+        {
+          "word": "sau",
+          "startSec": 54.16,
+          "endSec": 54.32
+        },
+        {
+          "word": "phút",
+          "startSec": 54.36,
+          "endSec": 54.48
+        },
+        {
+          "word": "ba",
+          "startSec": 54.56,
+          "endSec": 54.64
+        },
+        {
+          "word": "mươi?",
+          "startSec": 54.72,
+          "endSec": 55.52
+        }
+      ]
+    },
+    {
+      "id": "ep02_b16",
+      "speakerId": "luc",
+      "mood": "innocent proud",
+      "textVn": "Sau phút ba mươi thì… ừ đúng, Newcastle.",
+      "hash": "74b63c10bb54450f",
+      "startSec": 55.433,
+      "endSec": 59.1,
+      "durationSec": 3.666,
+      "words": [
+        {
+          "word": "Sau",
+          "startSec": 55.433,
+          "endSec": 55.593
+        },
+        {
+          "word": "phút",
+          "startSec": 55.673,
+          "endSec": 55.833
+        },
+        {
+          "word": "ba",
+          "startSec": 55.873,
+          "endSec": 55.913
+        },
+        {
+          "word": "mươi",
+          "startSec": 56.073,
+          "endSec": 56.233
+        },
+        {
+          "word": "thì…",
+          "startSec": 56.393,
+          "endSec": 57.433
+        },
+        {
+          "word": "ừ",
+          "startSec": 57.513,
+          "endSec": 57.593
+        },
+        {
+          "word": "đúng,",
+          "startSec": 57.833,
+          "endSec": 58.313
+        },
+        {
+          "word": "Newcastle.",
+          "startSec": 58.433,
+          "endSec": 59.193
+        }
+      ]
+    },
+    {
+      "id": "ep02_b17",
+      "speakerId": "chu_bay",
+      "mood": "deadpan",
+      "textVn": "Lần trước nữa mày nợ bốn mươi nghìn, lần trước bốn mươi nghìn, lần này hai mươi mốt nghìn. Tiến bộ đấy. Nhưng vẫn là nợ.",
+      "hash": "a9dc74f7a90d9207",
+      "startSec": 59.9,
+      "endSec": 68.633,
+      "durationSec": 8.733,
+      "words": [
+        {
+          "word": "Lần",
+          "startSec": 59.9,
+          "endSec": 60.14
+        },
+        {
+          "word": "trước",
+          "startSec": 60.22,
+          "endSec": 60.38
+        },
+        {
+          "word": "nữa",
+          "startSec": 60.46,
+          "endSec": 60.78
+        },
+        {
+          "word": "mày",
+          "startSec": 60.86,
+          "endSec": 61.02
+        },
+        {
+          "word": "nợ",
+          "startSec": 61.1,
+          "endSec": 61.34
+        },
+        {
+          "word": "bốn",
+          "startSec": 61.38,
+          "endSec": 61.5
+        },
+        {
+          "word": "mươi",
+          "startSec": 61.58,
+          "endSec": 61.66
+        },
+        {
+          "word": "nghìn,",
+          "startSec": 61.74,
+          "endSec": 62.54
+        },
+        {
+          "word": "lần",
+          "startSec": 62.62,
+          "endSec": 62.86
+        },
+        {
+          "word": "trước",
+          "startSec": 62.9,
+          "endSec": 63.18
+        },
+        {
+          "word": "bốn",
+          "startSec": 63.22,
+          "endSec": 63.34
+        },
+        {
+          "word": "mươi",
+          "startSec": 63.42,
+          "endSec": 63.5
+        },
+        {
+          "word": "nghìn,",
+          "startSec": 63.58,
+          "endSec": 64.22
+        },
+        {
+          "word": "lần",
+          "startSec": 64.3,
+          "endSec": 64.46
+        },
+        {
+          "word": "này",
+          "startSec": 64.5,
+          "endSec": 64.78
+        },
+        {
+          "word": "hai",
+          "startSec": 64.86,
+          "endSec": 65.02
+        },
+        {
+          "word": "mươi",
+          "startSec": 65.06,
+          "endSec": 65.18
+        },
+        {
+          "word": "mốt",
+          "startSec": 65.22,
+          "endSec": 65.34
+        },
+        {
+          "word": "nghìn.",
+          "startSec": 65.42,
+          "endSec": 66.14
+        },
+        {
+          "word": "Tiến",
+          "startSec": 66.18,
+          "endSec": 66.3
+        },
+        {
+          "word": "bộ",
+          "startSec": 66.38,
+          "endSec": 66.54
+        },
+        {
+          "word": "đấy.",
+          "startSec": 66.62,
+          "endSec": 67.22
+        },
+        {
+          "word": "Nhưng",
+          "startSec": 67.5,
+          "endSec": 67.82
+        },
+        {
+          "word": "vẫn",
+          "startSec": 67.9,
+          "endSec": 68.06
+        },
+        {
+          "word": "là",
+          "startSec": 68.14,
+          "endSec": 68.22
+        },
+        {
+          "word": "nợ.",
+          "startSec": 68.3,
+          "endSec": 68.86
+        }
+      ]
+    },
+    {
+      "id": "ep02_b18",
+      "speakerId": "tuan",
+      "mood": "defiant",
+      "textVn": "Chú cứ đợi thứ Bảy. MU thắng là cháu trả hết!",
+      "hash": "10cc45baeaef7dd8",
+      "startSec": 69.433,
+      "endSec": 72.533,
+      "durationSec": 3.108,
+      "words": [
+        {
+          "word": "Chú",
+          "startSec": 69.433,
+          "endSec": 69.593
+        },
+        {
+          "word": "cứ",
+          "startSec": 69.673,
+          "endSec": 69.753
+        },
+        {
+          "word": "đợi",
+          "startSec": 69.833,
+          "endSec": 69.993
+        },
+        {
+          "word": "thứ",
+          "startSec": 70.033,
+          "endSec": 70.113
+        },
+        {
+          "word": "Bảy.",
+          "startSec": 70.153,
+          "endSec": 70.873
+        },
+        {
+          "word": "MU",
+          "startSec": 70.953,
+          "endSec": 71.193
+        },
+        {
+          "word": "thắng",
+          "startSec": 71.273,
+          "endSec": 71.593
+        },
+        {
+          "word": "là",
+          "startSec": 71.673,
+          "endSec": 71.753
+        },
+        {
+          "word": "cháu",
+          "startSec": 71.793,
+          "endSec": 71.953
+        },
+        {
+          "word": "trả",
+          "startSec": 71.993,
+          "endSec": 72.153
+        },
+        {
+          "word": "hết!",
+          "startSec": 72.233,
+          "endSec": 72.953
+        }
+      ]
+    },
+    {
+      "id": "ep02_b19",
+      "speakerId": "chu_bay",
+      "mood": "deadpan",
+      "textVn": "Trả tiền trà rồi hẵng cãi.",
+      "hash": "e9cff43dabebfdf1",
+      "startSec": 72.833,
+      "endSec": 74.633,
+      "durationSec": 1.806,
+      "words": [
+        {
+          "word": "Trả",
+          "startSec": 72.833,
+          "endSec": 72.993
+        },
+        {
+          "word": "tiền",
+          "startSec": 73.073,
+          "endSec": 73.313
+        },
+        {
+          "word": "trà",
+          "startSec": 73.393,
+          "endSec": 73.633
+        },
+        {
+          "word": "rồi",
+          "startSec": 73.713,
+          "endSec": 73.873
+        },
+        {
+          "word": "hẵng",
+          "startSec": 73.913,
+          "endSec": 74.113
+        },
+        {
+          "word": "cãi.",
+          "startSec": 74.153,
+          "endSec": 74.833
+        }
+      ]
+    }
+  ]
+}

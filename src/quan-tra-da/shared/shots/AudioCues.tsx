@@ -1,13 +1,27 @@
 import React, { useMemo } from 'react';
 import { Audio, Sequence, staticFile, useVideoConfig } from 'remotion';
+import blingWav from '../../assets/sfx/bling.wav';
+import bookSlamWav from '../../assets/sfx/book_slam.wav';
+import caneTapWav from '../../assets/sfx/cane_tap.wav';
+import comedicStingWav from '../../assets/sfx/comedic_sting.wav';
 import cricketsWav from '../../assets/sfx/crickets.wav';
+import crowCawWav from '../../assets/sfx/crow_caw.wav';
+import dingWav from '../../assets/sfx/ding.wav';
 import dunDunDunnnWav from '../../assets/sfx/dun_dun_dunnn.wav';
 import glassShatterWav from '../../assets/sfx/glass_shatter.wav';
+import kettleWhistleWav from '../../assets/sfx/kettle_whistle.wav';
+import markerSqueakWav from '../../assets/sfx/marker_squeak.wav';
 import nightInsectsWav from '../../assets/sfx/night_insects.wav';
+import penScratchWav from '../../assets/sfx/pen_scratch.wav';
+import popWav from '../../assets/sfx/pop.wav';
 import pourSpillWav from '../../assets/sfx/pour_spill.wav';
 import powerOffWav from '../../assets/sfx/power_off.wav';
+import radioStaticWav from '../../assets/sfx/radio_static.wav';
+import runningStepsWav from '../../assets/sfx/running_steps.wav';
 import streetAmbienceWav from '../../assets/sfx/street_ambience.wav';
+import swooshWav from '../../assets/sfx/swoosh.wav';
 import tableSlapWav from '../../assets/sfx/table_slap.wav';
+import whooshRiseWav from '../../assets/sfx/whoosh_rise.wav';
 import mafiaStingWav from '../../assets/music/mafia_sting.wav';
 import { AUDIO_ASSETS, type AudioAssetId } from '../audio/audioAssets';
 import type { DialogueBeat } from '../types';
@@ -31,8 +45,22 @@ const AUDIO_ASSET_URLS: Partial<Record<AudioAssetId, string>> = {
   table_slap: tableSlapWav,
   glass_shatter: glassShatterWav,
   power_off: powerOffWav,
+  bling: blingWav,
+  book_slam: bookSlamWav,
+  cane_tap: caneTapWav,
+  comedic_sting: comedicStingWav,
   crickets: cricketsWav,
+  crow_caw: crowCawWav,
+  ding: dingWav,
+  marker_squeak: markerSqueakWav,
+  pen_scratch: penScratchWav,
+  kettle_whistle: kettleWhistleWav,
+  pop: popWav,
+  radio_static: radioStaticWav,
+  running_steps: runningStepsWav,
   street_ambience: streetAmbienceWav,
+  swoosh: swooshWav,
+  whoosh_rise: whooshRiseWav,
   night_insects: nightInsectsWav,
   mafia_sting: mafiaStingWav,
   ep01_b29_phone: staticFile(

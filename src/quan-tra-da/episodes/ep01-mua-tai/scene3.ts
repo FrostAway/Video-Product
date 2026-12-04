@@ -12,7 +12,7 @@ import {
   type Shot,
   type Vec2,
 } from '../../shared/shots';
-import { InstallmentNotebookCloseUp } from './props/InstallmentNotebook';
+import { InstallmentNotebookCloseUp } from '../../shared/props/InstallmentNotebook';
 import {
   makeChuBayFanning,
   TUAN_LEFT_BASE_HAND,

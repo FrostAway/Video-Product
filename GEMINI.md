@@ -16,6 +16,7 @@
 | Rig demos / showcases | `src/compositions/` | 16:9 horizontal | `1920x1080` | 30 | `src/Root.tsx` |
 
 - Vertical Shorts series: voiceover + subtitles; keep text inside the series' safe-zone margins. Every Quán Trà Đá episode composition must accept `SeriesEpisodeProps` (`showSubtitles?: boolean`, `defaultProps={{ showSubtitles: true }}`) so subtitles can be toggled in Remotion Studio and when rendering (`--props='{"showSubtitles":false}'`).
+- Quán Trà Đá end card (all episodes): use `renderEpisodeEndCard` from `src/quan-tra-da/shared/EndCard.tsx` (black screen, centered `public/quan-tra-da/logo.png`, disclaimer `"Phim hư cấu, mang tính giải trí."`, no `"Quán Trà Đá"` text).
 - New series: add a row here and define `WIDTH`/`HEIGHT`/`FPS` in the series' own config before building any scene.
 
 ## Directory Map

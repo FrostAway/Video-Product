@@ -1,0 +1,41 @@
+{
+  "id": "ep02_b02",
+  "speakerId": "hung",
+  "voiceId": "wPgxFwKcmada0fdCo6vh",
+  "voiceName": "Tra Bo - Chill",
+  "modelId": "eleven_v4",
+  "hash": "c59a7d78193b7cf2",
+  "textVn": "Thắng à?",
+  "alignment": {
+    "characters": [
+      "T",
+      "h",
+      "ắ",
+      "n",
+      "g",
+      " ",
+      "à",
+      "?"
+    ],
+    "character_start_times_seconds": [
+      0,
+      0.04,
+      0.08,
+      0.133,
+      0.187,
+      0.24,
+      0.32,
+      0.48
+    ],
+    "character_end_times_seconds": [
+      0.04,
+      0.08,
+      0.133,
+      0.187,
+      0.24,
+      0.32,
+      0.48,
+      0.72
+    ]
+  }
+}

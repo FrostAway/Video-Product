@@ -87,6 +87,8 @@ export interface TraDaStallProps {
   camera?: StallCamera;
   /** Debug overlay drawing small labeled markers at every neutral anchor in `TRA_DA_STALL_ANCHORS`. */
   showAnchors?: boolean;
+  /** Whether to render the generic foreground motorbike at bottom screen-right (default `true`). */
+  showForegroundBike?: boolean;
   /** Optional children rendered inside the root SVG. */
   children?: React.ReactNode;
 }

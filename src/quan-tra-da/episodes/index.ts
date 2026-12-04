@@ -1,8 +1,14 @@
 import type React from 'react';
 import { Ep01Compositions } from './ep01-mua-tai/compositions';
+import { Ep02Compositions } from './ep02-tien-bo/compositions';
+import { Ep03Compositions } from './ep03-tra-gop-diem/compositions';
 
 /**
  * Ordered list of episode composition folder components for "Quán Trà Đá".
  * Append new episodes here in release order (folder name rule: `EpNN-Short-Title`).
  */
-export const EPISODES: readonly React.FC[] = [Ep01Compositions];
+export const EPISODES: readonly React.FC[] = [
+  Ep01Compositions,
+  Ep02Compositions,
+  Ep03Compositions,
+];

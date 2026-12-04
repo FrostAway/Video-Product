@@ -1,6 +1,10 @@
+import { BacTai, bacTaiDefinition, bacTaiOutfits } from './bacTai';
 import { ChuBay, chuBayDefinition, chuBayOutfits } from './chuBay';
 import { Hung, hungDefinition, hungOutfits } from './hung';
+import { Khai, khaiDefinition, khaiOutfits } from './khai';
 import { Luc, lucDefinition, lucOutfits } from './luc';
+import { Minh, minhDefinition, minhOutfits } from './minh';
+import { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
 import { Tuan, tuanDefinition, tuanOutfits } from './tuan';
 
 /**
@@ -33,6 +37,26 @@ export const CHARACTER_REGISTRY = {
     outfits: chuBayOutfits,
     Component: ChuBay,
   },
+  minh: {
+    definition: minhDefinition,
+    outfits: minhOutfits,
+    Component: Minh,
+  },
+  khai: {
+    definition: khaiDefinition,
+    outfits: khaiOutfits,
+    Component: Khai,
+  },
+  ong_sau: {
+    definition: ongSauDefinition,
+    outfits: ongSauOutfits,
+    Component: OngSau,
+  },
+  bac_tai: {
+    definition: bacTaiDefinition,
+    outfits: bacTaiOutfits,
+    Component: BacTai,
+  },
 } as const;
 
 export type CharacterId = keyof typeof CHARACTER_REGISTRY;
@@ -44,6 +68,16 @@ export const EP01_CAST_IDS: readonly CharacterId[] = [
   'chu_bay',
 ];
 
+export const EP02_CAST_IDS: readonly CharacterId[] = [
+  'hung',
+  'tuan',
+  'luc',
+  'chu_bay',
+  'minh',
+  'khai',
+  'ong_sau',
+];
+
 export {
   buildCastState,
   buildCharacterAppearance,
@@ -53,7 +87,17 @@ export {
   type CastComponentProps,
   type CharacterDefinition,
 } from './base';
+export {
+  BacTai,
+  BAC_TAI_EXPRESSIONS,
+  bacTaiDefinition,
+  bacTaiOutfits,
+  type BacTaiExpressionId,
+} from './bacTai';
 export { ChuBay, chuBayDefinition, chuBayOutfits } from './chuBay';
 export { Hung, hungDefinition, hungOutfits } from './hung';
+export { Khai, khaiDefinition, khaiOutfits } from './khai';
 export { Luc, lucDefinition, lucOutfits } from './luc';
+export { Minh, minhDefinition, minhOutfits } from './minh';
+export { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
 export { Tuan, tuanDefinition, tuanOutfits } from './tuan';
