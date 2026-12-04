@@ -57,6 +57,33 @@ export function computeCayFxState(
   };
 }
 
+export interface FxRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Screen-space bounding box of the chili + "CAY" text at its largest (pop 1.2x + ±3° wobble),
+ * so other overlays (e.g. `ThoughtBubble`) can keep out of it.
+ */
+export function getCayFxBounds(
+  anchor: { x: number; y: number; headRadius?: number },
+  hasCap = false
+): FxRect {
+  const r = anchor.headRadius ?? 52;
+  const chiliY = anchor.y - (hasCap ? r * 1.85 : r * 1.45);
+  const chiliShapeScale = r >= 120 ? (2 * r * 0.35) / 36 : 1;
+  const k = 1.2;
+  const pad = 14;
+  const left = anchor.x - 42 - 14 * k * chiliShapeScale - pad;
+  const right = anchor.x - 42 + 122 * k + pad;
+  const top = chiliY - 34 * k * chiliShapeScale - pad;
+  const bottom = chiliY + 30 * k * chiliShapeScale + pad;
+  return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
 export interface CayFxProps {
   /** Head center anchor in SVG coordinates. */
   anchor: { x: number; y: number; headRadius?: number };
@@ -65,6 +92,8 @@ export interface CayFxProps {
   startFrame: number;
   durationFrames: number;
   variant?: 'default' | 'tuan';
+  showSteam?: boolean;
+  exitDurationSec?: number;
   frame: number;
   fps?: number;
 }
@@ -83,19 +112,21 @@ export const CayFx: React.FC<CayFxProps> = ({
   startFrame,
   durationFrames,
   variant = 'default',
+  showSteam = true,
+  exitDurationSec = 0.2,
   frame,
   fps = 30,
 }) => {
   const elapsedSec = (frame - startFrame) / fps;
   const durSec = durationFrames / fps;
-  if (elapsedSec < 0 || elapsedSec > durSec + 0.25) return null;
+  if (elapsedSec < 0 || elapsedSec > durSec + exitDurationSec + 0.05) return null;
 
   const r = anchor.headRadius ?? 52;
   const headHeight = r * 2;
   const chiliHeight = headHeight * 0.35; // ~36px
 
   // Phase 2: ear smoke puffs starting at 0.6s
-  const showEarSmoke = elapsedSec >= 0.6 && elapsedSec <= durSec;
+  const showEarSmoke = showSteam && elapsedSec >= 0.6 && elapsedSec <= durSec;
   const smokeDuration = 0.5;
   const smokeDelays = [0, 0.16, 0.32];
 
@@ -110,8 +141,8 @@ export const CayFx: React.FC<CayFxProps> = ({
     } else {
       chiliScale = 1.0;
     }
-  } else if (elapsedSec > durSec && elapsedSec <= durSec + 0.2) {
-    chiliScale = clamp01(1 - (elapsedSec - durSec) / 0.2);
+  } else if (elapsedSec > durSec && elapsedSec <= durSec + exitDurationSec) {
+    chiliScale = clamp01(1 - (elapsedSec - durSec) / exitDurationSec);
   }
 
   const wobbleDeg = chiliElapsed > 0.25 ? Math.sin(chiliElapsed * 14) * 3 : 0;

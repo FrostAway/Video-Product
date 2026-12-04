@@ -11,12 +11,24 @@ import {
 import { HEIGHT, WIDTH } from '../../series.config';
 import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';
-import { CayFx, computeCayFxState } from './fx/CayFx';
+import { BikeFrontArt } from '../../sets/tra_da_stall/BikeFrontArt';
+import { BacTaiRider, RIDER_SCALE } from './BacTaiStaging';
+import { CayFx, computeCayFxState, getCayFxBounds } from './fx/CayFx';
 import { FlashbackFilter } from './fx/FlashbackFilter';
 import { ThoughtBubble } from './fx/ThoughtBubble';
 import { buildHungEp03Outfit, buildLucEp03Outfit } from './outfits';
 import { LucDrapedShirt } from './props/LucDrapedShirt';
-import { ExhaustSmoke, TaiMotorbike } from './props/TaiMotorbike';
+import {
+  ExhaustSmoke,
+  TAI_MOTORBIKE_ANCHORS,
+  TAI_MOTORBIKE_FOREGROUND_SIGN_TIE,
+  TaiMotorbike,
+  TaiMotorbikeSign,
+} from './props/TaiMotorbike';
+import {
+  TUAN_SCARF_THROWN_BACK_OUTFIT,
+  TUAN_SCARF_THROWN_BACK_SLOTS,
+} from './TuanScarf';
 
 export const EP03_REVIEW_SHEET_FRAMES = 450; // 15s @ 30fps
 
@@ -50,7 +62,8 @@ const BAC_TAI_EXPRS: readonly BacTaiExpressionId[] = [
 /**
  * Episode 3 ("Trả góp điểm") visual review sheet (`ep03-review-sheet`, 1080x1920, 30fps, 15s):
  * - 0–5s (0..149f): bac_tai 5 views + 4 expression head close-ups
- * - 5–9s (150..269f): TaiMotorbike parked -> idle -> riding + ExhaustSmoke + ride_straddle betweenLegs
+ * - 5–9s (150..269f): three-quarter set bike front vs side-view TaiMotorbike through all three
+ *   states, with Bác Tài sitting side-saddle while parked and straddling the bike afterward.
  * - 9–12s (270..359f): hung disguise states side-by-side + luc outer_state on -> off -> half + poof
  * - 12–15s (360..449f): CayFx on hung & tuan + ThoughtBubble + 1s FlashbackFilter sample
  */
@@ -182,95 +195,85 @@ export const Ep03ReviewSheet: React.FC = () => {
           </g>
         )}
 
-        {/* SEGMENT 2 (5–9s): TaiMotorbike parked -> idle (2s) -> riding + ExhaustSmoke + betweenLegs */}
+        {/* SEGMENT 2 (5–9s): set and profile views, plus both seating poses. */}
         {isSeg2 && (() => {
           const segT = (frame - 150) / 30; // 0..4s
           const bikeState =
             segT < 1.0 ? 'parked' : segT < 3.0 ? 'idle' : 'riding';
           const rideT = Math.max(0, segT - 3.0);
+          const riderBikeX = 240;
+          const riderBikeY = 1440;
+          const { seatStraddle: seat, exhaustTip } = TAI_MOTORBIKE_ANCHORS;
+          const label = (x: number, y: number, text: string) => (
+            <text
+              x={x}
+              y={y}
+              textAnchor="middle"
+              fill="#1E1A18"
+              fontFamily={VIETNAMESE_FONT_FAMILY}
+              fontSize={24}
+              fontWeight={800}
+            >
+              {text}
+            </text>
+          );
           return (
             <g>
-              {/* Top: parked / idle / riding toward SCREEN-LEFT */}
+              {/* Top-left: the three-quarter set bike front with the episode sign. */}
+              <g transform="translate(150, 600) scale(0.7)">
+                <BikeFrontArt lighting="day" />
+                <TaiMotorbikeSign {...TAI_MOTORBIKE_FOREGROUND_SIGN_TIE} state="parked" timeSec={timeSec} />
+              </g>
+              {label(170, 760, 'set bike front (3/4 view)')}
+
+              {/* Top-right: the same bike in full = TaiMotorbike */}
               <TaiMotorbike
-                x={540}
-                y={640}
-                scale={1.0}
-                facing="left"
+                x={560}
+                y={610}
+                scale={0.7}
                 state={bikeState}
                 timeSec={timeSec}
                 rideTimeSec={rideT}
+                keyInserted={bikeState !== 'parked'}
+                keyTurnDeg={bikeState === 'parked' ? 0 : 75}
               />
-              {bikeState !== 'riding' && (
-                <BacTai
-                  instanceId="rev-bt-sideways"
-                  x={558}
-                  y={544}
-                  scale={1.0}
-                  view="three_quarter_right"
-                  gesture="sit_sideways_crossed"
-                  expressionId="neutral_grumpy"
-                />
-              )}
-              {bikeState === 'riding' && (
-                <ExhaustSmoke
-                  x={640}
-                  y={590}
-                  timeSec={rideT}
-                  drift={{ x: 240, y: -70 }}
-                  scale={1.15}
-                />
-              )}
-              <text
-                x={540}
-                y={740}
-                textAnchor="middle"
-                fill="#1E1A18"
-                fontFamily={VIETNAMESE_FONT_FAMILY}
-                fontSize={26}
-                fontWeight={800}
-              >
-                {`TaiMotorbike state: ${bikeState}`}
-              </text>
+              {label(770, 760, `TaiMotorbike (side view): ${bikeState}`)}
 
-              {/* Bottom: ride_straddle at three_quarter_left (facing SCREEN-LEFT) with hands on grips & betweenLegs */}
-              <BacTai
-                instanceId="rev-bt-straddle"
-                x={540}
-                y={1280}
-                scale={1.05}
-                view="three_quarter_left"
-                gesture="ride_straddle"
-                expressionId="deadpan"
-                handGesture="hold"
-                leftHandGesture="hold"
-                leftHandGripMode="grip_back"
-                rightHandGripMode="grip_back"
-                leftArmTarget={{ x: -124, y: 72, elbowBend: -0.6 }}
-                rightArmTarget={{ x: -108, y: 78, elbowBend: -0.6 }}
-                customSlots={{
-                  betweenLegs: (
-                    <TaiMotorbike
-                      x={-14}
-                      y={102}
-                      scale={1.0}
-                      facing="left"
-                      state="idle"
-                      timeSec={timeSec}
-                    />
-                  ),
-                }}
-              />
-              <text
-                x={540}
-                y={1520}
-                textAnchor="middle"
-                fill="#1E1A18"
-                fontFamily={VIETNAMESE_FONT_FAMILY}
-                fontSize={24}
-                fontWeight={800}
-              >
-                ride_straddle + world IK grips + betweenLegs (3/4 left)
-              </text>
+              {bikeState === 'parked' ? (
+                <>
+                  <TaiMotorbike x={riderBikeX} y={riderBikeY} state="parked" />
+                  <BacTai
+                    instanceId="rev-bt-side-saddle"
+                    x={riderBikeX + seat.x}
+                    y={riderBikeY + seat.y}
+                    scale={RIDER_SCALE}
+                    view="three_quarter_left"
+                    gesture="sit_sideways_crossed"
+                    seatDropOverride={0}
+                    showKeyBunch={false}
+                  />
+                  {label(540, 1620, 'sit_sideways_crossed: seated on the parked bike')}
+                </>
+              ) : (
+                <>
+                  <BacTaiRider
+                    bikeX={riderBikeX}
+                    bikeY={riderBikeY}
+                    bikeScale={1}
+                    timeSec={timeSec}
+                    rideTimeSec={segT}
+                  />
+                  <ExhaustSmoke
+                    x={riderBikeX + exhaustTip.x + 10}
+                    y={riderBikeY + exhaustTip.y}
+                    timeSec={segT % 1.2}
+                    drift={{ x: 120, y: -70 }}
+                    scale={0.9}
+                  />
+                  {label(540, 1620, 'ride_straddle: world-IK grips, far leg behind body, near leg in front')}
+                  {label(540, 1656, 'strap buckled (kit v3: jaw-level straps + buckle, sway via secondary)')}
+                </>
+              )}
             </g>
           );
         })()}
@@ -452,6 +455,8 @@ export const Ep03ReviewSheet: React.FC = () => {
               />
               <ThoughtBubble
                 anchor={{ x: 300, y: 540 }}
+                headRadius={52 * 1.15}
+                keepOut={[getCayFxBounds({ x: 300, y: 540, headRadius: 52 * 1.15 }, true)]}
                 side="screen-right"
                 text="Cay thế nhỉ…"
                 startFrame={360}
@@ -467,7 +472,7 @@ export const Ep03ReviewSheet: React.FC = () => {
                 scale={1.15}
                 view="three_quarter_left"
                 outfit={{
-                  scarf: null,
+                  ...TUAN_SCARF_THROWN_BACK_OUTFIT,
                   faceFlush: cayTuan.faceFlush,
                   faceFlushColor: cayTuan.faceFlushColor,
                 }}
@@ -484,34 +489,7 @@ export const Ep03ReviewSheet: React.FC = () => {
                 }}
                 emotion={cayTuan.useCayEmotion ? 'cay' : 'angry'}
                 gesture="idle"
-                customSlots={{
-                  behindBody: (
-                    <g data-prop="tuan_scarf_behind_shoulders">
-                      <path
-                        d="M -26 -270 Q -40 -230, -34 -188 L -18 -190 Q -22 -228, -12 -268 Z"
-                        fill="#B5332E"
-                        stroke="#1E1A18"
-                        strokeWidth={3.5}
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M 16 -270 Q 34 -226, 30 -184 L 46 -186 Q 48 -230, 30 -268 Z"
-                        fill="#1E1A18"
-                        stroke="#1E1A18"
-                        strokeWidth={3.5}
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  ),
-                  torsoFront: (
-                    <path
-                      d="M -22 -2 Q 0 10, 22 -2 Q 0 2, -22 -2 Z"
-                      fill="#B5332E"
-                      stroke="#1E1A18"
-                      strokeWidth={3}
-                    />
-                  ),
-                }}
+                customSlots={TUAN_SCARF_THROWN_BACK_SLOTS}
               />
               <CayFx
                 anchor={{ x: 760, y: 1140, headRadius: 52 * 1.15 }}

@@ -53,6 +53,8 @@ export interface TraDaStallLayerProps {
   counterLayout?: CounterItemsLayout;
   hideTeapotOnCounter?: boolean;
   showForegroundBike?: boolean;
+  /** Optional per-frame offset (px) for the foreground bike only (engine-idle shake). Default none. */
+  foregroundBikeJitter?: { x: number; y: number };
 }
 
 const DEFAULT_STOOL_SCALE = 1.3;
@@ -321,11 +323,16 @@ const ForegroundLayer: React.FC<TraDaStallLayerProps> = ({
   lighting = 'day',
   camera,
   showForegroundBike = true,
+  foregroundBikeJitter,
 }) => {
   const transform = getParallaxTransform(camera, PARALLAX_FACTORS.foreground);
   return (
     <g data-layer="tra_da_stall_foreground" transform={transform}>
-      <ForegroundBike lighting={lighting} showBike={showForegroundBike} />
+      <ForegroundBike
+        lighting={lighting}
+        showBike={showForegroundBike}
+        jitter={foregroundBikeJitter}
+      />
     </g>
   );
 };

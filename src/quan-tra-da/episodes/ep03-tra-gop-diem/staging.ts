@@ -3,7 +3,8 @@ import {
   type CounterItemsLayout,
   type StallStoolPlacement,
 } from '../../sets/TraDaStall';
-import { SHARED_STAGING_POSITIONS } from '../../shared/stagingPositions';
+import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
+import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from './props/TaiMotorbike';
 
 // Kit view mapping (from @pinla/character-kit rigMath.ts): 'front' (turnX=0) => CHAR-RIGHT on SCREEN-LEFT; 'three_quarter_right' (turnX=+0.5) => turned toward SCREEN-RIGHT (CHAR-RIGHT near camera); 'three_quarter_left' (turnX=-0.5) => turned toward SCREEN-LEFT (CHAR-LEFT near camera).
 
@@ -13,8 +14,12 @@ import { SHARED_STAGING_POSITIONS } from '../../shared/stagingPositions';
  * all characters & placeholders stay above 85% of frame height (y <= 1632px, outside Shorts UI zone).
  */
 export const EP03_STAGING = {
-  /** Hide the shared set's generic foreground motorbike; ep03 places `TaiMotorbike` there instead. */
-  showForegroundBike: false,
+  /**
+   * The set's foreground motorbike front (bottom SCREEN-RIGHT) IS Bác Tài's bike. It stays visible,
+   * unchanged, until the first frame of S43, when it is swapped for the full `TaiMotorbike` at the
+   * exact same position/scale (`FOREGROUND_BIKE_ORIGIN`) and rides off.
+   */
+  showForegroundBikeUntilShot: 'S43',
 
   /** Stool placements passed to `TraDaStall` / `PlasticStool`. */
   stools: [
@@ -45,6 +50,8 @@ export const EP03_STAGING = {
     { id: 'tuan', x: 605, y: 1202, scale: 1.25, fill: 0.74 },
     { id: 'khai', x: 658, y: 1222, scale: 1.25, fill: 0.7 },
   ] as const,
+  /** Correct the fourth glass onto the rear-right tabletop edge as Khải enters. */
+  khaiGlassOnTable: { x: 661, y: 1265, scale: 1.25, fill: 0.7 },
 
   characters: {
     /**
@@ -93,34 +100,36 @@ export const EP03_STAGING = {
       view: 'front' as const,
     },
     /**
-     * Khải @ ep_side_right_mid (shared): backrest chair + yellow cushion, three_quarter_left, scale 1.15,
-     * briefcase tucked under CHAR-LEFT arm. OFF-SCREEN until shot S19 (walks in from SCREEN-RIGHT edge).
+     * Khải stands behind the right edge of the tea table, facing it in three-quarter view.
+     * He enters from SCREEN-RIGHT and retreats that way after dropping the briefcase.
      */
-    khai: SHARED_STAGING_POSITIONS.ep_side_right_mid,
-    /**
-     * Foreground `TaiMotorbike` parked at bottom SCREEN-RIGHT corner (where the set's foreground bike was).
-     * Nose points toward SCREEN-LEFT; body & tail are outside SCREEN-RIGHT edge (x > 1080).
-     * "XE ÔM" sign sits at x = 860 (79.6% <= 85%), y = 1534 (79.9% <= 85%) — inside Shorts safe zone.
-     */
-    foregroundBike: {
-      x: 1005,
-      y: 1715,
-      scale: 1.45,
-      facing: 'left' as const,
-      state: 'parked' as const,
+    khai: {
+      x: TRA_DA_STALL_ANCHORS.table_slot_right.x + 10,
+      y: TRA_DA_STALL_ANCHORS.table_slot_right.y - 175,
+      scale: 1.15,
+      view: 'three_quarter_left' as const,
     },
     /**
-     * New position `ep_peek_right`: Bác Tài leaning in from the SCREEN-RIGHT edge just above the handlebar,
-     * scale 1.45 (nearer camera than table), `side_left` view (turned toward SCREEN-LEFT -> CHAR-LEFT nearer camera).
-     * Head sits at ~43% of frame height (inside 38–52% band, above Shorts button column).
-     * OFF-SCREEN by default; only peeks in on S09 and S42, and rides across foreground in S43.
+     * `ep_peek_right`: Bác Tài leans in from the SCREEN-RIGHT edge just above the visible handlebar,
+     * scale 1.45, `side_left` (turned toward SCREEN-LEFT -> CHAR-LEFT side nearer camera).
+     * Only the head (with helmet) + optionally the CHAR-LEFT hand enter the frame; shoulders/body stay
+     * outside the right edge (whole-body rotation leans him in). Place the face just above the
+     * bike's visible grip on the same parallax layer, using the parked position as a stable anchor.
+     * OFF-SCREEN for the whole episode except S09 / S18 (withdraw) / S42 (head) and S43 (ride).
      */
     bac_tai: {
       slot: 'ep_peek_right' as const,
-      x: 1035,
-      y: 1120,
+      faceX: FOREGROUND_BIKE_ORIGIN.x + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.x + 14,
+      faceY: FOREGROUND_BIKE_ORIGIN.y + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.y - 174,
       scale: 1.45,
       view: 'side_left' as const,
+      /** Whole-body rotation (deg, negative = top toward SCREEN-LEFT). */
+      rotation: -42,
+      /** Counter head tilt so the face stays readable while the body leans in. */
+      headTiltOffset: 28,
+      /** Offset applied when fully withdrawn (amount = 0): out past the SCREEN-RIGHT edge. */
+      withdrawDx: 300,
+      withdrawDy: 70,
     },
   },
 } as const;

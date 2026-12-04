@@ -8,6 +8,8 @@ import cricketsWav from '../../assets/sfx/crickets.wav';
 import crowCawWav from '../../assets/sfx/crow_caw.wav';
 import dingWav from '../../assets/sfx/ding.wav';
 import dunDunDunnnWav from '../../assets/sfx/dun_dun_dunnn.wav';
+import enginePassByWav from '../../assets/sfx/engine_pass_by.wav';
+import engineRevWav from '../../assets/sfx/engine_rev.wav';
 import glassShatterWav from '../../assets/sfx/glass_shatter.wav';
 import kettleWhistleWav from '../../assets/sfx/kettle_whistle.wav';
 import markerSqueakWav from '../../assets/sfx/marker_squeak.wav';
@@ -63,6 +65,8 @@ const AUDIO_ASSET_URLS: Partial<Record<AudioAssetId, string>> = {
   whoosh_rise: whooshRiseWav,
   night_insects: nightInsectsWav,
   mafia_sting: mafiaStingWav,
+  engine_rev: engineRevWav,
+  engine_pass_by: enginePassByWav,
   ep01_b29_phone: staticFile(
     'quan-tra-da/audio/ep01-mua-tai_beats/ep01_b29_phone.wav'
   ),
@@ -77,6 +81,8 @@ export interface AudioCuesProps {
   tagStartSec?: number;
   /** Disable ambience beds if needed for solo preview. */
   disableAmbience?: boolean;
+  /** Optional episode-specific gain envelope for the street ambience. */
+  streetGainAtTime?: (timeSec: number) => number;
 }
 
 /**
@@ -89,6 +95,7 @@ export const AudioCues: React.FC<AudioCuesProps> = ({
   beats,
   tagStartSec,
   disableAmbience = false,
+  streetGainAtTime,
 }) => {
   const { fps } = useVideoConfig();
 
@@ -124,7 +131,7 @@ export const AudioCues: React.FC<AudioCuesProps> = ({
           loop
           volume={(f) => {
             const t = f / fps;
-            const ducked = computeDuckedAmbienceVolume(
+            const ducked = (streetGainAtTime?.(t) ?? 1) * computeDuckedAmbienceVolume(
               t,
               beats,
               streetAsset.gainDb

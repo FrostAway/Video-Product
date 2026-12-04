@@ -244,6 +244,24 @@ export const AUDIO_ASSETS: Record<string, AudioAssetEntry> = {
     file: 'src/quan-tra-da/assets/sfx/pop.wav',
     gainDb: -6,
   },
+  engine_rev: {
+    id: 'engine_rev',
+    kind: 'sfx',
+    source: 'synth',
+    durationSec: 1.1,
+    loop: false,
+    file: 'src/quan-tra-da/assets/sfx/engine_rev.wav',
+    gainDb: -8,
+  },
+  engine_pass_by: {
+    id: 'engine_pass_by',
+    kind: 'sfx',
+    source: 'synth',
+    durationSec: 1.8,
+    loop: false,
+    file: 'src/quan-tra-da/assets/sfx/engine_pass_by.wav',
+    gainDb: -6,
+  },
 };
 
 export type AudioAssetId = keyof typeof AUDIO_ASSETS;

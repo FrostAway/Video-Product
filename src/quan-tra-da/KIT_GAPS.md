@@ -113,3 +113,8 @@ Each character currently uses the closest existing kit option as a placeholder; 
 - **Characters:** All (especially `luc` nodding, all cast for speechless punchline beats)
 - **Current placeholder:** `speechless` maps to `awkward_sweat`; `nodding` maps to `idle` (can be animated via `headTiltOffset`).
 - **Spec:** Add `'speechless'` emotion (tiny dot pupils, flat tiny mouth, zero brow tilt — classic comedy deadpan freeze) and an optional `computeNodHeadTilt(frame, fps)` helper in the kit.
+
+### 4.5 Two-finger ("V" / "2") hand gesture
+- **Character:** `bac_tai` (ep03 S09 — raises 2 fingers at "Trà đá hay cuốc xe?")
+- **Current placeholder:** kit `HandGesture` has no two-finger shape; ep03 renders `leftHandGesture: 'fist'` + an episode-level `TwoFingers` overlay in `customSlots.leftHand` (`episodes/ep03-tra-gop-diem/BacTaiStaging.tsx`).
+- **Spec:** Add `'two_fingers'` (index + middle extended, others curled) to `HandGesture`, all views.

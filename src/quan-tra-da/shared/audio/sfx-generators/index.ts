@@ -7,6 +7,8 @@ import { CRICKETS_SPEC, generateCrickets } from './crickets';
 import { CROW_CAW_SPEC, generateCrowCaw } from './crow_caw';
 import { DING_SPEC, generateDing } from './ding';
 import { DUN_DUN_DUNNN_SPEC, generateDunDunDunnn } from './dun_dun_dunnn';
+import { ENGINE_PASS_BY_SPEC, generateEnginePassBy } from './engine_pass_by';
+import { ENGINE_REV_SPEC, generateEngineRev } from './engine_rev';
 import { generateGlassShatter, GLASS_SHATTER_SPEC } from './glass_shatter';
 import { generateKettleWhistle, KETTLE_WHISTLE_SPEC } from './kettle_whistle';
 import { generateMarkerSqueak, MARKER_SQUEAK_SPEC } from './marker_squeak';
@@ -230,6 +232,24 @@ export const SFX_GENERATORS: Record<string, SfxGeneratorEntry> = {
     gainDb: -6,
     spec: { ...POP_SPEC },
     generate: generatePop,
+  },
+  engine_rev: {
+    id: 'engine_rev',
+    kind: 'sfx',
+    durationSec: ENGINE_REV_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...ENGINE_REV_SPEC },
+    generate: generateEngineRev,
+  },
+  engine_pass_by: {
+    id: 'engine_pass_by',
+    kind: 'sfx',
+    durationSec: ENGINE_PASS_BY_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...ENGINE_PASS_BY_SPEC },
+    generate: generateEnginePassBy,
   },
 };
 

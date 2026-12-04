@@ -1,6 +1,24 @@
-import type { CharacterPerformance } from '@pinla/character-kit/types';
+import type { CharacterPerformance, CharacterView } from '@pinla/character-kit/types';
 
 export type ArmTarget = CharacterPerformance['leftArmTarget'];
+
+/**
+ * Returns the anatomically natural `elbowBend` sign (elbow bending backward/downward,
+ * never flaring upward above the wrist) for a character's `view` when no explicit `elbowPoint` is given:
+ * - `three_quarter_right` / `side_right` (facing SCREEN-RIGHT): `+magnitude` for BOTH arms.
+ * - `three_quarter_left` / `side_left` (facing SCREEN-LEFT): `-magnitude` for BOTH arms.
+ * - `front` (arm pointing down): `-magnitude` for CHAR-LEFT (`+X`), `+magnitude` for CHAR-RIGHT (`-X`) so elbows open outward.
+ */
+export function naturalElbowBend(
+  view: CharacterView,
+  side: 'left' | 'right',
+  magnitude: number = 0.55
+): number {
+  const m = Math.abs(magnitude);
+  if (view === 'three_quarter_right' || view === 'side_right') return m;
+  if (view === 'three_quarter_left' || view === 'side_left') return -m;
+  return side === 'left' ? -m : m;
+}
 
 export interface Vec2 {
   x: number;

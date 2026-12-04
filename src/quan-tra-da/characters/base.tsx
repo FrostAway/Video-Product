@@ -76,6 +76,9 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   /** Optional per-hand grip layering override ('auto' | 'grip_back' | 'grip_palm'). */
   leftHandGripMode?: HandGripMode;
   rightHandGripMode?: HandGripMode;
+  leftWristRotationOverride?: number;
+  rightWristRotationOverride?: number;
+  armLayerOrder?: CharacterPerformance['armLayerOrder'];
   eyeGaze?: CharacterEyeGaze;
   eyeLookX?: number;
   eyeLookY?: number;
@@ -361,6 +364,9 @@ export function buildCastState<TVariant extends string>(
     leftHandGesture,
     leftHandGripMode,
     rightHandGripMode,
+    leftWristRotationOverride,
+    rightWristRotationOverride,
+    armLayerOrder,
     eyeLookX,
     eyeLookY,
     headTiltOffset = 0,
@@ -455,6 +461,9 @@ export function buildCastState<TVariant extends string>(
     rightHand: handGesture ?? pose.rightHand,
     leftHandGripMode,
     rightHandGripMode,
+    leftWristRotationOverride: leftWristRotationOverride ?? pose.leftWristRotationOverride,
+    rightWristRotationOverride: rightWristRotationOverride ?? pose.rightWristRotationOverride,
+    armLayerOrder: armLayerOrder ?? pose.armLayerOrder,
     leftArmTarget: leftArmTarget ?? pose.leftArmTarget,
     rightArmTarget: rightArmTarget ?? pose.rightArmTarget,
     leftLegTarget: leftLegTarget ?? pose.leftLegTarget,

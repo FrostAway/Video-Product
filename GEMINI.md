@@ -17,6 +17,7 @@
 
 - Vertical Shorts series: voiceover + subtitles; keep text inside the series' safe-zone margins. Every Quán Trà Đá episode composition must accept `SeriesEpisodeProps` (`showSubtitles?: boolean`, `defaultProps={{ showSubtitles: true }}`) so subtitles can be toggled in Remotion Studio and when rendering (`--props='{"showSubtitles":false}'`).
 - Quán Trà Đá end card (all episodes): use `renderEpisodeEndCard` from `src/quan-tra-da/shared/EndCard.tsx` (black screen, centered `public/quan-tra-da/logo.png`, disclaimer `"Phim hư cấu, mang tính giải trí."`, no `"Quán Trà Đá"` text).
+- Quán Trà Đá arm IK / `elbowBend` rule (all episodes): never negate `elbowBend` between left/right arms in turned views (`three_quarter_*` / `side_*`). In `three_quarter_right` / `side_right` (facing SCREEN-RIGHT), BOTH arms need `elbowBend > 0` to bend backward/downward naturally; in `three_quarter_left` / `side_left` (facing SCREEN-LEFT), BOTH arms need `elbowBend < 0`. Opposite signs on the far arm invert the elbow upward like a chicken wing. Use `naturalElbowBend(view, side, magnitude)` from `src/quan-tra-da/shared/shots/armIk.ts` or pass an explicit `elbowPoint`.
 - New series: add a row here and define `WIDTH`/`HEIGHT`/`FPS` in the series' own config before building any scene.
 
 ## Directory Map

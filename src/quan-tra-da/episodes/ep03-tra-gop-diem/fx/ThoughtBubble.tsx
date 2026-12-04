@@ -1,5 +1,6 @@
 import React from 'react';
 import { WIDTH } from '../../../series.config';
+import type { FxRect } from './CayFx';
 import { VIETNAMESE_FONT_FAMILY } from '../../../shared/Subtitle';
 
 export interface ThoughtBubbleProps {
@@ -11,6 +12,32 @@ export interface ThoughtBubbleProps {
   durationFrames: number;
   frame: number;
   fps?: number;
+  /** Head radius in px (trail ends at the head edge; default 60). */
+  headRadius?: number;
+  rightInset?: number;
+  /** Screen rects the bubble AND its trail circles must never overlap (e.g. `getCayFxBounds`). */
+  keepOut?: readonly FxRect[];
+}
+
+const GAP = 18;
+
+function rectsOverlap(
+  a: { l: number; t: number; r: number; b: number },
+  k: FxRect,
+  pad = 0
+): boolean {
+  return !(
+    a.r < k.x - pad ||
+    a.l > k.x + k.width + pad ||
+    a.b < k.y - pad ||
+    a.t > k.y + k.height + pad
+  );
+}
+
+function circleHitsRect(cx: number, cy: number, r: number, k: FxRect): boolean {
+  const nx = Math.max(k.x, Math.min(cx, k.x + k.width));
+  const ny = Math.max(k.y, Math.min(cy, k.y + k.height));
+  return (cx - nx) ** 2 + (cy - ny) ** 2 < (r + 6) ** 2;
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -28,6 +55,9 @@ export const ThoughtBubble: React.FC<ThoughtBubbleProps> = ({
   durationFrames,
   frame,
   fps = 30,
+  headRadius = 60,
+  rightInset = 24,
+  keepOut = [],
 }) => {
   const elapsedSec = (frame - startFrame) / fps;
   const durSec = durationFrames / fps;
@@ -54,9 +84,30 @@ export const ThoughtBubble: React.FC<ThoughtBubbleProps> = ({
   const bubbleH = 114;
 
   const dir = side === 'screen-right' ? 1 : -1;
-  const rawCx = anchor.x + dir * (bubbleW * 0.5 + 95);
-  const cx = Math.max(bubbleW * 0.5 + 24, Math.min(WIDTH - bubbleW * 0.5 - 24, rawCx));
-  const cy = Math.max(96, Math.min(780, anchor.y - 245));
+  const hw = bubbleW * 0.5;
+  const hh = bubbleH * 0.5;
+  const minCx = hw + 24;
+  const maxCx = WIDTH - hw - rightInset;
+  const clampCx = (v: number) => Math.max(minCx, Math.min(maxCx, v));
+
+  let cx = clampCx(anchor.x + dir * (hw + 95));
+  let cy = Math.max(96, Math.min(780, anchor.y - Math.max(245, headRadius * 2.1)));
+  const box = () => ({ l: cx - hw - 22, r: cx + hw + 22, t: cy - hh - 18, b: cy + hh + 16 });
+
+  // 1) Slide horizontally (on `side`) until clear of every keep-out rect.
+  for (const k of keepOut) {
+    if (!rectsOverlap(box(), k, GAP)) continue;
+    cx = clampCx(dir > 0 ? k.x + k.width + GAP + hw + 22 : k.x - GAP - hw - 22);
+  }
+  // 2) Still overlapping (frame edge clamp) -> lift the bubble above the keep-out rects.
+  for (const k of keepOut) {
+    if (!rectsOverlap(box(), k, GAP)) continue;
+    cy = Math.max(hh + 24, k.y - GAP - hh - 16);
+  }
+
+  // Trail: from the bubble's lower corner nearest the head to the head edge on `side`.
+  const headPt = { x: anchor.x + dir * headRadius * 0.95, y: anchor.y - headRadius * 0.35 };
+  const startPt = { x: cx - dir * hw * 0.55, y: cy + hh - 4 };
 
   // 3 shrinking circles from bubble toward head
   const circles = [
@@ -65,15 +116,18 @@ export const ThoughtBubble: React.FC<ThoughtBubbleProps> = ({
     { t: 0.78, r: 7 },
   ];
 
-  const hw = bubbleW * 0.5;
-  const hh = bubbleH * 0.5;
-
   return (
     <g data-fx="thought_bubble">
       {/* 3 shrinking thought trail circles */}
       {circles.map((c, idx) => {
-        const tx = cx + (anchor.x + dir * 24 - cx) * c.t;
-        const ty = cy + hh + (anchor.y - 40 - (cy + hh)) * c.t;
+        let tx = startPt.x + (headPt.x - startPt.x) * c.t;
+        let ty = startPt.y + (headPt.y - startPt.y) * c.t;
+        // Nudge any trail circle that would touch a keep-out rect outward on `side`.
+        for (const k of keepOut) {
+          if (circleHitsRect(tx, ty, c.r, k)) {
+            tx = dir > 0 ? Math.max(tx, k.x + k.width + c.r + 10) : Math.min(tx, k.x - c.r - 10);
+          }
+        }
         return (
           <circle
             key={idx}
