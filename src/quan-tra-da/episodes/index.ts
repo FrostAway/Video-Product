@@ -2,6 +2,7 @@ import type React from 'react';
 import { Ep01Compositions } from './ep01-mua-tai/compositions';
 import { Ep02Compositions } from './ep02-tien-bo/compositions';
 import { Ep03Compositions } from './ep03-tra-gop-diem/compositions';
+import { Ep04Compositions } from './ep04-do-goc-quay-thoi/compositions';
 
 /**
  * Ordered list of episode composition folder components for "Quán Trà Đá".
@@ -11,4 +12,5 @@ export const EPISODES: readonly React.FC[] = [
   Ep01Compositions,
   Ep02Compositions,
   Ep03Compositions,
+  Ep04Compositions,
 ];

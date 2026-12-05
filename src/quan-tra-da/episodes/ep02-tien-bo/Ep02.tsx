@@ -80,7 +80,7 @@ import {
   SpeakerNameTag,
   type ScreenFaceCircle,
 } from './nameTags';
-import { LongNeckBirdPrint } from './prints/LongNeckBirdPrint';
+import { LongNeckBirdPrint } from '../../shared/prints/LongNeckBirdPrint';
 import { MagpiePrint } from './prints/MagpiePrint';
 import { XuNgheBackPrint } from './prints/XuNgheBackPrint';
 import { BambooCane } from './props/BambooCane';

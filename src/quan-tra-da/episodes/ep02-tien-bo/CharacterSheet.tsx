@@ -5,7 +5,7 @@ import { Khai, Luc, Minh, OngSau } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { resolveCharacterMood } from '../../shared/shots/expressionMap';
 import { LucEp02Overlay } from './LucEp02Overlay';
-import { LongNeckBirdPrint } from './prints/LongNeckBirdPrint';
+import { LongNeckBirdPrint } from '../../shared/prints/LongNeckBirdPrint';
 import { MagpiePrint } from './prints/MagpiePrint';
 import { XuNgheBackPrint } from './prints/XuNgheBackPrint';
 import { BambooCane } from './props/BambooCane';

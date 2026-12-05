@@ -924,7 +924,7 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
           )}
         </svg>
       )}
-      {!isEndCard && <EpisodeWatermark />}
+      {!isEndCard && <EpisodeWatermark topPercent={50} />}
       {showSubtitles && subtitleBeat && (
         <Subtitle text={sceneSubtitle(subtitleBeat, effectiveTimeSec)} translation={subtitleBeat.textEn} />
       )}
