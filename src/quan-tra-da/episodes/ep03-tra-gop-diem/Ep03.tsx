@@ -7,7 +7,6 @@ import {
   type VisemeTrack,
 } from '@pinla/character-kit/lipsync';
 import { solveWorldArmTarget } from '@pinla/character-kit/interaction';
-import { computeCharacterRig } from '@pinla/character-kit/rigMath';
 import {
   AbsoluteFill,
   Audio,
@@ -25,11 +24,21 @@ import {
   Khai,
   Luc,
   Tuan,
+  bacTaiDefinition, bacTaiOutfits,
+  chuBayDefinition, chuBayOutfits,
+  hungDefinition, hungOutfits,
+  khaiDefinition, khaiOutfits,
+  lucDefinition, lucOutfits,
+  tuanDefinition, tuanOutfits,
   type CharacterId,
 } from '../../characters';
 import { buildCastState } from '../../characters/base';
-import { hungDefinition, hungOutfits } from '../../characters/hung';
-import { tuanDefinition, tuanOutfits } from '../../characters/tuan';
+import {
+  computeSpeakerTagLayout,
+  resolveActiveSpeakerTag,
+  SPEAKER_NAME_TAGS,
+  SpeakerNameTag,
+} from '../ep02-tien-bo/nameTags';
 import { TvScoreboard as FlashbackScoreboard } from '../ep01-mua-tai/screens/TvScoreboard';
 import { FPS, HEIGHT, SHORTS_SAFE_ZONE, WIDTH } from '../../series.config';
 import { TraDaStall } from '../../sets/TraDaStall';
@@ -45,6 +54,8 @@ import { SeedPlate } from '../../sets/tra_da_stall/SeedPlate';
 import { TeaGlass } from '../../sets/tra_da_stall/TeaGlass';
 import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';
 import { HandFan } from '../../shared/props/HandFan';
+import { EpisodeWatermark } from '../../shared/EpisodeWatermark';
+import { Subtitle } from '../../shared/Subtitle';
 import { InstallmentNotebook } from '../../shared/props/InstallmentNotebook';
 import { PhoneCase13 } from '../../shared/props/PhoneCase13';
 import {
@@ -67,6 +78,8 @@ import {
 import {
   BacTaiPeek,
   BacTaiRider,
+  bacTaiPeekPose,
+  bacTaiRiderPose,
   RidingBikeShadow,
   type PeekArmMode,
 } from './BacTaiStaging';
@@ -84,10 +97,10 @@ import {
 } from './TuanScarf';
 import { Ep03TvScoreboard } from './screens/TvScoreboard';
 import { EP03_SHOT_META, EP03_SHOTS } from './shots';
-import { EP03_STAGING } from './staging';
-import { FlashbackHung, PHONE_REST, PHONE_SET_DOWN, scene1Acting, Scene1TableNewspaper, Scene1TablePhone } from './Scene1';
+import { EP03_STAGING, TUAN_FOREGROUND_OFFSET_Y } from './staging';
+import { FLASHBACK_HUNG_POSE, FLASHBACK_LINE, FlashbackHung, PHONE_REST, PHONE_SET_DOWN, scene1Acting, Scene1TableNewspaper, Scene1TablePhone } from './Scene1';
 import { ep03WordTimings } from './alignment';
-import { S12_SNAP_CAMERA, SCENE1_CAMERA, SCENE1_CUE, SCENE1_FRAMING } from './scene1Timing';
+import { SCENE1_CAMERA, SCENE1_CUE, SCENE1_FRAMING } from './scene1Timing';
 import {
   HAS_TEA_CONTACT,
   Scene2Documents,
@@ -99,10 +112,10 @@ import {
 } from './Scene2';
 import { getScene2Timing, SCENE2_CAMERA } from './scene2Timing';
 import { scene3Hung, scene3Luc, Scene3TableProps, scene3Tuan } from './Scene3';
-import { getScene3Timing, SCENE3_CAMERA } from './scene3Timing';
+import { getScene3Timing, S33_REACTION, SCENE3_CAMERA, SCENE3_CUE } from './scene3Timing';
 import { scene4ChuBay, scene4Hung, scene4Sign, scene4Soot, scene4StreetGain } from './Scene4';
-import { getScene4Timing, SCENE4_CAMERA, WITHDRAW_SEC } from './scene4Timing';
-import { easeScene4, ridePosition, RIDE_DURATION, RIDE_SCALE, SCENE4_SMOKE } from './Scene4Motion';
+import { getScene4Timing, SCENE4_CAMERA, SCENE4_FRAMING, WITHDRAW_SEC } from './scene4Timing';
+import { easeScene4, ridePosition, RIDE_DURATION, RIDE_SCALE, SCENE4_SMOKE, SCENE4_SMOKE_FRAMES } from './Scene4Motion';
 import { foregroundIdle, foregroundSignSway, IGNITION_ON_SEC } from './props/ForegroundIgnition';
 
 export const EP03_USE_AUDIO = true;
@@ -111,12 +124,23 @@ export const EP03_RESOLVED_SHOTS: readonly ResolvedShot[] =
   resolveAndValidateShots(EP03_SHOTS, EPISODE.beats, EP03_TOTAL_DURATION_SEC, FPS);
 
 const EP03_AT_KEYWORD = createAtKeyword(EPISODE.beats);
-const OPENING_SHOTS = Object.fromEntries(
-  EP03_RESOLVED_SHOTS.slice(0, 18).map((shot) => [shot.shot.id, shot])
-);
 const SCENE2_TIMING = getScene2Timing(EP03_RESOLVED_SHOTS);
 const SCENE3_TIMING = getScene3Timing(EP03_RESOLVED_SHOTS);
 const SCENE4_TIMING = getScene4Timing(EP03_RESOLVED_SHOTS);
+
+const SUBTITLE_SENTENCE_CUES: Readonly<Partial<Record<string, number>>> = {
+  ep03_b04: SCENE1_CUE.determined,
+  ep03_b05: SCENE1_CUE.rideOffer,
+  ep03_b07: SCENE1_CUE.taunt,
+  ep03_b20: SCENE3_CUE.shirtStart,
+};
+
+function sceneSubtitle(beat: DialogueBeat, timeSec: number): string {
+  const cue = SUBTITLE_SENTENCE_CUES[beat.id];
+  if (cue === undefined) return beat.textVn;
+  const sentences = beat.textVn.split(/(?<=[.!?])\s+/);
+  return timeSec < cue ? sentences.slice(0, -1).join(' ') : sentences[sentences.length - 1];
+}
 
 const EP03_STAGE_ANCHORS: Record<CharacterId, CharacterStageAnchor> = {
   hung: {
@@ -235,7 +259,7 @@ function isCharacterSpeakingAt(
  * Episode 3 ("Trả góp điểm"). The directed opening and first scene share the locked audio timeline.
  */
 export const Ep03: React.FC<SeriesEpisodeProps> = ({
-  showSubtitles: _showSubtitles = true,
+  showSubtitles = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -253,7 +277,9 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
   const activeEntry = EP03_RESOLVED_SHOTS[activeIdx];
   const activeShot = activeEntry.shot;
   const activeMeta = EP03_SHOT_META[activeIdx];
-  const isReveal = activeShot.id === 'S44';
+  const id = activeShot.id;
+  const hook = id === 'S01';
+  const isReveal = id === 'S44';
   const isFrozen = isReveal ? frame >= SCENE4_TIMING.freeze : Boolean(activeMeta?.freezeAll);
   const effectiveFrame = isFrozen ? (isReveal ? SCENE4_TIMING.freeze : activeEntry.startFrame) : frame;
   const effectiveTimeSec = effectiveFrame / fps;
@@ -277,19 +303,14 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
     atKeyword: EP03_AT_KEYWORD,
   };
 
-  const id = activeShot.id;
-  const inScene1 = SCENE1_FRAMING[id] !== undefined;
-  const hook = id === 'S01';
-  const isHungInner = hook || id === 'S13';
-  const snapPreset = shotFrame < 6 ? 'MS' : shotFrame < 12 ? 'MCU' : 'CU';
-  const closeCay = isHungInner || (id === 'S12' && snapPreset === 'CU');
+  const inScene1 = !hook && SCENE1_FRAMING[id] !== undefined;
   const shakeIndex = effectiveFrame - Math.round(SCENE1_CUE.phao * fps);
   const shakeX = id === 'S05' ? ([7, -5, 3, -1][shakeIndex] ?? 0) : 0;
   const cameraOptions = id === 'S05'
     ? { zoom: 1.38, x: shakeX, y: 95 - shakeX * 0.55 }
-    : id === 'S12' ? S12_SNAP_CAMERA[snapPreset] : SCENE1_CAMERA[id] ?? SCENE2_CAMERA[id] ?? SCENE3_CAMERA[id] ?? SCENE4_CAMERA[id];
+    : hook ? SCENE4_CAMERA.S44 : SCENE1_CAMERA[id] ?? SCENE2_CAMERA[id] ?? SCENE3_CAMERA[id] ?? SCENE4_CAMERA[id];
   const standardCamera = computeShotCamera(
-    id === 'S12' ? { preset: snapPreset, target: 'hung' } : activeShot.framing,
+    hook ? SCENE4_FRAMING.S44! : activeShot.framing,
     cameraOptions,
     EP03_STAGE_ANCHORS,
     shotTimeSec,
@@ -297,11 +318,16 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
   );
   // Preserve the edge crop while keeping the fixed bike and sign below the peek.
   const isTuanCayClose = id === 'S33' || id === 'S34';
-  const push = id === 'S33' ? 1 - (1 - Math.min(1, shotFrame / 8)) ** 3 : 1;
-  const camera = id === 'S09' || id === 'S42'
+  const push = id === 'S33' ? 1 - (1 - Math.min(1, shotFrame / S33_REACTION.holdStart)) ** 3 : 1;
+  const tuanCloseZoom = 1.43 + 0.23 * push;
+  const camera = id === 'S09' || id === 'S11' || id === 'S42'
     ? clampCameraToLayerBounds({ x: 125, y: 110, zoom: 1.28 })
     : isTuanCayClose
-      ? clampCameraToLayerBounds({ x: -20 - 4 * push, y: 387 + 36 * push, zoom: 1.43 + 0.23 * push })
+      ? clampCameraToLayerBounds({
+          x: -20 - 4 * push,
+          y: 387 + 36 * push + TUAN_FOREGROUND_OFFSET_Y * tuanCloseZoom,
+          zoom: tuanCloseZoom,
+        })
       : standardCamera.camera;
 
   const visemeTracks = useMemo(
@@ -330,6 +356,11 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
     };
   };
 
+  const subtitleBeat = id === 'S41' || id === 'S36' || (activeIdx >= 7 && activeIdx <= 16)
+    ? EPISODE.beats.find(({ startSec, endSec }) => startSec !== undefined && endSec !== undefined &&
+      effectiveTimeSec >= startSec && effectiveTimeSec < endSec)
+    : undefined;
+
   const hungLip = sampleLipSync('hung');
   const tuanLip = sampleLipSync('tuan');
   const lucLip = sampleLipSync('luc');
@@ -345,15 +376,20 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
   const s34Entry = SCENE3_TIMING.inner;
   const isHungHunched = effectiveFrame < SCENE3_TIMING.mock.startFrame;
   const rideTimeSec = (effectiveFrame - SCENE4_TIMING.ride.startFrame) / fps;
+  // Start just before the exhaust reaches Hùng and let the cloud move over the held pose.
+  const smokeTimeSec = hook
+    ? (SCENE4_SMOKE_FRAMES.shoulders - 3 + frame - activeEntry.startFrame) / fps
+    : rideTimeSec;
   const isBikeGone = effectiveFrame >= SCENE4_TIMING.ride.startFrame;
   const isBikeOnScreen = id === 'S43' && rideTimeSec < RIDE_DURATION;
   const ride = ridePosition(rideTimeSec);
-  const smoked = scene4Soot(effectiveFrame, SCENE4_TIMING);
+  const hungPoseFrame = hook ? SCENE4_TIMING.freeze : effectiveFrame;
+  const smoked = scene4Soot(hungPoseFrame, SCENE4_TIMING);
   const sinceEngineOn = effectiveTimeSec - SCENE4_TIMING.ignition.startSec - IGNITION_ON_SEC;
   const bikeJitter = sinceEngineOn >= 0 && !isBikeGone
     ? foregroundIdle(effectiveTimeSec, sinceEngineOn) : undefined;
 
-  // bac_tai head peeks (ep_peek_right): S09 in, S18 withdraw (squint), S42 in -> withdraw.
+  // Keep bác Tài above the foreground bike for each peek and withdrawal.
   const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
   const c01 = (v: number) => Math.max(0, Math.min(1, v));
   let peek:
@@ -367,24 +403,22 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
         helmetNudge?: number;
       }
     | undefined;
-  if (activeShot.id === 'S09') {
-    const fingersProgress = c01((effectiveTimeSec - (SCENE1_CUE.twoChoices - 0.16)) / 0.32);
-    const toFingers = fingersProgress > 0;
+  if (id === 'S09') {
+    const lift = ease(c01((shotTimeSec - 0.12) / 0.3));
+    const release = ease(c01((shotTimeSec - 0.67) / 0.28));
     peek = {
       amount: ease(c01(shotTimeSec / 0.25)),
       expressionId: 'curious_hopeful',
       strap: 'unbuckled',
-      armFrom: toFingers ? 'helmet_push' : 'none',
-      armTo: toFingers ? 'two_fingers' : 'helmet_push',
-      armBlend: toFingers
-        ? fingersProgress
-        : c01((shotTimeSec - 0.12) / 0.3),
-      helmetNudge: ease(c01((shotTimeSec - 0.34) / 0.12)) * (1 - ease(fingersProgress)),
+      armFrom: 'none',
+      armTo: 'helmet_push',
+      armBlend: lift * (1 - release),
+      helmetNudge: lift * (1 - release),
     };
-  } else if (activeShot.id === 'S18') {
+  } else if (id === 'S11') {
     peek = {
-      amount: 1 - ease(c01(shotTimeSec / 0.3)),
-      expressionId: 'squint',
+      amount: 1 - ease(c01((shotTimeSec - 0.10) / 0.34)),
+      expressionId: 'deadpan',
       strap: 'unbuckled',
       armFrom: 'none',
       armTo: 'none',
@@ -413,15 +447,10 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
       ? 1 - 0.78 * c01((effectiveFrame - s34Entry.endFrame) / fps)
       : 0.22 * (1 - 0.45 * c01((effectiveFrame - SCENE3_TIMING.progress.endFrame) / SCENE3_TIMING.luc.durationFrames)) *
         (1 - c01((effectiveFrame - SCENE3_TIMING.luc.endFrame) / (0.6 * fps)));
-  const tuanDistort = isTuanCayClose
-    ? Math.min(1, (effectiveFrame - SCENE3_TIMING.shock.startFrame) / (SCENE3_TIMING.shock.durationFrames - 2))
-    : 0;
+  const distortProgress = c01((shotFrame - S33_REACTION.distortStart) /
+    (S33_REACTION.holdStart - S33_REACTION.distortStart));
+  const tuanDistort = id === 'S34' ? 1 : id === 'S33' ? ease(distortProgress) : 0;
 
-  const heatStart = OPENING_SHOTS.S13.startFrame;
-  const heatExit = OPENING_SHOTS.S17;
-  const heatRamp = hook ? 1 : c01((effectiveFrame - heatStart) / (0.8 * fps));
-  const heatFade = 1 - c01((effectiveFrame - heatExit.startFrame) / (heatExit.durationFrames - 1));
-  const heat = heatRamp * heatFade;
   const hungEp03Outfit = useMemo(
     () =>
       buildHungEp03Outfit(
@@ -433,11 +462,11 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
               soot: smoked.soot,
               hairFrazzled: smoked.hairFrazzled,
             }
-          : hook || effectiveFrame >= Math.round(SCENE1_CUE.phao * fps)
-            ? { ...HUNG_EP03_DEFAULT_STATE, maskPosition: 'chin', glassesPosition: 'low', faceFlush: heat, faceFlushColor: '#E53935' }
+          : effectiveFrame >= Math.round(SCENE1_CUE.phao * fps)
+            ? { ...HUNG_EP03_DEFAULT_STATE, maskPosition: 'chin', glassesPosition: 'low' }
             : HUNG_EP03_DEFAULT_STATE
       ),
-    [effectiveFrame, fps, heat, hook, smoked.soot, smoked.askew, smoked.hairFrazzled]
+    [effectiveFrame, fps, smoked.soot, smoked.askew, smoked.hairFrazzled]
   );
   const lucEp03Outfit = useMemo(() => buildLucEp03Outfit('on'), []);
   const khaiScene2 = scene2Khai(effectiveFrame, fps, SCENE2_TIMING);
@@ -446,8 +475,8 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
     ? scene1Acting('S18', liveCtx, hungEp03Outfit).hung
     : scene2Hung(effectiveFrame, fps, SCENE2_TIMING);
   const hungScene3 = scene3Hung(effectiveFrame, fps, SCENE3_TIMING, hungEp03Outfit, hungLip);
-  const hungScene4 = effectiveFrame >= SCENE4_TIMING.plea.startFrame
-    ? scene4Hung(effectiveFrame, fps, SCENE4_TIMING,
+  const hungScene4 = hungPoseFrame >= SCENE4_TIMING.plea.startFrame
+    ? scene4Hung(hungPoseFrame, fps, SCENE4_TIMING,
       scene3Hung(SCENE4_TIMING.plea.endFrame - 1, fps, SCENE3_TIMING, hungEp03Outfit)!.props,
       hungLip, isFrozen)
     : undefined;
@@ -471,29 +500,197 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
   ) : undefined;
   const acting = inScene1 ? scene1Acting(id, liveCtx, hungEp03Outfit, tableArm) : undefined;
   const phoneOnTable = effectiveTimeSec >= PHONE_SET_DOWN;
-  const showHungCay = isHungInner || id === 'S15' || id === 'S17';
-  const hungFxCast = showHungCay && acting
-    ? buildCastState(hungDefinition, hungOutfits, acting.hung)
-    : undefined;
-  const face = hungFxCast?.worldSockets.faceCenter;
-  const hungFxAnchor = face && hungFxCast ? {
-    x: WIDTH / 2 + (face.x - WIDTH / 2) * camera.zoom - camera.x,
-    y: HEIGHT / 2 + (face.y - HEIGHT / 2) * camera.zoom - camera.y,
-    headRadius: hungFxCast.appearance.proportions.headRadius * st.hung.scale * camera.zoom,
-  } : undefined;
-  const flushCenter = hungFxCast
-    ? computeCharacterRig(hungFxCast.appearance, hungFxCast.performance).headCenter.x
-    : undefined;
 
+  const chuBayCast = (
+    <ChuBay
+      instanceId="ep03-chu-bay"
+      x={st.chu_bay.x}
+      y={st.chu_bay.y}
+      scale={st.chu_bay.scale}
+      view={st.chu_bay.view}
+      gesture="sit_low_stool"
+      seatDropOverride={0}
+      freezePose={isFrozen}
+      mouthParams={chuBayLip.mouthParams}
+      speechCoupling={chuBayLip.speechCoupling}
+      rightArmTarget={{
+        x: -64,
+        y: -24,
+        elbowBend: -1,
+        elbowPoint: { x: -72, y: 20 },
+      }}
+      leftArmTarget={{
+        x: 42,
+        y: 28,
+        elbowBend: 1,
+        elbowPoint: { x: 56, y: 6 },
+      }}
+      customSlots={{
+        rightHand: <HandFan scale={0.78} rotationDeg={-12} />,
+      }}
+      {...chuBayScene4}
+    />
+  );
+  const khaiCast = khaiScene2 && (
+    <Khai
+      instanceId="ep03-khai"
+      {...khaiScene2}
+      freezePose={isFrozen}
+      mouthParams={khaiLip.mouthParams}
+      speechCoupling={khaiLip.speechCoupling}
+    />
+  );
+  const lucCast = (
+    <Luc
+      instanceId="ep03-luc"
+      x={st.luc.x}
+      y={st.luc.y}
+      scale={st.luc.scale}
+      view={st.luc.view}
+      outfit={lucEp03Outfit}
+      gesture="sit_low_stool"
+      freezePose={isFrozen}
+      mouthParams={lucLip.mouthParams}
+      speechCoupling={lucLip.speechCoupling}
+      leftArmTarget={{ x: 24, y: 92, elbowBend: -0.35 }}
+      rightArmTarget={{ x: -24, y: 92, elbowBend: 0.35 }}
+      {...acting?.luc}
+      {...lucScene2}
+      {...lucScene3}
+    />
+  );
+  const hungCast = (
+    <Hung
+      instanceId="ep03-hung"
+      x={st.hung.x}
+      y={st.hung.y}
+      scale={st.hung.scale}
+      view={st.hung.view}
+      outfit={hungEp03Outfit}
+      gesture={isHungHunched ? 'hunched' : 'sit_low_stool'}
+      farArmOverFarLeg={false}
+      freezePose={isFrozen}
+      mouthParams={hungLip.mouthParams}
+      speechCoupling={hungLip.speechCoupling}
+      backPocketSlot={hungScene3?.book ? undefined : <InstallmentNotebook state="pocket" scale={1.05} />}
+      {...acting?.hung}
+      {...hungScene2}
+      {...hungScene3?.props}
+      {...hungScene4}
+    />
+  );
+  const tuanCast = (
+    <Tuan
+      instanceId="ep03-tuan"
+      x={st.tuan.x}
+      y={st.tuan.y}
+      scale={st.tuan.scale}
+      view={st.tuan.view}
+      outfit={
+        isTuanScarfBack || tuanFlush > 0
+          ? {
+              ...(isTuanScarfBack ? TUAN_SCARF_THROWN_BACK_OUTFIT : {}),
+              faceFlush: tuanFlush,
+              faceFlushColor: cayTuan.faceFlushColor,
+            }
+          : 'default'
+      }
+      tshirtPrint={{
+        component: (
+          <DevilFacePrint
+            hot={id === 'S34' ? cayTuan.hotDevilPrint : 0}
+            distort={tuanDistort}
+            timeSec={id === 'S34' ? Math.min(1.1, (effectiveFrame - s34Entry.startFrame) / fps) : effectiveTimeSec}
+          />
+        ),
+        wear: 0.25,
+        scale: 0.95,
+        offsetY: -6,
+      }}
+      gesture="sit_low_stool"
+      farArmOverFarLeg={false}
+      freezePose={isFrozen}
+      mouthParams={tuanLip.mouthParams}
+      speechCoupling={tuanLip.speechCoupling}
+      leftArmTarget={{
+        x: -20,
+        y: 78,
+        elbowBend: -0.65,
+      }}
+      customSlots={{
+        ...(isTuanScarfBack ? TUAN_SCARF_THROWN_BACK_SLOTS : {}),
+        leftHand: phoneOnTable ? undefined : <PhoneCase13 scale={0.95} rotationDeg={-25} />,
+      }}
+      {...acting?.tuan}
+      {...tuanScene3}
+    />
+  );
+
+  const speakerTag = (() => {
+    if (isFrozen || isReveal || isEndCard || activeShot.framing.preset === 'INSERT') return null;
+    const flashback = id === 'S02';
+    const beats = flashback ? [{
+      id: 'ep01_b08', speakerId: 'hung' as const, mood: 'smug',
+      textVn: FLASHBACK_LINE, pauseAfterSec: 0,
+      startSec: activeEntry.startFrame / fps, endSec: activeEntry.endFrame / fps,
+    }] : EPISODE.beats.filter((beat) =>
+      !beat.inner && !beat.playbackOf && beat.startSec !== undefined && beat.endSec !== undefined &&
+      Math.round(beat.startSec * fps) < activeEntry.endFrame &&
+      Math.round(beat.endSec * fps) > activeEntry.startFrame
+    );
+    const active = resolveActiveSpeakerTag(beats, timeSec, fps);
+    if (!active) return null;
+
+    const sampleHead = (
+      character: CharacterId,
+      { worldSockets, appearance }: ReturnType<typeof buildCastState>,
+      scale = 1,
+      depth: number = PARALLAX_FACTORS.near,
+    ) => {
+      const zoom = 1 + (camera.zoom - 1) * depth;
+      const toX = (x: number) => WIDTH / 2 - camera.x * depth + (x - WIDTH / 2) * zoom;
+      const toY = (y: number) => HEIGHT / 2 - camera.y * depth + (y - HEIGHT / 2) * zoom;
+      const radius = appearance.proportions.headRadius * scale;
+      const headwear = appearance.accessories.hat || appearance.accessories.halfHelmet;
+      const top = worldSockets.headTop;
+      const face = worldSockets.faceCenter;
+      return {
+        id: character, cx: toX(face.x), cy: toY(face.y), r: radius * zoom,
+        topX: toX(top.x), topY: toY(top.y - radius * (headwear ? 0.5 : 0.22)),
+      };
+    };
+
+    const hungProps = flashback ? FLASHBACK_HUNG_POSE : hungCast.props;
+    const heads = [sampleHead('hung', buildCastState(hungDefinition, hungOutfits, hungProps), hungProps.scale)];
+    if (!flashback) {
+      heads.push(
+        sampleHead('luc', buildCastState(lucDefinition, lucOutfits, lucCast.props), lucCast.props.scale),
+        sampleHead('tuan', buildCastState(tuanDefinition, tuanOutfits, tuanCast.props), tuanCast.props.scale),
+        sampleHead('chu_bay', buildCastState(chuBayDefinition, chuBayOutfits, chuBayCast.props), chuBayCast.props.scale, PARALLAX_FACTORS.mid),
+      );
+      if (khaiCast) {
+        heads.push(sampleHead('khai', buildCastState(khaiDefinition, khaiOutfits, khaiCast.props), khaiCast.props.scale));
+      }
+      const taiProps = peek && peek.amount > 0.001 ? bacTaiPeekPose(peek)
+        : isBikeOnScreen ? bacTaiRiderPose(ride.x, ride.y, RIDE_SCALE) : undefined;
+      if (taiProps) {
+        heads.push(sampleHead('bac_tai', buildCastState(bacTaiDefinition, bacTaiOutfits, taiProps), taiProps.scale, PARALLAX_FACTORS.foreground));
+      }
+    }
+
+    const head = heads.find(({ id }) => id === active.speakerId);
+    if (!head || head.cx < -20 || head.cx > WIDTH + 20 || head.cy < -20 || head.cy > HEIGHT + 20) return null;
+    const otherFaces = heads.filter(({ id }) => id !== active.speakerId);
+    const layout = computeSpeakerTagLayout(
+      SPEAKER_NAME_TAGS[active.speakerId].label, head.topX, head.topY, head.cy, head.r, otherFaces
+    );
+    return <SpeakerNameTag {...active} layout={layout} />;
+  })();
   return (
     <AbsoluteFill style={{ backgroundColor: '#000000' }}>
       {EP03_USE_AUDIO && (
         <>
           <Audio src={staticFile('quan-tra-da/audio/ep03-tra-gop-diem_master_voice.wav')} />
-          {/* S01: reuse inner monologue ep03_b07 (1.5s) */}
-          <Sequence from={0} durationInFrames={45}>
-            <Audio src={staticFile('quan-tra-da/audio/ep03-tra-gop-diem_beats/ep03_b07.wav')} />
-          </Sequence>
           {/* S02: reuse ep01_b08 flashback (2.733s = 82f) */}
           <Sequence from={45} durationInFrames={82}>
             <Audio src={staticFile('quan-tra-da/audio/ep01-mua-tai_beats/ep01_b08.wav')} />
@@ -531,13 +728,14 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
             <g transform={nearTransform}><Pavement lighting="day" /></g>
             <TraDaStall.Mid lighting="day" camera={camera} tvScreen={<FlashbackScoreboard />} counterLayout={EP03_STAGING.counterLayout} />
             <g transform={nearTransform}>
-              <LowTable x={495} y={1285} scale={1.3} />
-              <SeedPlate x={495} y={1204} scale={1.25} />
+              <LowTable {...EP03_STAGING.teaTable} />
+              <SeedPlate {...EP03_STAGING.seedPlate} />
               <PlasticStool x={st.hung.x} y={st.hung.y + 81} color={st.hung.stoolColor} scale={1.3} />
               <PlasticStool x={EP03_STAGING.hungFootstool.x} y={EP03_STAGING.hungFootstool.y} color={EP03_STAGING.hungFootstool.color} scale={EP03_STAGING.hungFootstool.scale} />
               <FlashbackHung timeSec={shotTimeSec} />
             </g>
           </FlashbackFilter>
+          {speakerTag}
         </svg>
       ) : activeShot.framing.preset === 'INSERT' ? (
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%" style={{ display: 'block', backgroundColor: '#A9D6F5' }}>
@@ -557,39 +755,9 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
           </g>
 
           {/* 2. Chú Bảy and the counter stay on one focal plane. */}
-          <g filter={closeCay ? 'url(#ep03-cay-mid-focus)' : undefined}>
-          {closeCay && (
-            <defs><filter id="ep03-cay-mid-focus"><feGaussianBlur stdDeviation={12} /></filter></defs>
-          )}
+          <g>
           <g transform={midTransform}>
-            <ChuBay
-              instanceId="ep03-chu-bay"
-              x={st.chu_bay.x}
-              y={st.chu_bay.y}
-              scale={st.chu_bay.scale}
-              view={st.chu_bay.view}
-              gesture="sit_low_stool"
-              seatDropOverride={0}
-              freezePose={isFrozen}
-              mouthParams={chuBayLip.mouthParams}
-              speechCoupling={chuBayLip.speechCoupling}
-              rightArmTarget={{
-                x: -64,
-                y: -24,
-                elbowBend: -1,
-                elbowPoint: { x: -72, y: 20 },
-              }}
-              leftArmTarget={{
-                x: 42,
-                y: 28,
-                elbowBend: 1,
-                elbowPoint: { x: 56, y: 6 },
-              }}
-              customSlots={{
-                rightHand: <HandFan scale={0.78} rotationDeg={-12} />,
-              }}
-              {...chuBayScene4}
-            />
+            {chuBayCast}
           </g>
 
           {/* 2b. Mid layer (daylight + Brentford 1-1 Arsenal TV + counter) */}
@@ -613,15 +781,7 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
             />
 
             {/* 5. Khải stands by the tea table from his entrance to the S23 exit. */}
-            {khaiScene2 && (
-              <Khai
-                instanceId="ep03-khai"
-                {...khaiScene2}
-                freezePose={isFrozen}
-                mouthParams={khaiLip.mouthParams}
-                speechCoupling={khaiLip.speechCoupling}
-              />
-            )}
+            {khaiCast}
             {effectiveFrame >= SCENE2_TIMING.release && (
               <Scene2DroppedCase frame={effectiveFrame} fps={fps} timing={SCENE2_TIMING} />
             )}
@@ -635,29 +795,13 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
                 scale={1.2}
                 shadow={false}
               />
-              <Luc
-                instanceId="ep03-luc"
-                x={st.luc.x}
-                y={st.luc.y}
-                scale={st.luc.scale}
-                view={st.luc.view}
-                outfit={lucEp03Outfit}
-                gesture="sit_low_stool"
-                freezePose={isFrozen}
-                mouthParams={lucLip.mouthParams}
-                speechCoupling={lucLip.speechCoupling}
-                leftArmTarget={{ x: 24, y: 92, elbowBend: -0.35 }}
-                rightArmTarget={{ x: -24, y: 92, elbowBend: 0.35 }}
-                {...acting?.luc}
-                {...lucScene2}
-                {...lucScene3}
-              />
+              {lucCast}
             </g>
 
             {/* 7. Low Table + SeedPlate + 4 Tea Glasses */}
-            <LowTable x={495} y={1285} scale={1.3} />
+            <LowTable {...EP03_STAGING.teaTable} />
             {phoneOnTable && <Scene1TablePhone />}
-            <SeedPlate x={495} y={1204} scale={1.25} />
+            <SeedPlate {...EP03_STAGING.seedPlate} />
             {EP03_STAGING.tableGlasses.map((g) => g.id === 'khai' && effectiveFrame >= SCENE2_TIMING.entrance.startFrame
               ? <Scene2TeaGlass key={g.id} frame={effectiveFrame} timing={SCENE2_TIMING} />
               : <TeaGlass key={g.id} x={g.x} y={g.y} scale={g.scale} fill={g.fill} />
@@ -672,35 +816,7 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
               color={st.hung.stoolColor}
               scale={1.3}
             />
-            <g
-              data-ep03-flush={flushCenter === undefined ? undefined : 'hung'}
-              style={flushCenter === undefined ? undefined : { '--ep03-flush-x': `${flushCenter}px` } as React.CSSProperties}
-            >
-            {flushCenter !== undefined && (
-              <style>{`
-                [data-ep03-flush="hung"] [data-part="neck-face-flush"] > g { transform: none; }
-                [data-ep03-flush="hung"] [data-part="neck-face-flush"] > g > path { transform: translateX(var(--ep03-flush-x)); }
-              `}</style>
-            )}
-            <Hung
-              instanceId="ep03-hung"
-              x={st.hung.x}
-              y={st.hung.y}
-              scale={st.hung.scale}
-              view={st.hung.view}
-              outfit={hungEp03Outfit}
-              gesture={isHungHunched ? 'hunched' : 'sit_low_stool'}
-              farArmOverFarLeg={false}
-              freezePose={isFrozen}
-              mouthParams={hungLip.mouthParams}
-              speechCoupling={hungLip.speechCoupling}
-              backPocketSlot={hungScene3?.book ? undefined : <InstallmentNotebook state="pocket" scale={1.05} />}
-              {...acting?.hung}
-              {...hungScene2}
-              {...hungScene3?.props}
-              {...hungScene4}
-            />
-            </g>
+            {hungCast}
             {acting?.paper}
             <Scene2Documents frame={effectiveFrame} fps={fps} timing={SCENE2_TIMING} fall={SCENE3_TIMING} />
 
@@ -711,50 +827,7 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
               color={st.tuan.stoolColor}
               scale={1.3}
             />
-            <Tuan
-              instanceId="ep03-tuan"
-              x={st.tuan.x}
-              y={st.tuan.y}
-              scale={st.tuan.scale}
-              view={st.tuan.view}
-              outfit={
-                isTuanScarfBack || tuanFlush > 0
-                  ? {
-                      ...(isTuanScarfBack ? TUAN_SCARF_THROWN_BACK_OUTFIT : {}),
-                      faceFlush: tuanFlush,
-                      faceFlushColor: cayTuan.faceFlushColor,
-                    }
-                  : 'default'
-              }
-              tshirtPrint={{
-                component: (
-                  <DevilFacePrint
-                    hot={id === 'S34' ? cayTuan.hotDevilPrint : 0}
-                    distort={tuanDistort}
-                    timeSec={id === 'S34' ? Math.min(1.1, (effectiveFrame - s34Entry.startFrame) / fps) : effectiveTimeSec}
-                  />
-                ),
-                wear: 0.25,
-                scale: 0.95,
-                offsetY: -6,
-              }}
-              gesture="sit_low_stool"
-              farArmOverFarLeg={false}
-              freezePose={isFrozen}
-              mouthParams={tuanLip.mouthParams}
-              speechCoupling={tuanLip.speechCoupling}
-              leftArmTarget={{
-                x: -20,
-                y: 78,
-                elbowBend: -0.65,
-              }}
-              customSlots={{
-                ...(isTuanScarfBack ? TUAN_SCARF_THROWN_BACK_SLOTS : {}),
-                leftHand: phoneOnTable ? undefined : <PhoneCase13 scale={0.95} rotationDeg={-25} />,
-              }}
-              {...acting?.tuan}
-              {...tuanScene3}
-            />
+            {tuanCast}
           </g>
 
           {/* 10. Foreground: the set's bike front IS Bác Tài's bike (unchanged, shakes once the engine
@@ -814,38 +887,11 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
               </>
             )}
           </g>
-          {(id === 'S43' || isReveal) && (
-            <g transform={nearTransform}><SmokeTrail {...SCENE4_SMOKE} timeSec={rideTimeSec} /></g>
+          {(hook || id === 'S43' || isReveal) && (
+            <g transform={nearTransform}><SmokeTrail {...SCENE4_SMOKE} timeSec={smokeTimeSec} /></g>
           )}
 
-          {hungFxAnchor && (
-            <>
-              <CayFx
-                anchor={hungFxAnchor}
-                hasCap
-                showSteam={isHungInner}
-                startFrame={heatStart}
-                durationFrames={heatExit.startFrame - heatStart}
-                exitDurationSec={heatExit.durationFrames / fps}
-                frame={hook ? heatStart + Math.round(fps * 1.1) + shotFrame : effectiveFrame}
-                fps={fps}
-              />
-              {isHungInner && (
-                <ThoughtBubble
-                  anchor={hungFxAnchor}
-                  headRadius={hungFxAnchor.headRadius}
-                  keepOut={[getCayFxBounds(hungFxAnchor, true)]}
-                  side="screen-right"
-                  rightInset={SHORTS_SAFE_ZONE.right}
-                  text="Cay thế nhỉ…"
-                  startFrame={heatStart}
-                  durationFrames={OPENING_SHOTS.S13.durationFrames}
-                  frame={hook ? heatStart + OPENING_SHOTS.S13.durationFrames - 1 : effectiveFrame}
-                  fps={fps}
-                />
-              )}
-            </>
-          )}
+          {speakerTag}
 
           {/* 11. Shot overlays (S03 "4 TRẬN SAU…", S44 freeze title card) */}
           {(!isReveal || isFrozen) && activeShot.overlays?.map((renderOverlay, idx) => (
@@ -877,6 +923,10 @@ export const Ep03: React.FC<SeriesEpisodeProps> = ({
             </>
           )}
         </svg>
+      )}
+      {!isEndCard && <EpisodeWatermark />}
+      {showSubtitles && subtitleBeat && (
+        <Subtitle text={sceneSubtitle(subtitleBeat, effectiveTimeSec)} translation={subtitleBeat.textEn} />
       )}
     </AbsoluteFill>
   );

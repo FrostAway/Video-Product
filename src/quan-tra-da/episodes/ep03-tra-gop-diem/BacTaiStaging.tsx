@@ -103,6 +103,19 @@ function peekArmTarget(mode: PeekArmMode, face: { x: number; y: number }, r: num
   }
 }
 
+export function bacTaiPeekPose({ amount, strap, helmetNudge = 0 }: Pick<BacTaiPeekProps, 'amount' | 'strap' | 'helmetNudge'>) {
+  const p = EP_PEEK_RIGHT;
+  return {
+    view: p.view,
+    gesture: 'idle' as const,
+    ...resolvePeekPlacement(amount),
+    scale: p.scale,
+    rotation: p.rotation,
+    headTiltOffset: p.headTiltOffset - 3 * helmetNudge,
+    outfit: helmetOutfit(strap),
+  };
+}
+
 export const BacTaiPeek: React.FC<BacTaiPeekProps> = ({
   amount,
   expressionId,
@@ -118,17 +131,8 @@ export const BacTaiPeek: React.FC<BacTaiPeekProps> = ({
 }) => {
   if (amount <= 0.001) return null;
   const p = EP_PEEK_RIGHT;
-  const { x, y } = resolvePeekPlacement(amount);
-  const props = {
-    view: p.view,
-    gesture: 'idle' as const,
-    x,
-    y,
-    scale: p.scale,
-    rotation: p.rotation,
-    headTiltOffset: p.headTiltOffset - 3 * helmetNudge,
-    outfit: helmetOutfit(strap),
-  };
+  const props = bacTaiPeekPose({ amount, strap, helmetNudge });
+  const { x, y } = props;
   const { appearance, performance, worldSockets } = buildCastState(
     bacTaiDefinition,
     bacTaiOutfits,
@@ -200,24 +204,7 @@ export interface BacTaiRiderProps {
   speechCoupling?: BacTaiProps['speechCoupling'];
 }
 
-/**
- * Sandwich: rider body (+ bike body in `customSlots.betweenLegs`, so the far leg is hidden behind the
- * bike body and the near leg is in front of it) -> shared bike front (leg shield, handlebar, cowl)
- * -> rider's front arm(s) on the grips.
- */
-export const BacTaiRider: React.FC<BacTaiRiderProps> = ({
-  bikeX,
-  bikeY,
-  bikeScale = FOREGROUND_BIKE_ORIGIN.scale,
-  timeSec,
-  rideTimeSec,
-  travelPx,
-  signWindDeg,
-  headlightGlow,
-  expressionId = 'squint',
-  mouthParams,
-  speechCoupling,
-}) => {
+export function bacTaiRiderPose(bikeX: number, bikeY: number, bikeScale: number) {
   const A = TAI_MOTORBIKE_ANCHORS;
   const w = (pt: { x: number; y: number }) => ({
     x: bikeX + pt.x * bikeScale,
@@ -246,13 +233,7 @@ export const BacTaiRider: React.FC<BacTaiRiderProps> = ({
   });
   const rp: CharacterPerformance = ride.performance;
 
-  const local = (pt: { x: number; y: number }) => ({
-    x: (pt.x - ride.transform.x) / RIDER_SCALE,
-    y: (pt.y - ride.transform.y) / RIDER_SCALE,
-  });
-  const bikeLocal = local({ x: bikeX, y: bikeY });
-
-  const riderProps: BacTaiProps = {
+  return {
     instanceId: 'ep03-bac-tai-ride',
     view: 'side_left',
     gesture: 'ride_straddle',
@@ -261,7 +242,6 @@ export const BacTaiRider: React.FC<BacTaiRiderProps> = ({
     scale: RIDER_SCALE,
     seatDropOverride: 0,
     outfit,
-    expressionId,
     showKeyBunch: false,
     bodyLeanOffset: rp.bodyLean - base.performance.bodyLean,
     headTiltOffset: rp.headTilt - base.performance.headTilt,
@@ -272,9 +252,29 @@ export const BacTaiRider: React.FC<BacTaiRiderProps> = ({
     leftLegTarget: rp.leftLegTarget,
     rightLegTarget: rp.rightLegTarget,
     secondary: rp.secondary,
-    mouthParams,
-    speechCoupling,
-  };
+  } satisfies BacTaiProps;
+}
+
+/**
+ * Sandwich: rider body with bike body between the legs, then the shared bike front,
+ * then the rider's arms on the grips.
+ */
+export const BacTaiRider: React.FC<BacTaiRiderProps> = ({
+  bikeX,
+  bikeY,
+  bikeScale = FOREGROUND_BIKE_ORIGIN.scale,
+  timeSec,
+  rideTimeSec,
+  travelPx,
+  signWindDeg,
+  headlightGlow,
+  expressionId = 'squint',
+  mouthParams,
+  speechCoupling,
+}) => {
+  const pose = bacTaiRiderPose(bikeX, bikeY, bikeScale);
+  const bikeLocal = { x: (bikeX - pose.x) / RIDER_SCALE, y: (bikeY - pose.y) / RIDER_SCALE };
+  const riderProps = { ...pose, expressionId, mouthParams, speechCoupling };
 
   const bikeCommon = {
     state: 'riding' as const,

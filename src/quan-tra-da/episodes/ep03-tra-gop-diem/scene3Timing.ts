@@ -15,9 +15,11 @@ export const SCENE3_CUE = {
   progress: alignedPhrase('ep03_b19', 'đang tiến bộ'),
   shirtOn: alignedPhrase('ep03_b20', 'ừ đúng', 0),
   shirtOff: alignedPhrase('ep03_b20', 'ừ đúng', 1),
-  shirtStart: alignedPhrase('ep03_b20', 'ừ', 2),
-  shirtHalf: alignedPhrase('ep03_b20', 'ừ đúng cả hai'),
+  shirtStart: alignedPhrase('ep03_b20', 'Đang tiến bộ'),
+  shirtHalf: alignedPhrase('ep03_b20', 'tiến bộ'),
 };
+
+export const S33_REACTION = { distortStart: 6, dotEyes: 10, holdStart: 15 } as const;
 
 function notebookCues(start: number, end: number) {
   const stampHits = [0.27, 0.52, 0.75].map((p) => start + Math.round((end - start) * p));
@@ -27,12 +29,13 @@ function notebookCues(start: number, end: number) {
 
 const insertStart = Math.round(EP03_BEATS.find(({ id }) => id === 'ep03_b14')!.endSec! * FPS);
 const insertCut = Math.round(EP03_BEATS.find(({ id }) => id === 'ep03_b15')!.startSec! * FPS);
-const insertTiming = {
+export const NOTEBOOK_INSERT_TIMING = {
   ...notebookCues(insertStart, insertCut),
   stamps: { startFrame: insertStart },
   smear: { startFrame: insertCut },
 };
-const notebookInsert = ({ frame }: ShotRenderContext) => React.createElement(Scene3NotebookInsert, { frame, timing: insertTiming });
+const notebookInsert = ({ frame }: ShotRenderContext) =>
+  React.createElement(Scene3NotebookInsert, { frame, timing: NOTEBOOK_INSERT_TIMING });
 
 export const SCENE3_FRAMING: Readonly<Partial<Record<string, ShotFraming>>> = {
   S25: { preset: 'MCU', target: 'tuan' },

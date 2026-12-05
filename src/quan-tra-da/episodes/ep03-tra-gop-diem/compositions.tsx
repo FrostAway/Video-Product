@@ -18,7 +18,7 @@ export const Ep03Compositions: React.FC = () => {
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
-        defaultProps={{ showSubtitles: true }}
+        defaultProps={{ showSubtitles: false }}
       />
       <Composition
         id="ep03-review-sheet"

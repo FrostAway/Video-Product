@@ -7,14 +7,16 @@ import {
   EP03_BEATS,
   EP03_END_CARD_DURATION_SEC,
   EP03_OPENING_DURATION_SEC,
+  S19_ENTRANCE_FRAMES,
 } from './dialogue';
-import { SCENE1_FRAMING } from './scene1Timing';
-import { LUC_POOF_LEAD_FRAMES, SCENE2_CUE, SCENE2_FRAMING } from './scene2Timing';
-import { SCENE3_CUE, SCENE3_FRAMING } from './scene3Timing';
+import { SCENE1_CUE, SCENE1_FRAMING } from './scene1Timing';
+import { LUC_POOF_LEAD_FRAMES, S23_RUN_OFFSET_FRAMES, SCENE2_CUE, SCENE2_FRAMING } from './scene2Timing';
+import { NOTEBOOK_INSERT_TIMING, SCENE3_CUE, SCENE3_FRAMING } from './scene3Timing';
 import { SCENE4_FRAMING } from './scene4Timing';
 import { SCENE4_SMOKE_FRAMES } from './Scene4Motion';
 
-const S20_OFFSET_SEC = 0.667;
+const S19_OFFSET_SEC = 10 / FPS;
+const S20_OFFSET_SEC = S19_OFFSET_SEC + S19_ENTRANCE_FRAMES / FPS;
 const B10_START_SEC = EP03_BEATS.find(({ id }) => id === 'ep03_b10')!.startSec!;
 function atWord(beat: string, time: number): Anchor {
   const start = EP03_BEATS.find(({ id }) => id === beat)!.startSec!;
@@ -40,12 +42,13 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
   // OPENING (0 .. 6.533s)
   {
     id: 'S01',
-    beatAnchor: 'reuse-audio(ep03_b07)',
-    framing: 'CU',
-    note: '1.5 s CU hung (will reuse S13 framing), inner audio ep03_b07',
+    beatAnchor: 'flash-forward with exhaust SFX',
+    framing: 'MCU',
+    note: 'Exhaust rushes over soot-covered Hùng, then clears to reveal displaced glasses and frazzled hair',
+    freezeAll: true,
     start: { beat: 'ep03_b01', at: 'start', offsetSec: -EP03_OPENING_DURATION_SEC },
     end: { beat: 'ep03_b01', at: 'start', offsetSec: -5.033 },
-    cues: [{ id: 'kettle_whistle', at: { beat: 'ep03_b01', at: 'start', offsetSec: -EP03_OPENING_DURATION_SEC } }],
+    cues: [{ id: 'swoosh', at: { beat: 'ep03_b01', at: 'start', offsetSec: -EP03_OPENING_DURATION_SEC + 2 / FPS }, gainOffsetDb: 9 }],
   },
   {
     id: 'S02',
@@ -124,7 +127,7 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S08',
     beatAnchor: 'ep03_b04',
     framing: 'MCU',
-    note: 'MCU hung flustered bluff: "Mày nghe nhầm rồi. Tao nói MỜI TÀI. Mời bác Tài!"',
+    note: 'Hùng sighs about installments, then resolves to go to Tốt Gà’s house for points',
     start: { beat: 'ep03_b04', at: 'start' },
     end: { beat: 'ep03_b04', at: 'pauseEnd' },
   },
@@ -132,7 +135,7 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S09',
     beatAnchor: 'ep03_b05',
     framing: 'MS',
-    note: 'bac_tai HEAD peeks in at ep_peek_right (side_left -> CHAR-LEFT near camera, strap unbuckled, curious_hopeful); CHAR-LEFT hand pushes helmet rim up, raises 2 fingers at "Trà đá hay cuốc xe?"; set bike front below unchanged',
+    note: 'Bác Tài peeks above his bike and enthusiastically offers Hùng a ride to collect the debt',
     start: { beat: 'ep03_b05', at: 'start' },
     end: { beat: 'ep03_b05', at: 'pauseEnd' },
   },
@@ -140,39 +143,34 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S10',
     beatAnchor: 'ep03_b06',
     framing: 'MCU',
-    note: 'MCU hung panicky denial: "Dạ không, không! Cháu có mời đâu ạ!"',
+    note: 'Hùng looks at bác Tài, then waves both hands: Dạ không ạ!',
     start: { beat: 'ep03_b06', at: 'start' },
-    end: { beat: 'ep03_b06', at: 'pauseEnd' },
+    end: { beat: 'ep03_b06', at: 'end' },
     cues: [{ id: 'swoosh', at: { beat: 'ep03_b06', at: 'start', offsetSec: 0.1 }, gainOffsetDb: -7 }],
   },
   {
     id: 'S11',
-    beatAnchor: 'ep03_pb01',
-    framing: 'MCU',
-    note: 'MCU tuan holding phone playing back ep01: "Ờ. Tụi tao mua tài đấy."',
-    start: { beat: 'ep03_pb01', at: 'start' },
-    end: { beat: 'ep03_pb01', at: 'end' },
+    beatAnchor: 'pause(ep03_b06)',
+    framing: 'MS',
+    note: 'Bác Tài loses enthusiasm and withdraws SCREEN-RIGHT above the bike',
+    start: { beat: 'ep03_b06', at: 'end' },
+    end: { beat: 'ep03_b06', at: 'pauseEnd' },
   },
   {
     id: 'S12',
-    beatAnchor: 'pause(ep03_pb01)',
-    framing: 'CU',
-    note: '1.0 s snap-zoom hung',
-    start: { beat: 'ep03_pb01', at: 'end' },
-    end: { beat: 'ep03_pb01', at: 'pauseEnd' },
-    cues: [{ id: 'dun_dun_dunnn', at: { beat: 'ep03_pb01', at: 'end' }, gainOffsetDb: -5 }],
+    beatAnchor: 'ep03_b07',
+    framing: 'MCU',
+    note: 'Tuấn scoffs and mocks Hùng for demanding points',
+    start: { beat: 'ep03_b07', at: 'start' },
+    end: atWord('ep03_b07', SCENE1_CUE.taunt),
   },
   {
     id: 'S13',
     beatAnchor: 'ep03_b07',
-    framing: 'CU',
-    note: 'CU hung inner whisper (no lip-sync): "Cay thế nhỉ…"',
-    start: { beat: 'ep03_b07', at: 'start' },
+    framing: 'MCU',
+    note: 'Tuấn leans into the taunt about Tốt Gà’s recent form',
+    start: atWord('ep03_b07', SCENE1_CUE.taunt),
     end: { beat: 'ep03_b07', at: 'pauseEnd' },
-    cues: [
-      { id: 'kettle_whistle', at: { beat: 'ep03_b07', at: 'start' } },
-      { id: 'pop', at: { beat: 'ep03_b07', at: 'start', offsetSec: 0.8 } },
-    ],
   },
   {
     id: 'S14',
@@ -189,7 +187,6 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     note: 'MCU hung reaction in pause(b08)',
     start: { beat: 'ep03_b08', at: 'end' },
     end: { beat: 'ep03_b08', at: 'end', offsetSec: 0.3 },
-    cues: [{ id: 'swoosh', at: { beat: 'ep03_b08', at: 'end', offsetSec: 0.033 }, gainOffsetDb: -4 }],
   },
   {
     id: 'S16',
@@ -211,18 +208,18 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S18',
     beatAnchor: 'pause(ep03_b09)',
     framing: 'WS',
-    note: 'WS master after b09: bac_tai head (squint) withdraws out of frame to SCREEN-RIGHT within 0.3s; from then on only the bike front is visible',
+    note: 'WS master holds on the table with only the parked bike visible at SCREEN-RIGHT',
     start: { beat: 'ep03_b09', at: 'end' },
-    end: { beat: 'ep03_b09', at: 'end', offsetSec: 0.333 },
+    end: { beat: 'ep03_b09', at: 'end', offsetSec: S19_OFFSET_SEC },
   },
 
   // SCENE 2
   {
     id: 'S19',
-    beatAnchor: '~1.0 s',
+    beatAnchor: '1.5 s',
     framing: 'WS',
     note: 'WS: Khải walks in from SCREEN-RIGHT and stops beside the tea table, facing it in three-quarter view',
-    start: { beat: 'ep03_b09', at: 'end', offsetSec: 0.333 },
+    start: { beat: 'ep03_b09', at: 'end', offsetSec: S19_OFFSET_SEC },
     end: { beat: 'ep03_b09', at: 'end', offsetSec: S20_OFFSET_SEC },
   },
   {
@@ -255,9 +252,13 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S23',
     beatAnchor: 'pause(ep03_b11)',
     framing: 'MS',
-    note: 'MS Khải flinches, drops the briefcase, knocks the tea glass, and runs off SCREEN-RIGHT',
+    note: 'MS Khải flinches, drops the briefcase, and runs off SCREEN-RIGHT',
     start: { beat: 'ep03_b11', at: 'end' },
     end: { beat: 'ep03_b11', at: 'end', offsetSec: 0.5 },
+    cues: [
+      { id: 'pop', at: { beat: 'ep03_b11', at: 'end', offsetSec: 2 / FPS }, gainOffsetDb: 4 },
+      { id: 'swoosh', at: { beat: 'ep03_b11', at: 'end', offsetSec: S23_RUN_OFFSET_FRAMES / FPS }, gainOffsetDb: 8 },
+    ],
   },
   {
     id: 'S24',
@@ -297,17 +298,23 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S28',
     beatAnchor: 'pause(ep03_b14)',
     framing: 'INSERT',
-    note: '2.2 s INSERT notebook page',
+    note: '2.2 s INSERT notebook page; only the stamp is visible as it strikes each row',
     start: { beat: 'ep03_b14', at: 'end' },
     end: { beat: 'ep03_b14', at: 'pauseEnd' },
+    cues: NOTEBOOK_INSERT_TIMING.stampHits.map((frame) => ({
+      id: 'pop',
+      at: atWord('ep03_b14', frame / FPS),
+      gainOffsetDb: 5,
+    })),
   },
   {
     id: 'S29',
     beatAnchor: 'ep03_b15',
     framing: 'INSERT',
-    note: 'INSERT notebook page over tuan shouting: "PHÚT TÁM MƯƠI TÁM!"',
+    note: 'INSERT: the stamp strikes and smears the notebook as Tuấn shouts "PHÚT TÁM MƯƠI TÁM!"',
     start: { beat: 'ep03_b15', at: 'start' },
     end: { beat: 'ep03_b15', at: 'end' },
+    cues: [{ id: 'pop', at: atWord('ep03_b15', NOTEBOOK_INSERT_TIMING.badHit / FPS), gainOffsetDb: 2 }],
   },
   {
     id: 'S30',
@@ -338,7 +345,7 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S33',
     beatAnchor: 'pause(ep03_b17)',
     framing: 'CU',
-    note: 'Close tuan head-to-waist in pause(b17); scarf tails thrown back over shoulders so DevilFacePrint + hot variant are visible',
+    note: 'Close Tuấn head-to-waist in pause(b17); confidence drops, devil print warps, and dot eyes hold until the CAY payoff',
     start: { beat: 'ep03_b17', at: 'end' },
     end: { beat: 'ep03_b17', at: 'pauseEnd' },
     cues: [{ id: 'glass_shatter', at: { beat: 'ep03_b17', at: 'end' }, gainOffsetDb: -5 }],
@@ -367,7 +374,7 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S36',
     beatAnchor: 'ep03_b20',
     framing: 'MS',
-    note: 'MS luc confused sleepy: "Ừ đúng… ừ đúng… ừ… ừ đúng cả hai."',
+    note: 'Lực nods twice and delivers “Đang tiến bộ!” firmly. Outfit follows off → on → off → half.',
     start: { beat: 'ep03_b20', at: 'start' },
     end: { beat: 'ep03_b20', at: 'pauseEnd' },
     cues: [SCENE3_CUE.shirtOn, SCENE3_CUE.shirtOff, SCENE3_CUE.shirtStart].map((time, i) => ({
@@ -412,7 +419,7 @@ export const EP03_SHOT_META: readonly Ep03ShotMeta[] = [
     id: 'S41',
     beatAnchor: 'ep03_b23',
     framing: 'MS',
-    note: 'MS hung stands facing SCREEN-RIGHT (three_quarter_right, pose cup_hands_shout): "BÁC TÀI ƠI! Chở cháu đi!"',
+    note: 'MS hung stands facing SCREEN-RIGHT (three_quarter_right, pose cup_hands_shout): "BÁC TÀI ƠI! Chở cháu đến nhà thằng Tốt Gà!"',
     start: { beat: 'ep03_b23', at: 'start' },
     end: { beat: 'ep03_b23', at: 'end' },
   },

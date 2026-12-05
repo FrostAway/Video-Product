@@ -5,6 +5,7 @@ import { computeCharacterRig, resolveViewParameters } from '@pinla/character-kit
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { khaiDefinition, khaiOutfits } from '../../characters/khai';
 import { lucDefinition, lucOutfits } from '../../characters/luc';
+import { WIDTH } from '../../series.config';
 import { TeaGlass } from '../../sets/tra_da_stall/TeaGlass';
 import { FourFingers } from './Scene1';
 import { buildLucEp03Outfit } from './outfits';
@@ -21,6 +22,7 @@ type Leg = NonNullable<CastComponentProps['leftLegTarget']>;
 const KHAI = EP03_STAGING.characters.khai;
 const LUC = EP03_STAGING.characters.luc;
 const KHAI_STANDING = { ...KHAI, gesture: 'idle', seatDropOverride: 0 } as const;
+const KHAI_ENTRY_X = WIDTH + 120;
 const GROUND_Y = 1310;
 const KHAI_HOLD: Arm = { x: 15, y: 93, elbowBend: -0.7, elbowPoint: { x: 25, y: 51 } };
 const KHAI_BRACE: Arm = { x: 13, y: 84, elbowBend: -0.7, elbowPoint: { x: 29, y: 49 } };
@@ -30,7 +32,7 @@ const KHAI_WAVE_BASE: Arm = { x: -43, y: 45, elbowBend: -0.62 };
 const KHAI_WAVE: Arm = { x: -61, y: 33, elbowBend: -0.48 };
 const KHAI_REST: Arm = { x: -53, y: 91, elbowBend: -0.72 };
 const KHAI_IMPACT_LEAN = -29;
-const KHAI_IMPACT_POSITION = { x: KHAI.x - 25, y: KHAI.y + 15 };
+const KHAI_IMPACT_POSITION = { x: KHAI.x - 40, y: KHAI.y + 15 };
 const TEA_GLASS = EP03_STAGING.khaiGlassOnTable;
 const GLASS_SCALE = TEA_GLASS.scale * 0.9;
 const GLASS_HEIGHT = 42 * GLASS_SCALE;
@@ -83,10 +85,14 @@ const standFoot = (side: 'left' | 'right') => {
   return { x: ankle.x, y: ankle.y + KHAI_SOLE_OFFSET * KHAI.scale };
 };
 
-function plantedKhaiLegs(props: CastComponentProps & { x: number; y: number; scale: number }, kneeBend: number) {
+function plantedKhaiLegs(
+  props: CastComponentProps & { x: number; y: number; scale: number },
+  kneeBend: number,
+  footTarget = standFoot,
+) {
   const cast = buildCastState(khaiDefinition, khaiOutfits, props);
   const leg = (side: 'left' | 'right') => solveWorldLegTarget(
-    cast.appearance, cast.performance, props, side, standFoot(side),
+    cast.appearance, cast.performance, props, side, footTarget(side),
     { soleOffsetY: KHAI_SOLE_OFFSET, kneeBend }
   );
   return { leftLegTarget: leg('left'), rightLegTarget: leg('right') };
@@ -144,25 +150,54 @@ function sweepRightArm(amount: number): Arm {
   };
 }
 
-function khaiEntering(frame: number, fps: number, timing: Scene2Timing): CastComponentProps {
+function khaiEntering(frame: number, timing: Scene2Timing): CastComponentProps {
   const { entrance, poof, boast } = timing;
-  const travel = clamp((frame - entrance.startFrame) / (poof.startFrame + 3 - entrance.startFrame));
-  const walk = 1 - ease(frame, poof.startFrame - 3, poof.startFrame + 5);
-  const distance = 150 * (1 - (1 - travel) ** 2);
-  const { turnX, isBack } = resolveViewParameters(KHAI.view);
-  const { pose, bounceY } = computeLocomotionPose(
-    'walk', frame, fps, turnX, isBack, KHAI_STAND_CAST.appearance.proportions,
-    undefined, 0.22, distance / KHAI.scale
-  );
+  const age = frame - entrance.startFrame;
+  const settleFrame = entrance.durationFrames - 2;
+  const brakeFrame = 31;
+  const brakeLength = settleFrame - brakeFrame;
+  const walkX = (at: number) => {
+    const braking = clamp((at - brakeFrame) / brakeLength);
+    const traveled = Math.min(at, brakeFrame) + brakeLength * (braking - braking * braking / 2);
+    return mix(KHAI_ENTRY_X, KHAI.x, traveled / (brakeFrame + brakeLength / 2));
+  };
+  const walkWeight = 1 - ease(age, 35, settleFrame);
   const ready = ease(frame, poof.startFrame + 1, boast.startFrame - 1);
-  const leg = (key: 'leftLegTarget' | 'rightLegTarget') =>
-    lerpLeg(KHAI_STAND_CAST.performance[key]!, pose[key]!, walk);
+  const leftFirst = ease(age, 0, 8), rightFirst = ease(age, 8, 17);
+  const leftSecond = ease(age, 17, 26), rightLast = ease(age, 26, 35);
+  const leftLast = ease(age, 35, settleFrame);
+  const foot = (side: 'left' | 'right') => {
+    const ground = standFoot(side);
+    // The floor position stays fixed between each foot's swing intervals.
+    if (side === 'right') {
+      return {
+        x: mix(mix(walkX(4) - 8, walkX(21) - 8, rightFirst), ground.x, rightLast),
+        y: ground.y - 15 * Math.sin(Math.PI * rightFirst) - 13 * Math.sin(Math.PI * rightLast),
+      };
+    }
+    return {
+      x: mix(mix(mix(KHAI_ENTRY_X + 42, walkX(12) + 10, leftFirst), walkX(30) + 12, leftSecond), ground.x, leftLast),
+      y: ground.y - 14 * Math.sin(Math.PI * leftFirst) - 15 * Math.sin(Math.PI * leftSecond) - 8 * Math.sin(Math.PI * leftLast),
+    };
+  };
+  const armSwing = (2 * (leftFirst - rightFirst + leftSecond - rightLast + leftLast) - 1) * walkWeight;
+  const props = {
+    ...KHAI_STANDING,
+    x: walkX(age),
+    y: KHAI.y + walkWeight * (14 + 3 * Math.cos(age * Math.PI / 4.5)),
+    emotion: 'smug',
+    eyeLookX: mix(-0.37, -0.18, ready),
+    bodyLeanOffset: -3 * walkWeight + 4 * ready,
+  } satisfies CastComponentProps;
+  const legs = age < settleFrame
+    ? plantedKhaiLegs(props, 0.24, foot)
+    : { leftLegTarget: KHAI_STAND_CAST.performance.leftLegTarget, rightLegTarget: KHAI_STAND_CAST.performance.rightLegTarget };
   return {
-    ...KHAI_STANDING, x: KHAI.x + 150 - distance, y: KHAI.y + bounceY * walk,
-    emotion: 'smug', bodyLeanOffset: -5 * walk + 4 * ready,
-    leftLegTarget: leg('leftLegTarget'), rightLegTarget: leg('rightLegTarget'),
+    ...props,
+    ...legs,
     leftArmTarget: KHAI_HOLD,
-    rightArmTarget: lerpArm(pose.rightArmTarget ?? KHAI_REST, KHAI_COUNT, ready),
+    leftHandGesture: 'hold',
+    rightArmTarget: lerpArm({ x: -22 - 21 * armSwing, y: 106 - 8 * armSwing, elbowBend: -0.35 }, KHAI_COUNT, ready),
     customSlots: {
       rightHand: ready > 0.6 ? <FourFingers skin={khaiDefinition.baseAppearance.colors.skin} /> : undefined,
     },
@@ -281,7 +316,7 @@ function khaiWithTorso(props: CastComponentProps, brace: number) {
 export function scene2Khai(frame: number, fps: number, timing: Scene2Timing): CastComponentProps | undefined {
   if (frame < timing.entrance.startFrame || frame >= timing.startle.endFrame) return undefined;
   const props = frame >= timing.turnAway ? fleeingKhai(frame, fps, timing)
-    : frame < timing.boast.startFrame ? khaiEntering(frame, fps, timing)
+    : frame < timing.boast.startFrame ? khaiEntering(frame, timing)
       : standingKhai(frame, frame / fps, timing);
   if (frame >= timing.release) return props;
 

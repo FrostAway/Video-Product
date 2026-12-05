@@ -5,6 +5,7 @@ import { resolveViewParameters } from '@pinla/character-kit/rigMath';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { hungDefinition, hungOutfits } from '../../characters/hung';
 import { HandFan } from '../../shared/props/HandFan';
+import { naturalElbowBend } from '../../shared/shots/armIk';
 import { FPS } from '../../series.config';
 import { EP03_STAGING } from './staging';
 import { SCENE4_CUE, type Scene4Timing } from './scene4Timing';
@@ -86,7 +87,8 @@ export function scene4Hung(
 ): CastComponentProps | undefined {
   if (frame < timing.plea.startFrame) return undefined;
   const t = frame / fps;
-  const prepStart = timing.call.startFrame - 23;
+  const shoutFrame = Math.round(SCENE4_CUE.call * fps);
+  const prepStart = shoutFrame - 27;
   if (frame < prepStart) {
     const plea = frame < timing.plea.endFrame;
     const glance = plea ? easeScene4(frame, timing.plea.startFrame, timing.plea.startFrame + 9) : 1;
@@ -103,9 +105,9 @@ export function scene4Hung(
 
   const seat = buildCastState(hungDefinition, hungOutfits, seated);
   const seatedRoot = applySeatDrop(HUNG, seat.performance);
-  const moveWeight = easeScene4(frame, prepStart + 7, timing.call.startFrame + 9);
-  const rise = easeScene4(frame, timing.call.startFrame - 2, timing.call.startFrame + 14);
-  const weightLean = easeScene4(frame, prepStart + 3, timing.call.startFrame);
+  const moveWeight = easeScene4(frame, prepStart + 7, shoutFrame + 5);
+  const rise = easeScene4(frame, shoutFrame - 6, shoutFrame + 8);
+  const weightLean = easeScene4(frame, prepStart + 3, shoutFrame - 4);
   const lean = mix(seat.performance.bodyLean, 17, weightLean);
   const y = mix(seatedRoot.y, HUNG_STAND.y, rise);
   const x = mix(HUNG.x, HUNG_STAND.x, moveWeight);
@@ -132,14 +134,14 @@ export function scene4Hung(
   };
   const base = buildCastState(hungDefinition, hungOutfits, props);
   const transform = { x, y, scale: HUNG.scale };
-  const adoptStanding = Math.max(rise, easeScene4(frame, prepStart, timing.call.startFrame + 10));
+  const adoptStanding = Math.max(rise, easeScene4(frame, prepStart, shoutFrame + 6));
   const armLeft = mixArm(seat.performance.leftArmTarget ?? restLeft, restLeft, adoptStanding);
   const armRight = mixArm(seat.performance.rightArmTarget ?? restRight, restRight, adoptStanding);
   const solveCup = (side: 'left' | 'right', dx: number, bend: number) => {
     const facePoint = base.worldSockets.faceCenter;
     return solveWorldArmTarget(base.appearance, base.performance, transform, side,
       { x: facePoint.x + dx, y: facePoint.y + 30 },
-      bend, { palmInset: 8 }
+      naturalElbowBend(HUNG_STAND.view, side, bend), { palmInset: 8, antiChickenWing: false }
     );
   };
   const foot = (side: 'left' | 'right', offset: number) => {

@@ -78,6 +78,7 @@ Outfits are swappable per episode or per scene via `outfit` prop (either a named
 1. Create `src/quan-tra-da/episodes/epNN-short-title/` (kebab-case directory, e.g. `ep02-cup-dien/`) with `script.ts`, `Episode.tsx`, and any episode-specific `props/`, `prints/`, `screens/`, or showcases.
 2. Add `compositions.tsx` in that folder wrapping all compositions for that episode inside `<Folder name="EpNN-Short-Title">` (Title-Case with hyphens matching the folder name, e.g. `Ep02-Cup-Dien`), listing the main episode composition (`QuanTraDa-EpNN`) first, followed by any test/showcase compositions for that episode.
 3. Append the exported component to `EPISODES` in `src/quan-tra-da/episodes/index.ts`. Do not register episode compositions in `src/Root.tsx` directly.
+4. Use the shared [EpisodeWatermark](shared/EpisodeWatermark.tsx) in the main episode composition. It displays `@peacebongda` in the center of the frame in white, 40 px bold, at 35% opacity. Show it from the opening through the final scene and hide it during the end card.
 
 ## How to Generate Voices
 

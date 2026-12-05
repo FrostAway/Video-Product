@@ -42,13 +42,15 @@ const b03 = beat('ep03_b03');
 const b04 = beat('ep03_b04');
 const b08 = beat('ep03_b08');
 const b09 = beat('ep03_b09');
-const replay = beat('ep03_pb01');
+const b07 = beat('ep03_b07');
 const HUNG_STAGE = EP03_STAGING.characters.hung;
 const WALK_END = b01.startSec! - 0.8;
 const PAPER_LAND = SCENE1_CUE.phao + 0.48;
 const PAPER_RELEASE = SCENE1_CUE.phao + 0.10;
-export const PHONE_SET_DOWN = replay.endSec! + 0.72;
-const TABLE = getLowTableSurface(495, 1285, 1.3);
+const PHONE_MOVE_START = b07.startSec! + 0.12;
+export const PHONE_SET_DOWN = PHONE_MOVE_START + 0.44;
+const { x: tableX, y: tableY, scale: tableScale } = EP03_STAGING.teaTable;
+const TABLE = getLowTableSurface(tableX, tableY, tableScale);
 const PHONE_REST = { x: TABLE.rightX - 40, y: TABLE.topY + 21 };
 const RIGHT_REST: Arm = { x: 17, y: 74, elbowBend: 0.65 };
 const LEFT_REST: Arm = { x: 30, y: 74, elbowBend: 0.55 };
@@ -62,52 +64,38 @@ function blendArm(from: Arm, to: Arm, p: number): Arm {
   };
 }
 
-const FLASHBACK_LINE = 'Ờ. Tụi tao mua tài đấy. Thì sao nào?';
+export const FLASHBACK_LINE = 'Ờ. Tụi tao mua tài đấy. Thì sao nào?';
 const flashbackMouth = fromTextAndDuration(FLASHBACK_LINE, 0, 82 / FPS);
-const replayMouth = fromTextAndDuration(replay.textVn, 0, replay.endSec! - replay.startSec!);
 const ep01Seat = TRA_DA_STALL_ANCHORS.table_slot_left;
 
-export const FlashbackHung: React.FC<{ timeSec: number; miniature?: boolean }> = ({
-  timeSec,
-  miniature = false,
-}) => {
+export const FLASHBACK_HUNG_POSE = {
+  x: ep01Seat.x,
+  y: ep01Seat.y - 81,
+  scale: 1.32,
+  view: 'three_quarter_right',
+  gesture: 'lean_back_feet_up',
+  emotion: 'smug',
+} as const;
+
+export const FlashbackHung: React.FC<{ timeSec: number }> = ({ timeSec }) => {
   const lowering = ramp(timeSec, 0, 0.32);
   const eyebrow = hit(timeSec, 0.38, 0.83, 2.54);
   return (
     <Hung
-      instanceId={miniature ? 'ep03-replay-hung' : 'ep03-flashback-hung'}
-      x={ep01Seat.x}
-      y={ep01Seat.y - 81}
-      scale={1.32}
-      view="three_quarter_right"
-      gesture="lean_back_feet_up"
-      emotion="smug"
+      instanceId="ep03-flashback-hung"
+      {...FLASHBACK_HUNG_POSE}
       browAsymmetry={7 * eyebrow}
-      mouthParams={sampleMouth(miniature ? replayMouth : flashbackMouth, timeSec)}
+      mouthParams={sampleMouth(flashbackMouth, timeSec)}
       rightArmTarget={blendArm(
         { x: 43, y: -30, elbowBend: 0.72 },
         { x: 28, y: 72, elbowBend: 0.55 },
         lowering
       )}
       handGesture="pinch"
-      customSlots={miniature ? undefined : { rightHand: <SunflowerSeeds scale={0.52} /> }}
+      customSlots={{ rightHand: <SunflowerSeeds scale={0.52} /> }}
     />
   );
 };
-
-const ReplayScreen: React.FC<{ timeSec: number }> = ({ timeSec }) => (
-  <g data-screen="ep03-phone-replay">
-    <rect width={24} height={40} fill="#202631" />
-    <svg width={24} height={33} viewBox="90 970 191 260">
-      <rect x={90} y={970} width={191} height={260} fill="#B38B62" />
-      <path d="M 90 1020 H 281 M 90 1110 H 281" stroke="#826949" strokeWidth={5} />
-      <FlashbackHung timeSec={timeSec} miniature />
-    </svg>
-    <rect x={2} y={2.2} width={20} height={1.3} rx={0.65} fill="#AFB6C4" />
-    <rect x={2} y={2.2} width={20 * clamp(timeSec / (replay.endSec! - replay.startSec!))} height={1.3} rx={0.65} fill="#F9CA55" />
-    <path d={timeSec < 0.08 ? 'M 3 30 L 3 33 L 6 31.5 Z' : 'M 3 30 H 4 V 33 H 3 Z M 5 30 H 6 V 33 H 5 Z'} fill="#FFFFFF" />
-  </g>
-);
 
 export const FourFingers: React.FC<{ skin?: string }> = ({ skin = '#DCAB73' }) => (
   <g data-prop="ep03-four-fingers" transform="translate(-2 0) rotate(-6)">
@@ -273,24 +261,27 @@ function hungActing(id: string, ctx: ShotRenderContext, outfit: OutfitSpec): Cas
 
   if (id === 'S08') {
     const gather = hit(t, b04.startSec! - 0.05, b04.startSec! + 0.42, b04.startSec! + 1.22);
-    const emphasize = ramp(t, SCENE1_CUE.moiTai - 0.19, SCENE1_CUE.moiTai);
-    const redirect = ramp(t, SCENE1_CUE.callBacTai - 0.14, SCENE1_CUE.callBacTai);
+    const cue = SCENE1_CUE.determined;
+    const resolve = ramp(t, cue - 0.18, cue + 0.12);
+    const emphasize = hit(t, cue - 0.2, cue + 0.22, Math.min(cue + 1.45, b04.endSec!));
+    const sigh = hit(t, cue - 0.7, cue - 0.3, cue);
     const gatherArms = heldPaperArms({ x: TABLE.leftX + 64, y: TABLE.topY - 7 - 15 * gather }, props, 34);
-    const point = blendArm({ x: 14, y: -58, elbowBend: 0.68 }, { x: 98, y: 45, elbowBend: 0.52 }, redirect);
+    const point = { x: 25, y: -46, elbowBend: 0.68 };
     return {
-      ...props, emotion: emphasize > 0.7 ? 'smug' : 'surprised',
+      ...props, emotion: resolve > 0.55 ? 'gritted_defiant' : 'neutral',
       leftArmTarget: blendArm(LEFT_REST, gatherArms.leftArmTarget, gather),
       rightArmTarget: blendArm(blendArm(RIGHT_REST, gatherArms.rightArmTarget, gather), point, emphasize),
       leftHandGesture: gather > 0.36 ? 'pinch' : 'idle',
-      handGesture: emphasize > 0.55 ? 'point' : gather > 0.36 ? 'pinch' : 'idle',
-      rightWristRotationOverride: emphasize > 0.55 ? mix(-86, 19, redirect) : undefined,
-      eyeLookX: redirect * 0.85,
-      headPitchOffset: 3 * gather + 6 * redirect,
+      handGesture: emphasize > 0.45 ? 'point' : gather > 0.36 ? 'pinch' : 'idle',
+      rightWristRotationOverride: emphasize > 0.45 ? -82 : undefined,
+      eyeLookX: 0.22 + resolve * 0.23,
+      eyeLookY: (1 - resolve) * 0.2,
+      headPitchOffset: 3 * gather + 9 * sigh - 3 * resolve,
+      bodyLeanOffset: -4 * sigh,
     };
   }
-
   if (id === 'S10') {
-    const life = hit(ctx.shotTimeSec, 0, 0.22, ctx.shotDurationSec);
+    const life = hit(ctx.shotTimeSec, 0.12, 0.36, ctx.shotDurationSec);
     const wave = computeWaveHandsNo(ctx.shotTimeSec, { turnX, armLength: cast.appearance.proportions.armLength });
     return {
       ...props, emotion: 'surprised',
@@ -326,23 +317,14 @@ function hungActing(id: string, ctx: ShotRenderContext, outfit: OutfitSpec): Cas
     const glance = ramp(ctx.shotTimeSec, 0, 0.08);
     const turn = ramp(ctx.shotTimeSec, 0.045, 0.24);
     return {
-      ...props, ...rest, emotion: 'surprised', eyeLookX: 0.95 * glance,
-      eyeLookY: -0.26 * glance, headTiltOffset: 7 * turn, bodyLeanOffset: 4 * turn,
+      ...props, ...rest, emotion: 'gritted_defiant', eyeLookX: 0.60 * glance,
+      eyeLookY: -0.1 * glance, headTiltOffset: 3 * turn,
     };
   }
 
   if (id === 'S16') {
     const turnBack = ramp(ctx.shotTimeSec, 0.04, 0.29);
-    return { ...props, ...rest, eyeLookX: mix(0.95, 0.48, turnBack), headTiltOffset: 7 * (1 - turnBack) };
-  }
-
-  if (id === 'S01' || id === 'S12' || id === 'S13') {
-    return {
-      ...props, ...rest, freezePose: true,
-      emotion: id === 'S12' ? 'speechless' : 'cay',
-      mouthOverride: 'neutral',
-      mouthParams: { open: 0, press: 0.85, width: 0.42, round: 0, teeth: 0, tongue: 0, tuck: 0 },
-    };
+    return { ...props, ...rest, eyeLookX: mix(0.60, 0.48, turnBack), headTiltOffset: 3 * (1 - turnBack) };
   }
 
   return { ...props, ...rest, eyeLookX: id === 'S09' || id === 'S11' ? 0.67 : 0.25 };
@@ -350,42 +332,29 @@ function hungActing(id: string, ctx: ShotRenderContext, outfit: OutfitSpec): Cas
 
 function tuanActing(id: string, ctx: ShotRenderContext, tableArm?: Arm): CastProps {
   const t = ctx.timeSec;
-  const holdingUp = ramp(t, replay.startSec! - 0.24, replay.startSec!);
-  const turnDown = ramp(t, replay.endSec!, replay.endSec! + 0.4);
+  const setDown = ramp(t, PHONE_MOVE_START, PHONE_SET_DOWN);
   const release = ramp(t, PHONE_SET_DOWN, PHONE_SET_DOWN + 0.23);
-  const nearPhone = blendArm(TUAN_KNEE, { x: -102, y: -31, elbowBend: -0.66 }, holdingUp);
-  const hand = blendArm(nearPhone, tableArm ?? { x: -104, y: 75, elbowBend: -0.66 }, ramp(t, replay.endSec!, PHONE_SET_DOWN));
+  const hand = blendArm(TUAN_KNEE, tableArm ?? { x: -104, y: 75, elbowBend: -0.66 }, setDown);
+  const taunt = ramp(t, SCENE1_CUE.taunt - 0.14, SCENE1_CUE.taunt + 0.24);
   const shout = id === 'S05' ? hit(t, b01.startSec! - 0.07, SCENE1_CUE.phao, b01.endSec! + 0.12) : 0;
   const count = id === 'S06' ? hit(t, SCENE1_CUE.fourMatches - 0.23, SCENE1_CUE.fourMatches, SCENE1_CUE.fourMatches + 1.06) : 0;
   const shake = Math.sin((t - SCENE1_CUE.fourMatches) * 25) * count;
   const phoneVisible = t < PHONE_SET_DOWN;
-  const screenVisible = holdingUp > 0.81 && turnDown < 0.5;
   return {
     emotion: id === 'S05' ? 'angry' : 'smug',
-    bodyLeanOffset: -16 * shout,
-    headTiltOffset: 4 * shout,
+    bodyLeanOffset: -16 * shout - 4 * taunt,
+    headTiltOffset: 4 * shout - 3 * taunt,
+    browAsymmetry: 4 * taunt,
     leftArmTarget: blendArm(hand, TUAN_KNEE, release),
     leftHandGesture: phoneVisible ? 'hold' : 'idle',
-    leftHandGripMode: screenVisible ? 'grip_back' : 'grip_back',
+    leftHandGripMode: 'grip_back',
     rightArmTarget: count > 0
       ? blendArm({ x: -22, y: 72, elbowBend: -0.7 }, { x: -76 + shake * 4, y: -59 + shake * 4, elbowBend: -0.74 }, count)
       : undefined,
     handGesture: count > 0.45 ? 'fist' : undefined,
     customSlots: {
       rightHand: count > 0.45 ? <FourFingers /> : undefined,
-      leftHand: phoneVisible ? (
-        <g>
-          <PhoneCase13
-            side={screenVisible ? 'screen' : 'back'}
-            rotationDeg={mix(-25, 6, holdingUp) + turnDown * 36}
-            scale={0.95}
-            screen={screenVisible ? <ReplayScreen timeSec={Math.max(0, t - replay.startSec!)} /> : undefined}
-          />
-          {id === 'S11' && ctx.shotFrame < 4 && (
-            <path d="M -13 -4 Q -13 -9 -7 -11 Q -4 -10 -6 -7 L -10 -4 Z" fill="#DCAB73" stroke={STALL_STYLE.strokeColor} strokeWidth={1.5} />
-          )}
-        </g>
-      ) : undefined,
+      leftHand: phoneVisible ? <PhoneCase13 side="back" rotationDeg={mix(-25, -12, setDown)} scale={0.95} /> : undefined,
     },
   };
 }

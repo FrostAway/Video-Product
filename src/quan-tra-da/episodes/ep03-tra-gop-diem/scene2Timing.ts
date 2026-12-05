@@ -12,6 +12,7 @@ export const SCENE2_CUE = {
 };
 
 export const LUC_POOF_LEAD_FRAMES = 2;
+export const S23_RUN_OFFSET_FRAMES = 8;
 
 export const SCENE2_FRAMING: Readonly<Partial<Record<string, ShotFraming>>> = {
   S19: { preset: 'WS' },
@@ -42,7 +43,7 @@ export function getScene2Timing(shots: readonly ResolvedShot[]) {
     hitGlass: startle.startFrame + Math.round(startle.durationFrames * 0.33),
     release: startle.startFrame + Math.round(startle.durationFrames * 0.33),
     turnAway: startle.startFrame + Math.round(startle.durationFrames * 0.4),
-    run: startle.startFrame + Math.round(startle.durationFrames * 0.53),
+    run: startle.startFrame + S23_RUN_OFFSET_FRAMES,
     open: startle.startFrame + Math.round(startle.durationFrames * 0.53),
     eject: startle.startFrame + Math.round(startle.durationFrames * 0.6),
     hitFace: paper.startFrame + Math.round(paper.durationFrames * 0.36),

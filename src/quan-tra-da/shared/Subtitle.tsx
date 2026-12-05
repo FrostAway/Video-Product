@@ -13,6 +13,8 @@ export const VIETNAMESE_FONT_FAMILY =
 export interface SubtitleProps {
   /** Vietnamese subtitle line to display. Renders nothing when empty/null. */
   text?: string | null;
+  /** Optional translation shown below the Vietnamese line. */
+  translation?: string;
   /** Optional speaker display name shown as a pill above the line. */
   speakerName?: string;
   /** Accent color for the speaker pill (defaults to warm iced-tea gold). */
@@ -25,6 +27,7 @@ export interface SubtitleProps {
  */
 export const Subtitle: React.FC<SubtitleProps> = ({
   text,
+  translation,
   speakerName,
   accentColor = '#FACC15',
 }) => {
@@ -86,6 +89,20 @@ export const Subtitle: React.FC<SubtitleProps> = ({
         >
           {text}
         </span>
+        {translation && (
+          <div
+            style={{
+              marginTop: 6,
+              fontFamily: VIETNAMESE_FONT_FAMILY,
+              fontSize: 30,
+              fontWeight: 500,
+              lineHeight: 1.3,
+              color: '#F2F2F2',
+            }}
+          >
+            {translation}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -131,16 +131,6 @@ export function notebookStampPose(frame: number, timing: InsertTiming) {
   };
 }
 
-const StampHand: React.FC<{ x: number; y: number }> = ({ x, y }) => (
-  <g transform={`translate(${x} ${y})`} stroke={OUTLINE} strokeWidth={1.25} strokeLinejoin="round">
-    <path d="M -5 -15 L -12 -26 L -17 -50 L -7 -53 L -2 -30 L 5 -20 L 4 -14 Z" fill="#DDA878" />
-    <path d="M -17 -49 L -21 -64 L -9 -66 L -6 -52 Z" fill="#EFE4DA" />
-    <path d="M -6 -21 Q -8 -18 -5 -13 L -3 -11 Q -1 -10 0 -12
-      Q 2 -10 3 -12 Q 6 -11 6 -15 L 5 -19 Q 4 -23 1 -21 Q -3 -23 -6 -21 Z" fill="#DDA878" />
-    <path d="M -3 -17 Q 1 -19 3 -17 M 1 -15 L 2 -13 M 4 -15 L 4 -13" fill="none" strokeWidth={0.65} />
-  </g>
-);
-
 export const Scene3NotebookInsert: React.FC<{ frame: number; timing: InsertTiming }> = ({ frame, timing }) => {
   const stamp = notebookStampPose(frame, timing);
   const marks = notebookMarks(frame, timing);
@@ -157,7 +147,6 @@ export const Scene3NotebookInsert: React.FC<{ frame: number; timing: InsertTimin
         <Scene3Notebook open={1} {...marks} />
         <g transform={`translate(${stamp.x} ${stamp.y - stamp.lift}) rotate(${stamp.angle})`}>
           <WoodenStamp baseCompression={stamp.impact} />
-          <StampHand x={0} y={0} />
         </g>
       </g>
     </g>

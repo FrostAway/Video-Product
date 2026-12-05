@@ -12,7 +12,7 @@ import { LucDrapedShirt } from './props/LucDrapedShirt';
 import {
   BOOK_ON_TABLE, STAMP_ON_TABLE, notebookMarks, notebookStampPose, Scene3Notebook, WoodenStamp,
 } from './props/Scene3Notebook';
-import { SCENE3_CUE, type Scene3Timing } from './scene3Timing';
+import { S33_REACTION, SCENE3_CUE, type Scene3Timing } from './scene3Timing';
 import { EP03_STAGING } from './staging';
 
 type Arm = NonNullable<CastComponentProps['leftArmTarget']>;
@@ -249,17 +249,33 @@ export function scene3Tuan(id: string, frame: number, fps: number, timing: Scene
     const amount = close * (1 - lower);
     return {
       emotion: 'smug', bodyLeanOffset: 4 * amount, eyeLookX: -0.48,
-      armLayerOrder: amount > 0.45 ? crossed.armLayerOrder : undefined,
-      farArmOverFarLeg: amount > 0.35,
+      // Keep the far sleeve behind the torso while the near arm crosses in front.
+      armLayerOrder: 'auto',
+      farArmOverFarLeg: false,
       leftArmTarget: mixArm(TUAN_LEFT_REST, crossed.leftArmTarget ?? TUAN_LEFT_REST, amount),
       rightArmTarget: mixArm(TUAN_RIGHT_REST, crossed.rightArmTarget ?? TUAN_RIGHT_REST, amount),
       leftHandGesture: amount > 0.6 ? crossed.leftHand : 'idle',
       handGesture: amount > 0.6 ? crossed.rightHand : 'idle',
     };
   }
-  if (id === 'S33' || id === 'S34') {
+  if (id === 'S33') {
+    const age = frame - timing.shock.startFrame;
+    const collapse = pulse(age, 0, 4, S33_REACTION.holdStart);
     return {
-      ...CLOSE_MOUTH, emotion: id === 'S33' ? 'speechless' : 'cay',
+      ...CLOSE_MOUTH,
+      emotion: age < 2 ? 'smug' : age < S33_REACTION.dotEyes ? 'surprised' : 'speechless',
+      eyeLookX: mix(-0.48, -0.25, ease(age, 0, S33_REACTION.holdStart)),
+      headTiltOffset: 5 * collapse,
+      squashYOffset: -0.035 * collapse,
+      leftArmTarget: TUAN_LEFT_REST,
+      rightArmTarget: TUAN_RIGHT_REST,
+      blinkOverride: 0,
+      freezePose: age >= S33_REACTION.holdStart,
+    };
+  }
+  if (id === 'S34') {
+    return {
+      ...CLOSE_MOUTH, emotion: 'cay',
       leftArmTarget: TUAN_LEFT_REST, rightArmTarget: TUAN_RIGHT_REST, eyeLookX: -0.25,
     };
   }
@@ -285,16 +301,19 @@ export function scene3Tuan(id: string, frame: number, fps: number, timing: Scene
 
 export function scene3Luc(frame: number, timing: Scene3Timing): CastComponentProps | undefined {
   if (frame < timing.luc.startFrame) return undefined;
-  const [on, off, half] = timing.clothes;
-  const state = frame < on ? 'off' : frame < off ? 'on' : frame < half + 2 ? 'off' : 'half';
+  const [on, off, firmLine] = timing.clothes;
+  const state = frame < on ? 'off' : frame < off ? 'on' : frame < firmLine + 2 ? 'off' : 'half';
   const poof = timing.clothes.reduce((value, hit, index) => {
     const duration = 6 - index;
     const n = frame - hit + 2;
     return n >= 0 && n < duration ? (n + 1) / (duration + 1) : value;
   }, 0);
+  const nodAt = (cue: number) => ease(frame, cue - 2, cue + 4) * (1 - ease(frame, cue + 4, cue + 11));
+  const firm = ease(frame, firmLine - 3, firmLine + 3) * (1 - ease(frame, timing.luc.endFrame - 6, timing.luc.endFrame));
   return {
-    emotion: 'sleepy_heavy',
+    emotion: frame >= firmLine && frame < timing.luc.endFrame ? 'cold_pro' : 'sleepy_heavy',
     outfit: buildLucEp03Outfit(state, poof),
+    headPitchOffset: 6 * (nodAt(on) + nodAt(off)) - 3 * firm,
     headTiltOffset: 3 * ease(frame, timing.half - 1, timing.half + 10),
     customSlots: state === 'off' ? { torsoFront: <LucDrapedShirt x={0} y={134} scale={0.86} /> } : undefined,
   };

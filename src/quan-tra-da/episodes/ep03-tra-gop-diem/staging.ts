@@ -4,7 +4,12 @@ import {
   type StallStoolPlacement,
 } from '../../sets/TraDaStall';
 import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
+import { WIDTH } from '../../series.config';
 import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from './props/TaiMotorbike';
+
+const TEA_TABLE = { x: 495, y: 1285, scale: 1.3 } as const;
+const KHAI_GLASS = { id: 'khai', x: 661, y: TEA_TABLE.y - 12, scale: 1.25, fill: 0.7 } as const;
+export const TUAN_FOREGROUND_OFFSET_Y = 54;
 
 // Kit view mapping (from @pinla/character-kit rigMath.ts): 'front' (turnX=0) => CHAR-RIGHT on SCREEN-LEFT; 'three_quarter_right' (turnX=+0.5) => turned toward SCREEN-RIGHT (CHAR-RIGHT near camera); 'three_quarter_left' (turnX=-0.5) => turned toward SCREEN-LEFT (CHAR-LEFT near camera).
 
@@ -43,15 +48,16 @@ export const EP03_STAGING = {
     teapot: { x: 605, y: 892, visible: true },
   } satisfies CounterItemsLayout,
 
-  /** 4 tea glasses on the table (hung, tuan, luc, khai's at the SCREEN-RIGHT edge). */
+  teaTable: TEA_TABLE,
+  seedPlate: { x: TEA_TABLE.x - 8, y: TEA_TABLE.y + 29, scale: 1.25 },
+  /** Base locations on the tabletop, ordered from rear to front. */
   tableGlasses: [
-    { id: 'hung', x: 352, y: 1207, scale: 1.25, fill: 0.78 },
-    { id: 'luc', x: 485, y: 1194, scale: 1.25, fill: 0.82 },
-    { id: 'tuan', x: 605, y: 1202, scale: 1.25, fill: 0.74 },
-    { id: 'khai', x: 658, y: 1222, scale: 1.25, fill: 0.7 },
+    { id: 'hung', x: 447, y: TEA_TABLE.y - 13, scale: 1.25, fill: 0.78 },
+    KHAI_GLASS,
+    { id: 'luc', x: 516, y: TEA_TABLE.y - 10, scale: 1.25, fill: 0.82 },
+    { id: 'tuan', x: 579, y: TEA_TABLE.y + 35, scale: 1.25, fill: 0.74 },
   ] as const,
-  /** Correct the fourth glass onto the rear-right tabletop edge as Khải enters. */
-  khaiGlassOnTable: { x: 661, y: 1265, scale: 1.25, fill: 0.7 },
+  khaiGlassOnTable: KHAI_GLASS,
 
   characters: {
     /**
@@ -71,7 +77,7 @@ export const EP03_STAGING = {
      */
     tuan: {
       x: TRA_DA_STALL_ANCHORS.table_slot_right.x - 35,
-      y: TRA_DA_STALL_ANCHORS.table_slot_right.y - 119,
+      y: TRA_DA_STALL_ANCHORS.table_slot_right.y - 119 + TUAN_FOREGROUND_OFFSET_Y,
       scale: 1.32,
       view: 'three_quarter_left' as const,
       stoolColor: '#2F6FD1',
@@ -104,7 +110,7 @@ export const EP03_STAGING = {
      * He enters from SCREEN-RIGHT and retreats that way after dropping the briefcase.
      */
     khai: {
-      x: TRA_DA_STALL_ANCHORS.table_slot_right.x + 10,
+      x: TRA_DA_STALL_ANCHORS.table_slot_right.x + 10 + Math.round(WIDTH * 0.05),
       y: TRA_DA_STALL_ANCHORS.table_slot_right.y - 175,
       scale: 1.15,
       view: 'three_quarter_left' as const,
