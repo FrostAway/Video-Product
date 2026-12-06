@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { VIETNAMESE_FONT_FAMILY } from './Subtitle';
 
-export const EpisodeWatermark: React.FC<{ topPercent?: number }> = ({ topPercent = 40 }) => (
+export const EpisodeWatermark: React.FC<{ topPercent?: number }> = ({ topPercent = 30 }) => (
   <AbsoluteFill
     style={{
       alignItems: 'center',

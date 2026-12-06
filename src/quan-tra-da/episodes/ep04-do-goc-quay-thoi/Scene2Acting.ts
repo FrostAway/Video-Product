@@ -239,7 +239,7 @@ function minhActing(frame: number, t: number, speech: Speech) {
     const rig = computeCharacterRig(minhRest.appearance, minhRest.performance);
     const collar = { x: pose.x + (rig.chest.x - 11) * pose.scale,
       y: pose.y + (rig.chest.y - 9 + (minhRest.performance.seatDrop ?? 0)) * pose.scale };
-    right = { ...aim(minhDefinition, minhOutfits, pose, 'right', between(rightRest, collar, scarf), -18), handGesture: 'pinch' };
+    right = { ...aim(minhDefinition, minhOutfits, pose, 'right', between(rightRest, collar, scarf), -18), handGesture: 'idle' };
   } else if (explain > 0 || excuse > 0) {
     const open = Math.max(explain, excuse);
     right = { ...aim(minhDefinition, minhOutfits, pose, 'right',
@@ -285,7 +285,7 @@ export function scene2Performance(frame: number, speech: (speaker: 'minh') => Sp
     minh: minh.props, tuan,
     hung: chest > 0 ? { ...hung, ...aim(hungDefinition, hungOutfits, hung, 'left',
       between(palm, { x: palm.x - 19, y: palm.y - 33 }, chest), 155),
-      leftHandGesture: chest > 0.24 ? 'plea_open' as const : 'idle' as const } : hung,
+      leftHandGesture: chest > 0.24 ? 'idle' as const : 'idle' as const } : hung,
     luc: { ...EP04_LUC_REST, emotion: 'sleepy_heavy' as const, headPitchOffset: 9 + 6 * nod,
       eyeLookX: 0.15 + 0.43 * hold(t, b(14).startSec - 0.1, cue.agree + 0.1, b(14).endSec, b(15).startSec) + 0.29 * groupLook },
     showTuan: frame >= shotStart(16), minhGlass: minh.glass, overTable: minh.overTable,

@@ -32,6 +32,8 @@ interface CliArgs {
   only?: string;
   force: boolean;
   dryRun: boolean;
+  rebuildOnly: boolean;
+  rawOnly: boolean;
 }
 
 interface AlignmentData {
@@ -46,6 +48,7 @@ function parseArgs(argv: string[]): CliArgs {
   let force = false;
   let dryRun = false;
   let rebuildOnly = false;
+  let rawOnly = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -59,17 +62,20 @@ function parseArgs(argv: string[]): CliArgs {
       dryRun = true;
     } else if (arg === '--rebuild-only') {
       rebuildOnly = true;
+    } else if (arg === '--raw-only') {
+      rawOnly = true;
     }
   }
 
   if (!ep) {
     console.error(
-      'Usage: node scripts/generate-quan-tra-da-voice.ts --ep <ep01-mua-tai|ep01|1> [--only <beatId>] [--force] [--dry-run] [--rebuild-only]'
+      'Usage: node scripts/generate-quan-tra-da-voice.ts --ep <ep01-mua-tai|ep01|1> [--only <beatId>] [--force] [--dry-run] [--rebuild-only | --raw-only]'
     );
     process.exit(1);
   }
 
-  return { ep, only, force, dryRun, rebuildOnly };
+  if (rawOnly && rebuildOnly) throw new Error('--raw-only cannot be combined with --rebuild-only.');
+  return { ep, only, force, dryRun, rebuildOnly, rawOnly };
 }
 
 function resolveEpisodeDir(epArg: string): { epDir: string; epSlug: string } {
@@ -363,7 +369,7 @@ async function main() {
       const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
       const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
       const settings = getVoiceSettingsForMood(profile, beat.mood);
-      const hash = computeBeatHash(beat.textVn, profile.voiceId, modelId, settings);
+      const hash = computeBeatHash(beat.ttsText ?? beat.textVn, profile.voiceId, modelId, settings);
       const simTag = beat.simultaneousWith
         ? ` [sim:${beat.simultaneousWith}]`
         : '';
@@ -377,7 +383,7 @@ async function main() {
     return;
   }
 
-  const ffmpegBin = findFfmpeg();
+  const ffmpegBin = args.rawOnly ? undefined : findFfmpeg();
 
   const beatsDir = path.resolve(
     process.cwd(),
@@ -387,7 +393,7 @@ async function main() {
 
   // 1. Generate (or reuse cached) per-beat audio + alignment JSON
   if (!args.rebuildOnly) {
-    const apiKey = loadApiKey();
+    let apiKey: string | undefined;
     for (let i = 0; i < beats.length; i++) {
       const beat = beats[i];
       if (args.only && beat.id !== args.only) continue;
@@ -424,14 +430,20 @@ async function main() {
         }
       }
 
-      const prevText = i > 0 ? (beats[i - 1].ttsText ?? beats[i - 1].textVn) : undefined;
-      const nextText = i < beats.length - 1 ? (beats[i + 1].ttsText ?? beats[i + 1].textVn) : undefined;
+      // Use adjacent takes only within the same voice for raw production.
+      // Cross-speaker prompts can leak a neighboring character's line into a short take.
+      const contextText = (neighbor: DialogueBeat | undefined) =>
+        neighbor && (!args.rawOnly || neighbor.speakerId === beat.speakerId)
+          ? neighbor.ttsText ?? neighbor.textVn
+          : undefined;
+      const prevText = contextText(beats[i - 1]);
+      const nextText = contextText(beats[i + 1]);
 
       console.log(
         `  [tts] ${beat.id} (${beat.speakerId} -> ${profile.voiceName}, hash=${hash})...`
       );
       await generateBeatAudio(
-        apiKey,
+        apiKey ??= loadApiKey(),
         beat,
         hash,
         prevText,
@@ -441,6 +453,8 @@ async function main() {
       );
     }
   }
+
+  if (!ffmpegBin) return;
 
   // 2. Decode every beat to 48 kHz PCM WAV (trimmed -50 dBFS, <=20ms head/tail),
   //    measure exact duration from sample count, and round timeline to 30fps frames.

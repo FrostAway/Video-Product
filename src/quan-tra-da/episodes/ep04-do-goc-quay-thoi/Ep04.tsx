@@ -52,7 +52,7 @@ function streetGainAtTime(time: number) {
   return 1 - 0.28 * fade;
 }
 
-const StageTitle: React.FC<{ children: string; ending?: boolean }> = ({ children, ending = false }) => (
+const StageTitle: React.FC<{ children: string; ending?: boolean, color?: string }> = ({ children, ending = false, color = null }) => (
   <text
     x={WIDTH / 2}
     y={HEIGHT * 0.26}
@@ -60,7 +60,7 @@ const StageTitle: React.FC<{ children: string; ending?: boolean }> = ({ children
     fontFamily={VIETNAMESE_FONT_FAMILY}
     fontSize={72}
     fontWeight={800}
-    fill={ending ? '#FFD600' : '#FFFFFF'}
+    fill={!color ? (ending ? '#FFD600' : '#FFFFFF') : color}
     stroke="#1A1A1A"
     strokeWidth={8}
     paintOrder="stroke"
@@ -177,8 +177,8 @@ export const Ep04: React.FC<SeriesEpisodeProps> = ({ showSubtitles = true }) => 
               departure={departure} paymentScene={paymentScene} />
           </Freeze>
         )}
-        {shot.shot.id === 'S15' && <StageTitle>MỘT NGÀY SAU…</StageTitle>}
-        {frozen && <StageTitle ending>DO GÓC QUAY THÔI!</StageTitle>}
+        {shot.shot.id === 'S15' && <StageTitle color='#19ff38'>MỘT NGÀY SAU…</StageTitle>}
+        {frozen && <StageTitle ending color='#19ff38'>DO GÓC QUAY THÔI!</StageTitle>}
       </svg>
       <EpisodeWatermark />
       {showSubtitles && <Subtitle text={activeBeat?.textVn} />}

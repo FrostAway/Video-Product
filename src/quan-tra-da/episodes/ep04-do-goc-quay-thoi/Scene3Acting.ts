@@ -154,14 +154,14 @@ function tuanActing(t: number): CastComponentProps {
     return { ...pose, rightWristRotationOverride: wrist,
       // Keep the elbow outside the torso and blend all the way back to its seated position.
       rightArmTarget: { ...target, elbowPoint: between(tuanRestElbow, { x: -22, y: 29 }, eager) },
-      handGesture: eager > 0.26 ? 'plea_open' : 'idle',
+      handGesture: eager > 0.26 ? 'open' : 'idle',
     };
   }
   if (tease <= 0) return pose;
   return { ...pose,
     ...aim(tuanDefinition, tuanOutfits, pose, 'right', between(tuanRest.rightPalm,
       { x: 710 - 12 * tease, y: 1235 }, tease), mix(tuanRest.rightPalm.rotation, -149, tease)),
-    handGesture: tease > 0.26 ? 'plea_open' : 'idle' };
+    handGesture: tease > 0.26 ? 'idle' : 'idle' };
 }
 
 function counterActing(frame: number, t: number) {

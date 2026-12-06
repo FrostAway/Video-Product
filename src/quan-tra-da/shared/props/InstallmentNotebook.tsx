@@ -23,7 +23,9 @@ export interface InstallmentNotebookProps {
    * - `pocket`: crumpled, rolled notebook sticking out of the character's right back pocket (`back_pocket`).
    * - `held`: held open in the character's right hand (`customSlots.rightHand`), dog-eared with handwritten lines.
    */
-  state?: 'pocket' | 'held';
+  state?: 'pocket' | 'held' | 'closed';
+  /** Optional custom artwork in the open spread's local coordinates (x ±26, y ±17). */
+  spread?: React.ReactNode;
   /** Vietnamese lines shown on the open pages. */
   pages?: readonly string[];
   scale?: number;
@@ -36,6 +38,7 @@ export interface InstallmentNotebookProps {
  */
 export const InstallmentNotebook: React.FC<InstallmentNotebookProps> = ({
   state = 'pocket',
+  spread,
   pages = DEFAULT_INSTALLMENT_PAGES,
   scale = 1,
   strokeWidth = 2.6,
@@ -75,6 +78,19 @@ export const InstallmentNotebook: React.FC<InstallmentNotebookProps> = ({
     );
   }
 
+  if (state === 'closed') {
+    return (
+      <g data-prop={INSTALLMENT_NOTEBOOK_ID} transform={`scale(${scale})`}>
+        <path d="M -14 -18 L 13 -21 L 14 17 L -13 20 Z" fill={COLORS.paper}
+          stroke={COLORS.stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+        <path d="M -14 -20 L 12 -23 L 12 14 L -14 18 Z" fill={COLORS.cover}
+          stroke={COLORS.stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+        <path d="M -10 -20 L -10 17 M -4 -10 L 7 -11 M -4 -5 L 5 -6"
+          fill="none" stroke={COLORS.coverShade} strokeWidth={1.4} />
+      </g>
+    );
+  }
+
   return (
     <g data-prop={INSTALLMENT_NOTEBOOK_ID} transform={`scale(${scale})`}>
       {/* Pass 1: Open dog-eared notebook outline */}
@@ -99,7 +115,7 @@ export const InstallmentNotebook: React.FC<InstallmentNotebookProps> = ({
         strokeLinejoin="round"
       />
       <line x1={0} y1={-17} x2={0} y2={17} stroke={COLORS.stroke} strokeWidth={2} />
-      {pages.slice(0, 3).map((_, idx) => {
+      {spread ?? pages.slice(0, 3).map((_, idx) => {
         const y = -8 + idx * 9;
         return (
           <g key={idx}>

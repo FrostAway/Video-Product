@@ -1,0 +1,2347 @@
+[
+  {
+    "id": "ep05_b00",
+    "speakerId": "hung",
+    "textVn": "Alo, mua gói VAR mà vẫn thua ba không thì có được bảo hành không ạ?",
+    "hash": "ad25af7cf2d88f69",
+    "fileDurationSec": 4.205714,
+    "durationSec": 4.16,
+    "words": [
+      {
+        "word": "Alo,",
+        "startSec": 0.084,
+        "endSec": 0.484
+      },
+      {
+        "word": "mua",
+        "startSec": 0.644,
+        "endSec": 0.804
+      },
+      {
+        "word": "gói",
+        "startSec": 0.844,
+        "endSec": 1.044
+      },
+      {
+        "word": "VAR",
+        "startSec": 1.124,
+        "endSec": 1.524
+      },
+      {
+        "word": "mà",
+        "startSec": 1.604,
+        "endSec": 1.724
+      },
+      {
+        "word": "vẫn",
+        "startSec": 1.764,
+        "endSec": 1.924
+      },
+      {
+        "word": "thua",
+        "startSec": 1.964,
+        "endSec": 2.164
+      },
+      {
+        "word": "ba",
+        "startSec": 2.244,
+        "endSec": 2.324
+      },
+      {
+        "word": "không",
+        "startSec": 2.484,
+        "endSec": 2.644
+      },
+      {
+        "word": "thì",
+        "startSec": 2.804,
+        "endSec": 2.964
+      },
+      {
+        "word": "có",
+        "startSec": 3.124,
+        "endSec": 3.204
+      },
+      {
+        "word": "được",
+        "startSec": 3.231,
+        "endSec": 3.284
+      },
+      {
+        "word": "bảo",
+        "startSec": 3.364,
+        "endSec": 3.444
+      },
+      {
+        "word": "hành",
+        "startSec": 3.524,
+        "endSec": 3.684
+      },
+      {
+        "word": "không",
+        "startSec": 3.764,
+        "endSec": 3.844
+      },
+      {
+        "word": "ạ?",
+        "startSec": 3.924,
+        "endSec": 4.16
+      }
+    ]
+  },
+  {
+    "id": "ep05_b01",
+    "speakerId": "hung",
+    "textVn": "Minh này, anh em với nhau, tao hỏi thật một câu nhé.",
+    "hash": "6d0c69f503c6b5b6",
+    "fileDurationSec": 3.239184,
+    "durationSec": 3.2,
+    "words": [
+      {
+        "word": "Minh",
+        "startSec": 0.16,
+        "endSec": 0.28
+      },
+      {
+        "word": "này,",
+        "startSec": 0.32,
+        "endSec": 0.72
+      },
+      {
+        "word": "anh",
+        "startSec": 0.96,
+        "endSec": 1.12
+      },
+      {
+        "word": "em",
+        "startSec": 1.2,
+        "endSec": 1.28
+      },
+      {
+        "word": "với",
+        "startSec": 1.32,
+        "endSec": 1.44
+      },
+      {
+        "word": "nhau,",
+        "startSec": 1.48,
+        "endSec": 1.88
+      },
+      {
+        "word": "tao",
+        "startSec": 2.08,
+        "endSec": 2.16
+      },
+      {
+        "word": "hỏi",
+        "startSec": 2.2,
+        "endSec": 2.32
+      },
+      {
+        "word": "thật",
+        "startSec": 2.36,
+        "endSec": 2.48
+      },
+      {
+        "word": "một",
+        "startSec": 2.52,
+        "endSec": 2.64
+      },
+      {
+        "word": "câu",
+        "startSec": 2.72,
+        "endSec": 2.88
+      },
+      {
+        "word": "nhé.",
+        "startSec": 2.96,
+        "endSec": 3.2
+      }
+    ]
+  },
+  {
+    "id": "ep05_b02",
+    "speakerId": "minh",
+    "textVn": "Gì?",
+    "hash": "67dcd4b98adb3f31",
+    "fileDurationSec": 2.272653,
+    "durationSec": 2.24,
+    "words": [
+      {
+        "word": "Gì?",
+        "startSec": 1.36,
+        "endSec": 2.08
+      }
+    ]
+  },
+  {
+    "id": "ep05_b03",
+    "speakerId": "hung",
+    "textVn": "Gói VAR bên mày mua có bảo hành không?",
+    "hash": "1c969d33b75f037f",
+    "fileDurationSec": 2.925714,
+    "durationSec": 2.88,
+    "words": [
+      {
+        "word": "Gói",
+        "startSec": 0.16,
+        "endSec": 0.4
+      },
+      {
+        "word": "VAR",
+        "startSec": 0.56,
+        "endSec": 0.96
+      },
+      {
+        "word": "bên",
+        "startSec": 1.04,
+        "endSec": 1.12
+      },
+      {
+        "word": "mày",
+        "startSec": 1.2,
+        "endSec": 1.36
+      },
+      {
+        "word": "mua",
+        "startSec": 1.44,
+        "endSec": 1.68
+      },
+      {
+        "word": "có",
+        "startSec": 1.92,
+        "endSec": 2
+      },
+      {
+        "word": "bảo",
+        "startSec": 2.053,
+        "endSec": 2.16
+      },
+      {
+        "word": "hành",
+        "startSec": 2.213,
+        "endSec": 2.32
+      },
+      {
+        "word": "không?",
+        "startSec": 2.4,
+        "endSec": 2.88
+      }
+    ]
+  },
+  {
+    "id": "ep05_b04",
+    "speakerId": "minh",
+    "textVn": "Mày nói cái gì đấy?",
+    "hash": "e447c08d4ea17615",
+    "fileDurationSec": 1.07102,
+    "durationSec": 1.04,
+    "words": [
+      {
+        "word": "Mày",
+        "startSec": 0.16,
+        "endSec": 0.24
+      },
+      {
+        "word": "nói",
+        "startSec": 0.28,
+        "endSec": 0.4
+      },
+      {
+        "word": "cái",
+        "startSec": 0.44,
+        "endSec": 0.52
+      },
+      {
+        "word": "gì",
+        "startSec": 0.56,
+        "endSec": 0.64
+      },
+      {
+        "word": "đấy?",
+        "startSec": 0.68,
+        "endSec": 1.04
+      }
+    ]
+  },
+  {
+    "id": "ep05_b05",
+    "speakerId": "hung",
+    "textVn": "Thì hôm nay làm việc hết công suất mà vẫn thua ba không. Tao nghĩ chắc hàng lỗi rồi.",
+    "hash": "88ab3e829982694e",
+    "fileDurationSec": 4.91102,
+    "durationSec": 4.88,
+    "words": [
+      {
+        "word": "Thì",
+        "startSec": 0.08,
+        "endSec": 0.2
+      },
+      {
+        "word": "hôm",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "nay",
+        "startSec": 0.44,
+        "endSec": 0.56
+      },
+      {
+        "word": "làm",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "việc",
+        "startSec": 0.84,
+        "endSec": 0.96
+      },
+      {
+        "word": "hết",
+        "startSec": 1.04,
+        "endSec": 1.2
+      },
+      {
+        "word": "công",
+        "startSec": 1.28,
+        "endSec": 1.44
+      },
+      {
+        "word": "suất",
+        "startSec": 1.48,
+        "endSec": 1.68
+      },
+      {
+        "word": "mà",
+        "startSec": 1.76,
+        "endSec": 1.84
+      },
+      {
+        "word": "vẫn",
+        "startSec": 1.88,
+        "endSec": 2
+      },
+      {
+        "word": "thua",
+        "startSec": 2.04,
+        "endSec": 2.16
+      },
+      {
+        "word": "ba",
+        "startSec": 2.24,
+        "endSec": 2.4
+      },
+      {
+        "word": "không.",
+        "startSec": 2.44,
+        "endSec": 3
+      },
+      {
+        "word": "Tao",
+        "startSec": 3.347,
+        "endSec": 3.44
+      },
+      {
+        "word": "nghĩ",
+        "startSec": 3.52,
+        "endSec": 3.84
+      },
+      {
+        "word": "chắc",
+        "startSec": 3.92,
+        "endSec": 4.08
+      },
+      {
+        "word": "hàng",
+        "startSec": 4.12,
+        "endSec": 4.32
+      },
+      {
+        "word": "lỗi",
+        "startSec": 4.36,
+        "endSec": 4.56
+      },
+      {
+        "word": "rồi.",
+        "startSec": 4.64,
+        "endSec": 4.88
+      }
+    ]
+  },
+  {
+    "id": "ep05_b06",
+    "speakerId": "luc",
+    "textVn": "Ừ đúng. Mua ở đâu thì mang ra đấy đổi.",
+    "hash": "348be56da63c0460",
+    "fileDurationSec": 3.004082,
+    "durationSec": 2.96,
+    "words": [
+      {
+        "word": "Ừ",
+        "startSec": 0.16,
+        "endSec": 0.32
+      },
+      {
+        "word": "đúng.",
+        "startSec": 0.4,
+        "endSec": 0.92
+      },
+      {
+        "word": "Mua",
+        "startSec": 1.2,
+        "endSec": 1.28
+      },
+      {
+        "word": "ở",
+        "startSec": 1.36,
+        "endSec": 1.44
+      },
+      {
+        "word": "đâu",
+        "startSec": 1.48,
+        "endSec": 1.68
+      },
+      {
+        "word": "thì",
+        "startSec": 1.76,
+        "endSec": 1.92
+      },
+      {
+        "word": "mang",
+        "startSec": 2.08,
+        "endSec": 2.16
+      },
+      {
+        "word": "ra",
+        "startSec": 2.24,
+        "endSec": 2.32
+      },
+      {
+        "word": "đấy",
+        "startSec": 2.4,
+        "endSec": 2.48
+      },
+      {
+        "word": "đổi.",
+        "startSec": 2.56,
+        "endSec": 2.96
+      }
+    ]
+  },
+  {
+    "id": "ep05_b07",
+    "speakerId": "minh",
+    "textVn": "Mày có xem bóng đá không đấy? Quả của Van Dijk là tác động không đáng kể! VAR giải thích rõ ràng rồi!",
+    "hash": "5ad738f75e00c43e",
+    "fileDurationSec": 6.034286,
+    "durationSec": 6,
+    "words": [
+      {
+        "word": "Mày",
+        "startSec": 0.08,
+        "endSec": 0.2
+      },
+      {
+        "word": "có",
+        "startSec": 0.24,
+        "endSec": 0.32
+      },
+      {
+        "word": "xem",
+        "startSec": 0.36,
+        "endSec": 0.44
+      },
+      {
+        "word": "bóng",
+        "startSec": 0.48,
+        "endSec": 0.56
+      },
+      {
+        "word": "đá",
+        "startSec": 0.64,
+        "endSec": 0.72
+      },
+      {
+        "word": "không",
+        "startSec": 0.8,
+        "endSec": 0.88
+      },
+      {
+        "word": "đấy?",
+        "startSec": 0.96,
+        "endSec": 1.32
+      },
+      {
+        "word": "Quả",
+        "startSec": 1.6,
+        "endSec": 1.72
+      },
+      {
+        "word": "của",
+        "startSec": 1.76,
+        "endSec": 1.88
+      },
+      {
+        "word": "Van",
+        "startSec": 1.92,
+        "endSec": 2.08
+      },
+      {
+        "word": "Dijk",
+        "startSec": 2.12,
+        "endSec": 2.32
+      },
+      {
+        "word": "là",
+        "startSec": 2.4,
+        "endSec": 2.48
+      },
+      {
+        "word": "tác",
+        "startSec": 2.56,
+        "endSec": 2.64
+      },
+      {
+        "word": "động",
+        "startSec": 2.72,
+        "endSec": 2.88
+      },
+      {
+        "word": "không",
+        "startSec": 2.92,
+        "endSec": 3.12
+      },
+      {
+        "word": "đáng",
+        "startSec": 3.173,
+        "endSec": 3.28
+      },
+      {
+        "word": "kể!",
+        "startSec": 3.36,
+        "endSec": 3.84
+      },
+      {
+        "word": "VAR",
+        "startSec": 4.08,
+        "endSec": 4.72
+      },
+      {
+        "word": "giải",
+        "startSec": 4.8,
+        "endSec": 4.88
+      },
+      {
+        "word": "thích",
+        "startSec": 4.96,
+        "endSec": 5.12
+      },
+      {
+        "word": "rõ",
+        "startSec": 5.2,
+        "endSec": 5.28
+      },
+      {
+        "word": "ràng",
+        "startSec": 5.36,
+        "endSec": 5.6
+      },
+      {
+        "word": "rồi!",
+        "startSec": 5.64,
+        "endSec": 6
+      }
+    ]
+  },
+  {
+    "id": "ep05_b08",
+    "speakerId": "hung",
+    "textVn": "Thế quả của Kerkez?",
+    "hash": "ffbfceaeacecd217",
+    "fileDurationSec": 1.724082,
+    "durationSec": 1.68,
+    "words": [
+      {
+        "word": "Thế",
+        "startSec": 0.08,
+        "endSec": 0.4
+      },
+      {
+        "word": "quả",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "của",
+        "startSec": 0.88,
+        "endSec": 0.96
+      },
+      {
+        "word": "Kerkez?",
+        "startSec": 1.04,
+        "endSec": 1.68
+      }
+    ]
+  },
+  {
+    "id": "ep05_b09",
+    "speakerId": "minh",
+    "textVn": "Không có bằng chứng rõ ràng bóng chạm tay! Mày phải hiểu luật bóng đá chứ!",
+    "hash": "de9e650c6635935b",
+    "fileDurationSec": 3.970612,
+    "durationSec": 3.92,
+    "words": [
+      {
+        "word": "Không",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "có",
+        "startSec": 0.28,
+        "endSec": 0.32
+      },
+      {
+        "word": "bằng",
+        "startSec": 0.4,
+        "endSec": 0.48
+      },
+      {
+        "word": "chứng",
+        "startSec": 0.56,
+        "endSec": 0.72
+      },
+      {
+        "word": "rõ",
+        "startSec": 0.8,
+        "endSec": 0.96
+      },
+      {
+        "word": "ràng",
+        "startSec": 1.04,
+        "endSec": 1.2
+      },
+      {
+        "word": "bóng",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "chạm",
+        "startSec": 1.44,
+        "endSec": 1.6
+      },
+      {
+        "word": "tay!",
+        "startSec": 1.64,
+        "endSec": 2.08
+      },
+      {
+        "word": "Mày",
+        "startSec": 2.309,
+        "endSec": 2.4
+      },
+      {
+        "word": "phải",
+        "startSec": 2.44,
+        "endSec": 2.56
+      },
+      {
+        "word": "hiểu",
+        "startSec": 2.6,
+        "endSec": 2.72
+      },
+      {
+        "word": "luật",
+        "startSec": 2.8,
+        "endSec": 2.88
+      },
+      {
+        "word": "bóng",
+        "startSec": 2.96,
+        "endSec": 3.12
+      },
+      {
+        "word": "đá",
+        "startSec": 3.2,
+        "endSec": 3.36
+      },
+      {
+        "word": "chứ!",
+        "startSec": 3.44,
+        "endSec": 3.92
+      }
+    ]
+  },
+  {
+    "id": "ep05_b10",
+    "speakerId": "hung",
+    "textVn": "À… Thế quả chạm tay của Gyökeres bên tao?",
+    "hash": "b862b70ed7e2e7e6",
+    "fileDurationSec": 3.552653,
+    "durationSec": 3.52,
+    "words": [
+      {
+        "word": "À…",
+        "startSec": 1.12,
+        "endSec": 1.16
+      },
+      {
+        "word": "Thế",
+        "startSec": 1.26,
+        "endSec": 1.52
+      },
+      {
+        "word": "quả",
+        "startSec": 1.68,
+        "endSec": 1.84
+      },
+      {
+        "word": "chạm",
+        "startSec": 1.88,
+        "endSec": 2.08
+      },
+      {
+        "word": "tay",
+        "startSec": 2.12,
+        "endSec": 2.24
+      },
+      {
+        "word": "của",
+        "startSec": 2.32,
+        "endSec": 2.4
+      },
+      {
+        "word": "Gyökeres",
+        "startSec": 2.48,
+        "endSec": 3.04
+      },
+      {
+        "word": "bên",
+        "startSec": 3.08,
+        "endSec": 3.2
+      },
+      {
+        "word": "tao?",
+        "startSec": 3.28,
+        "endSec": 3.52
+      }
+    ]
+  },
+  {
+    "id": "ep05_b11",
+    "speakerId": "minh",
+    "textVn": "Quả đấy rõ ràng là Tài thiên vị!",
+    "hash": "b7a95e2afc369f34",
+    "fileDurationSec": 2.037551,
+    "durationSec": 2,
+    "words": [
+      {
+        "word": "Quả",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "đấy",
+        "startSec": 0.32,
+        "endSec": 0.4
+      },
+      {
+        "word": "rõ",
+        "startSec": 0.48,
+        "endSec": 0.64
+      },
+      {
+        "word": "ràng",
+        "startSec": 0.72,
+        "endSec": 0.88
+      },
+      {
+        "word": "là",
+        "startSec": 0.96,
+        "endSec": 1.04
+      },
+      {
+        "word": "Tài",
+        "startSec": 1.08,
+        "endSec": 1.2
+      },
+      {
+        "word": "thiên",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "vị!",
+        "startSec": 1.44,
+        "endSec": 2
+      }
+    ]
+  },
+  {
+    "id": "ep05_b12",
+    "speakerId": "tuan",
+    "textVn": "Ơ? Đang học luật mà?",
+    "hash": "1eb29f8ecbd6c8f1",
+    "fileDurationSec": 2.194286,
+    "durationSec": 2.16,
+    "words": [
+      {
+        "word": "Ơ?",
+        "startSec": 0.225,
+        "endSec": 0.44
+      },
+      {
+        "word": "Đang",
+        "startSec": 1.333,
+        "endSec": 1.44
+      },
+      {
+        "word": "học",
+        "startSec": 1.48,
+        "endSec": 1.6
+      },
+      {
+        "word": "luật",
+        "startSec": 1.68,
+        "endSec": 1.84
+      },
+      {
+        "word": "mà?",
+        "startSec": 1.92,
+        "endSec": 2.16
+      }
+    ]
+  },
+  {
+    "id": "ep05_b13",
+    "speakerId": "hung",
+    "textVn": "Cái pha chạm tay của Ødegaard từ năm 2023, mày đem nộp cho bảo tàng được rồi đấy.",
+    "hash": "7aee220fe4c6bc0a",
+    "fileDurationSec": 5.485714,
+    "durationSec": 5.44,
+    "words": [
+      {
+        "word": "Cái",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "pha",
+        "startSec": 0.32,
+        "endSec": 0.4
+      },
+      {
+        "word": "chạm",
+        "startSec": 0.48,
+        "endSec": 0.72
+      },
+      {
+        "word": "tay",
+        "startSec": 0.76,
+        "endSec": 0.88
+      },
+      {
+        "word": "của",
+        "startSec": 0.96,
+        "endSec": 1.04
+      },
+      {
+        "word": "Ødegaard",
+        "startSec": 1.12,
+        "endSec": 1.6
+      },
+      {
+        "word": "từ",
+        "startSec": 1.627,
+        "endSec": 1.68
+      },
+      {
+        "word": "năm",
+        "startSec": 1.76,
+        "endSec": 1.92
+      },
+      {
+        "word": "2023,",
+        "startSec": 1.96,
+        "endSec": 3.64
+      },
+      {
+        "word": "mày",
+        "startSec": 3.751,
+        "endSec": 3.84
+      },
+      {
+        "word": "đem",
+        "startSec": 3.88,
+        "endSec": 4.08
+      },
+      {
+        "word": "nộp",
+        "startSec": 4.12,
+        "endSec": 4.24
+      },
+      {
+        "word": "cho",
+        "startSec": 4.32,
+        "endSec": 4.4
+      },
+      {
+        "word": "bảo",
+        "startSec": 4.453,
+        "endSec": 4.56
+      },
+      {
+        "word": "tàng",
+        "startSec": 4.64,
+        "endSec": 4.8
+      },
+      {
+        "word": "được",
+        "startSec": 4.88,
+        "endSec": 4.96
+      },
+      {
+        "word": "rồi",
+        "startSec": 5.04,
+        "endSec": 5.12
+      },
+      {
+        "word": "đấy.",
+        "startSec": 5.2,
+        "endSec": 5.44
+      }
+    ]
+  },
+  {
+    "id": "ep05_b14",
+    "speakerId": "minh",
+    "textVn": "Hai tình huống hoàn toàn khác nhau!",
+    "hash": "128cbd38bb784fba",
+    "fileDurationSec": 1.880816,
+    "durationSec": 1.84,
+    "words": [
+      {
+        "word": "Hai",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "tình",
+        "startSec": 0.32,
+        "endSec": 0.4
+      },
+      {
+        "word": "huống",
+        "startSec": 0.48,
+        "endSec": 0.72
+      },
+      {
+        "word": "hoàn",
+        "startSec": 0.8,
+        "endSec": 0.96
+      },
+      {
+        "word": "toàn",
+        "startSec": 1.04,
+        "endSec": 1.2
+      },
+      {
+        "word": "khác",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "nhau!",
+        "startSec": 1.44,
+        "endSec": 1.84
+      }
+    ]
+  },
+  {
+    "id": "ep05_b15",
+    "speakerId": "hung",
+    "textVn": "Ừ, khác màu áo.",
+    "hash": "c16c9bb752879d76",
+    "fileDurationSec": 1.567347,
+    "durationSec": 1.52,
+    "words": [
+      {
+        "word": "Ừ,",
+        "startSec": 0.16,
+        "endSec": 0.52
+      },
+      {
+        "word": "khác",
+        "startSec": 0.72,
+        "endSec": 0.88
+      },
+      {
+        "word": "màu",
+        "startSec": 0.96,
+        "endSec": 1.12
+      },
+      {
+        "word": "áo.",
+        "startSec": 1.28,
+        "endSec": 1.52
+      }
+    ]
+  },
+  {
+    "id": "ep05_b16",
+    "speakerId": "luc",
+    "textVn": "À… Thảo nào!",
+    "hash": "439617ca63cc659a",
+    "fileDurationSec": 1.880816,
+    "durationSec": 1.84,
+    "words": [
+      {
+        "word": "À…",
+        "startSec": 0.16,
+        "endSec": 0.8
+      },
+      {
+        "word": "Thảo",
+        "startSec": 1.04,
+        "endSec": 1.28
+      },
+      {
+        "word": "nào!",
+        "startSec": 1.36,
+        "endSec": 1.84
+      }
+    ]
+  },
+  {
+    "id": "ep05_b17",
+    "speakerId": "hung",
+    "textVn": "Thôi, không phải ngại. Tao cũng là người trong nghề.",
+    "hash": "3311a0b4981c55cb",
+    "fileDurationSec": 3.239184,
+    "durationSec": 3.2,
+    "words": [
+      {
+        "word": "Thôi,",
+        "startSec": 0.082,
+        "endSec": 0.682
+      },
+      {
+        "word": "không",
+        "startSec": 0.802,
+        "endSec": 0.882
+      },
+      {
+        "word": "phải",
+        "startSec": 0.962,
+        "endSec": 1.042
+      },
+      {
+        "word": "ngại.",
+        "startSec": 1.122,
+        "endSec": 1.722
+      },
+      {
+        "word": "Tao",
+        "startSec": 2.002,
+        "endSec": 2.162
+      },
+      {
+        "word": "cũng",
+        "startSec": 2.242,
+        "endSec": 2.322
+      },
+      {
+        "word": "là",
+        "startSec": 2.402,
+        "endSec": 2.482
+      },
+      {
+        "word": "người",
+        "startSec": 2.522,
+        "endSec": 2.642
+      },
+      {
+        "word": "trong",
+        "startSec": 2.682,
+        "endSec": 2.802
+      },
+      {
+        "word": "nghề.",
+        "startSec": 2.882,
+        "endSec": 3.2
+      }
+    ]
+  },
+  {
+    "id": "ep05_b18",
+    "speakerId": "hung",
+    "textVn": "Bên mày mua gói nào? Gói cơ bản hay gói cao cấp?",
+    "hash": "f3df8eb8398860a1",
+    "fileDurationSec": 2.925714,
+    "durationSec": 2.88,
+    "words": [
+      {
+        "word": "Bên",
+        "startSec": 0.086,
+        "endSec": 0.166
+      },
+      {
+        "word": "mày",
+        "startSec": 0.246,
+        "endSec": 0.326
+      },
+      {
+        "word": "mua",
+        "startSec": 0.406,
+        "endSec": 0.486
+      },
+      {
+        "word": "gói",
+        "startSec": 0.566,
+        "endSec": 0.646
+      },
+      {
+        "word": "nào?",
+        "startSec": 0.726,
+        "endSec": 1.086
+      },
+      {
+        "word": "Gói",
+        "startSec": 1.286,
+        "endSec": 1.446
+      },
+      {
+        "word": "cơ",
+        "startSec": 1.486,
+        "endSec": 1.606
+      },
+      {
+        "word": "bản",
+        "startSec": 1.646,
+        "endSec": 1.926
+      },
+      {
+        "word": "hay",
+        "startSec": 2.006,
+        "endSec": 2.166
+      },
+      {
+        "word": "gói",
+        "startSec": 2.246,
+        "endSec": 2.326
+      },
+      {
+        "word": "cao",
+        "startSec": 2.406,
+        "endSec": 2.486
+      },
+      {
+        "word": "cấp?",
+        "startSec": 2.566,
+        "endSec": 2.88
+      }
+    ]
+  },
+  {
+    "id": "ep05_b19",
+    "speakerId": "minh",
+    "textVn": "Tao đã bảo là không mua!",
+    "hash": "1e03bba71ff0b565",
+    "fileDurationSec": 1.306122,
+    "durationSec": 1.28,
+    "words": [
+      {
+        "word": "Tao",
+        "startSec": 0.073,
+        "endSec": 0.16
+      },
+      {
+        "word": "đã",
+        "startSec": 0.2,
+        "endSec": 0.32
+      },
+      {
+        "word": "bảo",
+        "startSec": 0.36,
+        "endSec": 0.48
+      },
+      {
+        "word": "là",
+        "startSec": 0.56,
+        "endSec": 0.64
+      },
+      {
+        "word": "không",
+        "startSec": 0.68,
+        "endSec": 0.88
+      },
+      {
+        "word": "mua!",
+        "startSec": 0.92,
+        "endSec": 1.28
+      }
+    ]
+  },
+  {
+    "id": "ep05_b20",
+    "speakerId": "hung",
+    "textVn": "À! Dùng thử miễn phí!",
+    "hash": "01c3051feefd025c",
+    "fileDurationSec": 1.724082,
+    "durationSec": 1.68,
+    "words": [
+      {
+        "word": "À!",
+        "startSec": 0.081,
+        "endSec": 0.481
+      },
+      {
+        "word": "Dùng",
+        "startSec": 0.641,
+        "endSec": 0.721
+      },
+      {
+        "word": "thử",
+        "startSec": 0.801,
+        "endSec": 0.921
+      },
+      {
+        "word": "miễn",
+        "startSec": 0.961,
+        "endSec": 1.121
+      },
+      {
+        "word": "phí!",
+        "startSec": 1.201,
+        "endSec": 1.68
+      }
+    ]
+  },
+  {
+    "id": "ep05_b21",
+    "speakerId": "luc",
+    "textVn": "Thế hết thời gian dùng thử chưa?",
+    "hash": "e51449aaf9a75bef",
+    "fileDurationSec": 2.037551,
+    "durationSec": 2,
+    "words": [
+      {
+        "word": "Thế",
+        "startSec": 0.08,
+        "endSec": 0.48
+      },
+      {
+        "word": "hết",
+        "startSec": 0.72,
+        "endSec": 0.88
+      },
+      {
+        "word": "thời",
+        "startSec": 0.92,
+        "endSec": 1
+      },
+      {
+        "word": "gian",
+        "startSec": 1.04,
+        "endSec": 1.2
+      },
+      {
+        "word": "dùng",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "thử",
+        "startSec": 1.4,
+        "endSec": 1.52
+      },
+      {
+        "word": "chưa?",
+        "startSec": 1.6,
+        "endSec": 2
+      }
+    ]
+  },
+  {
+    "id": "ep05_b22",
+    "speakerId": "tuan",
+    "textVn": "Thế hai gói đấy khác nhau chỗ nào?",
+    "hash": "9498ce905d982d01",
+    "fileDurationSec": 2.76898,
+    "durationSec": 2.72,
+    "words": [
+      {
+        "word": "Thế",
+        "startSec": 0.24,
+        "endSec": 0.64
+      },
+      {
+        "word": "hai",
+        "startSec": 0.96,
+        "endSec": 1.12
+      },
+      {
+        "word": "gói",
+        "startSec": 1.2,
+        "endSec": 1.36
+      },
+      {
+        "word": "đấy",
+        "startSec": 1.4,
+        "endSec": 1.6
+      },
+      {
+        "word": "khác",
+        "startSec": 1.68,
+        "endSec": 1.84
+      },
+      {
+        "word": "nhau",
+        "startSec": 1.88,
+        "endSec": 2
+      },
+      {
+        "word": "chỗ",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "nào?",
+        "startSec": 2.28,
+        "endSec": 2.72
+      }
+    ]
+  },
+  {
+    "id": "ep05_b23",
+    "speakerId": "hung",
+    "textVn": "Gói cơ bản là hỗ trợ không bị thổi penalty. Gói cao cấp là được hỗ trợ cả lúc ghi bàn.",
+    "hash": "dbdb811a2194fe28",
+    "fileDurationSec": 5.407347,
+    "durationSec": 5.36,
+    "words": [
+      {
+        "word": "Gói",
+        "startSec": 0.084,
+        "endSec": 0.244
+      },
+      {
+        "word": "cơ",
+        "startSec": 0.284,
+        "endSec": 0.404
+      },
+      {
+        "word": "bản",
+        "startSec": 0.444,
+        "endSec": 0.644
+      },
+      {
+        "word": "là",
+        "startSec": 0.724,
+        "endSec": 0.804
+      },
+      {
+        "word": "hỗ",
+        "startSec": 0.884,
+        "endSec": 0.964
+      },
+      {
+        "word": "trợ",
+        "startSec": 1.044,
+        "endSec": 1.284
+      },
+      {
+        "word": "không",
+        "startSec": 1.324,
+        "endSec": 1.444
+      },
+      {
+        "word": "bị",
+        "startSec": 1.524,
+        "endSec": 1.604
+      },
+      {
+        "word": "thổi",
+        "startSec": 1.644,
+        "endSec": 1.764
+      },
+      {
+        "word": "penalty.",
+        "startSec": 1.844,
+        "endSec": 2.564
+      },
+      {
+        "word": "Gói",
+        "startSec": 2.804,
+        "endSec": 2.964
+      },
+      {
+        "word": "cao",
+        "startSec": 3.044,
+        "endSec": 3.204
+      },
+      {
+        "word": "cấp",
+        "startSec": 3.284,
+        "endSec": 3.524
+      },
+      {
+        "word": "là",
+        "startSec": 3.604,
+        "endSec": 3.684
+      },
+      {
+        "word": "được",
+        "startSec": 3.724,
+        "endSec": 3.844
+      },
+      {
+        "word": "hỗ",
+        "startSec": 3.884,
+        "endSec": 3.964
+      },
+      {
+        "word": "trợ",
+        "startSec": 4.004,
+        "endSec": 4.324
+      },
+      {
+        "word": "cả",
+        "startSec": 4.364,
+        "endSec": 4.484
+      },
+      {
+        "word": "lúc",
+        "startSec": 4.564,
+        "endSec": 4.644
+      },
+      {
+        "word": "ghi",
+        "startSec": 4.724,
+        "endSec": 4.804
+      },
+      {
+        "word": "bàn.",
+        "startSec": 4.884,
+        "endSec": 5.204
+      }
+    ]
+  },
+  {
+    "id": "ep05_b24",
+    "speakerId": "tuan",
+    "textVn": "Thế Liverpool dùng gói nào?",
+    "hash": "f04d258631c97c7c",
+    "fileDurationSec": 1.959184,
+    "durationSec": 1.92,
+    "words": [
+      {
+        "word": "Thế",
+        "startSec": 0.08,
+        "endSec": 0.4
+      },
+      {
+        "word": "Liverpool",
+        "startSec": 0.72,
+        "endSec": 1.12
+      },
+      {
+        "word": "dùng",
+        "startSec": 1.2,
+        "endSec": 1.28
+      },
+      {
+        "word": "gói",
+        "startSec": 1.36,
+        "endSec": 1.44
+      },
+      {
+        "word": "nào?",
+        "startSec": 1.52,
+        "endSec": 1.92
+      }
+    ]
+  },
+  {
+    "id": "ep05_b25",
+    "speakerId": "hung",
+    "textVn": "Chắc dùng gói cơ bản. Hôm nay không ghi được bàn nào.",
+    "hash": "c9c0a30362185df9",
+    "fileDurationSec": 4.205714,
+    "durationSec": 4.16,
+    "words": [
+      {
+        "word": "Chắc",
+        "startSec": 0.08,
+        "endSec": 0.32
+      },
+      {
+        "word": "dùng",
+        "startSec": 0.56,
+        "endSec": 0.72
+      },
+      {
+        "word": "gói",
+        "startSec": 0.8,
+        "endSec": 0.96
+      },
+      {
+        "word": "cơ",
+        "startSec": 1.04,
+        "endSec": 1.12
+      },
+      {
+        "word": "bản.",
+        "startSec": 1.2,
+        "endSec": 1.88
+      },
+      {
+        "word": "Hôm",
+        "startSec": 2.227,
+        "endSec": 2.32
+      },
+      {
+        "word": "nay",
+        "startSec": 2.36,
+        "endSec": 2.56
+      },
+      {
+        "word": "không",
+        "startSec": 2.72,
+        "endSec": 2.88
+      },
+      {
+        "word": "ghi",
+        "startSec": 2.96,
+        "endSec": 3.12
+      },
+      {
+        "word": "được",
+        "startSec": 3.16,
+        "endSec": 3.28
+      },
+      {
+        "word": "bàn",
+        "startSec": 3.32,
+        "endSec": 3.44
+      },
+      {
+        "word": "nào.",
+        "startSec": 3.52,
+        "endSec": 4.16
+      }
+    ]
+  },
+  {
+    "id": "ep05_b26",
+    "speakerId": "luc",
+    "textVn": "Hay là quên nâng cấp?",
+    "hash": "3c14f1d1a9a48255",
+    "fileDurationSec": 1.645714,
+    "durationSec": 1.6,
+    "words": [
+      {
+        "word": "Hay",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "là",
+        "startSec": 0.48,
+        "endSec": 0.72
+      },
+      {
+        "word": "quên",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "nâng",
+        "startSec": 1.08,
+        "endSec": 1.2
+      },
+      {
+        "word": "cấp?",
+        "startSec": 1.28,
+        "endSec": 1.6
+      }
+    ]
+  },
+  {
+    "id": "ep05_b27",
+    "speakerId": "hung",
+    "textVn": "Để tao gọi bên bảo hành hỏi giúp mày.",
+    "hash": "3410f2786fc6dd07",
+    "fileDurationSec": 1.959184,
+    "durationSec": 1.92,
+    "words": [
+      {
+        "word": "Để",
+        "startSec": 0,
+        "endSec": 0.08
+      },
+      {
+        "word": "tao",
+        "startSec": 0.16,
+        "endSec": 0.267
+      },
+      {
+        "word": "gọi",
+        "startSec": 0.293,
+        "endSec": 0.48
+      },
+      {
+        "word": "bên",
+        "startSec": 0.52,
+        "endSec": 0.64
+      },
+      {
+        "word": "bảo",
+        "startSec": 0.68,
+        "endSec": 0.8
+      },
+      {
+        "word": "hành",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "hỏi",
+        "startSec": 1.12,
+        "endSec": 1.28
+      },
+      {
+        "word": "giúp",
+        "startSec": 1.32,
+        "endSec": 1.48
+      },
+      {
+        "word": "mày.",
+        "startSec": 1.52,
+        "endSec": 1.92
+      }
+    ]
+  },
+  {
+    "id": "ep05_b28",
+    "speakerId": "minh",
+    "textVn": "THÔI! KHÔNG CẦN!",
+    "hash": "a5d7a67aca39db16",
+    "fileDurationSec": 1.410612,
+    "durationSec": 1.36,
+    "words": [
+      {
+        "word": "THÔI!",
+        "startSec": 0.672,
+        "endSec": 0.704
+      },
+      {
+        "word": "KHÔNG",
+        "startSec": 0.712,
+        "endSec": 0.8
+      },
+      {
+        "word": "CẦN!",
+        "startSec": 0.88,
+        "endSec": 1.36
+      }
+    ]
+  },
+  {
+    "id": "ep05_b29",
+    "speakerId": "hung",
+    "textVn": "Alo, bên em có trường hợp khách hàng thoát hai quả penalty mà vẫn thua ba không. Có được bảo hành không ạ?",
+    "hash": "8da290acc12f8b14",
+    "fileDurationSec": 5.407347,
+    "durationSec": 5.36,
+    "words": [
+      {
+        "word": "Alo,",
+        "startSec": 0,
+        "endSec": 0.48
+      },
+      {
+        "word": "bên",
+        "startSec": 0.52,
+        "endSec": 0.64
+      },
+      {
+        "word": "em",
+        "startSec": 0.72,
+        "endSec": 0.8
+      },
+      {
+        "word": "có",
+        "startSec": 0.88,
+        "endSec": 0.96
+      },
+      {
+        "word": "trường",
+        "startSec": 1,
+        "endSec": 1.12
+      },
+      {
+        "word": "hợp",
+        "startSec": 1.16,
+        "endSec": 1.28
+      },
+      {
+        "word": "khách",
+        "startSec": 1.32,
+        "endSec": 1.44
+      },
+      {
+        "word": "hàng",
+        "startSec": 1.52,
+        "endSec": 1.68
+      },
+      {
+        "word": "thoát",
+        "startSec": 1.76,
+        "endSec": 2
+      },
+      {
+        "word": "hai",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "quả",
+        "startSec": 2.32,
+        "endSec": 2.48
+      },
+      {
+        "word": "penalty",
+        "startSec": 2.56,
+        "endSec": 2.96
+      },
+      {
+        "word": "mà",
+        "startSec": 3.04,
+        "endSec": 3.12
+      },
+      {
+        "word": "vẫn",
+        "startSec": 3.16,
+        "endSec": 3.36
+      },
+      {
+        "word": "thua",
+        "startSec": 3.4,
+        "endSec": 3.52
+      },
+      {
+        "word": "ba",
+        "startSec": 3.6,
+        "endSec": 3.76
+      },
+      {
+        "word": "không.",
+        "startSec": 3.8,
+        "endSec": 4.18
+      },
+      {
+        "word": "Có",
+        "startSec": 4.2,
+        "endSec": 4.24
+      },
+      {
+        "word": "được",
+        "startSec": 4.28,
+        "endSec": 4.4
+      },
+      {
+        "word": "bảo",
+        "startSec": 4.44,
+        "endSec": 4.56
+      },
+      {
+        "word": "hành",
+        "startSec": 4.6,
+        "endSec": 4.72
+      },
+      {
+        "word": "không",
+        "startSec": 4.8,
+        "endSec": 4.88
+      },
+      {
+        "word": "ạ?",
+        "startSec": 5.04,
+        "endSec": 5.36
+      }
+    ]
+  },
+  {
+    "id": "ep05_b30",
+    "speakerId": "tong_dai",
+    "textVn": "Dạ, hệ thống báo anh Tài đã cố gắng hết sức nhưng không cứu được ạ.",
+    "hash": "fe99ba083b007ef0",
+    "fileDurationSec": 4.284082,
+    "durationSec": 4.24,
+    "words": [
+      {
+        "word": "Dạ,",
+        "startSec": 0.328,
+        "endSec": 0.728
+      },
+      {
+        "word": "hệ",
+        "startSec": 0.888,
+        "endSec": 1.008
+      },
+      {
+        "word": "thống",
+        "startSec": 1.048,
+        "endSec": 1.208
+      },
+      {
+        "word": "báo",
+        "startSec": 1.248,
+        "endSec": 1.368
+      },
+      {
+        "word": "anh",
+        "startSec": 1.448,
+        "endSec": 1.608
+      },
+      {
+        "word": "Tài",
+        "startSec": 1.688,
+        "endSec": 1.848
+      },
+      {
+        "word": "đã",
+        "startSec": 1.928,
+        "endSec": 2.008
+      },
+      {
+        "word": "cố",
+        "startSec": 2.048,
+        "endSec": 2.168
+      },
+      {
+        "word": "gắng",
+        "startSec": 2.208,
+        "endSec": 2.328
+      },
+      {
+        "word": "hết",
+        "startSec": 2.408,
+        "endSec": 2.568
+      },
+      {
+        "word": "sức",
+        "startSec": 2.648,
+        "endSec": 2.968
+      },
+      {
+        "word": "nhưng",
+        "startSec": 3.048,
+        "endSec": 3.288
+      },
+      {
+        "word": "không",
+        "startSec": 3.328,
+        "endSec": 3.528
+      },
+      {
+        "word": "cứu",
+        "startSec": 3.568,
+        "endSec": 3.688
+      },
+      {
+        "word": "được",
+        "startSec": 3.768,
+        "endSec": 3.928
+      },
+      {
+        "word": "ạ.",
+        "startSec": 4.008,
+        "endSec": 4.24
+      }
+    ]
+  },
+  {
+    "id": "ep05_b31",
+    "speakerId": "hung",
+    "textVn": "Thế hàng công thì sao em?",
+    "hash": "0bf56a28bbc9e04e",
+    "fileDurationSec": 1.645714,
+    "durationSec": 1.6,
+    "words": [
+      {
+        "word": "Thế",
+        "startSec": 0.08,
+        "endSec": 0.4
+      },
+      {
+        "word": "hàng",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "công",
+        "startSec": 0.88,
+        "endSec": 0.96
+      },
+      {
+        "word": "thì",
+        "startSec": 1.04,
+        "endSec": 1.16
+      },
+      {
+        "word": "sao",
+        "startSec": 1.2,
+        "endSec": 1.36
+      },
+      {
+        "word": "em?",
+        "startSec": 1.44,
+        "endSec": 1.6
+      }
+    ]
+  },
+  {
+    "id": "ep05_b32",
+    "speakerId": "tong_dai",
+    "textVn": "Dạ, hệ thống không tìm thấy hàng công của quý khách ạ.",
+    "hash": "3b3226ed6e07723b",
+    "fileDurationSec": 3.004082,
+    "durationSec": 2.96,
+    "words": [
+      {
+        "word": "Dạ,",
+        "startSec": 0.16,
+        "endSec": 0.6
+      },
+      {
+        "word": "hệ",
+        "startSec": 0.8,
+        "endSec": 0.92
+      },
+      {
+        "word": "thống",
+        "startSec": 0.96,
+        "endSec": 1.2
+      },
+      {
+        "word": "không",
+        "startSec": 1.28,
+        "endSec": 1.44
+      },
+      {
+        "word": "tìm",
+        "startSec": 1.493,
+        "endSec": 1.6
+      },
+      {
+        "word": "thấy",
+        "startSec": 1.64,
+        "endSec": 1.76
+      },
+      {
+        "word": "hàng",
+        "startSec": 1.84,
+        "endSec": 2
+      },
+      {
+        "word": "công",
+        "startSec": 2.04,
+        "endSec": 2.16
+      },
+      {
+        "word": "của",
+        "startSec": 2.24,
+        "endSec": 2.32
+      },
+      {
+        "word": "quý",
+        "startSec": 2.36,
+        "endSec": 2.44
+      },
+      {
+        "word": "khách",
+        "startSec": 2.48,
+        "endSec": 2.64
+      },
+      {
+        "word": "ạ.",
+        "startSec": 2.72,
+        "endSec": 2.96
+      }
+    ]
+  },
+  {
+    "id": "ep05_b33",
+    "speakerId": "minh",
+    "textVn": "Cay thế nhỉ…",
+    "hash": "6c9336d49e37fc89",
+    "fileDurationSec": 1.802449,
+    "durationSec": 1.76,
+    "words": [
+      {
+        "word": "Cay",
+        "startSec": 0.163,
+        "endSec": 0.483
+      },
+      {
+        "word": "thế",
+        "startSec": 0.643,
+        "endSec": 0.963
+      },
+      {
+        "word": "nhỉ…",
+        "startSec": 1.043,
+        "endSec": 1.76
+      }
+    ]
+  },
+  {
+    "id": "ep05_b34",
+    "speakerId": "luc",
+    "textVn": "Ừ đúng.",
+    "hash": "0aa36049af388868",
+    "fileDurationSec": 1.410612,
+    "durationSec": 1.36,
+    "words": [
+      {
+        "word": "Ừ",
+        "startSec": 0.24,
+        "endSec": 0.48
+      },
+      {
+        "word": "đúng.",
+        "startSec": 0.72,
+        "endSec": 1.36
+      }
+    ]
+  },
+  {
+    "id": "ep05_b35",
+    "speakerId": "chu_bay",
+    "textVn": "Ê! Đền cái cốc cho tao!",
+    "hash": "a8e7d41030081f81",
+    "fileDurationSec": 1.802449,
+    "durationSec": 1.76,
+    "words": [
+      {
+        "word": "Ê!",
+        "startSec": 0.16,
+        "endSec": 0.44
+      },
+      {
+        "word": "Đền",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "cái",
+        "startSec": 0.827,
+        "endSec": 0.88
+      },
+      {
+        "word": "cốc",
+        "startSec": 0.96,
+        "endSec": 1.04
+      },
+      {
+        "word": "cho",
+        "startSec": 1.12,
+        "endSec": 1.2
+      },
+      {
+        "word": "tao!",
+        "startSec": 1.28,
+        "endSec": 1.76
+      }
+    ]
+  },
+  {
+    "id": "ep05_b36",
+    "speakerId": "minh",
+    "textVn": "Cháu có cố ý đâu! Tác động không đáng kể mà chú!",
+    "hash": "0fd80560199e89ea",
+    "fileDurationSec": 2.76898,
+    "durationSec": 2.72,
+    "words": [
+      {
+        "word": "Cháu",
+        "startSec": 0.08,
+        "endSec": 0.213
+      },
+      {
+        "word": "có",
+        "startSec": 0.24,
+        "endSec": 0.32
+      },
+      {
+        "word": "cố",
+        "startSec": 0.4,
+        "endSec": 0.48
+      },
+      {
+        "word": "ý",
+        "startSec": 0.56,
+        "endSec": 0.64
+      },
+      {
+        "word": "đâu!",
+        "startSec": 0.72,
+        "endSec": 1.12
+      },
+      {
+        "word": "Tác",
+        "startSec": 1.28,
+        "endSec": 1.4
+      },
+      {
+        "word": "động",
+        "startSec": 1.44,
+        "endSec": 1.6
+      },
+      {
+        "word": "không",
+        "startSec": 1.64,
+        "endSec": 1.76
+      },
+      {
+        "word": "đáng",
+        "startSec": 1.8,
+        "endSec": 1.92
+      },
+      {
+        "word": "kể",
+        "startSec": 2,
+        "endSec": 2.16
+      },
+      {
+        "word": "mà",
+        "startSec": 2.2,
+        "endSec": 2.28
+      },
+      {
+        "word": "chú!",
+        "startSec": 2.32,
+        "endSec": 2.72
+      }
+    ]
+  },
+  {
+    "id": "ep05_b37",
+    "speakerId": "chu_bay",
+    "textVn": "Tác động không đáng kể. Thiệt hại ba mươi nghìn.",
+    "hash": "5689af654dbc6d4b",
+    "fileDurationSec": 3.552653,
+    "durationSec": 3.52,
+    "words": [
+      {
+        "word": "Tác",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "động",
+        "startSec": 0.28,
+        "endSec": 0.48
+      },
+      {
+        "word": "không",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "đáng",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "kể.",
+        "startSec": 1.12,
+        "endSec": 1.52
+      },
+      {
+        "word": "Thiệt",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "hại",
+        "startSec": 2.28,
+        "endSec": 2.48
+      },
+      {
+        "word": "ba",
+        "startSec": 2.64,
+        "endSec": 2.72
+      },
+      {
+        "word": "mươi",
+        "startSec": 2.8,
+        "endSec": 2.88
+      },
+      {
+        "word": "nghìn.",
+        "startSec": 2.96,
+        "endSec": 3.36
+      }
+    ]
+  },
+  {
+    "id": "ep05_b38",
+    "speakerId": "minh",
+    "textVn": "Chú xem lại VAR đi!",
+    "hash": "60ccd3a18d4d913f",
+    "fileDurationSec": 1.645714,
+    "durationSec": 1.6,
+    "words": [
+      {
+        "word": "Chú",
+        "startSec": 0.08,
+        "endSec": 0.2
+      },
+      {
+        "word": "xem",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "lại",
+        "startSec": 0.44,
+        "endSec": 0.56
+      },
+      {
+        "word": "VAR",
+        "startSec": 0.64,
+        "endSec": 1.12
+      },
+      {
+        "word": "đi!",
+        "startSec": 1.16,
+        "endSec": 1.6
+      }
+    ]
+  },
+  {
+    "id": "ep05_b39",
+    "speakerId": "chu_bay",
+    "textVn": "Quán tao không có VAR. Chỉ có VAY. Mày muốn ghi nợ không?",
+    "hash": "0512bce3b770cc0d",
+    "fileDurationSec": 4.675918,
+    "durationSec": 4.64,
+    "words": [
+      {
+        "word": "Quán",
+        "startSec": 0.08,
+        "endSec": 0.32
+      },
+      {
+        "word": "tao",
+        "startSec": 0.4,
+        "endSec": 0.56
+      },
+      {
+        "word": "không",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "có",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "VAR.",
+        "startSec": 1.12,
+        "endSec": 2
+      },
+      {
+        "word": "Chỉ",
+        "startSec": 2.309,
+        "endSec": 2.4
+      },
+      {
+        "word": "có",
+        "startSec": 2.48,
+        "endSec": 2.56
+      },
+      {
+        "word": "VAY.",
+        "startSec": 2.64,
+        "endSec": 3.52
+      },
+      {
+        "word": "Mày",
+        "startSec": 3.747,
+        "endSec": 3.8
+      },
+      {
+        "word": "muốn",
+        "startSec": 3.84,
+        "endSec": 3.96
+      },
+      {
+        "word": "ghi",
+        "startSec": 4,
+        "endSec": 4.08
+      },
+      {
+        "word": "nợ",
+        "startSec": 4.16,
+        "endSec": 4.32
+      },
+      {
+        "word": "không?",
+        "startSec": 4.4,
+        "endSec": 4.64
+      }
+    ]
+  },
+  {
+    "id": "ep05_b40",
+    "speakerId": "hung",
+    "textVn": "Trả góp không? Tao giới thiệu cho.",
+    "hash": "15dc515789963d27",
+    "fileDurationSec": 2.037551,
+    "durationSec": 2,
+    "words": [
+      {
+        "word": "Trả",
+        "startSec": 0.149,
+        "endSec": 0.2
+      },
+      {
+        "word": "góp",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "không?",
+        "startSec": 0.44,
+        "endSec": 0.8
+      },
+      {
+        "word": "Tao",
+        "startSec": 0.96,
+        "endSec": 1.04
+      },
+      {
+        "word": "giới",
+        "startSec": 1.12,
+        "endSec": 1.2
+      },
+      {
+        "word": "thiệu",
+        "startSec": 1.28,
+        "endSec": 1.44
+      },
+      {
+        "word": "cho.",
+        "startSec": 1.52,
+        "endSec": 2
+      }
+    ]
+  }
+]

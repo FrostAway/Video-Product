@@ -2,10 +2,11 @@ import React from 'react';
 import { Folder } from 'remotion';
 import { EPISODES } from './episodes';
 import { QuanTraDaSharedCompositions } from './shared/compositions';
+import { VarCourtCompositions } from './var-court/compositions';
 
 /**
  * Single root entry for "Quán Trà Đá" in `src/Root.tsx`.
- * Renders `<Folder name="Quan-Tra-Da">` containing `Shared/` followed by every entry in `EPISODES`.
+ * Renders the shared compositions, tea-stall episodes, and VAR Court subproject.
  */
 export const QuanTraDaCompositions: React.FC = () => {
   return (
@@ -14,6 +15,7 @@ export const QuanTraDaCompositions: React.FC = () => {
       {EPISODES.map((EpisodeFolder, idx) => (
         <EpisodeFolder key={idx} />
       ))}
+      <VarCourtCompositions />
     </Folder>
   );
 };

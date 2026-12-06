@@ -87,6 +87,8 @@ export function getCayFxBounds(
 export interface CayFxProps {
   /** Head center anchor in SVG coordinates. */
   anchor: { x: number; y: number; headRadius?: number };
+  /** Optional rig sockets ordered from screen-left to screen-right. */
+  ears?: readonly { x: number; y: number; visible: boolean }[];
   /** True if the character wears a cap/helmet (places chili + "CAY" above the cap, never on the brim). */
   hasCap?: boolean;
   startFrame: number;
@@ -108,6 +110,7 @@ export interface CayFxProps {
  */
 export const CayFx: React.FC<CayFxProps> = ({
   anchor,
+  ears,
   hasCap = false,
   startFrame,
   durationFrames,
@@ -154,11 +157,13 @@ export const CayFx: React.FC<CayFxProps> = ({
       {showEarSmoke &&
         [-1, 1].map((side) =>
           smokeDelays.map((delay, idx) => {
+            const ear = ears?.[side === -1 ? 0 : 1];
+            if (ear && !ear.visible) return null;
             const rawT = (elapsedSec - 0.6 - delay) / smokeDuration;
             if (rawT < 0) return null;
             const t = rawT % 1;
-            const px = anchor.x + side * (r * 0.98 + t * 38);
-            const py = anchor.y - r * 0.1 - t * 36 - idx * 4;
+            const px = (ear?.x ?? anchor.x + side * r * 0.98) + side * t * 38;
+            const py = (ear?.y ?? anchor.y - r * 0.1 - idx * 4) - t * 36;
             const puffR = 7 + t * 14;
             const op = t < 0.2 ? t / 0.2 : Math.max(0, 1 - (t - 0.2) / 0.8);
             return (

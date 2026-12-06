@@ -1,4 +1,11 @@
-# Quán Trà Đá animation rules
+## Hand shapes and wrist movement
+
+- Use existing character-kit hand shapes. Preserve their proportions, silhouette, outline thickness, and flat 2D style.
+- Do not draw custom hands, individual fingers, finger joints, fingernails, or shot-specific SVG hand geometry. Avoid individual finger articulation.
+- Build gestures primarily with shoulder, elbow, and forearm motion. Keep wrist rotation small and naturally aligned with the forearm.
+- Attach props using verified rig sockets and grip points.
+- When an exact gesture is unavailable, convey its meaning with the closest existing hand shape, arm movement, facial expression, head movement, and eye direction. Prefer a simple, readable pose with plausible contact.
+- Do not extend or modify character-kit merely to reproduce a single shot-specific hand gesture.
 
 ## Elbow motion and arm layering
 

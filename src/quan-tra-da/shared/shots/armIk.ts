@@ -258,3 +258,108 @@ export function evalHandToTargetGesture(spec: HandToTargetGestureSpec): {
     timeSinceContactSec,
   };
 }
+
+/**
+ * Elbow pole for a FRONT- (or back-) view arm target that is raised, reaching or gesturing: the elbow point that
+ * keeps the upper arm and forearm at their lengths, taking the LOWER of the two solutions. Without an explicit
+ * `elbowPoint` the kit's IK may pick the upper branch for these targets, which flares the elbow above the shoulder
+ * while the hand hangs below it (the "chicken wing").
+ *
+ * `hand` and the result are shoulder-relative rig units (+Y down), the frame of `leftArmTarget`/`rightArmTarget`.
+ * `side` is CHAR side: in front view CHAR-RIGHT is on SCREEN-LEFT, so its outward direction is −X. The elbow is
+ * allowed at most `maxInward` units across the shoulder toward the body so it never tucks into the torso.
+ */
+export function lowElbowPole(
+  hand: Vec2,
+  armLength: number,
+  side: 'left' | 'right',
+  { upperRatio = 0.5, maxInward = 8 }: { upperRatio?: number; maxInward?: number } = {}
+): Vec2 {
+  const upper = armLength * upperRatio;
+  const fore = armLength - upper;
+  const d = Math.hypot(hand.x, hand.y);
+  const outward = side === 'right' ? -1 : 1;
+  let elbow: Vec2;
+  if (d < 1e-6 || d <= Math.abs(upper - fore)) elbow = { x: 0, y: upper };
+  else if (d >= upper + fore) elbow = { x: hand.x * upper / d, y: hand.y * upper / d };
+  else {
+    const a = (upper * upper - fore * fore + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, upper * upper - a * a));
+    const base = { x: hand.x * a / d, y: hand.y * a / d };
+    const perp = { x: -hand.y / d, y: hand.x / d };
+    const one = { x: base.x + h * perp.x, y: base.y + h * perp.y };
+    const two = { x: base.x - h * perp.x, y: base.y - h * perp.y };
+    elbow = one.y >= two.y ? one : two;
+  }
+  // Keep the elbow from crossing the body line; slide it along the upper-arm circle instead.
+  if (elbow.x * outward < -maxInward) {
+    const x = -maxInward * outward;
+    elbow = { x, y: Math.sqrt(Math.max(0, upper * upper - x * x)) };
+  }
+  return elbow;
+}
+
+/** Adds `lowElbowPole` to a front-view arm target that has no explicit `elbowPoint`. */
+export function withLowElbowPole<T extends { x: number; y: number; elbowPoint?: Vec2 }>(
+  arm: T,
+  armLength: number,
+  side: 'left' | 'right'
+): T & { elbowPoint: Vec2 } {
+  return { ...arm, elbowPoint: arm.elbowPoint ?? lowElbowPole(arm, armLength, side) };
+}
+
+/**
+ * Elbow on the arm's two-segment circle intersection (upper = forearm = armLength/2 by default) that is NEAREST
+ * to `guide`. Use it for animated reaches with an explicit elbow: blend the hand, blend a guide elbow, then
+ * solve with this so both segments keep their length every frame (an explicit `elbowPoint` is not length-
+ * preserving) and the elbow never jumps between IK branches. Shoulder-relative rig units.
+ */
+export function elbowPoleNear(
+  hand: Vec2,
+  armLength: number,
+  guide: Vec2,
+  { upperRatio = 0.5 }: { upperRatio?: number } = {}
+): Vec2 {
+  const upper = armLength * upperRatio;
+  const fore = armLength - upper;
+  const d = Math.hypot(hand.x, hand.y);
+  if (d < 1e-6 || d <= Math.abs(upper - fore)) {
+    const g = Math.hypot(guide.x, guide.y) || 1;
+    return { x: guide.x * upper / g, y: guide.y * upper / g };
+  }
+  if (d >= upper + fore) return { x: hand.x * upper / d, y: hand.y * upper / d };
+  const a = (upper * upper - fore * fore + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, upper * upper - a * a));
+  const base = { x: hand.x * a / d, y: hand.y * a / d };
+  const perp = { x: -hand.y / d, y: hand.x / d };
+  const one = { x: base.x + h * perp.x, y: base.y + h * perp.y };
+  const two = { x: base.x - h * perp.x, y: base.y - h * perp.y };
+  const dist = (p: Vec2) => Math.hypot(p.x - guide.x, p.y - guide.y);
+  return dist(one) <= dist(two) ? one : two;
+}
+
+/**
+ * Elbow on the two-segment circle intersection (upper = forearm by default) that stays on ONE side of the
+ * shoulder→hand line: `side` is the sign of cross(hand, elbow) (shoulder-relative, +Y down). Keeping the side
+ * fixed makes the elbow move continuously through a whole reach (no IK branch flip), as long as the hand stays
+ * within reach; beyond reach the arm straightens toward the hand. Measure the side on the rest pose.
+ */
+export function elbowBySide(
+  hand: Vec2,
+  armLength: number,
+  side: 1 | -1,
+  { upperRatio = 0.5 }: { upperRatio?: number } = {}
+): Vec2 {
+  const upper = armLength * upperRatio;
+  const fore = armLength - upper;
+  const d = Math.hypot(hand.x, hand.y);
+  if (d < 1e-6) return { x: 0, y: upper };
+  if (d >= upper + fore || d <= Math.abs(upper - fore)) return { x: hand.x * upper / d, y: hand.y * upper / d };
+  const a = (upper * upper - fore * fore + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, upper * upper - a * a));
+  const base = { x: hand.x * a / d, y: hand.y * a / d };
+  const perp = { x: -hand.y / d, y: hand.x / d };
+  const one = { x: base.x + h * perp.x, y: base.y + h * perp.y };
+  const two = { x: base.x - h * perp.x, y: base.y - h * perp.y };
+  return Math.sign(hand.x * one.y - hand.y * one.x) === side ? one : two;
+}

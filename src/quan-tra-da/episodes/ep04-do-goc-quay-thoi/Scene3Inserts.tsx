@@ -1,16 +1,18 @@
 import React from 'react';
+import { staticFile } from 'remotion';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { ExcavationScene } from './Excavation';
-import { OdegaardIllustration } from './FootballGraphics';
 
 export const HistoricalHandballInsert: React.FC<{ shotFrame: number }> = ({ shotFrame }) => {
   const zoom = 1 + 0.035 * Math.min(1, shotFrame / 22);
+  const imageWidth = WIDTH * 0.92 * zoom;
+  const imageHeight = imageWidth * 625 / 768;
   return (
     <g data-insert="historical-handball">
       <rect width={WIDTH} height={HEIGHT} fill="#254436" />
-      <g transform={`translate(${WIDTH / 2} ${HEIGHT * 0.46}) scale(${WIDTH * 0.92 / 420 * zoom}) translate(-210 -128)`}>
-        <OdegaardIllustration />
-      </g>
+      <image href={staticFile('quan-tra-da/images/o8.png')}
+        x={(WIDTH - imageWidth) / 2} y={HEIGHT * 0.46 - imageHeight / 2}
+        width={imageWidth} height={imageHeight} />
     </g>
   );
 };
