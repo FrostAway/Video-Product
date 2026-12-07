@@ -309,6 +309,91 @@ export function withLowElbowPole<T extends { x: number; y: number; elbowPoint?: 
 }
 
 /**
+ * Anatomically natural elbow pole across all character views (keeps upper = forearm = armLength/2):
+ * - `front` / `back`: picks the solution pointing OUTWARD away from the torso (`+X` for front char-left,
+ *   `-X` for front char-right), preventing elbows from tucking inward or crossing in front of the chest.
+ *   Still rejects solutions above shoulder height (`y < 0`) when the hand is below shoulder level.
+ * - `three_quarter_*` / `side_*`: when the hand is in front of the body (`hand.x * facing >= 0`), picks
+ *   the lower elbow (`y` larger) so the elbow points backward below shoulder height AND stays downward
+ *   when reaching/raising above shoulder height (no chicken-wing flip at `hand.y < 0`). When the hand
+ *   is behind the torso (`hand.x * facing < 0`), picks the solution pointing toward the back.
+ */
+export function naturalElbowPole(
+  hand: Vec2,
+  armLength: number,
+  view: CharacterView,
+  side: 'left' | 'right',
+  { upperRatio = 0.5 }: { upperRatio?: number } = {}
+): Vec2 {
+  const upper = armLength * upperRatio;
+  const fore = armLength - upper;
+  const d = Math.hypot(hand.x, hand.y);
+  if (d < 1e-6 || d <= Math.abs(upper - fore)) {
+    return { x: 0, y: upper };
+  }
+  if (d >= upper + fore) {
+    return { x: (hand.x * upper) / d, y: (hand.y * upper) / d };
+  }
+
+  const a = (upper * upper - fore * fore + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, upper * upper - a * a));
+  const base = { x: (hand.x * a) / d, y: (hand.y * a) / d };
+  const perp = { x: -hand.y / d, y: hand.x / d };
+  const one = { x: base.x + h * perp.x, y: base.y + h * perp.y };
+  const two = { x: base.x - h * perp.x, y: base.y - h * perp.y };
+
+  if (
+    view === 'three_quarter_right' ||
+    view === 'side_right' ||
+    view === 'three_quarter_left' ||
+    view === 'side_left'
+  ) {
+    const facing = view === 'three_quarter_right' || view === 'side_right' ? 1 : -1;
+    if (hand.x * facing >= 0) {
+      return one.y >= two.y ? one : two;
+    }
+    if (hand.y > 10) {
+      if (one.y >= 0 && two.y < 0) return one;
+      if (two.y >= 0 && one.y < 0) return two;
+    }
+    const backOne = one.x * -facing;
+    const backTwo = two.x * -facing;
+    if (Math.abs(backOne - backTwo) < 1e-3) return one.y >= two.y ? one : two;
+    return backOne >= backTwo ? one : two;
+  }
+
+  // Front / back view: keep elbow outward from the body and below shoulder unless the hand is raised high overhead
+  const outward = (view === 'back' ? -1 : 1) * (side === 'left' ? 1 : -1);
+  const maxInward = 8;
+  const preventChickenWing = hand.y > -40;
+  const isOk = (p: Vec2) => (!preventChickenWing || p.y >= 0) && p.x * outward >= -maxInward;
+  const okOne = isOk(one);
+  const okTwo = isOk(two);
+  if (okOne !== okTwo) return okOne ? one : two;
+
+  const scoreOne = one.x * outward;
+  const scoreTwo = two.x * outward;
+  if (okOne && okTwo) {
+    if (Math.abs(scoreOne - scoreTwo) < 1e-3) return one.y >= two.y ? one : two;
+    return scoreOne >= scoreTwo ? one : two;
+  }
+
+  // Neither branch is both below-shoulder and non-crossing: pick the lower elbow and clamp inward crossing
+  let picked = preventChickenWing
+    ? one.y >= two.y
+      ? one
+      : two
+    : scoreOne >= scoreTwo
+      ? one
+      : two;
+  if (picked.x * outward < -maxInward) {
+    const x = -maxInward * outward;
+    picked = { x, y: Math.sqrt(Math.max(0, upper * upper - x * x)) };
+  }
+  return picked;
+}
+
+/**
  * Elbow on the arm's two-segment circle intersection (upper = forearm = armLength/2 by default) that is NEAREST
  * to `guide`. Use it for animated reaches with an explicit elbow: blend the hand, blend a guide elbow, then
  * solve with this so both segments keep their length every frame (an explicit `elbowPoint` is not length-

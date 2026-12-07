@@ -1,0 +1,947 @@
+[
+  {
+    "id": "ep06_b01",
+    "speakerId": "tuan",
+    "textVn": "Tụi mày ơi! Ơn giời!",
+    "hash": "faf6337e9f1144eb",
+    "fileDurationSec": 2.194286,
+    "durationSec": 2.16,
+    "words": [
+      {
+        "word": "Tụi",
+        "startSec": 0.08,
+        "endSec": 0.347
+      },
+      {
+        "word": "mày",
+        "startSec": 0.373,
+        "endSec": 0.48
+      },
+      {
+        "word": "ơi!",
+        "startSec": 0.56,
+        "endSec": 1.08
+      },
+      {
+        "word": "Ơn",
+        "startSec": 1.28,
+        "endSec": 1.44
+      },
+      {
+        "word": "giời!",
+        "startSec": 1.52,
+        "endSec": 2.16
+      }
+    ]
+  },
+  {
+    "id": "ep06_b02",
+    "speakerId": "tuan",
+    "textVn": "Sau 11 trận, cuối cùng tao cũng được nếm lại cảm giác chiến thắng!",
+    "hash": "abafaf621aab4c23",
+    "fileDurationSec": 4.04898,
+    "durationSec": 4,
+    "words": [
+      {
+        "word": "Sau",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "11",
+        "startSec": 0.48,
+        "endSec": 0.72
+      },
+      {
+        "word": "trận,",
+        "startSec": 0.8,
+        "endSec": 1.24
+      },
+      {
+        "word": "cuối",
+        "startSec": 1.44,
+        "endSec": 1.6
+      },
+      {
+        "word": "cùng",
+        "startSec": 1.68,
+        "endSec": 1.84
+      },
+      {
+        "word": "tao",
+        "startSec": 1.92,
+        "endSec": 2.04
+      },
+      {
+        "word": "cũng",
+        "startSec": 2.08,
+        "endSec": 2.16
+      },
+      {
+        "word": "được",
+        "startSec": 2.2,
+        "endSec": 2.32
+      },
+      {
+        "word": "nếm",
+        "startSec": 2.4,
+        "endSec": 2.56
+      },
+      {
+        "word": "lại",
+        "startSec": 2.64,
+        "endSec": 2.8
+      },
+      {
+        "word": "cảm",
+        "startSec": 2.84,
+        "endSec": 2.96
+      },
+      {
+        "word": "giác",
+        "startSec": 3.04,
+        "endSec": 3.2
+      },
+      {
+        "word": "chiến",
+        "startSec": 3.28,
+        "endSec": 3.44
+      },
+      {
+        "word": "thắng!",
+        "startSec": 3.52,
+        "endSec": 4
+      }
+    ]
+  },
+  {
+    "id": "ep06_b03",
+    "speakerId": "tuan",
+    "textVn": "Chú Bảy! Có nước gì ngon cho cháu ba cốc!",
+    "hash": "1adf846f08b2dbef",
+    "fileDurationSec": 2.690612,
+    "durationSec": 2.64,
+    "words": [
+      {
+        "word": "Chú",
+        "startSec": 0.081,
+        "endSec": 0.161
+      },
+      {
+        "word": "Bảy!",
+        "startSec": 0.201,
+        "endSec": 0.881
+      },
+      {
+        "word": "Có",
+        "startSec": 0.921,
+        "endSec": 1.001
+      },
+      {
+        "word": "nước",
+        "startSec": 1.041,
+        "endSec": 1.201
+      },
+      {
+        "word": "gì",
+        "startSec": 1.241,
+        "endSec": 1.321
+      },
+      {
+        "word": "ngon",
+        "startSec": 1.361,
+        "endSec": 1.521
+      },
+      {
+        "word": "cho",
+        "startSec": 1.601,
+        "endSec": 1.681
+      },
+      {
+        "word": "cháu",
+        "startSec": 1.721,
+        "endSec": 1.841
+      },
+      {
+        "word": "ba",
+        "startSec": 1.921,
+        "endSec": 2.081
+      },
+      {
+        "word": "cốc!",
+        "startSec": 2.161,
+        "endSec": 2.64
+      }
+    ]
+  },
+  {
+    "id": "ep06_b04",
+    "speakerId": "minh",
+    "textVn": "Nào! Kể anh em nghe xem nào!",
+    "hash": "5805e194cf8adadf",
+    "fileDurationSec": 2.037551,
+    "durationSec": 2,
+    "words": [
+      {
+        "word": "Nào!",
+        "startSec": 0.08,
+        "endSec": 0.64
+      },
+      {
+        "word": "Kể",
+        "startSec": 0.8,
+        "endSec": 0.92
+      },
+      {
+        "word": "anh",
+        "startSec": 0.96,
+        "endSec": 1.04
+      },
+      {
+        "word": "em",
+        "startSec": 1.12,
+        "endSec": 1.2
+      },
+      {
+        "word": "nghe",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "xem",
+        "startSec": 1.44,
+        "endSec": 1.52
+      },
+      {
+        "word": "nào!",
+        "startSec": 1.6,
+        "endSec": 2
+      }
+    ]
+  },
+  {
+    "id": "ep06_b05",
+    "speakerId": "tuan",
+    "textVn": "Chúng mày không biết 11 trận vừa qua tao đã sống thế nào đâu!",
+    "hash": "22e7fd16cc99cf36",
+    "fileDurationSec": 4.91102,
+    "durationSec": 4.88,
+    "words": [
+      {
+        "word": "Chúng",
+        "startSec": 1.027,
+        "endSec": 1.12
+      },
+      {
+        "word": "mày",
+        "startSec": 1.2,
+        "endSec": 1.36
+      },
+      {
+        "word": "không",
+        "startSec": 1.44,
+        "endSec": 1.6
+      },
+      {
+        "word": "biết",
+        "startSec": 1.68,
+        "endSec": 1.92
+      },
+      {
+        "word": "11",
+        "startSec": 1.96,
+        "endSec": 2.32
+      },
+      {
+        "word": "trận",
+        "startSec": 2.4,
+        "endSec": 2.56
+      },
+      {
+        "word": "vừa",
+        "startSec": 2.64,
+        "endSec": 2.88
+      },
+      {
+        "word": "qua",
+        "startSec": 3,
+        "endSec": 3.12
+      },
+      {
+        "word": "tao",
+        "startSec": 3.36,
+        "endSec": 3.52
+      },
+      {
+        "word": "đã",
+        "startSec": 3.56,
+        "endSec": 3.68
+      },
+      {
+        "word": "sống",
+        "startSec": 3.72,
+        "endSec": 3.92
+      },
+      {
+        "word": "thế",
+        "startSec": 3.96,
+        "endSec": 4.08
+      },
+      {
+        "word": "nào",
+        "startSec": 4.12,
+        "endSec": 4.32
+      },
+      {
+        "word": "đâu!",
+        "startSec": 4.4,
+        "endSec": 4.88
+      }
+    ]
+  },
+  {
+    "id": "ep06_b06",
+    "speakerId": "tuan",
+    "textVn": "Không sao! Mới có một trận!",
+    "hash": "0bac13f7027de34c",
+    "fileDurationSec": 2.115918,
+    "durationSec": 2.08,
+    "words": [
+      {
+        "word": "Không",
+        "startSec": 0.08,
+        "endSec": 0.16
+      },
+      {
+        "word": "sao!",
+        "startSec": 0.32,
+        "endSec": 0.84
+      },
+      {
+        "word": "Mới",
+        "startSec": 1.04,
+        "endSec": 1.2
+      },
+      {
+        "word": "có",
+        "startSec": 1.28,
+        "endSec": 1.36
+      },
+      {
+        "word": "một",
+        "startSec": 1.413,
+        "endSec": 1.52
+      },
+      {
+        "word": "trận!",
+        "startSec": 1.6,
+        "endSec": 2.08
+      }
+    ]
+  },
+  {
+    "id": "ep06_b07",
+    "speakerId": "tuan",
+    "textVn": "Rồi mọi chuyện sẽ ổn thôi...",
+    "hash": "f6e65f3d44795621",
+    "fileDurationSec": 2.194286,
+    "durationSec": 2.16,
+    "words": [
+      {
+        "word": "Rồi",
+        "startSec": 0.16,
+        "endSec": 0.4
+      },
+      {
+        "word": "mọi",
+        "startSec": 0.64,
+        "endSec": 0.8
+      },
+      {
+        "word": "chuyện",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "sẽ",
+        "startSec": 1.12,
+        "endSec": 1.28
+      },
+      {
+        "word": "ổn",
+        "startSec": 1.36,
+        "endSec": 1.52
+      },
+      {
+        "word": "thôi...",
+        "startSec": 1.6,
+        "endSec": 2.16
+      }
+    ]
+  },
+  {
+    "id": "ep06_b08",
+    "speakerId": "tuan",
+    "textVn": "Đến mức bây giờ tao nghe thấy tiếng còi là giật mình!",
+    "hash": "24e459bf4b89994b",
+    "fileDurationSec": 3.160816,
+    "durationSec": 3.12,
+    "words": [
+      {
+        "word": "Đến",
+        "startSec": 0.16,
+        "endSec": 0.32
+      },
+      {
+        "word": "mức",
+        "startSec": 0.36,
+        "endSec": 0.56
+      },
+      {
+        "word": "bây",
+        "startSec": 0.6,
+        "endSec": 0.72
+      },
+      {
+        "word": "giờ",
+        "startSec": 0.8,
+        "endSec": 0.96
+      },
+      {
+        "word": "tao",
+        "startSec": 1.2,
+        "endSec": 1.32
+      },
+      {
+        "word": "nghe",
+        "startSec": 1.36,
+        "endSec": 1.52
+      },
+      {
+        "word": "thấy",
+        "startSec": 1.56,
+        "endSec": 1.68
+      },
+      {
+        "word": "tiếng",
+        "startSec": 1.72,
+        "endSec": 1.84
+      },
+      {
+        "word": "còi",
+        "startSec": 2,
+        "endSec": 2.2
+      },
+      {
+        "word": "là",
+        "startSec": 2.24,
+        "endSec": 2.32
+      },
+      {
+        "word": "giật",
+        "startSec": 2.4,
+        "endSec": 2.56
+      },
+      {
+        "word": "mình!",
+        "startSec": 2.64,
+        "endSec": 3.12
+      }
+    ]
+  },
+  {
+    "id": "ep06_b09",
+    "speakerId": "minh",
+    "textVn": "Thôi! Những ngày tháng khó khăn nhất rồi cũng sẽ qua.",
+    "hash": "114d5e41d2b7dc9e",
+    "fileDurationSec": 3.395918,
+    "durationSec": 3.36,
+    "words": [
+      {
+        "word": "Thôi!",
+        "startSec": 0.28,
+        "endSec": 0.92
+      },
+      {
+        "word": "Những",
+        "startSec": 1.2,
+        "endSec": 1.28
+      },
+      {
+        "word": "ngày",
+        "startSec": 1.32,
+        "endSec": 1.44
+      },
+      {
+        "word": "tháng",
+        "startSec": 1.52,
+        "endSec": 1.68
+      },
+      {
+        "word": "khó",
+        "startSec": 1.76,
+        "endSec": 1.88
+      },
+      {
+        "word": "khăn",
+        "startSec": 1.92,
+        "endSec": 2.16
+      },
+      {
+        "word": "nhất",
+        "startSec": 2.2,
+        "endSec": 2.4
+      },
+      {
+        "word": "rồi",
+        "startSec": 2.48,
+        "endSec": 2.56
+      },
+      {
+        "word": "cũng",
+        "startSec": 2.64,
+        "endSec": 2.72
+      },
+      {
+        "word": "sẽ",
+        "startSec": 2.8,
+        "endSec": 2.96
+      },
+      {
+        "word": "qua.",
+        "startSec": 3.04,
+        "endSec": 3.36
+      }
+    ]
+  },
+  {
+    "id": "ep06_b10",
+    "speakerId": "luc",
+    "textVn": "Đúng đấy! Một trận thắng có thể là khởi đầu cho tất cả.",
+    "hash": "7d89605362da1933",
+    "fileDurationSec": 3.474286,
+    "durationSec": 3.44,
+    "words": [
+      {
+        "word": "Đúng",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "đấy!",
+        "startSec": 0.28,
+        "endSec": 0.64
+      },
+      {
+        "word": "Một",
+        "startSec": 1.04,
+        "endSec": 1.16
+      },
+      {
+        "word": "trận",
+        "startSec": 1.2,
+        "endSec": 1.36
+      },
+      {
+        "word": "thắng",
+        "startSec": 1.4,
+        "endSec": 1.6
+      },
+      {
+        "word": "có",
+        "startSec": 1.76,
+        "endSec": 1.84
+      },
+      {
+        "word": "thể",
+        "startSec": 1.92,
+        "endSec": 2.04
+      },
+      {
+        "word": "là",
+        "startSec": 2.08,
+        "endSec": 2.16
+      },
+      {
+        "word": "khởi",
+        "startSec": 2.24,
+        "endSec": 2.4
+      },
+      {
+        "word": "đầu",
+        "startSec": 2.44,
+        "endSec": 2.56
+      },
+      {
+        "word": "cho",
+        "startSec": 2.64,
+        "endSec": 2.8
+      },
+      {
+        "word": "tất",
+        "startSec": 2.84,
+        "endSec": 2.96
+      },
+      {
+        "word": "cả.",
+        "startSec": 3.04,
+        "endSec": 3.44
+      }
+    ]
+  },
+  {
+    "id": "ep06_b11",
+    "speakerId": "minh",
+    "textVn": "Cố lên! Anh em tin mùa này MU nhất định sẽ trụ hạng thành công!",
+    "hash": "0b43e095bfff9543",
+    "fileDurationSec": 3.970612,
+    "durationSec": 3.92,
+    "words": [
+      {
+        "word": "Cố",
+        "startSec": 0.08,
+        "endSec": 0.16
+      },
+      {
+        "word": "lên!",
+        "startSec": 0.2,
+        "endSec": 0.6
+      },
+      {
+        "word": "Anh",
+        "startSec": 0.8,
+        "endSec": 0.92
+      },
+      {
+        "word": "em",
+        "startSec": 0.96,
+        "endSec": 1.12
+      },
+      {
+        "word": "tin",
+        "startSec": 1.24,
+        "endSec": 1.36
+      },
+      {
+        "word": "mùa",
+        "startSec": 1.68,
+        "endSec": 1.8
+      },
+      {
+        "word": "này",
+        "startSec": 1.84,
+        "endSec": 2
+      },
+      {
+        "word": "Mờ",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "U",
+        "startSec": 2.32,
+        "endSec": 2.48
+      },
+      {
+        "word": "nhất",
+        "startSec": 2.52,
+        "endSec": 2.64
+      },
+      {
+        "word": "định",
+        "startSec": 2.72,
+        "endSec": 2.8
+      },
+      {
+        "word": "sẽ",
+        "startSec": 2.88,
+        "endSec": 3.04
+      },
+      {
+        "word": "trụ",
+        "startSec": 3.08,
+        "endSec": 3.16
+      },
+      {
+        "word": "hạng",
+        "startSec": 3.2,
+        "endSec": 3.36
+      },
+      {
+        "word": "thành",
+        "startSec": 3.4,
+        "endSec": 3.52
+      },
+      {
+        "word": "công!",
+        "startSec": 3.6,
+        "endSec": 3.92
+      }
+    ]
+  },
+  {
+    "id": "ep06_b12",
+    "speakerId": "tuan",
+    "textVn": "Cảm ơn chúng mày! Những lúc thế này mới biết thế nào là bạn bè!",
+    "hash": "1bf659941134c05f",
+    "fileDurationSec": 3.866122,
+    "durationSec": 3.84,
+    "words": [
+      {
+        "word": "Cảm",
+        "startSec": 0.08,
+        "endSec": 0.2
+      },
+      {
+        "word": "ơn",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "chúng",
+        "startSec": 0.44,
+        "endSec": 0.56
+      },
+      {
+        "word": "mày!",
+        "startSec": 0.64,
+        "endSec": 1.2
+      },
+      {
+        "word": "Những",
+        "startSec": 1.52,
+        "endSec": 1.68
+      },
+      {
+        "word": "lúc",
+        "startSec": 1.72,
+        "endSec": 1.84
+      },
+      {
+        "word": "thế",
+        "startSec": 1.88,
+        "endSec": 2
+      },
+      {
+        "word": "này",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "mới",
+        "startSec": 2.28,
+        "endSec": 2.4
+      },
+      {
+        "word": "biết",
+        "startSec": 2.44,
+        "endSec": 2.56
+      },
+      {
+        "word": "thế",
+        "startSec": 2.64,
+        "endSec": 2.8
+      },
+      {
+        "word": "nào",
+        "startSec": 2.84,
+        "endSec": 3.04
+      },
+      {
+        "word": "là",
+        "startSec": 3.08,
+        "endSec": 3.12
+      },
+      {
+        "word": "bạn",
+        "startSec": 3.2,
+        "endSec": 3.36
+      },
+      {
+        "word": "bè!",
+        "startSec": 3.44,
+        "endSec": 3.84
+      }
+    ]
+  },
+  {
+    "id": "ep06_b13",
+    "speakerId": "minh",
+    "textVn": "Ơn giời! Cuối cùng cũng thắng được một trận!",
+    "hash": "dad6f8e552503723",
+    "fileDurationSec": 2.847347,
+    "durationSec": 2.8,
+    "words": [
+      {
+        "word": "Ơn",
+        "startSec": 0.08,
+        "endSec": 0.24
+      },
+      {
+        "word": "giời!",
+        "startSec": 0.4,
+        "endSec": 0.96
+      },
+      {
+        "word": "Cuối",
+        "startSec": 1.2,
+        "endSec": 1.44
+      },
+      {
+        "word": "cùng",
+        "startSec": 1.48,
+        "endSec": 1.68
+      },
+      {
+        "word": "cũng",
+        "startSec": 1.733,
+        "endSec": 1.84
+      },
+      {
+        "word": "thắng",
+        "startSec": 1.88,
+        "endSec": 2
+      },
+      {
+        "word": "được",
+        "startSec": 2.08,
+        "endSec": 2.16
+      },
+      {
+        "word": "một",
+        "startSec": 2.2,
+        "endSec": 2.32
+      },
+      {
+        "word": "trận!",
+        "startSec": 2.4,
+        "endSec": 2.8
+      }
+    ]
+  },
+  {
+    "id": "ep06_b14",
+    "speakerId": "luc",
+    "textVn": "Tao chỉ mong MU mùa này trụ hạng thành công.",
+    "hash": "6493a92b1dc18402",
+    "fileDurationSec": 2.690612,
+    "durationSec": 2.64,
+    "words": [
+      {
+        "word": "Tao",
+        "startSec": 0.08,
+        "endSec": 0.16
+      },
+      {
+        "word": "chỉ",
+        "startSec": 0.24,
+        "endSec": 0.4
+      },
+      {
+        "word": "mong",
+        "startSec": 0.52,
+        "endSec": 0.64
+      },
+      {
+        "word": "Mờ",
+        "startSec": 0.68,
+        "endSec": 0.8
+      },
+      {
+        "word": "U",
+        "startSec": 0.88,
+        "endSec": 1.04
+      },
+      {
+        "word": "mùa",
+        "startSec": 1.08,
+        "endSec": 1.2
+      },
+      {
+        "word": "này",
+        "startSec": 1.24,
+        "endSec": 1.44
+      },
+      {
+        "word": "trụ",
+        "startSec": 1.52,
+        "endSec": 1.68
+      },
+      {
+        "word": "hạng",
+        "startSec": 1.72,
+        "endSec": 1.84
+      },
+      {
+        "word": "thành",
+        "startSec": 1.92,
+        "endSec": 2.08
+      },
+      {
+        "word": "công.",
+        "startSec": 2.16,
+        "endSec": 2.64
+      }
+    ]
+  },
+  {
+    "id": "ep06_b15",
+    "speakerId": "minh",
+    "textVn": "Ừ! Cả giải trông chờ vào cái kho điểm đấy!",
+    "hash": "55b129c20902198b",
+    "fileDurationSec": 3.787755,
+    "durationSec": 3.76,
+    "words": [
+      {
+        "word": "Ừ!",
+        "startSec": 0.88,
+        "endSec": 1.36
+      },
+      {
+        "word": "Cả",
+        "startSec": 1.6,
+        "endSec": 1.76
+      },
+      {
+        "word": "giải",
+        "startSec": 1.84,
+        "endSec": 2
+      },
+      {
+        "word": "trông",
+        "startSec": 2.08,
+        "endSec": 2.24
+      },
+      {
+        "word": "chờ",
+        "startSec": 2.32,
+        "endSec": 2.48
+      },
+      {
+        "word": "vào",
+        "startSec": 2.52,
+        "endSec": 2.64
+      },
+      {
+        "word": "cái",
+        "startSec": 2.667,
+        "endSec": 2.72
+      },
+      {
+        "word": "kho",
+        "startSec": 2.8,
+        "endSec": 2.96
+      },
+      {
+        "word": "điểm",
+        "startSec": 3.04,
+        "endSec": 3.2
+      },
+      {
+        "word": "đấy!",
+        "startSec": 3.28,
+        "endSec": 3.76
+      }
+    ]
+  }
+]
