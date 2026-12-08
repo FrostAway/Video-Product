@@ -47,10 +47,12 @@ export interface CounterItemPosition {
 }
 
 export interface CounterItemsLayout {
+  tv?: CounterItemPosition;
   cupTray?: CounterItemPosition;
   teapot?: CounterItemPosition;
   thermos?: CounterItemPosition;
   candyJars?: CounterItemPosition & { count?: number };
+  seedPackets?: CounterItemPosition & { count?: number; spacing?: number };
 }
 
 export const DEFAULT_COUNTER_LAYOUT: Required<{
@@ -65,7 +67,11 @@ export const DEFAULT_COUNTER_LAYOUT: Required<{
   candyJars: { x: 622, y: 900, count: 3, visible: true },
 };
 
+export type StallAspect = 'portrait' | 'landscape';
+
 export interface TraDaStallProps {
+  /** Canvas aspect: `'portrait'` (1080x1920, default for ep01–ep03) or `'landscape'` (1920x1080, bt01+). */
+  aspect?: StallAspect;
   lighting?: StallLighting;
   /** Fan blades rotate when true, ease smoothly to a stop over ~1s when false. Defaults to true for 'day', false for 'power_off'/'night'. */
   fanSpinning?: boolean;
@@ -89,6 +95,16 @@ export interface TraDaStallProps {
   showAnchors?: boolean;
   /** Whether to render the generic foreground motorbike at bottom screen-right (default `true`). */
   showForegroundBike?: boolean;
+  /** Optional custom foreground bike slot rendered at bottom SCREEN-RIGHT in landscape mode (e.g. `TaiMotorbike`). */
+  foregroundBike?: React.ReactNode;
+  /** Optional layer rendered behind the wooden counter (e.g. Lực as news anchor) in landscape mode. */
+  behindCounter?: React.ReactNode;
+  /** Optional props placed on top of the foreground tea table (e.g. open DebtTallyPage) in landscape mode. */
+  onTable?: React.ReactNode;
+  /** Optional vertical offset (portrait px) for the tea table + tableware in landscape mode. */
+  tableOffsetY?: number;
+  /** Optional top-level overlay layer (e.g. NewsPanel, RentCounter) rendered above foreground elements in landscape mode. */
+  overlay?: React.ReactNode;
   /** Optional children rendered inside the root SVG. */
   children?: React.ReactNode;
 }

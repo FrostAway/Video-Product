@@ -30,20 +30,7 @@ export const Scene2Briefcase: React.FC<{ open: number }> = ({ open }) => {
   );
 };
 
-export const PaperworkPage: React.FC<{ marked?: boolean }> = ({ marked = false }) => (
-  <g>
-    <path d="M -34 -45 L 23 -45 L 34 -34 L 34 45 L -34 45 Z"
-      fill="#F5EAD4" stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
-    <path d="M 23 -44 V -34 H 33 M -25 -31 H 10 M -25 -20 H 25 M -25 -11 H 25 M -25 -2 H 25 M -25 7 H 25"
-      fill="none" stroke="#8B806E" strokeWidth={2} strokeLinecap="round" />
-    {marked && (
-      <g fill="none" stroke="#B3463B" strokeWidth={2}>
-        <circle cx={16} cy={25} r={10} />
-        <path d="M 10 25 L 14 29 L 22 21" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    )}
-  </g>
-);
+export { PaperworkPage } from '../../../shared/props/PaperworkPage';
 
 export const NecklaceSparkle: React.FC<{ strength: number }> = ({ strength }) => (
   <g data-fx="ep03-gold-sparkle" opacity={strength} transform={`translate(-9 32) scale(${0.65 + 0.45 * strength})`}>

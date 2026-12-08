@@ -145,6 +145,30 @@ export const QUAN_TRA_DA_VOICES: Record<SpeakerId, QuanTraDaVoiceProfile> = {
     directionNote:
       'Male in his late 50s, hoarse, slow, a bit curt, street motorbike-taxi driver.',
   },
+  cuong: {
+    speakerId: 'cuong',
+    voiceId: 'WS4FwzQ8tuCWcVD1SAyY',
+    voiceName: 'Khang - Warm',
+    voiceLabel: 'Cường',
+    stability: 0.5,
+    similarityBoost: 0.78,
+    style: 0.35,
+    useSpeakerBoost: true,
+    directionNote:
+      'Young male (late 20s), Northern Vietnamese, thin, cheeky, quick-tongued, slightly nasal.',
+  },
+  phong: {
+    speakerId: 'phong',
+    voiceId: '3c7vdZwyTrmajUa4VdAA',
+    voiceName: 'Khai - Warm & Charismatic Host',
+    voiceLabel: 'Phong',
+    stability: 0.5,
+    similarityBoost: 0.78,
+    style: 0.38,
+    useSpeakerBoost: true,
+    directionNote:
+      'Young male (mid 20s), Northern Vietnamese, vain and trendy, a bit drawling, show-off.',
+  },
 };
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));

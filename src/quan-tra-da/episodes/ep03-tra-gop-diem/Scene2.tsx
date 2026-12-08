@@ -10,7 +10,8 @@ import { TeaGlass } from '../../sets/tra_da_stall/TeaGlass';
 import { FourFingers } from './Scene1';
 import { buildLucEp03Outfit } from './outfits';
 import { LucDrapedShirt } from './props/LucDrapedShirt';
-import { NecklaceSparkle, PaperworkPage, Scene2Briefcase } from './props/Scene2Paperwork';
+import { PaperworkPage } from '../../shared/props/PaperworkPage';
+import { NecklaceSparkle, Scene2Briefcase } from './props/Scene2Paperwork';
 import { LUC_POOF_LEAD_FRAMES, SCENE2_CUE, type Scene2Timing } from './scene2Timing';
 import { EP03_STAGING } from './staging';
 

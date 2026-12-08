@@ -4,7 +4,7 @@ import { hungDefinition, hungOutfits } from '../../characters/hung';
 import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
 import { EP03_BEATS } from './dialogue';
 import { EP03_STAGING } from './staging';
-import { sampleSmokeTrail, TAI_MOTORBIKE_ANCHORS, TAI_MOTORBIKE_WHEEL_R, type SmokeTrailProps } from './props/TaiMotorbike';
+import { sampleSmokeTrail, TAI_MOTORBIKE_ANCHORS, TAI_MOTORBIKE_WHEEL_R, type SmokeTrailProps } from '../../shared/props/TaiMotorbike';
 
 export const RIDE_DURATION = 0.8;
 export const RIDE_SCALE = FOREGROUND_BIKE_ORIGIN.scale;

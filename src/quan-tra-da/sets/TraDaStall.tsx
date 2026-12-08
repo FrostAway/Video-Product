@@ -27,6 +27,7 @@ import { SeedPlate } from './tra_da_stall/SeedPlate';
 import { SmallTv } from './tra_da_stall/SmallTv';
 import { StandFan } from './tra_da_stall/StandFan';
 import { TeaGlass } from './tra_da_stall/TeaGlass';
+import { TraDaStallLandscape } from './tra_da_stall/TraDaStallLandscape';
 
 export {
   DEFAULT_COUNTER_LAYOUT,
@@ -469,6 +470,7 @@ export interface TraDaStallComponent extends React.FC<
 const TraDaStallBase: React.FC<
   TraDaStallProps & { hideDefaultFurniture?: boolean }
 > = ({
+  aspect = 'portrait',
   lighting = 'day',
   fanSpinning,
   fanStopFrame = 0,
@@ -482,8 +484,35 @@ const TraDaStallBase: React.FC<
   showAnchors = false,
   hideDefaultFurniture = false,
   showForegroundBike = true,
+  foregroundBike,
+  behindCounter,
+  onTable,
+  tableOffsetY = 0,
+  overlay,
   children,
 }) => {
+  if (aspect === 'landscape') {
+    return (
+      <TraDaStallLandscape
+        aspect="landscape"
+        lighting={lighting}
+        fanSpinning={fanSpinning}
+        fanStopFrame={fanStopFrame}
+        tvScreen={tvScreen}
+        tvOff={tvOff}
+        counterLayout={counterLayout}
+        camera={camera}
+        foregroundBike={foregroundBike}
+        behindCounter={behindCounter}
+        onTable={onTable}
+        tableOffsetY={tableOffsetY}
+        overlay={overlay}
+      >
+        {children}
+      </TraDaStallLandscape>
+    );
+  }
+
   return (
     <svg
       width={WIDTH}

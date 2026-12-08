@@ -90,7 +90,7 @@ import {
   SmokeTrail,
   TAI_MOTORBIKE_FOREGROUND_SIGN_TIE,
   TaiMotorbikeSign,
-} from './props/TaiMotorbike';
+} from '../../shared/props/TaiMotorbike';
 import {
   TUAN_SCARF_THROWN_BACK_OUTFIT,
   TUAN_SCARF_THROWN_BACK_SLOTS,
@@ -142,7 +142,7 @@ function sceneSubtitle(beat: DialogueBeat, timeSec: number): string {
   return timeSec < cue ? sentences.slice(0, -1).join(' ') : sentences[sentences.length - 1];
 }
 
-const EP03_STAGE_ANCHORS: Record<CharacterId, CharacterStageAnchor> = {
+const EP03_STAGE_ANCHORS: Partial<Record<CharacterId, CharacterStageAnchor>> = {
   hung: {
     x: EP03_STAGING.characters.hung.x,
     y: EP03_STAGING.characters.hung.y,

@@ -94,7 +94,7 @@ import {
 } from './props/CardboardBoard';
 import { CrowSilhouette } from './props/CrowSilhouette';
 import { DieuCay } from './props/DieuCay';
-import { OldRadio } from './props/OldRadio';
+import { OldRadio } from '../../shared/props/OldRadio';
 import { Ep02TvScoreboard } from './screens/TvScoreboard';
 import { type Ep02CharPerf, type Ep02SceneShot } from './scene1_2';
 import { getS21RedMarks } from './scene4_5';
@@ -140,7 +140,14 @@ function isCharacterSpeakingAt(
 
 const EP02_AT_KEYWORD = createAtKeyword(EPISODE.beats);
 
-type Ep02CharacterId = Exclude<CharacterId, 'bac_tai'>;
+type Ep02CharacterId =
+  | 'hung'
+  | 'tuan'
+  | 'luc'
+  | 'chu_bay'
+  | 'minh'
+  | 'khai'
+  | 'ong_sau';
 
 const EP02_STAGE_ANCHORS: Record<Ep02CharacterId, CharacterStageAnchor> = {
   hung: {

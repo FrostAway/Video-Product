@@ -63,6 +63,18 @@ export const SPEAKER_NAME_TAGS: Record<CharacterId, SpeakerNameTagSpec> = {
     border: '#1A1A1A',
     text: '#FFFFFF',
   },
+  cuong: {
+    label: 'Cường',
+    bg: '#1B2A4A',
+    border: '#1A1A1A',
+    text: '#FFFFFF',
+  },
+  phong: {
+    label: 'Phong',
+    bg: '#173A8C',
+    border: '#1A1A1A',
+    text: '#FFFFFF',
+  },
 };
 
 export interface ActiveSpeakerTagState {

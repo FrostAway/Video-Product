@@ -107,6 +107,19 @@ export const CHARACTER_EXPRESSION_MAP: Record<
     deadpan: { emotion: 'speechless' },
     'far fading': { emotion: 'suspicious' },
   },
+  cuong: {
+    mocking: { emotion: 'mocking' },
+    cheeky: { emotion: 'cheeky' },
+    'cheeky shout': { emotion: 'cheeky' },
+    neutral_proud: { emotion: 'neutral_proud' },
+  },
+  phong: {
+    dismissive: { emotion: 'dismissive' },
+    ecstatic: { emotion: 'ecstatic' },
+    provoking: { emotion: 'provoking' },
+    smug_neutral: { emotion: 'smug_neutral' },
+    'cheeky shout': { emotion: 'cheeky' },
+  },
 };
 
 const FALLBACK_EXPRESSION: Record<CharacterId, MappedExpression> = {
@@ -118,6 +131,8 @@ const FALLBACK_EXPRESSION: Record<CharacterId, MappedExpression> = {
   khai: { emotion: 'smug' },
   ong_sau: { emotion: 'cold_pro' },
   bac_tai: { emotion: 'suspicious' },
+  cuong: { emotion: 'neutral_proud' },
+  phong: { emotion: 'smug_neutral' },
 };
 
 /**

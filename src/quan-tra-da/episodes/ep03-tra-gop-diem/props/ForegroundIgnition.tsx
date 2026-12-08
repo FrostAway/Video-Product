@@ -6,7 +6,7 @@ import { TraDaStall } from '../../../sets/TraDaStall';
 import { EP03_STAGING } from '../staging';
 import {
   computeIdleJitter, TAI_MOTORBIKE_ANCHORS, TAI_MOTORBIKE_FOREGROUND_SIGN_TIE, TaiMotorbike, TaiMotorbikeSign,
-} from './TaiMotorbike';
+} from '../../../shared/props/TaiMotorbike';
 
 // Foreshorten the profile into the insert's three-quarter view. The frame neck tucks
 // behind the shared headlight cowl, and the rear hub rises slightly as it recedes.

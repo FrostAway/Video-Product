@@ -1,10 +1,12 @@
 import { BacTai, bacTaiDefinition, bacTaiOutfits } from './bacTai';
 import { ChuBay, chuBayDefinition, chuBayOutfits } from './chuBay';
+import { Cuong, cuongDefinition, cuongOutfits } from '../shared/characters/cuong';
 import { Hung, hungDefinition, hungOutfits } from './hung';
 import { Khai, khaiDefinition, khaiOutfits } from './khai';
 import { Luc, lucDefinition, lucOutfits } from './luc';
 import { Minh, minhDefinition, minhOutfits } from './minh';
 import { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
+import { Phong, phongDefinition, phongOutfits } from '../shared/characters/phong';
 import { Tuan, tuanDefinition, tuanOutfits } from './tuan';
 
 /**
@@ -57,6 +59,16 @@ export const CHARACTER_REGISTRY = {
     outfits: bacTaiOutfits,
     Component: BacTai,
   },
+  cuong: {
+    definition: cuongDefinition,
+    outfits: cuongOutfits,
+    Component: Cuong,
+  },
+  phong: {
+    definition: phongDefinition,
+    outfits: phongOutfits,
+    Component: Phong,
+  },
 } as const;
 
 export type CharacterId = keyof typeof CHARACTER_REGISTRY;
@@ -101,3 +113,5 @@ export { Luc, lucDefinition, lucOutfits } from './luc';
 export { Minh, minhDefinition, minhOutfits } from './minh';
 export { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
 export { Tuan, tuanDefinition, tuanOutfits } from './tuan';
+export { Cuong, cuongDefinition, cuongOutfits } from '../shared/characters/cuong';
+export { Phong, phongDefinition, phongOutfits } from '../shared/characters/phong';

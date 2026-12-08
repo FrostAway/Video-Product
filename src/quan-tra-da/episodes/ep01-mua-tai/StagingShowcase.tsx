@@ -34,7 +34,7 @@ import {
 import { PhoneCase13 } from '../../shared/props/PhoneCase13';
 import { SeedShells, SunflowerSeeds } from '../../shared/props/SunflowerSeeds';
 import { TeaStream } from './props/TeaStream';
-import { PhoneReplay } from './screens/PhoneReplay';
+import { PhoneReplay } from '../../shared/props/PhoneReplay';
 import { TvScoreboard } from './screens/TvScoreboard';
 import { EP01_STAGING } from './staging';
 

@@ -5,7 +5,7 @@ import {
 } from '../../sets/TraDaStall';
 import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
 import { WIDTH } from '../../series.config';
-import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from './props/TaiMotorbike';
+import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from '../../shared/props/TaiMotorbike';
 
 const TEA_TABLE = { x: 495, y: 1285, scale: 1.3 } as const;
 const KHAI_GLASS = { id: 'khai', x: 661, y: TEA_TABLE.y - 12, scale: 1.25, fill: 0.7 } as const;

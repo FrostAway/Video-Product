@@ -77,7 +77,7 @@ import {
   EP01_TOTAL_DURATION_SEC,
   EPISODE,
 } from './script';
-import { PhoneReplay } from './screens/PhoneReplay';
+import { PhoneReplay } from '../../shared/props/PhoneReplay';
 import { TvScoreboard } from './screens/TvScoreboard';
 import { EP01_STAGING } from './staging';
 import { EP01_TAG_SHOTS } from './tag';

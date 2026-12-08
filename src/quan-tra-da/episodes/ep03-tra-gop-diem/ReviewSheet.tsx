@@ -24,7 +24,7 @@ import {
   TAI_MOTORBIKE_FOREGROUND_SIGN_TIE,
   TaiMotorbike,
   TaiMotorbikeSign,
-} from './props/TaiMotorbike';
+} from '../../shared/props/TaiMotorbike';
 import {
   TUAN_SCARF_THROWN_BACK_OUTFIT,
   TUAN_SCARF_THROWN_BACK_SLOTS,

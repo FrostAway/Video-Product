@@ -17,7 +17,9 @@ import type {
   DialogueBeat,
   EpisodeScript,
   GeneratedBeatTiming,
+  GeneratedChorusMemberTiming,
   GeneratedEpisodeTimeline,
+  SpeakerId,
   WordTimestamp,
 } from '../src/quan-tra-da/shared/types.ts';
 import {
@@ -231,6 +233,115 @@ function extractWordTimestamps(alignment?: AlignmentData): WordTimestamp[] {
   return words;
 }
 
+/**
+ * Maps word timestamps extracted from `ttsText` (which may contain phonetic spellings like
+ * "Bác-xê-lô-na", "Ai-pát", "đơ-bi", "Da-man", or lowercase "MU thắng!") onto the clean
+ * whitespace-delimited words of `textVn`, so word cues always match `textVn`.
+ */
+function mapWordsToTextVn(rawWords: WordTimestamp[], textVn: string): WordTimestamp[] {
+  const targetTokens = textVn.trim().split(/\s+/).filter(Boolean);
+  if (!targetTokens.length || !rawWords.length) return rawWords;
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+
+  const rawNorms = rawWords.map((w) => norm(w.word));
+  const tgtNorms = targetTokens.map((t) => norm(t));
+
+  // Fast path: same token count and all normalized tokens match
+  if (
+    rawWords.length === targetTokens.length &&
+    rawNorms.every((rn, idx) => rn === tgtNorms[idx])
+  ) {
+    return targetTokens.map((word, idx) => ({
+      word,
+      startSec: rawWords[idx].startSec,
+      endSec: rawWords[idx].endSec,
+    }));
+  }
+
+  // LCS on normalized tokens to find exact anchors, then proportionally distribute spans between anchors
+  const m = rawNorms.length;
+  const n = tgtNorms.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      if (rawNorms[i] && rawNorms[i] === tgtNorms[j]) {
+        dp[i][j] = 1 + dp[i + 1][j + 1];
+      } else {
+        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+  }
+
+  const anchors: Array<{ r: number; t: number }> = [];
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    if (rawNorms[i] && rawNorms[i] === tgtNorms[j]) {
+      anchors.push({ r: i, t: j });
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+
+  const out: WordTimestamp[] = new Array(n);
+  let prevR = -1;
+  let prevT = -1;
+
+  const fillGap = (rStart: number, rEnd: number, tStart: number, tEnd: number) => {
+    const tCount = tEnd - tStart;
+    if (tCount <= 0) return;
+    let spanStart: number;
+    let spanEnd: number;
+    if (rStart < rEnd) {
+      spanStart = rawWords[rStart].startSec;
+      spanEnd = rawWords[rEnd - 1].endSec;
+    } else {
+      const leftEnd = rStart > 0 ? rawWords[rStart - 1].endSec : rawWords[0].startSec;
+      const rightStart = rStart < m ? rawWords[rStart].startSec : rawWords[m - 1].endSec;
+      spanStart = leftEnd;
+      spanEnd = Math.max(leftEnd, rightStart);
+    }
+    const spanDur = Math.max(0, spanEnd - spanStart);
+    const weights = targetTokens
+      .slice(tStart, tEnd)
+      .map((tok) => Math.max(1, norm(tok).length));
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    for (let k = 0; k < tCount; k++) {
+      const wStart = spanStart + (spanDur * acc) / totalW;
+      acc += weights[k];
+      const wEnd = spanStart + (spanDur * acc) / totalW;
+      out[tStart + k] = {
+        word: targetTokens[tStart + k],
+        startSec: Number(wStart.toFixed(3)),
+        endSec: Number(wEnd.toFixed(3)),
+      };
+    }
+  };
+
+  for (const anchor of anchors) {
+    fillGap(prevR + 1, anchor.r, prevT + 1, anchor.t);
+    out[anchor.t] = {
+      word: targetTokens[anchor.t],
+      startSec: rawWords[anchor.r].startSec,
+      endSec: rawWords[anchor.r].endSec,
+    };
+    prevR = anchor.r;
+    prevT = anchor.t;
+  }
+  fillGap(prevR + 1, m, prevT + 1, n);
+
+  return out;
+}
+
 function resolveEpisodeScriptPath(epDir: string): string {
   const scriptPath = path.join(epDir, 'script.ts');
   if (fs.existsSync(scriptPath)) return scriptPath;
@@ -279,16 +390,17 @@ async function loadEpisodeScript(epDir: string): Promise<EpisodeScript> {
 async function generateBeatAudio(
   apiKey: string,
   beat: DialogueBeat,
+  speakerId: SpeakerId,
   hash: string,
   prevText: string | undefined,
   nextText: string | undefined,
   outMp3Path: string,
   outAlignPath: string
 ): Promise<void> {
-  const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
+  const profile = QUAN_TRA_DA_VOICES[speakerId];
   if (!profile || profile.voiceId.startsWith('TODO_')) {
     throw new Error(
-      `Voice ID for "${beat.speakerId}" is missing or placeholder. Update src/quan-tra-da/voiceConfig.ts first.`
+      `Voice ID for "${speakerId}" is missing or placeholder. Update src/quan-tra-da/voiceConfig.ts first.`
     );
   }
 
@@ -319,7 +431,7 @@ async function generateBeatAudio(
   if (!res.ok) {
     const errBody = await res.text();
     throw new Error(
-      `ElevenLabs TTS failed for ${beat.id} (${profile.voiceName} / ${profile.voiceId}): ${res.status} ${errBody}`
+      `ElevenLabs TTS failed for ${beat.id} (${speakerId} / ${profile.voiceName} / ${profile.voiceId}): ${res.status} ${errBody}`
     );
   }
 
@@ -334,7 +446,7 @@ async function generateBeatAudio(
     JSON.stringify(
       {
         id: beat.id,
-        speakerId: beat.speakerId,
+        speakerId,
         voiceId: profile.voiceId,
         voiceName: profile.voiceName,
         modelId,
@@ -402,55 +514,68 @@ async function main() {
         continue;
       }
 
-      const profile = QUAN_TRA_DA_VOICES[beat.speakerId];
-      const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
-      const settings = getVoiceSettingsForMood(profile, beat.mood);
-      const ttsInput = beat.ttsText ?? beat.textVn;
-      const hash = computeBeatHash(ttsInput, profile.voiceId, modelId, settings);
+      const speakers: readonly SpeakerId[] =
+        beat.chorusSpeakers && beat.chorusSpeakers.length > 0
+          ? beat.chorusSpeakers
+          : [beat.speakerId];
+      const isChorus = Boolean(beat.chorusSpeakers && beat.chorusSpeakers.length > 0);
 
-      const rawMp3 = path.join(beatsDir, `${beat.id}.mp3`);
-      const alignJson = path.join(beatsDir, `${beat.id}.timestamps.json`);
+      for (const speakerId of speakers) {
+        const profile = QUAN_TRA_DA_VOICES[speakerId];
+        const modelId = profile.modelId ?? ELEVENLABS_MODEL_ID;
+        const settings = getVoiceSettingsForMood(profile, beat.mood);
+        const ttsInput = beat.ttsText ?? beat.textVn;
+        const hash = computeBeatHash(ttsInput, profile.voiceId, modelId, settings);
 
-      if (
-        !args.force &&
-        !args.only &&
-        fs.existsSync(rawMp3) &&
-        fs.existsSync(alignJson)
-      ) {
-        try {
-          const cached = JSON.parse(fs.readFileSync(alignJson, 'utf8')) as {
-            hash?: string;
-          };
-          if (cached.hash === hash) {
-            console.log(`  [cache] ${beat.id} unchanged (hash=${hash}), skipping`);
-            continue;
+        const stem = isChorus ? `${beat.id}_${speakerId}` : beat.id;
+        const rawMp3 = path.join(beatsDir, `${stem}.mp3`);
+        const alignJson = path.join(beatsDir, `${stem}.timestamps.json`);
+
+        if (
+          !args.force &&
+          !args.only &&
+          fs.existsSync(rawMp3) &&
+          fs.existsSync(alignJson)
+        ) {
+          try {
+            const cached = JSON.parse(fs.readFileSync(alignJson, 'utf8')) as {
+              hash?: string;
+            };
+            if (cached.hash === hash) {
+              console.log(`  [cache] ${stem} unchanged (hash=${hash}), skipping`);
+              continue;
+            }
+          } catch {
+            // Regenerate if metadata is malformed
           }
-        } catch {
-          // Regenerate if metadata is malformed
         }
+
+        // Use adjacent takes only within the same voice (and never for chorus beats)
+        // so cross-speaker prompts never leak into a short take.
+        const contextText = (neighbor: DialogueBeat | undefined) =>
+          !isChorus &&
+          neighbor &&
+          !neighbor.chorusSpeakers?.length &&
+          neighbor.speakerId === speakerId
+            ? neighbor.ttsText ?? neighbor.textVn
+            : undefined;
+        const prevText = contextText(beats[i - 1]);
+        const nextText = contextText(beats[i + 1]);
+
+        console.log(
+          `  [tts] ${stem} (${speakerId} -> ${profile.voiceName}, hash=${hash})...`
+        );
+        await generateBeatAudio(
+          apiKey ??= loadApiKey(),
+          beat,
+          speakerId,
+          hash,
+          prevText,
+          nextText,
+          rawMp3,
+          alignJson
+        );
       }
-
-      // Use adjacent takes only within the same voice for raw production.
-      // Cross-speaker prompts can leak a neighboring character's line into a short take.
-      const contextText = (neighbor: DialogueBeat | undefined) =>
-        neighbor && (!args.rawOnly || neighbor.speakerId === beat.speakerId)
-          ? neighbor.ttsText ?? neighbor.textVn
-          : undefined;
-      const prevText = contextText(beats[i - 1]);
-      const nextText = contextText(beats[i + 1]);
-
-      console.log(
-        `  [tts] ${beat.id} (${beat.speakerId} -> ${profile.voiceName}, hash=${hash})...`
-      );
-      await generateBeatAudio(
-        apiKey ??= loadApiKey(),
-        beat,
-        hash,
-        prevText,
-        nextText,
-        rawMp3,
-        alignJson
-      );
     }
   }
 
@@ -531,6 +656,183 @@ async function main() {
     const rawMp3 = path.join(beatsDir, `${beat.id}.mp3`);
     const outWav = path.join(beatsDir, `${beat.id}.wav`);
 
+    const isChorus = Boolean(beat.chorusSpeakers && beat.chorusSpeakers.length > 0);
+    let dur = 0;
+    let alignPayload: { hash?: string; alignment?: AlignmentData } = {};
+    let chorusMembers: GeneratedChorusMemberTiming[] | undefined;
+
+    if (isChorus) {
+      const speakers = beat.chorusSpeakers!;
+      const rng = createRng(4501);
+      const rawOffsets = speakers.map(() => Math.round(rng() * 80)); // 0..80 ms
+      const minOffset = Math.min(...rawOffsets);
+      const offsetsMs = rawOffsets.map((o) => o - minOffset);
+
+      const memberInfo: Array<{
+        speakerId: SpeakerId;
+        wavPath: string;
+        alignPath: string;
+        offsetSec: number;
+        durationSec: number;
+      }> = [];
+
+      for (let sIdx = 0; sIdx < speakers.length; sIdx++) {
+        const sp = speakers[sIdx];
+        const spMp3 = path.join(beatsDir, `${beat.id}_${sp}.mp3`);
+        const spWav = path.join(beatsDir, `${beat.id}_${sp}.wav`);
+        const spAlign = path.join(beatsDir, `${beat.id}_${sp}.timestamps.json`);
+        if (!fs.existsSync(spMp3)) {
+          throw new Error(`Missing chorus member audio: ${spMp3}`);
+        }
+        if (args.force || !fs.existsSync(spWav)) {
+          execFileSync(
+            ffmpegBin,
+            [
+              '-y',
+              '-i',
+              spMp3,
+              '-af',
+              'loudnorm=I=-16:TP=-1.5:LRA=11',
+              '-ar',
+              '48000',
+              '-ac',
+              '1',
+              '-c:a',
+              'pcm_s16le',
+              spWav,
+            ],
+            { stdio: 'ignore' }
+          );
+        }
+        const spDur = trimWavSilence(spWav, -50, 0.02);
+        memberInfo.push({
+          speakerId: sp,
+          wavPath: spWav,
+          alignPath: spAlign,
+          offsetSec: Number((offsetsMs[sIdx] / 1000).toFixed(3)),
+          durationSec: spDur,
+        });
+      }
+
+      // Mix all chorus members into outWav in pure 48 kHz mono PCM as ONE beat; beat ends when the last file ends.
+      const sampleRate = 48000;
+      const decodedMembers = memberInfo.map((m) => {
+        const raw = fs.readFileSync(m.wavPath);
+        let dataOff = 12;
+        let dataSz = 0;
+        while (dataOff + 8 <= raw.length) {
+          const id = raw.toString('ascii', dataOff, dataOff + 4);
+          const sz = raw.readUInt32LE(dataOff + 4);
+          if (id === 'data') {
+            dataOff += 8;
+            dataSz = sz;
+            break;
+          }
+          dataOff += 8 + sz + (sz % 2);
+        }
+        const n = Math.floor(dataSz / 2);
+        const samples = new Float32Array(n);
+        for (let s = 0; s < n; s++) {
+          samples[s] = raw.readInt16LE(dataOff + s * 2) / 32768;
+        }
+        const offsetSamples = Math.round(m.offsetSec * sampleRate);
+        return { samples, offsetSamples };
+      });
+      const totalSamples = Math.max(
+        1,
+        ...decodedMembers.map((d) => d.offsetSamples + d.samples.length)
+      );
+      const mixL = new Float32Array(totalSamples);
+      const mixR = new Float32Array(totalSamples);
+      const perVoiceGain = 1 / Math.sqrt(decodedMembers.length);
+      for (const d of decodedMembers) {
+        for (let s = 0; s < d.samples.length; s++) {
+          const v = d.samples[s] * perVoiceGain;
+          mixL[d.offsetSamples + s] += v;
+          mixR[d.offsetSamples + s] += v;
+        }
+      }
+      const mixBuf: StereoBuffer = { sampleRate, left: mixL, right: mixR };
+      softLimit(mixBuf, dbToGain(-1));
+      const dataBuf = Buffer.alloc(totalSamples * 2);
+      for (let s = 0; s < totalSamples; s++) {
+        const v = Math.max(-1, Math.min(1, mixBuf.left[s]));
+        dataBuf.writeInt16LE(Math.round(v * 32767), s * 2);
+      }
+      const wavHdr = Buffer.alloc(44);
+      wavHdr.write('RIFF', 0);
+      wavHdr.writeUInt32LE(36 + dataBuf.length, 4);
+      wavHdr.write('WAVE', 8);
+      wavHdr.write('fmt ', 12);
+      wavHdr.writeUInt32LE(16, 16);
+      wavHdr.writeUInt16LE(1, 20);
+      wavHdr.writeUInt16LE(1, 22);
+      wavHdr.writeUInt32LE(sampleRate, 24);
+      wavHdr.writeUInt32LE(sampleRate * 2, 28);
+      wavHdr.writeUInt16LE(2, 32);
+      wavHdr.writeUInt16LE(16, 34);
+      wavHdr.write('data', 36);
+      wavHdr.writeUInt32LE(dataBuf.length, 40);
+      fs.writeFileSync(outWav, Buffer.concat([wavHdr, dataBuf]));
+      dur = totalSamples / sampleRate;
+      if (fs.existsSync(memberInfo[0].alignPath)) {
+        alignPayload = JSON.parse(fs.readFileSync(memberInfo[0].alignPath, 'utf8')) as {
+          hash?: string;
+          alignment?: AlignmentData;
+        };
+      }
+
+      const rawStartSec =
+        beat.simultaneousWith && beatStartById.has(beat.simultaneousWith)
+          ? beatStartById.get(beat.simultaneousWith)!
+          : cursorSec;
+      const startSec = roundToFrameSec(rawStartSec);
+      const endSec = roundToFrameSec(startSec + dur);
+      beatStartById.set(beat.id, startSec);
+
+      chorusMembers = memberInfo.map((m) => {
+        const spPayload = fs.existsSync(m.alignPath)
+          ? (JSON.parse(fs.readFileSync(m.alignPath, 'utf8')) as { alignment?: AlignmentData })
+          : {};
+        const spStart = Number((startSec + m.offsetSec).toFixed(3));
+        const spWords = mapWordsToTextVn(extractWordTimestamps(spPayload.alignment), beat.textVn).map((w) => ({
+          word: w.word,
+          startSec: Number((spStart + w.startSec).toFixed(3)),
+          endSec: Number((spStart + w.endSec).toFixed(3)),
+        }));
+        return {
+          speakerId: m.speakerId,
+          audioFile: `${beat.id}_${m.speakerId}.wav`,
+          offsetSec: m.offsetSec,
+          startSec: spStart,
+          endSec: Number((spStart + m.durationSec).toFixed(3)),
+          durationSec: Number(m.durationSec.toFixed(3)),
+          words: spWords,
+        };
+      });
+
+      const leadWords = chorusMembers[0]?.words ?? [];
+      timelineBeats.push({
+        id: beat.id,
+        speakerId: beat.speakerId,
+        mood: beat.mood,
+        textVn: beat.textVn,
+        hash: alignPayload.hash ?? '',
+        ...(beat.simultaneousWith ? { simultaneousWith: beat.simultaneousWith } : {}),
+        chorusMembers,
+        startSec,
+        endSec,
+        durationSec: Number(dur.toFixed(3)),
+        words: leadWords,
+      });
+
+      wavFiles.push({ file: outWav, startSec });
+
+      const gapSec = (beat.pauseAfterSec ?? 0) + (beat.extraGapAfterSec ?? 0);
+      cursorSec = roundToFrameSec(Math.max(cursorSec, endSec) + gapSec);
+      continue;
+    }
+
     let sourceAudio: string;
     let alignJson = path.join(beatsDir, `${beat.id}.timestamps.json`);
     const ffmpegTrimArgs: string[] = [];
@@ -582,7 +884,7 @@ async function main() {
         { stdio: 'ignore' }
       );
 
-      if (fxMode === 'phone' || fxMode === 'inner') {
+      if (fxMode === 'phone' || fxMode === 'inner' || fxMode === 'radio') {
         const raw = fs.readFileSync(outWav);
         let dataOff = 12;
         let dataSz = 0;
@@ -621,6 +923,22 @@ async function main() {
               buf.right[i] = comp + hiss;
             }
             softLimit(buf, dbToGain(-1));
+          } else if (fxMode === 'radio') {
+            // Old transistor radio filter: band-pass ~400–3000 Hz + light static noise underneath
+            applyBiquad(buf, 'highpass', 400, 0.8);
+            applyBiquad(buf, 'highpass', 400, 0.8);
+            applyBiquad(buf, 'lowpass', 3000, 0.85);
+            applyBiquad(buf, 'lowpass', 3000, 0.85);
+            const rng = createRng(3107);
+            const staticGain = dbToGain(-34);
+            for (let s = 0; s < buf.left.length; s++) {
+              const hiss = (rng() * 2 - 1) * staticGain;
+              const crackle = rng() < 0.0012 ? (rng() * 2 - 1) * dbToGain(-22) : 0;
+              const v = buf.left[s] * 1.18 + hiss + crackle;
+              buf.left[s] = v;
+              buf.right[s] = v;
+            }
+            softLimit(buf, dbToGain(-1));
           } else if (fxMode === 'inner') {
             applyBiquad(buf, 'lowpass', 2400, 0.707);
             applyReverb(buf, { wet: 0.35, decaySec: 0.9 });
@@ -635,7 +953,7 @@ async function main() {
       }
     }
 
-    const dur = trimWavSilence(outWav, -50, 0.02);
+    dur = trimWavSilence(outWav, -50, 0.02);
 
     if (fxMode === 'far_fade') {
       const raw = fs.readFileSync(outWav);
@@ -685,7 +1003,7 @@ async function main() {
     const endSec = roundToFrameSec(startSec + dur);
     beatStartById.set(beat.id, startSec);
 
-    const alignPayload = fs.existsSync(alignJson)
+    alignPayload = fs.existsSync(alignJson)
       ? (JSON.parse(fs.readFileSync(alignJson, 'utf8')) as {
           hash?: string;
           alignment?: AlignmentData;
@@ -698,13 +1016,15 @@ async function main() {
         ? trimStart + beat.playbackOf.trimDurationSec
         : Infinity;
 
-    const words = extractWordTimestamps(alignPayload.alignment)
-      .filter((w) => w.startSec >= trimStart - 0.01 && w.endSec <= trimEnd + 0.05)
-      .map((w) => ({
-        word: w.word,
-        startSec: Number((startSec + (w.startSec - trimStart)).toFixed(3)),
-        endSec: Number((startSec + (w.endSec - trimStart)).toFixed(3)),
-      }));
+    const extracted = extractWordTimestamps(alignPayload.alignment).filter(
+      (w) => w.startSec >= trimStart - 0.01 && w.endSec <= trimEnd + 0.05
+    );
+    const aligned = beat.playbackOf ? extracted : mapWordsToTextVn(extracted, beat.textVn);
+    const words = aligned.map((w) => ({
+      word: w.word,
+      startSec: Number((startSec + (w.startSec - trimStart)).toFixed(3)),
+      endSec: Number((startSec + (w.endSec - trimStart)).toFixed(3)),
+    }));
 
     timelineBeats.push({
       id: beat.id,

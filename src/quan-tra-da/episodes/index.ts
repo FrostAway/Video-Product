@@ -1,4 +1,5 @@
 import type React from 'react';
+import { Bt01Compositions } from './bt01/compositions';
 import { Ep01Compositions } from './ep01-mua-tai/compositions';
 import { Ep02Compositions } from './ep02-tien-bo/compositions';
 import { Ep03Compositions } from './ep03-tra-gop-diem/compositions';
@@ -17,4 +18,5 @@ export const EPISODES: readonly React.FC[] = [
   Ep04Compositions,
   Ep05Compositions,
   Ep06Compositions,
+  Bt01Compositions,
 ];

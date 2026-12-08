@@ -13,7 +13,7 @@ import { bacTaiDefinition, bacTaiOutfits } from '../../characters/bacTai';
 import { buildCastState } from '../../characters/base';
 import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
 import { EP03_STAGING } from './staging';
-import { TAI_MOTORBIKE_ANCHORS, TaiMotorbike } from './props/TaiMotorbike';
+import { TAI_MOTORBIKE_ANCHORS, TaiMotorbike } from '../../shared/props/TaiMotorbike';
 
 // Kit view mapping: 'side_left' = turned toward SCREEN-LEFT -> CHAR-LEFT side nearer camera.
 

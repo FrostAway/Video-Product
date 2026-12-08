@@ -2,14 +2,17 @@ import type { ReactNode } from 'react';
 import type { PosePresetName } from '@pinla/character-kit/presets/poses';
 import type {
   CharacterAppearance,
+  DressShirtTieConfig,
   EmotionType,
   FaceMaskConfig,
   FootwearConfig,
+  HairStyle,
   HalfHelmetConfig,
   HatBadgeConfig,
   HeldProp,
   MustacheConfig,
   PoloShirtConfig,
+  PriceTagConfig,
   ScarfCheckeredConfig,
   ScarfStripesConfig,
   ShortsConfig,
@@ -119,6 +122,24 @@ export interface OutfitSpec {
   faceFlush?: number;
   /** K45: flush tint color. */
   faceFlushColor?: string;
+  /** K46: outermost layer type for layered_tee ('tee' | 'dress_shirt_tie'). */
+  layeredTeeOuterType?: 'tee' | 'dress_shirt_tie';
+  /** K46: dress shirt + tie config when layeredTeeOuterType === 'dress_shirt_tie'. */
+  dressShirt?: DressShirtTieConfig;
+  /** K47: per-layer collar rim colors for layered_tee. */
+  layeredTeeCollarColors?: Array<string | undefined>;
+  /** K49: pockets turned out progress (0..1.2). */
+  pocketsOut?: number;
+  /** K49: pocket lining color. */
+  liningColor?: string;
+  /** K51: optional per-episode hair style override (e.g. Phong changes hair every issue). */
+  hairStyle?: HairStyle;
+  /** K51: darker hairline root band color for spiky_up. */
+  rootColor?: string;
+  /** K52: buck teeth toggle. */
+  buckTeeth?: boolean;
+  /** K50: hanging price tag accessory. */
+  priceTag?: PriceTagConfig | null;
   /** Headwear (set to `null` to remove default hat). */
   headwear?: CharacterAppearance['accessories']['hat'];
   /** K37: half-face helmet options when headwear === 'half_helmet'. */
@@ -176,10 +197,13 @@ export interface OutfitSpec {
     rightHand?: HeldProp | null;
     twoHand?: CharacterAppearance['accessories']['twoHandProp'];
   };
-  /** Garment and prop color overrides. */
+  /** Garment, hair, and prop color overrides. */
   colors?: Partial<
     Pick<
       CharacterAppearance['colors'],
+      | 'hair'
+      | 'hairHighlight'
+      | 'hairShadow'
       | 'shirt'
       | 'sleeve'
       | 'coatColor'
@@ -240,8 +264,10 @@ export type DialogueBeat = {
   extraGapAfterSec?: number;
   /** Optional: start at the same time as another beat ID (mixed simultaneously in master audio). */
   simultaneousWith?: string;
-  /** Optional voice FX applied post-TTS ('phone' band-pass, 'inner' reverb+lowpass, 'far_fade' large reverb+fade-out). */
-  voiceFx?: 'phone' | 'inner' | 'far_fade';
+  /** Optional voice FX applied post-TTS ('phone' band-pass, 'inner' reverb+lowpass, 'far_fade' large reverb+fade-out, 'radio' old radio band-pass + static). */
+  voiceFx?: 'phone' | 'inner' | 'far_fade' | 'radio';
+  /** Optional chorus speakers: generates one TTS file per speaker and mixes them as a single beat with 0–80ms offsets. */
+  chorusSpeakers?: readonly SpeakerId[];
   /** Filled from the generated timeline JSON. */
   startSec?: number;
   /** Filled from the generated timeline JSON. */
@@ -279,6 +305,17 @@ export interface WordTimestamp {
   endSec: number;
 }
 
+/** Per-speaker timing info for a chorus beat (used for per-speaker lip-sync). */
+export interface GeneratedChorusMemberTiming {
+  speakerId: SpeakerId;
+  audioFile: string;
+  offsetSec: number;
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+  words: WordTimestamp[];
+}
+
 /** Generated timeline entry written by `scripts/generate-quan-tra-da-voice.ts`. */
 export interface GeneratedBeatTiming {
   id: string;
@@ -287,6 +324,7 @@ export interface GeneratedBeatTiming {
   textVn: string;
   hash: string;
   simultaneousWith?: string;
+  chorusMembers?: GeneratedChorusMemberTiming[];
   startSec: number;
   endSec: number;
   durationSec: number;

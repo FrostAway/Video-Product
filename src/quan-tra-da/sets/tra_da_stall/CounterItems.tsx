@@ -53,21 +53,33 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
     count: counterLayout?.candyJars?.count ?? DEFAULT_COUNTER_LAYOUT.candyJars.count,
     visible: counterLayout?.candyJars?.visible ?? true,
   };
+  const packets = {
+    x: counterLayout?.seedPackets?.x ?? 430,
+    y: counterLayout?.seedPackets?.y ?? counterTopY - 186,
+    count: counterLayout?.seedPackets?.count ?? 6,
+    spacing: counterLayout?.seedPackets?.spacing ?? 56,
+    visible: counterLayout?.seedPackets?.visible ?? true,
+  };
+  const packetSpan = Math.max(80, packets.count * packets.spacing + 19);
 
   return (
     <g data-part="counter_items">
       {/* String of hanging sunflower-seed packets raised together with the awning (just under valance) */}
-      <g transform={`translate(430, ${counterTopY - 186})`}>
+      {packets.visible && (
+      <g transform={`translate(${packets.x}, ${packets.y})`}>
         <path
-          d="M 0 0 Q 175 14, 355 0"
+          d={`M 0 0 Q ${packetSpan * 0.5} 14, ${packetSpan} 0`}
           fill="none"
           stroke={stroke}
           strokeWidth={2.6}
         />
-        {[28, 84, 140, 196, 252, 308].map((px, idx) => (
+        {Array.from({ length: packets.count }, (_, idx) => {
+          const px = 28 + idx * packets.spacing;
+          const isEnd = idx === 0 || idx === packets.count - 1;
+          return (
           <g
             key={px}
-            transform={`translate(${px}, ${idx === 0 || idx === 5 ? 3 : 7}) rotate(${idx % 2 === 0 ? -3 : 3})`}
+            transform={`translate(${px}, ${isEnd ? 3 : 7}) rotate(${idx % 2 === 0 ? -3 : 3})`}
           >
             <rect
               x={-15}
@@ -114,8 +126,10 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
               />
             </g>
           </g>
-        ))}
+          );
+        })}
       </g>
+      )}
 
       {/* Tea cup tray + upturned small cups */}
       {tray.visible && (

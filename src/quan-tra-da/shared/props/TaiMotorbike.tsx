@@ -1,7 +1,7 @@
 import React from 'react';
-import { getBikePalette } from '../../../sets/tra_da_stall/BikeFrontArt';
-import { STALL_STYLE, type StallLighting } from '../../../sets/tra_da_stall/anchors';
-import { VIETNAMESE_FONT_FAMILY } from '../../../shared/Subtitle';
+import { getBikePalette } from '../../sets/tra_da_stall/BikeFrontArt';
+import { STALL_STYLE, type StallLighting } from '../../sets/tra_da_stall/anchors';
+import { VIETNAMESE_FONT_FAMILY } from '../Subtitle';
 
 export type TaiMotorbikeState = 'parked' | 'idle' | 'riding';
 

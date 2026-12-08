@@ -16,6 +16,7 @@ import type {
   CharacterPerformance,
   CharacterRenderLayer,
   CharacterView,
+  CountFingersConfig,
   EmotionType,
   HandGesture,
   HandGripMode,
@@ -73,6 +74,8 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   rotation?: number;
   handGesture?: HandGesture;
   leftHandGesture?: HandGesture;
+  leftHandCountFingers?: CountFingersConfig;
+  rightHandCountFingers?: CountFingersConfig;
   /** Optional per-hand grip layering override ('auto' | 'grip_back' | 'grip_palm'). */
   leftHandGripMode?: HandGripMode;
   rightHandGripMode?: HandGripMode;
@@ -112,6 +115,8 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   blinkOverride?: number;
   renderLayer?: CharacterRenderLayer;
   freezePose?: boolean;
+  /** K53: tablet anchor mode ('both' | 'left' | 'right'). */
+  tabletAnchorSide?: CharacterPerformance['tabletAnchorSide'];
   customSlots?: CharacterCustomSlots;
 }
 
@@ -133,6 +138,8 @@ const SEATED_POSES: ReadonlySet<PosePresetName> = new Set([
   'hunched',
   'sit_sideways_crossed',
   'ride_straddle',
+  'hold_tablet_two_hands',
+  'tap_tablet',
 ]);
 
 /** Maps series-level emotion aliases onto native `@pinla/character-kit` EmotionType values. */
@@ -276,10 +283,24 @@ export function buildCharacterAppearance(
       faceFlush: mergedOutfit.faceFlush ?? base.styles.faceFlush,
       faceFlushColor:
         mergedOutfit.faceFlushColor ?? base.styles.faceFlushColor,
+      layeredTeeOuterType:
+        mergedOutfit.layeredTeeOuterType ?? base.styles.layeredTeeOuterType,
+      dressShirt: mergedOutfit.dressShirt ?? base.styles.dressShirt,
+      layeredTeeCollarColors:
+        mergedOutfit.layeredTeeCollarColors ?? base.styles.layeredTeeCollarColors,
+      pocketsOut: mergedOutfit.pocketsOut ?? base.styles.pocketsOut,
+      liningColor: mergedOutfit.liningColor ?? base.styles.liningColor,
+      hairStyle: mergedOutfit.hairStyle ?? base.styles.hairStyle,
+      rootColor: mergedOutfit.rootColor ?? base.styles.rootColor,
+      buckTeeth: mergedOutfit.buckTeeth ?? base.styles.buckTeeth,
     },
     accessories: {
       ...base.accessories,
       ...mergedOutfit.accessories,
+      priceTag:
+        mergedOutfit.priceTag !== undefined
+          ? mergedOutfit.priceTag
+          : base.accessories.priceTag,
       hat:
         mergedOutfit.headwear !== undefined
           ? mergedOutfit.headwear
@@ -362,6 +383,8 @@ export function buildCastState<TVariant extends string>(
     rotation,
     handGesture,
     leftHandGesture,
+    leftHandCountFingers,
+    rightHandCountFingers,
     leftHandGripMode,
     rightHandGripMode,
     leftWristRotationOverride,
@@ -389,6 +412,7 @@ export function buildCastState<TVariant extends string>(
     mouthParams,
     speechCoupling,
     blinkOverride,
+    tabletAnchorSide,
   } = props;
 
   const resolvedOutfit: OutfitSpec | undefined =
@@ -459,6 +483,8 @@ export function buildCastState<TVariant extends string>(
     secondary,
     leftHand: leftHandGesture ?? pose.leftHand,
     rightHand: handGesture ?? pose.rightHand,
+    leftHandCountFingers,
+    rightHandCountFingers,
     leftHandGripMode,
     rightHandGripMode,
     leftWristRotationOverride: leftWristRotationOverride ?? pose.leftWristRotationOverride,
@@ -472,6 +498,7 @@ export function buildCastState<TVariant extends string>(
       farArmOverFarLeg !== undefined ? farArmOverFarLeg : pose.farArmOverFarLeg,
     seatDrop,
     squashY: (pose.squashY ?? 0) + squashYOffset,
+    tabletAnchorSide: tabletAnchorSide ?? pose.tabletAnchorSide,
   };
 
   const worldSockets = getCharacterWorldSockets(appearance, performance, {

@@ -3,6 +3,7 @@ import {
   TRA_DA_STALL_ANCHORS,
   type CounterItemsLayout,
 } from '../../sets/TraDaStall';
+import { LUC_MU_LAYER_COLORS } from '../../shared/lucTeePresets';
 import { SHARED_STAGING_POSITIONS } from '../../shared/stagingPositions';
 import type { OutfitSpec } from '../../shared/types';
 
@@ -16,7 +17,7 @@ import type { OutfitSpec } from '../../shared/types';
 export const LUC_EP02_OUTFIT: OutfitSpec = {
   ...lucOutfits.default,
   top: 'layered_tee',
-  layeredTeeColors: ['#F2C94C', '#A3192A', '#F5F5F5'],
+  layeredTeeColors: ['#F2C94C', LUC_MU_LAYER_COLORS.shirt, '#F5F5F5'],
   layeredTeeStripes: [
     null,
     null,

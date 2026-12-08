@@ -14,10 +14,17 @@ export interface SubtitleTrackProps {
   beats: readonly DialogueBeat[];
   /** Optional timed subtitle lines outside dialogue beats (e.g. S21 notebook insert). */
   extraLines?: readonly ExtraSubtitleLine[];
+  /** Which beat text field to display (default `'textEn'` for ep01–ep03). */
+  textField?: 'textEn' | 'textVn';
   /** Maximum characters per line (default 32). */
   maxCharsPerLine?: number;
   /** Maximum lines shown simultaneously (default 2). */
   maxLines?: number;
+  /** Optional layout overrides for landscape (1920x1080) compositions. */
+  bottomPx?: number;
+  leftPx?: number;
+  rightPx?: number;
+  fontSize?: number;
 }
 
 interface TimedSubtitleChunk {
@@ -139,8 +146,13 @@ function splitEnglishSubtitleChunks(
 export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({
   beats,
   extraLines = [],
+  textField = 'textEn',
   maxCharsPerLine = 32,
   maxLines = 2,
+  bottomPx,
+  leftPx,
+  rightPx,
+  fontSize = 44,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -153,8 +165,9 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({
       if (beat.simultaneousWith) continue;
       if (beat.startSec === undefined || beat.endSec === undefined) continue;
 
+      const rawText = (textField === 'textVn' ? beat.textVn : beat.textEn) ?? '';
       const textChunks = splitEnglishSubtitleChunks(
-        beat.textEn ?? '',
+        rawText,
         maxCharsPerLine,
         maxLines
       );
@@ -201,22 +214,23 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({
     }
 
     return result;
-  }, [beats, extraLines, maxCharsPerLine, maxLines]);
+  }, [beats, extraLines, textField, maxCharsPerLine, maxLines]);
 
   const active = chunks.find(
     (c) => timeSec >= c.startSec && timeSec <= c.endSec
   );
   if (!active) return null;
 
-  // Above the bottom 20% of 1920px (384px) + clear of right 120px Shorts UI
-  const bottomMargin = Math.max(Math.ceil(HEIGHT * 0.2) + 16, SHORTS_SAFE_ZONE.bottom);
-  const rightMargin = Math.max(140, SHORTS_SAFE_ZONE.right);
+  // Above the bottom 20% of 1920px (384px) + clear of right 120px Shorts UI (unless overridden)
+  const bottomMargin = bottomPx ?? Math.max(Math.ceil(HEIGHT * 0.2) + 16, SHORTS_SAFE_ZONE.bottom);
+  const leftMargin = leftPx ?? SHORTS_SAFE_ZONE.left;
+  const rightMargin = rightPx ?? Math.max(140, SHORTS_SAFE_ZONE.right);
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: SHORTS_SAFE_ZONE.left,
+        left: leftMargin,
         right: rightMargin,
         bottom: bottomMargin,
         display: 'flex',
@@ -232,7 +246,7 @@ export const SubtitleTrack: React.FC<SubtitleTrackProps> = ({
           key={idx}
           style={{
             fontFamily: VIETNAMESE_FONT_FAMILY,
-            fontSize: 44,
+            fontSize,
             fontWeight: 800,
             lineHeight: 1.28,
             color: '#FFFFFF',

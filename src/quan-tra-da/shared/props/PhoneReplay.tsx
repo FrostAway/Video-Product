@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
-import { VIETNAMESE_FONT_FAMILY } from '../../../shared/Subtitle';
+import { VIETNAMESE_FONT_FAMILY } from '../Subtitle';
 
 export const PHONE_REPLAY_ID = 'phone_replay';
 

@@ -6,6 +6,7 @@ import {
 } from '@pinla/character-kit/rigMath';
 import type { CharacterView } from '@pinla/character-kit/types';
 import { buildCastState, lucDefinition, lucOutfits } from '../../characters';
+import { LUC_MU_LAYER_COLORS } from '../../shared/lucTeePresets';
 import type { SeriesGesture } from '../../shared/types';
 import { LUC_EP02_OUTFIT } from './staging';
 
@@ -120,7 +121,7 @@ export const LucEp02Overlay: React.FC<LucEp02OverlayProps> = ({
       <g key={`luc-sleeve-peek-${side}`} data-part={`luc-ep02-sleeve-${side}`}>
         <polygon
           points={`${p0L.x.toFixed(2)},${p0L.y.toFixed(2)} ${p1L.x.toFixed(2)},${p1L.y.toFixed(2)} ${p1R.x.toFixed(2)},${p1R.y.toFixed(2)} ${p0R.x.toFixed(2)},${p0R.y.toFixed(2)}`}
-          fill="#A3192A"
+          fill={LUC_MU_LAYER_COLORS.shirt}
           stroke={strokeColor}
           strokeWidth={detailStroke * 0.85}
           strokeLinejoin="round"
@@ -148,7 +149,7 @@ export const LucEp02Overlay: React.FC<LucEp02OverlayProps> = ({
           {/* Dark red #A3192A sliver (~6px at MS scale, widens when pulled) */}
           <path
             d={`M ${colX - outerW * 1.04} 0 Q ${colX} ${26.5 + pullQ}, ${colX + outerW * 1.04} 0 Q ${colX} ${18.5 + pull * 0.5}, ${colX - outerW * 1.04} 0 Z`}
-            fill="#A3192A"
+            fill={LUC_MU_LAYER_COLORS.shirt}
           />
           <path
             d={`M ${colX - outerW * 1.04} 0 Q ${colX} ${26.5 + pullQ}, ${colX + outerW * 1.04} 0`}
@@ -160,7 +161,7 @@ export const LucEp02Overlay: React.FC<LucEp02OverlayProps> = ({
           {/* Black collar band #151515 (~5px at sheet scale) around neck */}
           <path
             d={`M ${colX - outerW * 0.94} -1 Q ${colX} ${19 + pull * 0.7}, ${colX + outerW * 0.94} -1 Q ${colX} ${12 + pull * 0.3}, ${colX - outerW * 0.94} -1 Z`}
-            fill="#151515"
+            fill={LUC_MU_LAYER_COLORS.collar}
           />
           <path
             d={`M ${colX - outerW * 0.94} -0.5 Q ${colX} ${19 + pull * 0.7}, ${colX + outerW * 0.94} -0.5`}

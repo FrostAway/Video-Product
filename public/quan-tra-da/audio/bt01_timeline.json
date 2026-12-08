@@ -1,0 +1,3530 @@
+{
+  "episode": "bt01",
+  "modelId": "eleven_v4",
+  "totalDurationSec": 215,
+  "beats": [
+    {
+      "id": "bt01_b01",
+      "speakerId": "tuan",
+      "mood": "shouting",
+      "textVn": "Đọc tin MU trước! MU THẮNG! Ghi chữ in hoa cho tao!",
+      "hash": "ac465917817257d9",
+      "startSec": 0.8,
+      "endSec": 4.667,
+      "durationSec": 3.874,
+      "words": [
+        {
+          "word": "Đọc",
+          "startSec": 0.88,
+          "endSec": 1.04
+        },
+        {
+          "word": "tin",
+          "startSec": 1.12,
+          "endSec": 1.2
+        },
+        {
+          "word": "MU",
+          "startSec": 1.28,
+          "endSec": 1.52
+        },
+        {
+          "word": "trước!",
+          "startSec": 1.6,
+          "endSec": 2.04
+        },
+        {
+          "word": "MU",
+          "startSec": 2.384,
+          "endSec": 2.56
+        },
+        {
+          "word": "THẮNG!",
+          "startSec": 2.64,
+          "endSec": 3.16
+        },
+        {
+          "word": "Ghi",
+          "startSec": 3.36,
+          "endSec": 3.44
+        },
+        {
+          "word": "chữ",
+          "startSec": 3.52,
+          "endSec": 3.68
+        },
+        {
+          "word": "in",
+          "startSec": 3.76,
+          "endSec": 3.84
+        },
+        {
+          "word": "hoa",
+          "startSec": 3.92,
+          "endSec": 4
+        },
+        {
+          "word": "cho",
+          "startSec": 4.08,
+          "endSec": 4.16
+        },
+        {
+          "word": "tao!",
+          "startSec": 4.24,
+          "endSec": 4.88
+        }
+      ]
+    },
+    {
+      "id": "bt01_b02",
+      "speakerId": "luc",
+      "mood": "sleepy startled",
+      "textVn": "…Ừ đúng.",
+      "hash": "0cee0716fcfaf7ab",
+      "startSec": 4.867,
+      "endSec": 6.8,
+      "durationSec": 1.92,
+      "words": [
+        {
+          "word": "…Ừ",
+          "startSec": 6.067,
+          "endSec": 6.307
+        },
+        {
+          "word": "đúng.",
+          "startSec": 6.467,
+          "endSec": 6.867
+        }
+      ]
+    },
+    {
+      "id": "bt01_b03",
+      "speakerId": "luc",
+      "mood": "fake serious anchor",
+      "textVn": "Xin chào quý vị, đây là Tin Nóng Như Trà… Đá.",
+      "hash": "377ffc3405fea0b7",
+      "startSec": 10.3,
+      "endSec": 14.533,
+      "durationSec": 4.232,
+      "words": [
+        {
+          "word": "Xin",
+          "startSec": 10.94,
+          "endSec": 11.1
+        },
+        {
+          "word": "chào",
+          "startSec": 11.14,
+          "endSec": 11.26
+        },
+        {
+          "word": "quý",
+          "startSec": 11.3,
+          "endSec": 11.42
+        },
+        {
+          "word": "vị,",
+          "startSec": 11.46,
+          "endSec": 11.9
+        },
+        {
+          "word": "đây",
+          "startSec": 11.98,
+          "endSec": 12.14
+        },
+        {
+          "word": "là",
+          "startSec": 12.22,
+          "endSec": 12.3
+        },
+        {
+          "word": "Tin",
+          "startSec": 12.38,
+          "endSec": 12.54
+        },
+        {
+          "word": "Nóng",
+          "startSec": 12.62,
+          "endSec": 12.78
+        },
+        {
+          "word": "Như",
+          "startSec": 12.86,
+          "endSec": 13.02
+        },
+        {
+          "word": "Trà…",
+          "startSec": 13.1,
+          "endSec": 13.5
+        },
+        {
+          "word": "Đá.",
+          "startSec": 14.12,
+          "endSec": 14.54
+        }
+      ]
+    },
+    {
+      "id": "bt01_b04",
+      "speakerId": "luc",
+      "mood": "earnest",
+      "textVn": "Tôi là Lực, người duy nhất phố này chưa thua trận nào… vì đội nào thắng, tôi theo đội đó.",
+      "hash": "e73e1a8ca2c8fc47",
+      "startSec": 14.833,
+      "endSec": 20.267,
+      "durationSec": 5.429,
+      "words": [
+        {
+          "word": "Tôi",
+          "startSec": 14.966,
+          "endSec": 14.993
+        },
+        {
+          "word": "là",
+          "startSec": 15.073,
+          "endSec": 15.153
+        },
+        {
+          "word": "Lực,",
+          "startSec": 15.193,
+          "endSec": 15.713
+        },
+        {
+          "word": "người",
+          "startSec": 15.753,
+          "endSec": 15.953
+        },
+        {
+          "word": "duy",
+          "startSec": 16.033,
+          "endSec": 16.193
+        },
+        {
+          "word": "nhất",
+          "startSec": 16.273,
+          "endSec": 16.433
+        },
+        {
+          "word": "phố",
+          "startSec": 16.473,
+          "endSec": 16.593
+        },
+        {
+          "word": "này",
+          "startSec": 16.673,
+          "endSec": 16.833
+        },
+        {
+          "word": "chưa",
+          "startSec": 16.913,
+          "endSec": 17.073
+        },
+        {
+          "word": "thua",
+          "startSec": 17.153,
+          "endSec": 17.233
+        },
+        {
+          "word": "trận",
+          "startSec": 17.313,
+          "endSec": 17.473
+        },
+        {
+          "word": "nào…",
+          "startSec": 17.513,
+          "endSec": 17.873
+        },
+        {
+          "word": "vì",
+          "startSec": 18.353,
+          "endSec": 18.593
+        },
+        {
+          "word": "đội",
+          "startSec": 18.673,
+          "endSec": 18.753
+        },
+        {
+          "word": "nào",
+          "startSec": 18.833,
+          "endSec": 18.913
+        },
+        {
+          "word": "thắng,",
+          "startSec": 18.993,
+          "endSec": 19.473
+        },
+        {
+          "word": "tôi",
+          "startSec": 19.513,
+          "endSec": 19.593
+        },
+        {
+          "word": "theo",
+          "startSec": 19.633,
+          "endSec": 19.753
+        },
+        {
+          "word": "đội",
+          "startSec": 19.793,
+          "endSec": 19.873
+        },
+        {
+          "word": "đó.",
+          "startSec": 19.953,
+          "endSec": 20.513
+        }
+      ]
+    },
+    {
+      "id": "bt01_b05",
+      "speakerId": "chu_bay",
+      "mood": "deadpan",
+      "textVn": "iPad thuê tính theo phút đấy nhé.",
+      "hash": "be3a1c8ecd7567af",
+      "startSec": 20.667,
+      "endSec": 22.5,
+      "durationSec": 1.823,
+      "words": [
+        {
+          "word": "iPad",
+          "startSec": 20.748,
+          "endSec": 21.068
+        },
+        {
+          "word": "thuê",
+          "startSec": 21.308,
+          "endSec": 21.468
+        },
+        {
+          "word": "tính",
+          "startSec": 21.548,
+          "endSec": 21.628
+        },
+        {
+          "word": "theo",
+          "startSec": 21.708,
+          "endSec": 21.828
+        },
+        {
+          "word": "phút",
+          "startSec": 21.868,
+          "endSec": 22.028
+        },
+        {
+          "word": "đấy",
+          "startSec": 22.108,
+          "endSec": 22.188
+        },
+        {
+          "word": "nhé.",
+          "startSec": 22.228,
+          "endSec": 22.748
+        }
+      ]
+    },
+    {
+      "id": "bt01_b06",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Giữa tuần: Arsenal hòa Brentford một đều. MU thua Newcastle hai một.",
+      "hash": "485d76ab77018ba8",
+      "startSec": 22.9,
+      "endSec": 28.267,
+      "durationSec": 5.378,
+      "words": [
+        {
+          "word": "Giữa",
+          "startSec": 23.06,
+          "endSec": 23.14
+        },
+        {
+          "word": "tuần:",
+          "startSec": 23.22,
+          "endSec": 23.86
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 23.94,
+          "endSec": 24.42
+        },
+        {
+          "word": "hòa",
+          "startSec": 24.5,
+          "endSec": 24.74
+        },
+        {
+          "word": "Brentford",
+          "startSec": 24.78,
+          "endSec": 25.3
+        },
+        {
+          "word": "một",
+          "startSec": 25.38,
+          "endSec": 25.54
+        },
+        {
+          "word": "đều.",
+          "startSec": 25.58,
+          "endSec": 26.26
+        },
+        {
+          "word": "MU",
+          "startSec": 26.34,
+          "endSec": 26.66
+        },
+        {
+          "word": "thua",
+          "startSec": 26.74,
+          "endSec": 26.9
+        },
+        {
+          "word": "Newcastle",
+          "startSec": 26.98,
+          "endSec": 27.62
+        },
+        {
+          "word": "hai",
+          "startSec": 27.78,
+          "endSec": 27.86
+        },
+        {
+          "word": "một.",
+          "startSec": 28.02,
+          "endSec": 28.34
+        }
+      ]
+    },
+    {
+      "id": "bt01_b07",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Hai trận này quán cãi xong rồi, ai chưa xem thì xem tập hai với tập ba.",
+      "hash": "28342cc6775d2833",
+      "startSec": 28.567,
+      "endSec": 32.7,
+      "durationSec": 4.147,
+      "words": [
+        {
+          "word": "Hai",
+          "startSec": 28.647,
+          "endSec": 28.727
+        },
+        {
+          "word": "trận",
+          "startSec": 28.807,
+          "endSec": 28.967
+        },
+        {
+          "word": "này",
+          "startSec": 29.007,
+          "endSec": 29.127
+        },
+        {
+          "word": "quán",
+          "startSec": 29.207,
+          "endSec": 29.367
+        },
+        {
+          "word": "cãi",
+          "startSec": 29.447,
+          "endSec": 29.607
+        },
+        {
+          "word": "xong",
+          "startSec": 29.687,
+          "endSec": 29.847
+        },
+        {
+          "word": "rồi,",
+          "startSec": 29.887,
+          "endSec": 30.487
+        },
+        {
+          "word": "ai",
+          "startSec": 30.527,
+          "endSec": 30.567
+        },
+        {
+          "word": "chưa",
+          "startSec": 30.647,
+          "endSec": 30.807
+        },
+        {
+          "word": "xem",
+          "startSec": 30.887,
+          "endSec": 31.127
+        },
+        {
+          "word": "thì",
+          "startSec": 31.207,
+          "endSec": 31.327
+        },
+        {
+          "word": "xem",
+          "startSec": 31.367,
+          "endSec": 31.447
+        },
+        {
+          "word": "tập",
+          "startSec": 31.527,
+          "endSec": 31.687
+        },
+        {
+          "word": "hai",
+          "startSec": 31.767,
+          "endSec": 31.847
+        },
+        {
+          "word": "với",
+          "startSec": 31.887,
+          "endSec": 31.967
+        },
+        {
+          "word": "tập",
+          "startSec": 32.007,
+          "endSec": 32.087
+        },
+        {
+          "word": "ba.",
+          "startSec": 32.167,
+          "endSec": 32.727
+        }
+      ]
+    },
+    {
+      "id": "bt01_b08",
+      "speakerId": "hung",
+      "mood": "annoyed",
+      "textVn": "Đừng nhắc…",
+      "hash": "15e9e0962f59bc52",
+      "startSec": 32.9,
+      "endSec": 33.7,
+      "durationSec": 0.806,
+      "words": [
+        {
+          "word": "Đừng",
+          "startSec": 33.22,
+          "endSec": 33.46
+        },
+        {
+          "word": "nhắc…",
+          "startSec": 33.5,
+          "endSec": 34.02
+        }
+      ]
+    },
+    {
+      "id": "bt01_b09",
+      "speakerId": "tuan",
+      "mood": "annoyed",
+      "textVn": "…nữa!",
+      "hash": "db9a7458fcff5006",
+      "startSec": 33.767,
+      "endSec": 36.133,
+      "durationSec": 2.374,
+      "words": [
+        {
+          "word": "…nữa!",
+          "startSec": 35.607,
+          "endSec": 36.327
+        }
+      ]
+    },
+    {
+      "id": "bt01_b10",
+      "speakerId": "luc",
+      "mood": "newsreader excited",
+      "textVn": "Tin nóng nhất tuần: derby Bắc Luân Đôn, Arsenal hú vía cầm hòa Tottenham một đều.",
+      "hash": "e0e6bb9fa23992c3",
+      "startSec": 36.533,
+      "endSec": 41.667,
+      "durationSec": 5.119,
+      "words": [
+        {
+          "word": "Tin",
+          "startSec": 36.606,
+          "endSec": 36.693
+        },
+        {
+          "word": "nóng",
+          "startSec": 36.773,
+          "endSec": 36.933
+        },
+        {
+          "word": "nhất",
+          "startSec": 37.013,
+          "endSec": 37.173
+        },
+        {
+          "word": "tuần:",
+          "startSec": 37.253,
+          "endSec": 37.813
+        },
+        {
+          "word": "derby",
+          "startSec": 37.853,
+          "endSec": 38.133
+        },
+        {
+          "word": "Bắc",
+          "startSec": 38.213,
+          "endSec": 38.293
+        },
+        {
+          "word": "Luân",
+          "startSec": 38.373,
+          "endSec": 38.493
+        },
+        {
+          "word": "Đôn,",
+          "startSec": 38.533,
+          "endSec": 38.933
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 39.093,
+          "endSec": 39.573
+        },
+        {
+          "word": "hú",
+          "startSec": 39.653,
+          "endSec": 39.813
+        },
+        {
+          "word": "vía",
+          "startSec": 39.893,
+          "endSec": 40.053
+        },
+        {
+          "word": "cầm",
+          "startSec": 40.133,
+          "endSec": 40.293
+        },
+        {
+          "word": "hòa",
+          "startSec": 40.373,
+          "endSec": 40.453
+        },
+        {
+          "word": "Tottenham",
+          "startSec": 40.533,
+          "endSec": 41.013
+        },
+        {
+          "word": "một",
+          "startSec": 41.093,
+          "endSec": 41.253
+        },
+        {
+          "word": "đều.",
+          "startSec": 41.333,
+          "endSec": 41.733
+        }
+      ]
+    },
+    {
+      "id": "bt01_b11",
+      "speakerId": "cuong",
+      "mood": "mocking",
+      "textVn": "Tụi mày may vớt được một điểm đấy, chứ không thì rỗng túi ra về.",
+      "hash": "099bf0bf8a253b1d",
+      "startSec": 41.967,
+      "endSec": 46.033,
+      "durationSec": 4.068,
+      "words": [
+        {
+          "word": "Tụi",
+          "startSec": 42.039,
+          "endSec": 42.167
+        },
+        {
+          "word": "mày",
+          "startSec": 42.207,
+          "endSec": 42.367
+        },
+        {
+          "word": "may",
+          "startSec": 42.447,
+          "endSec": 42.687
+        },
+        {
+          "word": "vớt",
+          "startSec": 42.767,
+          "endSec": 42.927
+        },
+        {
+          "word": "được",
+          "startSec": 43.007,
+          "endSec": 43.087
+        },
+        {
+          "word": "một",
+          "startSec": 43.127,
+          "endSec": 43.247
+        },
+        {
+          "word": "điểm",
+          "startSec": 43.327,
+          "endSec": 43.567
+        },
+        {
+          "word": "đấy,",
+          "startSec": 43.647,
+          "endSec": 44.087
+        },
+        {
+          "word": "chứ",
+          "startSec": 44.276,
+          "endSec": 44.367
+        },
+        {
+          "word": "không",
+          "startSec": 44.447,
+          "endSec": 44.607
+        },
+        {
+          "word": "thì",
+          "startSec": 44.687,
+          "endSec": 44.847
+        },
+        {
+          "word": "rỗng",
+          "startSec": 44.927,
+          "endSec": 45.167
+        },
+        {
+          "word": "túi",
+          "startSec": 45.207,
+          "endSec": 45.407
+        },
+        {
+          "word": "ra",
+          "startSec": 45.487,
+          "endSec": 45.567
+        },
+        {
+          "word": "về.",
+          "startSec": 45.647,
+          "endSec": 46.287
+        }
+      ]
+    },
+    {
+      "id": "bt01_b12",
+      "speakerId": "hung",
+      "mood": "smug",
+      "textVn": "Thì sao nào? Vẫn đầu bảng.",
+      "hash": "787f364e84251cb8",
+      "startSec": 46.333,
+      "endSec": 48.3,
+      "durationSec": 1.952,
+      "words": [
+        {
+          "word": "Thì",
+          "startSec": 46.481,
+          "endSec": 46.533
+        },
+        {
+          "word": "sao",
+          "startSec": 46.573,
+          "endSec": 46.733
+        },
+        {
+          "word": "nào?",
+          "startSec": 46.773,
+          "endSec": 47.293
+        },
+        {
+          "word": "Vẫn",
+          "startSec": 47.453,
+          "endSec": 47.613
+        },
+        {
+          "word": "đầu",
+          "startSec": 47.653,
+          "endSec": 47.853
+        },
+        {
+          "word": "bảng.",
+          "startSec": 47.893,
+          "endSec": 48.413
+        }
+      ]
+    },
+    {
+      "id": "bt01_b13",
+      "speakerId": "luc",
+      "mood": "confused sleepy",
+      "textVn": "Hòa thì… tôi mặc nguyên.",
+      "hash": "4a25b2dde98741dc",
+      "startSec": 48.6,
+      "endSec": 51.2,
+      "durationSec": 2.605,
+      "words": [
+        {
+          "word": "Hòa",
+          "startSec": 48.982,
+          "endSec": 49.24
+        },
+        {
+          "word": "thì…",
+          "startSec": 49.32,
+          "endSec": 49.96
+        },
+        {
+          "word": "tôi",
+          "startSec": 50.2,
+          "endSec": 50.28
+        },
+        {
+          "word": "mặc",
+          "startSec": 50.36,
+          "endSec": 50.52
+        },
+        {
+          "word": "nguyên.",
+          "startSec": 50.6,
+          "endSec": 51.32
+        }
+      ]
+    },
+    {
+      "id": "bt01_b14",
+      "speakerId": "hung",
+      "mood": "secretive mumble",
+      "textVn": "Hòa liên tiếp mấy trận rồi nhỉ…",
+      "hash": "331685a4b25f8a90",
+      "startSec": 51.6,
+      "endSec": 53.833,
+      "durationSec": 2.237,
+      "words": [
+        {
+          "word": "Hòa",
+          "startSec": 51.76,
+          "endSec": 52
+        },
+        {
+          "word": "liên",
+          "startSec": 52.08,
+          "endSec": 52.32
+        },
+        {
+          "word": "tiếp",
+          "startSec": 52.4,
+          "endSec": 52.56
+        },
+        {
+          "word": "mấy",
+          "startSec": 52.64,
+          "endSec": 52.8
+        },
+        {
+          "word": "trận",
+          "startSec": 52.88,
+          "endSec": 53.04
+        },
+        {
+          "word": "rồi",
+          "startSec": 53.12,
+          "endSec": 53.24
+        },
+        {
+          "word": "nhỉ…",
+          "startSec": 53.28,
+          "endSec": 53.68
+        }
+      ]
+    },
+    {
+      "id": "bt01_b15",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Man City cũng hòa Brentford một đều, kém Arsenal bốn điểm. Để tôi kiểm tra lại sổ sách…",
+      "hash": "0e1b04c1ad3a774a",
+      "startSec": 54.433,
+      "endSec": 60.4,
+      "durationSec": 5.97,
+      "words": [
+        {
+          "word": "Man",
+          "startSec": 54.513,
+          "endSec": 54.673
+        },
+        {
+          "word": "City",
+          "startSec": 54.753,
+          "endSec": 55.073
+        },
+        {
+          "word": "cũng",
+          "startSec": 55.153,
+          "endSec": 55.313
+        },
+        {
+          "word": "hòa",
+          "startSec": 55.353,
+          "endSec": 55.553
+        },
+        {
+          "word": "Brentford",
+          "startSec": 55.593,
+          "endSec": 56.033
+        },
+        {
+          "word": "một",
+          "startSec": 56.113,
+          "endSec": 56.273
+        },
+        {
+          "word": "đều,",
+          "startSec": 56.353,
+          "endSec": 56.913
+        },
+        {
+          "word": "kém",
+          "startSec": 56.953,
+          "endSec": 57.073
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 57.153,
+          "endSec": 57.633
+        },
+        {
+          "word": "bốn",
+          "startSec": 57.713,
+          "endSec": 57.833
+        },
+        {
+          "word": "điểm.",
+          "startSec": 57.873,
+          "endSec": 58.273
+        },
+        {
+          "word": "Để",
+          "startSec": 58.82,
+          "endSec": 58.873
+        },
+        {
+          "word": "tôi",
+          "startSec": 58.913,
+          "endSec": 59.153
+        },
+        {
+          "word": "kiểm",
+          "startSec": 59.233,
+          "endSec": 59.353
+        },
+        {
+          "word": "tra",
+          "startSec": 59.393,
+          "endSec": 59.553
+        },
+        {
+          "word": "lại",
+          "startSec": 59.58,
+          "endSec": 59.633
+        },
+        {
+          "word": "sổ",
+          "startSec": 59.713,
+          "endSec": 59.833
+        },
+        {
+          "word": "sách…",
+          "startSec": 59.873,
+          "endSec": 60.593
+        }
+      ]
+    },
+    {
+      "id": "bt01_b16",
+      "speakerId": "khai",
+      "mood": "forced laugh",
+      "textVn": "Kiểm tra… bảng xếp hạng thôi chứ gì? Tiền không phải vấn đề!",
+      "hash": "bcc8b462b84f2446",
+      "startSec": 61.2,
+      "endSec": 66.067,
+      "durationSec": 4.874,
+      "words": [
+        {
+          "word": "Kiểm",
+          "startSec": 62.16,
+          "endSec": 62.32
+        },
+        {
+          "word": "tra…",
+          "startSec": 62.4,
+          "endSec": 63.04
+        },
+        {
+          "word": "bảng",
+          "startSec": 63.28,
+          "endSec": 63.36
+        },
+        {
+          "word": "xếp",
+          "startSec": 63.44,
+          "endSec": 63.6
+        },
+        {
+          "word": "hạng",
+          "startSec": 63.64,
+          "endSec": 63.76
+        },
+        {
+          "word": "thôi",
+          "startSec": 63.84,
+          "endSec": 64
+        },
+        {
+          "word": "chứ",
+          "startSec": 64.04,
+          "endSec": 64.12
+        },
+        {
+          "word": "gì?",
+          "startSec": 64.16,
+          "endSec": 64.5
+        },
+        {
+          "word": "Tiền",
+          "startSec": 64.88,
+          "endSec": 65.12
+        },
+        {
+          "word": "không",
+          "startSec": 65.2,
+          "endSec": 65.28
+        },
+        {
+          "word": "phải",
+          "startSec": 65.36,
+          "endSec": 65.44
+        },
+        {
+          "word": "vấn",
+          "startSec": 65.48,
+          "endSec": 65.6
+        },
+        {
+          "word": "đề!",
+          "startSec": 65.68,
+          "endSec": 66.32
+        }
+      ]
+    },
+    {
+      "id": "bt01_b17",
+      "speakerId": "luc",
+      "mood": "puzzled reading",
+      "textVn": "…Hóa đơn tiệm vàng?",
+      "hash": "45e3df13bf64cafd",
+      "startSec": 66.467,
+      "endSec": 68.233,
+      "durationSec": 1.76,
+      "words": [
+        {
+          "word": "…Hóa",
+          "startSec": 66.707,
+          "endSec": 66.947
+        },
+        {
+          "word": "đơn",
+          "startSec": 67.027,
+          "endSec": 67.267
+        },
+        {
+          "word": "tiệm",
+          "startSec": 67.507,
+          "endSec": 67.827
+        },
+        {
+          "word": "vàng?",
+          "startSec": 67.867,
+          "endSec": 68.307
+        }
+      ]
+    },
+    {
+      "id": "bt01_b18",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Và đây, tin Tuấn chờ cả tuần: MU thắng Coventry ba một.",
+      "hash": "ed6e228fc9d649bd",
+      "startSec": 68.833,
+      "endSec": 73.2,
+      "durationSec": 4.383,
+      "words": [
+        {
+          "word": "Và",
+          "startSec": 68.993,
+          "endSec": 69.073
+        },
+        {
+          "word": "đây,",
+          "startSec": 69.153,
+          "endSec": 69.593
+        },
+        {
+          "word": "tin",
+          "startSec": 69.793,
+          "endSec": 69.873
+        },
+        {
+          "word": "Tuấn",
+          "startSec": 69.953,
+          "endSec": 70.193
+        },
+        {
+          "word": "chờ",
+          "startSec": 70.273,
+          "endSec": 70.433
+        },
+        {
+          "word": "cả",
+          "startSec": 70.513,
+          "endSec": 70.593
+        },
+        {
+          "word": "tuần:",
+          "startSec": 70.673,
+          "endSec": 71.313
+        },
+        {
+          "word": "MU",
+          "startSec": 71.393,
+          "endSec": 71.793
+        },
+        {
+          "word": "thắng",
+          "startSec": 71.873,
+          "endSec": 72.113
+        },
+        {
+          "word": "Coventry",
+          "startSec": 72.193,
+          "endSec": 72.753
+        },
+        {
+          "word": "ba",
+          "startSec": 72.833,
+          "endSec": 72.913
+        },
+        {
+          "word": "một.",
+          "startSec": 73.073,
+          "endSec": 73.553
+        }
+      ]
+    },
+    {
+      "id": "bt01_b19",
+      "speakerId": "tuan",
+      "mood": "triumphant",
+      "textVn": "Thấy chưa! Ngày xưa ấy à… thôi khỏi ngày xưa, hôm nay thắng!",
+      "hash": "5d9067933d91a1a7",
+      "startSec": 73.4,
+      "endSec": 79.033,
+      "durationSec": 5.618,
+      "words": [
+        {
+          "word": "Thấy",
+          "startSec": 73.48,
+          "endSec": 73.64
+        },
+        {
+          "word": "chưa!",
+          "startSec": 73.8,
+          "endSec": 74.48
+        },
+        {
+          "word": "Ngày",
+          "startSec": 74.749,
+          "endSec": 74.84
+        },
+        {
+          "word": "xưa",
+          "startSec": 75.08,
+          "endSec": 75.4
+        },
+        {
+          "word": "ấy",
+          "startSec": 75.48,
+          "endSec": 75.56
+        },
+        {
+          "word": "à…",
+          "startSec": 75.64,
+          "endSec": 75.92
+        },
+        {
+          "word": "thôi",
+          "startSec": 76.8,
+          "endSec": 77.08
+        },
+        {
+          "word": "khỏi",
+          "startSec": 77.32,
+          "endSec": 77.48
+        },
+        {
+          "word": "ngày",
+          "startSec": 77.52,
+          "endSec": 77.64
+        },
+        {
+          "word": "xưa,",
+          "startSec": 77.72,
+          "endSec": 78.12
+        },
+        {
+          "word": "hôm",
+          "startSec": 78.28,
+          "endSec": 78.44
+        },
+        {
+          "word": "nay",
+          "startSec": 78.48,
+          "endSec": 78.68
+        },
+        {
+          "word": "thắng!",
+          "startSec": 78.72,
+          "endSec": 79.32
+        }
+      ]
+    },
+    {
+      "id": "bt01_b20",
+      "speakerId": "luc",
+      "mood": "eager",
+      "textVn": "Ừ đúng. MU muôn năm.",
+      "hash": "a8a26200bd6f1dc8",
+      "startSec": 79.333,
+      "endSec": 82.267,
+      "durationSec": 2.94,
+      "words": [
+        {
+          "word": "Ừ",
+          "startSec": 79.493,
+          "endSec": 79.733
+        },
+        {
+          "word": "đúng.",
+          "startSec": 79.973,
+          "endSec": 80.373
+        },
+        {
+          "word": "MU",
+          "startSec": 80.773,
+          "endSec": 81.413
+        },
+        {
+          "word": "muôn",
+          "startSec": 81.813,
+          "endSec": 81.973
+        },
+        {
+          "word": "năm.",
+          "startSec": 82.053,
+          "endSec": 82.533
+        }
+      ]
+    },
+    {
+      "id": "bt01_b21",
+      "speakerId": "luc",
+      "mood": "flat",
+      "textVn": "…Vẫn đứng thứ mười chín.",
+      "hash": "abeea4e5e8ffc44a",
+      "startSec": 82.867,
+      "endSec": 84.367,
+      "durationSec": 1.513,
+      "words": [
+        {
+          "word": "…Vẫn",
+          "startSec": 83.027,
+          "endSec": 83.267
+        },
+        {
+          "word": "đứng",
+          "startSec": 83.347,
+          "endSec": 83.507
+        },
+        {
+          "word": "thứ",
+          "startSec": 83.547,
+          "endSec": 83.667
+        },
+        {
+          "word": "mười",
+          "startSec": 83.707,
+          "endSec": 83.907
+        },
+        {
+          "word": "chín.",
+          "startSec": 83.947,
+          "endSec": 84.467
+        }
+      ]
+    },
+    {
+      "id": "bt01_b22",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Sang Tây Ban Nha: giữa tuần Barcelona thắng Atlético hai một, Raphinha và Yamal ghi bàn. Cuối tuần thắng tiếp Celta bốn một, bỏ xa Real Madrid tám điểm.",
+      "hash": "67bd150cbb6d8475",
+      "startSec": 85.367,
+      "endSec": 95.833,
+      "durationSec": 10.48,
+      "words": [
+        {
+          "word": "Sang",
+          "startSec": 85.527,
+          "endSec": 85.687
+        },
+        {
+          "word": "Tây",
+          "startSec": 85.727,
+          "endSec": 85.807
+        },
+        {
+          "word": "Ban",
+          "startSec": 85.847,
+          "endSec": 85.927
+        },
+        {
+          "word": "Nha:",
+          "startSec": 86.007,
+          "endSec": 86.727
+        },
+        {
+          "word": "giữa",
+          "startSec": 86.767,
+          "endSec": 86.887
+        },
+        {
+          "word": "tuần",
+          "startSec": 86.967,
+          "endSec": 87.207
+        },
+        {
+          "word": "Barcelona",
+          "startSec": 87.447,
+          "endSec": 88.087
+        },
+        {
+          "word": "thắng",
+          "startSec": 88.167,
+          "endSec": 88.407
+        },
+        {
+          "word": "Atlético",
+          "startSec": 88.447,
+          "endSec": 89.047
+        },
+        {
+          "word": "hai",
+          "startSec": 89.127,
+          "endSec": 89.287
+        },
+        {
+          "word": "một,",
+          "startSec": 89.367,
+          "endSec": 89.927
+        },
+        {
+          "word": "Raphinha",
+          "startSec": 90.007,
+          "endSec": 90.487
+        },
+        {
+          "word": "và",
+          "startSec": 90.567,
+          "endSec": 90.687
+        },
+        {
+          "word": "Yamal",
+          "startSec": 90.727,
+          "endSec": 91.127
+        },
+        {
+          "word": "ghi",
+          "startSec": 91.207,
+          "endSec": 91.287
+        },
+        {
+          "word": "bàn.",
+          "startSec": 91.367,
+          "endSec": 91.687
+        },
+        {
+          "word": "Cuối",
+          "startSec": 92.087,
+          "endSec": 92.207
+        },
+        {
+          "word": "tuần",
+          "startSec": 92.247,
+          "endSec": 92.487
+        },
+        {
+          "word": "thắng",
+          "startSec": 92.567,
+          "endSec": 92.727
+        },
+        {
+          "word": "tiếp",
+          "startSec": 92.807,
+          "endSec": 92.967
+        },
+        {
+          "word": "Celta",
+          "startSec": 93.007,
+          "endSec": 93.367
+        },
+        {
+          "word": "bốn",
+          "startSec": 93.527,
+          "endSec": 93.607
+        },
+        {
+          "word": "một,",
+          "startSec": 93.687,
+          "endSec": 94.167
+        },
+        {
+          "word": "bỏ",
+          "startSec": 94.207,
+          "endSec": 94.327
+        },
+        {
+          "word": "xa",
+          "startSec": 94.407,
+          "endSec": 94.567
+        },
+        {
+          "word": "Real",
+          "startSec": 94.607,
+          "endSec": 94.879
+        },
+        {
+          "word": "Madrid",
+          "startSec": 94.879,
+          "endSec": 95.287
+        },
+        {
+          "word": "tám",
+          "startSec": 95.327,
+          "endSec": 95.447
+        },
+        {
+          "word": "điểm.",
+          "startSec": 95.527,
+          "endSec": 95.927
+        }
+      ]
+    },
+    {
+      "id": "bt01_b23",
+      "speakerId": "luc",
+      "mood": "eager",
+      "textVn": "Ừ đúng. Từ hôm nay tôi theo Barca.",
+      "hash": "e087b0d5357c2ced",
+      "startSec": 96.133,
+      "endSec": 98.533,
+      "durationSec": 2.406,
+      "words": [
+        {
+          "word": "Ừ",
+          "startSec": 96.213,
+          "endSec": 96.293
+        },
+        {
+          "word": "đúng.",
+          "startSec": 96.373,
+          "endSec": 97.013
+        },
+        {
+          "word": "Từ",
+          "startSec": 97.04,
+          "endSec": 97.093
+        },
+        {
+          "word": "hôm",
+          "startSec": 97.173,
+          "endSec": 97.253
+        },
+        {
+          "word": "nay",
+          "startSec": 97.333,
+          "endSec": 97.493
+        },
+        {
+          "word": "tôi",
+          "startSec": 97.653,
+          "endSec": 97.733
+        },
+        {
+          "word": "theo",
+          "startSec": 97.813,
+          "endSec": 97.973
+        },
+        {
+          "word": "Barca.",
+          "startSec": 98.026,
+          "endSec": 98.693
+        }
+      ]
+    },
+    {
+      "id": "bt01_b24",
+      "speakerId": "luc",
+      "mood": "deflated",
+      "textVn": "…Yamal dính chấn thương gân kheo, nghỉ đến hết năm.",
+      "hash": "791be6cc1f8431bd",
+      "startSec": 99.033,
+      "endSec": 102.267,
+      "durationSec": 3.248,
+      "words": [
+        {
+          "word": "…Yamal",
+          "startSec": 99.193,
+          "endSec": 99.513
+        },
+        {
+          "word": "dính",
+          "startSec": 99.593,
+          "endSec": 99.753
+        },
+        {
+          "word": "chấn",
+          "startSec": 99.833,
+          "endSec": 99.993
+        },
+        {
+          "word": "thương",
+          "startSec": 100.033,
+          "endSec": 100.153
+        },
+        {
+          "word": "gân",
+          "startSec": 100.233,
+          "endSec": 100.393
+        },
+        {
+          "word": "kheo,",
+          "startSec": 100.473,
+          "endSec": 101.033
+        },
+        {
+          "word": "nghỉ",
+          "startSec": 101.273,
+          "endSec": 101.433
+        },
+        {
+          "word": "đến",
+          "startSec": 101.473,
+          "endSec": 101.593
+        },
+        {
+          "word": "hết",
+          "startSec": 101.633,
+          "endSec": 101.833
+        },
+        {
+          "word": "năm.",
+          "startSec": 101.873,
+          "endSec": 102.393
+        }
+      ]
+    },
+    {
+      "id": "bt01_b25",
+      "speakerId": "khai",
+      "mood": "boastful, slip then noble",
+      "textVn": "Với túi tiền… à nhầm, thực lực của tụi tao, lúc nào cũng muốn gặp đối thủ ở trạng thái mạnh nhất. Tiếc cho Yamal.",
+      "hash": "4387dda5d54c0846",
+      "startSec": 102.867,
+      "endSec": 111.4,
+      "durationSec": 8.541,
+      "words": [
+        {
+          "word": "Với",
+          "startSec": 103.027,
+          "endSec": 103.187
+        },
+        {
+          "word": "túi",
+          "startSec": 103.267,
+          "endSec": 103.427
+        },
+        {
+          "word": "tiền…",
+          "startSec": 103.507,
+          "endSec": 103.867
+        },
+        {
+          "word": "à",
+          "startSec": 104.883,
+          "endSec": 104.899
+        },
+        {
+          "word": "nhầm,",
+          "startSec": 104.915,
+          "endSec": 105.147
+        },
+        {
+          "word": "thực",
+          "startSec": 105.347,
+          "endSec": 105.507
+        },
+        {
+          "word": "lực",
+          "startSec": 105.587,
+          "endSec": 105.667
+        },
+        {
+          "word": "của",
+          "startSec": 105.747,
+          "endSec": 105.827
+        },
+        {
+          "word": "tụi",
+          "startSec": 105.867,
+          "endSec": 105.987
+        },
+        {
+          "word": "tao,",
+          "startSec": 106.067,
+          "endSec": 106.467
+        },
+        {
+          "word": "lúc",
+          "startSec": 106.787,
+          "endSec": 107.027
+        },
+        {
+          "word": "nào",
+          "startSec": 107.067,
+          "endSec": 107.267
+        },
+        {
+          "word": "cũng",
+          "startSec": 107.307,
+          "endSec": 107.427
+        },
+        {
+          "word": "muốn",
+          "startSec": 107.467,
+          "endSec": 107.587
+        },
+        {
+          "word": "gặp",
+          "startSec": 107.627,
+          "endSec": 107.747
+        },
+        {
+          "word": "đối",
+          "startSec": 107.827,
+          "endSec": 107.907
+        },
+        {
+          "word": "thủ",
+          "startSec": 107.987,
+          "endSec": 108.147
+        },
+        {
+          "word": "ở",
+          "startSec": 108.227,
+          "endSec": 108.307
+        },
+        {
+          "word": "trạng",
+          "startSec": 108.347,
+          "endSec": 108.467
+        },
+        {
+          "word": "thái",
+          "startSec": 108.547,
+          "endSec": 108.707
+        },
+        {
+          "word": "mạnh",
+          "startSec": 108.787,
+          "endSec": 108.947
+        },
+        {
+          "word": "nhất.",
+          "startSec": 109.027,
+          "endSec": 109.467
+        },
+        {
+          "word": "Tiếc",
+          "startSec": 110.547,
+          "endSec": 110.707
+        },
+        {
+          "word": "cho",
+          "startSec": 110.787,
+          "endSec": 110.867
+        },
+        {
+          "word": "Yamal.",
+          "startSec": 110.947,
+          "endSec": 111.667
+        }
+      ]
+    },
+    {
+      "id": "bt01_b26",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Real Madrid giữa tuần thắng Real Sociedad bốn không, Vinícius ghi bàn đầu tiên ở giải kể từ tháng Tám. Nhưng cuối tuần lại hòa Athletic Bilbao một đều.",
+      "hash": "f0d16622ebf8149f",
+      "startSec": 111.7,
+      "endSec": 121.033,
+      "durationSec": 9.323,
+      "words": [
+        {
+          "word": "Real",
+          "startSec": 111.78,
+          "endSec": 112.036
+        },
+        {
+          "word": "Madrid",
+          "startSec": 112.036,
+          "endSec": 112.42
+        },
+        {
+          "word": "giữa",
+          "startSec": 112.5,
+          "endSec": 112.66
+        },
+        {
+          "word": "tuần",
+          "startSec": 112.74,
+          "endSec": 112.9
+        },
+        {
+          "word": "thắng",
+          "startSec": 112.98,
+          "endSec": 113.22
+        },
+        {
+          "word": "Real",
+          "startSec": 113.26,
+          "endSec": 113.567
+        },
+        {
+          "word": "Sociedad",
+          "startSec": 113.567,
+          "endSec": 114.18
+        },
+        {
+          "word": "bốn",
+          "startSec": 114.26,
+          "endSec": 114.42
+        },
+        {
+          "word": "không,",
+          "startSec": 114.5,
+          "endSec": 115.14
+        },
+        {
+          "word": "Vinícius",
+          "startSec": 115.22,
+          "endSec": 115.7
+        },
+        {
+          "word": "ghi",
+          "startSec": 115.78,
+          "endSec": 115.86
+        },
+        {
+          "word": "bàn",
+          "startSec": 115.94,
+          "endSec": 116.02
+        },
+        {
+          "word": "đầu",
+          "startSec": 116.1,
+          "endSec": 116.26
+        },
+        {
+          "word": "tiên",
+          "startSec": 116.34,
+          "endSec": 116.5
+        },
+        {
+          "word": "ở",
+          "startSec": 116.58,
+          "endSec": 116.66
+        },
+        {
+          "word": "giải",
+          "startSec": 116.74,
+          "endSec": 116.9
+        },
+        {
+          "word": "kể",
+          "startSec": 116.98,
+          "endSec": 117.14
+        },
+        {
+          "word": "từ",
+          "startSec": 117.18,
+          "endSec": 117.26
+        },
+        {
+          "word": "tháng",
+          "startSec": 117.3,
+          "endSec": 117.38
+        },
+        {
+          "word": "Tám.",
+          "startSec": 117.46,
+          "endSec": 117.86
+        },
+        {
+          "word": "Nhưng",
+          "startSec": 118.18,
+          "endSec": 118.34
+        },
+        {
+          "word": "cuối",
+          "startSec": 118.42,
+          "endSec": 118.54
+        },
+        {
+          "word": "tuần",
+          "startSec": 118.58,
+          "endSec": 118.82
+        },
+        {
+          "word": "lại",
+          "startSec": 118.98,
+          "endSec": 119.14
+        },
+        {
+          "word": "hòa",
+          "startSec": 119.22,
+          "endSec": 119.46
+        },
+        {
+          "word": "Athletic",
+          "startSec": 119.5,
+          "endSec": 120.026
+        },
+        {
+          "word": "Bilbao",
+          "startSec": 120.026,
+          "endSec": 120.42
+        },
+        {
+          "word": "một",
+          "startSec": 120.5,
+          "endSec": 120.58
+        },
+        {
+          "word": "đều.",
+          "startSec": 120.66,
+          "endSec": 121.3
+        }
+      ]
+    },
+    {
+      "id": "bt01_b27",
+      "speakerId": "phong",
+      "mood": "dismissive",
+      "textVn": "Bốn tháng mới ghi một bàn? Hết thời rồi, phải thay.",
+      "hash": "36aaa2d8f5fa1a08",
+      "startSec": 121.333,
+      "endSec": 125.333,
+      "durationSec": 3.987,
+      "words": [
+        {
+          "word": "Bốn",
+          "startSec": 121.557,
+          "endSec": 121.653
+        },
+        {
+          "word": "tháng",
+          "startSec": 121.813,
+          "endSec": 122.133
+        },
+        {
+          "word": "mới",
+          "startSec": 122.173,
+          "endSec": 122.253
+        },
+        {
+          "word": "ghi",
+          "startSec": 122.293,
+          "endSec": 122.453
+        },
+        {
+          "word": "một",
+          "startSec": 122.493,
+          "endSec": 122.613
+        },
+        {
+          "word": "bàn?",
+          "startSec": 122.693,
+          "endSec": 123.133
+        },
+        {
+          "word": "Hết",
+          "startSec": 123.733,
+          "endSec": 123.893
+        },
+        {
+          "word": "thời",
+          "startSec": 123.973,
+          "endSec": 124.213
+        },
+        {
+          "word": "rồi,",
+          "startSec": 124.293,
+          "endSec": 124.773
+        },
+        {
+          "word": "phải",
+          "startSec": 124.813,
+          "endSec": 124.933
+        },
+        {
+          "word": "thay.",
+          "startSec": 124.973,
+          "endSec": 125.653
+        }
+      ]
+    },
+    {
+      "id": "bt01_b28",
+      "speakerId": "chu_bay",
+      "mood": "impatient",
+      "textVn": "Đọc nhanh lên, mười một nghìn rồi!",
+      "hash": "991fd89c30f99083",
+      "startSec": 125.733,
+      "endSec": 127.633,
+      "durationSec": 1.903,
+      "words": [
+        {
+          "word": "Đọc",
+          "startSec": 125.813,
+          "endSec": 125.973
+        },
+        {
+          "word": "nhanh",
+          "startSec": 126.013,
+          "endSec": 126.173
+        },
+        {
+          "word": "lên,",
+          "startSec": 126.213,
+          "endSec": 126.613
+        },
+        {
+          "word": "mười",
+          "startSec": 126.773,
+          "endSec": 126.853
+        },
+        {
+          "word": "một",
+          "startSec": 126.893,
+          "endSec": 127.013
+        },
+        {
+          "word": "nghìn",
+          "startSec": 127.093,
+          "endSec": 127.173
+        },
+        {
+          "word": "rồi!",
+          "startSec": 127.253,
+          "endSec": 127.813
+        }
+      ]
+    },
+    {
+      "id": "bt01_b29",
+      "speakerId": "luc",
+      "mood": "rushing fast",
+      "textVn": "Newcastle thua Sunderland không một, derby vùng Đông Bắc!",
+      "hash": "61a81e7793d59a48",
+      "startSec": 127.833,
+      "endSec": 130.533,
+      "durationSec": 2.695,
+      "words": [
+        {
+          "word": "Newcastle",
+          "startSec": 127.913,
+          "endSec": 128.393
+        },
+        {
+          "word": "thua",
+          "startSec": 128.433,
+          "endSec": 128.553
+        },
+        {
+          "word": "Sunderland",
+          "startSec": 128.593,
+          "endSec": 129.033
+        },
+        {
+          "word": "không",
+          "startSec": 129.073,
+          "endSec": 129.193
+        },
+        {
+          "word": "một,",
+          "startSec": 129.273,
+          "endSec": 129.513
+        },
+        {
+          "word": "derby",
+          "startSec": 129.593,
+          "endSec": 129.913
+        },
+        {
+          "word": "vùng",
+          "startSec": 129.993,
+          "endSec": 130.073
+        },
+        {
+          "word": "Đông",
+          "startSec": 130.153,
+          "endSec": 130.233
+        },
+        {
+          "word": "Bắc!",
+          "startSec": 130.313,
+          "endSec": 130.633
+        }
+      ]
+    },
+    {
+      "id": "bt01_b30",
+      "speakerId": "luc",
+      "mood": "rushing fast",
+      "textVn": "Aston Villa hòa Crystal Palace ba đều, sáu bàn mà không ai thắng!",
+      "hash": "555d236e6448ddb8",
+      "startSec": 130.633,
+      "endSec": 134.267,
+      "durationSec": 3.618,
+      "words": [
+        {
+          "word": "Aston",
+          "startSec": 130.706,
+          "endSec": 130.953
+        },
+        {
+          "word": "Villa",
+          "startSec": 130.993,
+          "endSec": 131.273
+        },
+        {
+          "word": "hòa",
+          "startSec": 131.353,
+          "endSec": 131.513
+        },
+        {
+          "word": "Crystal",
+          "startSec": 131.593,
+          "endSec": 131.913
+        },
+        {
+          "word": "Palace",
+          "startSec": 132.033,
+          "endSec": 132.313
+        },
+        {
+          "word": "ba",
+          "startSec": 132.393,
+          "endSec": 132.473
+        },
+        {
+          "word": "đều,",
+          "startSec": 132.553,
+          "endSec": 132.873
+        },
+        {
+          "word": "sáu",
+          "startSec": 133.033,
+          "endSec": 133.22
+        },
+        {
+          "word": "bàn",
+          "startSec": 133.273,
+          "endSec": 133.433
+        },
+        {
+          "word": "mà",
+          "startSec": 133.473,
+          "endSec": 133.593
+        },
+        {
+          "word": "không",
+          "startSec": 133.633,
+          "endSec": 133.753
+        },
+        {
+          "word": "ai",
+          "startSec": 133.833,
+          "endSec": 133.913
+        },
+        {
+          "word": "thắng!",
+          "startSec": 133.953,
+          "endSec": 134.473
+        }
+      ]
+    },
+    {
+      "id": "bt01_b31",
+      "speakerId": "ong_sau",
+      "mood": "grumpy radio",
+      "textVn": "Hồi tao còn xem ở sân Vinh, ba đều là chuyện thường!",
+      "hash": "36712712da2f8949",
+      "startSec": 134.367,
+      "endSec": 137.9,
+      "durationSec": 3.52,
+      "words": [
+        {
+          "word": "Hồi",
+          "startSec": 134.447,
+          "endSec": 134.687
+        },
+        {
+          "word": "tao",
+          "startSec": 134.767,
+          "endSec": 134.887
+        },
+        {
+          "word": "còn",
+          "startSec": 134.927,
+          "endSec": 135.087
+        },
+        {
+          "word": "xem",
+          "startSec": 135.167,
+          "endSec": 135.327
+        },
+        {
+          "word": "ở",
+          "startSec": 135.407,
+          "endSec": 135.487
+        },
+        {
+          "word": "sân",
+          "startSec": 135.527,
+          "endSec": 135.647
+        },
+        {
+          "word": "Vinh,",
+          "startSec": 135.727,
+          "endSec": 136.167
+        },
+        {
+          "word": "ba",
+          "startSec": 136.367,
+          "endSec": 136.527
+        },
+        {
+          "word": "đều",
+          "startSec": 136.687,
+          "endSec": 136.767
+        },
+        {
+          "word": "là",
+          "startSec": 136.847,
+          "endSec": 136.927
+        },
+        {
+          "word": "chuyện",
+          "startSec": 136.967,
+          "endSec": 137.167
+        },
+        {
+          "word": "thường!",
+          "startSec": 137.247,
+          "endSec": 137.727
+        }
+      ]
+    },
+    {
+      "id": "bt01_b32",
+      "speakerId": "luc",
+      "mood": "rushing fast",
+      "textVn": "Tân binh Hull thắng Bournemouth hai không, leo lên thứ chín!",
+      "hash": "ee18a7ce2a352784",
+      "startSec": 138.1,
+      "endSec": 140.4,
+      "durationSec": 2.302,
+      "words": [
+        {
+          "word": "Tân",
+          "startSec": 138.181,
+          "endSec": 138.224
+        },
+        {
+          "word": "binh",
+          "startSec": 138.264,
+          "endSec": 138.384
+        },
+        {
+          "word": "Hull",
+          "startSec": 138.424,
+          "endSec": 138.504
+        },
+        {
+          "word": "thắng",
+          "startSec": 138.584,
+          "endSec": 138.744
+        },
+        {
+          "word": "Bournemouth",
+          "startSec": 138.824,
+          "endSec": 139.064
+        },
+        {
+          "word": "hai",
+          "startSec": 139.144,
+          "endSec": 139.224
+        },
+        {
+          "word": "không,",
+          "startSec": 139.304,
+          "endSec": 139.597
+        },
+        {
+          "word": "leo",
+          "startSec": 139.704,
+          "endSec": 139.784
+        },
+        {
+          "word": "lên",
+          "startSec": 139.864,
+          "endSec": 139.944
+        },
+        {
+          "word": "thứ",
+          "startSec": 139.984,
+          "endSec": 140.104
+        },
+        {
+          "word": "chín!",
+          "startSec": 140.144,
+          "endSec": 140.504
+        }
+      ]
+    },
+    {
+      "id": "bt01_b34",
+      "speakerId": "luc",
+      "mood": "newsreader excited",
+      "textVn": "Tin cuối: Chelsea thắng Liverpool ba không!",
+      "hash": "42829a58cc884855",
+      "startSec": 140.9,
+      "endSec": 143.767,
+      "durationSec": 2.868,
+      "words": [
+        {
+          "word": "Tin",
+          "startSec": 140.973,
+          "endSec": 141.06
+        },
+        {
+          "word": "cuối:",
+          "startSec": 141.14,
+          "endSec": 141.66
+        },
+        {
+          "word": "Chelsea",
+          "startSec": 141.86,
+          "endSec": 142.26
+        },
+        {
+          "word": "thắng",
+          "startSec": 142.34,
+          "endSec": 142.5
+        },
+        {
+          "word": "Liverpool",
+          "startSec": 142.58,
+          "endSec": 143.06
+        },
+        {
+          "word": "ba",
+          "startSec": 143.14,
+          "endSec": 143.22
+        },
+        {
+          "word": "không!",
+          "startSec": 143.38,
+          "endSec": 144.02
+        }
+      ]
+    },
+    {
+      "id": "bt01_b35",
+      "speakerId": "phong",
+      "mood": "ecstatic",
+      "textVn": "Ba bàn! Chè đá cháy quá nhìn không quen!",
+      "hash": "0af884ef5cf0a6e4",
+      "startSec": 143.967,
+      "endSec": 147.327,
+      "durationSec": 3.264,
+      "words": [
+        {
+          "word": "Ba",
+          "startSec": 144.189,
+          "endSec": 144.207
+        },
+        {
+          "word": "bàn!",
+          "startSec": 144.287,
+          "endSec": 144.847
+        },
+        {
+          "word": "Chè",
+          "startSec": 145.152,
+          "endSec": 145.247
+        },
+        {
+          "word": "đá",
+          "startSec": 145.327,
+          "endSec": 145.487
+        },
+        {
+          "word": "cháy",
+          "startSec": 145.567,
+          "endSec": 145.807
+        },
+        {
+          "word": "quá",
+          "startSec": 145.887,
+          "endSec": 146.127
+        },
+        {
+          "word": "nhìn",
+          "startSec": 146.207,
+          "endSec": 146.367
+        },
+        {
+          "word": "không",
+          "startSec": 146.407,
+          "endSec": 146.607
+        },
+        {
+          "word": "quen!",
+          "startSec": 146.647,
+          "endSec": 147.327
+        }
+      ]
+    },
+    {
+      "id": "bt01_b36",
+      "speakerId": "luc",
+      "mood": "eager",
+      "textVn": "Ừ đúng. Từ giờ tôi theo Chelsea.",
+      "hash": "72cedee66c8fe76c",
+      "startSec": 147.533,
+      "endSec": 150.167,
+      "durationSec": 2.622,
+      "words": [
+        {
+          "word": "Ừ",
+          "startSec": 147.733,
+          "endSec": 147.773
+        },
+        {
+          "word": "đúng.",
+          "startSec": 148.013,
+          "endSec": 148.653
+        },
+        {
+          "word": "Từ",
+          "startSec": 148.693,
+          "endSec": 148.773
+        },
+        {
+          "word": "giờ",
+          "startSec": 148.813,
+          "endSec": 149.053
+        },
+        {
+          "word": "tôi",
+          "startSec": 149.213,
+          "endSec": 149.293
+        },
+        {
+          "word": "theo",
+          "startSec": 149.373,
+          "endSec": 149.493
+        },
+        {
+          "word": "Chelsea.",
+          "startSec": 149.533,
+          "endSec": 150.413
+        }
+      ]
+    },
+    {
+      "id": "bt01_b37",
+      "speakerId": "chu_bay",
+      "mood": "deadpan",
+      "textVn": "Một buổi sáng đổi ba đội rồi đấy.",
+      "hash": "90f585f16746d8e9",
+      "startSec": 150.467,
+      "endSec": 153.133,
+      "durationSec": 2.661,
+      "words": [
+        {
+          "word": "Một",
+          "startSec": 150.627,
+          "endSec": 150.787
+        },
+        {
+          "word": "buổi",
+          "startSec": 150.827,
+          "endSec": 151.027
+        },
+        {
+          "word": "sáng",
+          "startSec": 151.107,
+          "endSec": 151.427
+        },
+        {
+          "word": "đổi",
+          "startSec": 151.747,
+          "endSec": 151.987
+        },
+        {
+          "word": "ba",
+          "startSec": 152.067,
+          "endSec": 152.227
+        },
+        {
+          "word": "đội",
+          "startSec": 152.307,
+          "endSec": 152.547
+        },
+        {
+          "word": "rồi",
+          "startSec": 152.587,
+          "endSec": 152.707
+        },
+        {
+          "word": "đấy.",
+          "startSec": 152.747,
+          "endSec": 153.267
+        }
+      ]
+    },
+    {
+      "id": "bt01_b38",
+      "speakerId": "minh",
+      "mood": "sad quiet",
+      "textVn": "Không ai phải đi một mình cả… nhưng hôm nay cho tao về một mình.",
+      "hash": "4c629fe7c5a6803d",
+      "startSec": 153.533,
+      "endSec": 158.333,
+      "durationSec": 4.79,
+      "words": [
+        {
+          "word": "Không",
+          "startSec": 153.773,
+          "endSec": 154.013
+        },
+        {
+          "word": "ai",
+          "startSec": 154.093,
+          "endSec": 154.253
+        },
+        {
+          "word": "phải",
+          "startSec": 154.333,
+          "endSec": 154.413
+        },
+        {
+          "word": "đi",
+          "startSec": 154.493,
+          "endSec": 154.573
+        },
+        {
+          "word": "một",
+          "startSec": 154.653,
+          "endSec": 154.813
+        },
+        {
+          "word": "mình",
+          "startSec": 154.853,
+          "endSec": 155.053
+        },
+        {
+          "word": "cả…",
+          "startSec": 155.133,
+          "endSec": 155.453
+        },
+        {
+          "word": "nhưng",
+          "startSec": 156.253,
+          "endSec": 156.333
+        },
+        {
+          "word": "hôm",
+          "startSec": 156.413,
+          "endSec": 156.493
+        },
+        {
+          "word": "nay",
+          "startSec": 156.573,
+          "endSec": 156.893
+        },
+        {
+          "word": "cho",
+          "startSec": 157.213,
+          "endSec": 157.373
+        },
+        {
+          "word": "tao",
+          "startSec": 157.413,
+          "endSec": 157.533
+        },
+        {
+          "word": "về",
+          "startSec": 157.613,
+          "endSec": 157.693
+        },
+        {
+          "word": "một",
+          "startSec": 157.773,
+          "endSec": 157.933
+        },
+        {
+          "word": "mình.",
+          "startSec": 158.013,
+          "endSec": 158.493
+        }
+      ]
+    },
+    {
+      "id": "bt01_b39",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Bảng xếp hạng: Arsenal đầu bảng ba mươi mốt điểm, Man City hai mươi bảy. Đội cuối bảng là Crystal Palace.",
+      "hash": "ad1517c566d36879",
+      "startSec": 159.133,
+      "endSec": 165.933,
+      "durationSec": 6.799,
+      "words": [
+        {
+          "word": "Bảng",
+          "startSec": 159.213,
+          "endSec": 159.293
+        },
+        {
+          "word": "xếp",
+          "startSec": 159.373,
+          "endSec": 159.533
+        },
+        {
+          "word": "hạng:",
+          "startSec": 159.573,
+          "endSec": 159.853
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 160.253,
+          "endSec": 160.813
+        },
+        {
+          "word": "đầu",
+          "startSec": 160.893,
+          "endSec": 160.973
+        },
+        {
+          "word": "bảng",
+          "startSec": 161.053,
+          "endSec": 161.293
+        },
+        {
+          "word": "ba",
+          "startSec": 161.373,
+          "endSec": 161.453
+        },
+        {
+          "word": "mươi",
+          "startSec": 161.533,
+          "endSec": 161.64
+        },
+        {
+          "word": "mốt",
+          "startSec": 161.693,
+          "endSec": 161.8
+        },
+        {
+          "word": "điểm,",
+          "startSec": 161.853,
+          "endSec": 162.413
+        },
+        {
+          "word": "Man",
+          "startSec": 162.493,
+          "endSec": 162.573
+        },
+        {
+          "word": "City",
+          "startSec": 162.653,
+          "endSec": 162.973
+        },
+        {
+          "word": "hai",
+          "startSec": 163.133,
+          "endSec": 163.213
+        },
+        {
+          "word": "mươi",
+          "startSec": 163.253,
+          "endSec": 163.373
+        },
+        {
+          "word": "bảy.",
+          "startSec": 163.453,
+          "endSec": 164.013
+        },
+        {
+          "word": "Đội",
+          "startSec": 164.053,
+          "endSec": 164.173
+        },
+        {
+          "word": "cuối",
+          "startSec": 164.253,
+          "endSec": 164.373
+        },
+        {
+          "word": "bảng",
+          "startSec": 164.413,
+          "endSec": 164.653
+        },
+        {
+          "word": "là",
+          "startSec": 164.733,
+          "endSec": 164.813
+        },
+        {
+          "word": "Crystal",
+          "startSec": 164.893,
+          "endSec": 165.293
+        },
+        {
+          "word": "Palace.",
+          "startSec": 165.373,
+          "endSec": 166.013
+        }
+      ]
+    },
+    {
+      "id": "bt01_b40",
+      "speakerId": "luc",
+      "mood": "newsreader",
+      "textVn": "Lịch sắp tới: Cúp C1 giữa tuần, đêm thứ Ba Man City làm khách của Barca. Đêm thứ Tư, Arsenal sau năm trận hòa liên tiếp chuẩn bị tiếp đón nhà vua châu Âu Real Madrid, nhưng không đáng ngại vì Real dạo này phong độ rất bấp bênh. Thứ Bảy Man City gặp Chelsea. Chủ nhật Arsenal tiếp Bournemouth, còn Crystal Palace tiếp MU.",
+      "hash": "f48cc198726aaefb",
+      "startSec": 166.233,
+      "endSec": 187.933,
+      "durationSec": 21.704,
+      "words": [
+        {
+          "word": "Lịch",
+          "startSec": 166.313,
+          "endSec": 166.473
+        },
+        {
+          "word": "sắp",
+          "startSec": 166.513,
+          "endSec": 166.633
+        },
+        {
+          "word": "tới:",
+          "startSec": 166.713,
+          "endSec": 167.433
+        },
+        {
+          "word": "Cúp",
+          "startSec": 167.473,
+          "endSec": 167.593
+        },
+        {
+          "word": "C1",
+          "startSec": 167.673,
+          "endSec": 167.913
+        },
+        {
+          "word": "giữa",
+          "startSec": 167.993,
+          "endSec": 168.153
+        },
+        {
+          "word": "tuần,",
+          "startSec": 168.233,
+          "endSec": 168.793
+        },
+        {
+          "word": "đêm",
+          "startSec": 168.833,
+          "endSec": 168.953
+        },
+        {
+          "word": "thứ",
+          "startSec": 169.033,
+          "endSec": 169.113
+        },
+        {
+          "word": "Ba",
+          "startSec": 169.193,
+          "endSec": 169.353
+        },
+        {
+          "word": "Man",
+          "startSec": 169.593,
+          "endSec": 169.673
+        },
+        {
+          "word": "City",
+          "startSec": 169.753,
+          "endSec": 170.073
+        },
+        {
+          "word": "làm",
+          "startSec": 170.153,
+          "endSec": 170.313
+        },
+        {
+          "word": "khách",
+          "startSec": 170.393,
+          "endSec": 170.553
+        },
+        {
+          "word": "của",
+          "startSec": 170.633,
+          "endSec": 170.713
+        },
+        {
+          "word": "Barca.",
+          "startSec": 170.753,
+          "endSec": 171.353
+        },
+        {
+          "word": "Đêm",
+          "startSec": 171.867,
+          "endSec": 171.913
+        },
+        {
+          "word": "thứ",
+          "startSec": 171.953,
+          "endSec": 172.073
+        },
+        {
+          "word": "Tư,",
+          "startSec": 172.153,
+          "endSec": 172.713
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 172.793,
+          "endSec": 173.273
+        },
+        {
+          "word": "sau",
+          "startSec": 173.353,
+          "endSec": 173.513
+        },
+        {
+          "word": "năm",
+          "startSec": 173.593,
+          "endSec": 173.673
+        },
+        {
+          "word": "trận",
+          "startSec": 173.753,
+          "endSec": 173.913
+        },
+        {
+          "word": "hòa",
+          "startSec": 173.993,
+          "endSec": 174.153
+        },
+        {
+          "word": "liên",
+          "startSec": 174.193,
+          "endSec": 174.393
+        },
+        {
+          "word": "tiếp",
+          "startSec": 174.433,
+          "endSec": 174.633
+        },
+        {
+          "word": "chuẩn",
+          "startSec": 174.713,
+          "endSec": 174.873
+        },
+        {
+          "word": "bị",
+          "startSec": 174.913,
+          "endSec": 175.033
+        },
+        {
+          "word": "tiếp",
+          "startSec": 175.113,
+          "endSec": 175.273
+        },
+        {
+          "word": "đón",
+          "startSec": 175.353,
+          "endSec": 175.513
+        },
+        {
+          "word": "nhà",
+          "startSec": 175.553,
+          "endSec": 175.673
+        },
+        {
+          "word": "vua",
+          "startSec": 175.753,
+          "endSec": 175.833
+        },
+        {
+          "word": "châu",
+          "startSec": 175.913,
+          "endSec": 176.073
+        },
+        {
+          "word": "Âu",
+          "startSec": 176.153,
+          "endSec": 176.313
+        },
+        {
+          "word": "Real",
+          "startSec": 176.393,
+          "endSec": 176.873
+        },
+        {
+          "word": "Madrid,",
+          "startSec": 176.873,
+          "endSec": 177.593
+        },
+        {
+          "word": "nhưng",
+          "startSec": 177.673,
+          "endSec": 177.993
+        },
+        {
+          "word": "không",
+          "startSec": 178.033,
+          "endSec": 178.153
+        },
+        {
+          "word": "đáng",
+          "startSec": 178.233,
+          "endSec": 178.393
+        },
+        {
+          "word": "ngại",
+          "startSec": 178.433,
+          "endSec": 178.713
+        },
+        {
+          "word": "vì",
+          "startSec": 178.793,
+          "endSec": 178.953
+        },
+        {
+          "word": "Real",
+          "startSec": 179.033,
+          "endSec": 179.353
+        },
+        {
+          "word": "dạo",
+          "startSec": 179.433,
+          "endSec": 179.593
+        },
+        {
+          "word": "này",
+          "startSec": 179.633,
+          "endSec": 179.833
+        },
+        {
+          "word": "phong",
+          "startSec": 179.913,
+          "endSec": 180.073
+        },
+        {
+          "word": "độ",
+          "startSec": 180.153,
+          "endSec": 180.313
+        },
+        {
+          "word": "rất",
+          "startSec": 180.393,
+          "endSec": 180.553
+        },
+        {
+          "word": "bấp",
+          "startSec": 180.633,
+          "endSec": 180.793
+        },
+        {
+          "word": "bênh.",
+          "startSec": 180.833,
+          "endSec": 181.313
+        },
+        {
+          "word": "Thứ",
+          "startSec": 181.582,
+          "endSec": 181.633
+        },
+        {
+          "word": "Bảy",
+          "startSec": 181.673,
+          "endSec": 181.833
+        },
+        {
+          "word": "Man",
+          "startSec": 182.073,
+          "endSec": 182.153
+        },
+        {
+          "word": "City",
+          "startSec": 182.233,
+          "endSec": 182.553
+        },
+        {
+          "word": "gặp",
+          "startSec": 182.633,
+          "endSec": 182.793
+        },
+        {
+          "word": "Chelsea.",
+          "startSec": 182.873,
+          "endSec": 183.753
+        },
+        {
+          "word": "Chủ",
+          "startSec": 183.793,
+          "endSec": 183.913
+        },
+        {
+          "word": "nhật",
+          "startSec": 183.953,
+          "endSec": 184.313
+        },
+        {
+          "word": "Arsenal",
+          "startSec": 184.433,
+          "endSec": 184.793
+        },
+        {
+          "word": "tiếp",
+          "startSec": 184.873,
+          "endSec": 185.033
+        },
+        {
+          "word": "Bournemouth,",
+          "startSec": 185.113,
+          "endSec": 185.913
+        },
+        {
+          "word": "còn",
+          "startSec": 185.982,
+          "endSec": 186.153
+        },
+        {
+          "word": "Crystal",
+          "startSec": 186.233,
+          "endSec": 186.553
+        },
+        {
+          "word": "Palace",
+          "startSec": 186.633,
+          "endSec": 187.113
+        },
+        {
+          "word": "tiếp",
+          "startSec": 187.193,
+          "endSec": 187.353
+        },
+        {
+          "word": "MU.",
+          "startSec": 187.433,
+          "endSec": 188.233
+        }
+      ]
+    },
+    {
+      "id": "bt01_b40a",
+      "speakerId": "hung",
+      "mood": "mocking",
+      "textVn": "Chủ nhật có derby đáy bảng kìa Tuấn! Đội mười chín gặp đội hai mươi, hấp dẫn chưa?",
+      "hash": "a9834656a01c09ea",
+      "startSec": 188.233,
+      "endSec": 192.9,
+      "durationSec": 4.678,
+      "words": [
+        {
+          "word": "Chủ",
+          "startSec": 188.378,
+          "endSec": 188.473
+        },
+        {
+          "word": "nhật",
+          "startSec": 188.553,
+          "endSec": 188.713
+        },
+        {
+          "word": "có",
+          "startSec": 188.793,
+          "endSec": 188.873
+        },
+        {
+          "word": "derby",
+          "startSec": 188.913,
+          "endSec": 189.193
+        },
+        {
+          "word": "đáy",
+          "startSec": 189.233,
+          "endSec": 189.353
+        },
+        {
+          "word": "bảng",
+          "startSec": 189.433,
+          "endSec": 189.673
+        },
+        {
+          "word": "kìa",
+          "startSec": 189.713,
+          "endSec": 189.833
+        },
+        {
+          "word": "Tuấn!",
+          "startSec": 189.873,
+          "endSec": 190.313
+        },
+        {
+          "word": "Đội",
+          "startSec": 190.553,
+          "endSec": 190.713
+        },
+        {
+          "word": "mười",
+          "startSec": 190.753,
+          "endSec": 190.953
+        },
+        {
+          "word": "chín",
+          "startSec": 190.993,
+          "endSec": 191.113
+        },
+        {
+          "word": "gặp",
+          "startSec": 191.193,
+          "endSec": 191.273
+        },
+        {
+          "word": "đội",
+          "startSec": 191.353,
+          "endSec": 191.433
+        },
+        {
+          "word": "hai",
+          "startSec": 191.513,
+          "endSec": 191.673
+        },
+        {
+          "word": "mươi,",
+          "startSec": 191.713,
+          "endSec": 192.033
+        },
+        {
+          "word": "hấp",
+          "startSec": 192.153,
+          "endSec": 192.233
+        },
+        {
+          "word": "dẫn",
+          "startSec": 192.313,
+          "endSec": 192.473
+        },
+        {
+          "word": "chưa?",
+          "startSec": 192.553,
+          "endSec": 193.193
+        }
+      ]
+    },
+    {
+      "id": "bt01_b40b",
+      "speakerId": "tuan",
+      "mood": "defiant",
+      "textVn": "…Thì sao nào?!",
+      "hash": "26d26c22668ee78a",
+      "startSec": 193.1,
+      "endSec": 194,
+      "durationSec": 0.893,
+      "words": [
+        {
+          "word": "…Thì",
+          "startSec": 193.174,
+          "endSec": 193.34
+        },
+        {
+          "word": "sao",
+          "startSec": 193.42,
+          "endSec": 193.66
+        },
+        {
+          "word": "nào?!",
+          "startSec": 193.7,
+          "endSec": 194.14
+        }
+      ]
+    },
+    {
+      "id": "bt01_b40c",
+      "speakerId": "hung",
+      "mood": "outraged",
+      "textVn": "Ơ, câu đấy của tao!",
+      "hash": "511d864a585a0244",
+      "startSec": 194.3,
+      "endSec": 196.2,
+      "durationSec": 1.913,
+      "words": [
+        {
+          "word": "Ơ,",
+          "startSec": 194.78,
+          "endSec": 195.06
+        },
+        {
+          "word": "câu",
+          "startSec": 195.18,
+          "endSec": 195.26
+        },
+        {
+          "word": "đấy",
+          "startSec": 195.3,
+          "endSec": 195.42
+        },
+        {
+          "word": "của",
+          "startSec": 195.473,
+          "endSec": 195.58
+        },
+        {
+          "word": "tao!",
+          "startSec": 195.66,
+          "endSec": 196.22
+        }
+      ]
+    },
+    {
+      "id": "bt01_b41",
+      "speakerId": "phong",
+      "mood": "provoking",
+      "textVn": "Thứ Bảy này, mày thay đồ đi.",
+      "hash": "13ef0a9af9078b7a",
+      "startSec": 196.7,
+      "endSec": 198.2,
+      "durationSec": 1.516,
+      "words": [
+        {
+          "word": "Thứ",
+          "startSec": 196.773,
+          "endSec": 196.82
+        },
+        {
+          "word": "Bảy",
+          "startSec": 196.86,
+          "endSec": 196.94
+        },
+        {
+          "word": "này,",
+          "startSec": 197.02,
+          "endSec": 197.34
+        },
+        {
+          "word": "mày",
+          "startSec": 197.5,
+          "endSec": 197.66
+        },
+        {
+          "word": "thay",
+          "startSec": 197.7,
+          "endSec": 197.82
+        },
+        {
+          "word": "đồ",
+          "startSec": 197.86,
+          "endSec": 197.98
+        },
+        {
+          "word": "đi.",
+          "startSec": 198.06,
+          "endSec": 198.54
+        }
+      ]
+    },
+    {
+      "id": "bt01_b42",
+      "speakerId": "khai",
+      "mood": "boastful",
+      "textVn": "Tao mua luôn cái áo mày đang mặc.",
+      "hash": "faee7501b43e4748",
+      "startSec": 198.4,
+      "endSec": 200.433,
+      "durationSec": 2.039,
+      "words": [
+        {
+          "word": "Tao",
+          "startSec": 198.48,
+          "endSec": 198.64
+        },
+        {
+          "word": "mua",
+          "startSec": 198.72,
+          "endSec": 198.96
+        },
+        {
+          "word": "luôn",
+          "startSec": 199.04,
+          "endSec": 199.36
+        },
+        {
+          "word": "cái",
+          "startSec": 199.4,
+          "endSec": 199.52
+        },
+        {
+          "word": "áo",
+          "startSec": 199.6,
+          "endSec": 199.68
+        },
+        {
+          "word": "mày",
+          "startSec": 199.76,
+          "endSec": 199.92
+        },
+        {
+          "word": "đang",
+          "startSec": 199.96,
+          "endSec": 200.08
+        },
+        {
+          "word": "mặc.",
+          "startSec": 200.16,
+          "endSec": 200.72
+        }
+      ]
+    },
+    {
+      "id": "bt01_b43",
+      "speakerId": "chu_bay",
+      "mood": "deadpan",
+      "textVn": "Mười lăm nghìn tiền thuê, cộng ba cốc trà. Không cho trả góp.",
+      "hash": "c341957f6573ada6",
+      "startSec": 200.933,
+      "endSec": 205.013,
+      "durationSec": 4.741,
+      "words": [
+        {
+          "word": "Mười",
+          "startSec": 201.013,
+          "endSec": 201.093
+        },
+        {
+          "word": "lăm",
+          "startSec": 201.173,
+          "endSec": 201.333
+        },
+        {
+          "word": "nghìn",
+          "startSec": 201.413,
+          "endSec": 201.493
+        },
+        {
+          "word": "tiền",
+          "startSec": 201.573,
+          "endSec": 201.733
+        },
+        {
+          "word": "thuê,",
+          "startSec": 201.813,
+          "endSec": 202.333
+        },
+        {
+          "word": "cộng",
+          "startSec": 202.533,
+          "endSec": 202.693
+        },
+        {
+          "word": "ba",
+          "startSec": 202.853,
+          "endSec": 202.933
+        },
+        {
+          "word": "cốc",
+          "startSec": 203.013,
+          "endSec": 203.173
+        },
+        {
+          "word": "trà.",
+          "startSec": 203.253,
+          "endSec": 203.693
+        },
+        {
+          "word": "Không",
+          "startSec": 204.033,
+          "endSec": 204.053
+        },
+        {
+          "word": "cho",
+          "startSec": 204.133,
+          "endSec": 204.213
+        },
+        {
+          "word": "trả",
+          "startSec": 204.293,
+          "endSec": 204.413
+        },
+        {
+          "word": "góp.",
+          "startSec": 204.453,
+          "endSec": 205.013
+        }
+      ]
+    },
+    {
+      "id": "bt01_b44",
+      "speakerId": "luc",
+      "mood": "nervous",
+      "textVn": "…Ghi sổ được không chú?",
+      "hash": "6840991bd14e4dd4",
+      "startSec": 206.067,
+      "endSec": 208.3,
+      "durationSec": 2.245,
+      "words": [
+        {
+          "word": "…Ghi",
+          "startSec": 206.947,
+          "endSec": 207.107
+        },
+        {
+          "word": "sổ",
+          "startSec": 207.187,
+          "endSec": 207.427
+        },
+        {
+          "word": "được",
+          "startSec": 207.507,
+          "endSec": 207.667
+        },
+        {
+          "word": "không",
+          "startSec": 207.707,
+          "endSec": 207.827
+        },
+        {
+          "word": "chú?",
+          "startSec": 207.907,
+          "endSec": 208.547
+        }
+      ]
+    },
+    {
+      "id": "bt01_b45",
+      "speakerId": "hung",
+      "mood": "cheeky shout",
+      "textVn": "Ghi sổ!",
+      "hash": "28b255874f6995d5",
+      "chorusMembers": [
+        {
+          "speakerId": "hung",
+          "audioFile": "bt01_b45_hung.wav",
+          "offsetSec": 0.03,
+          "startSec": 208.63,
+          "endSec": 209.72,
+          "durationSec": 1.09,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.87,
+              "endSec": 209.03
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.19,
+              "endSec": 209.99
+            }
+          ]
+        },
+        {
+          "speakerId": "tuan",
+          "audioFile": "bt01_b45_tuan.wav",
+          "offsetSec": 0.04,
+          "startSec": 208.64,
+          "endSec": 209.82,
+          "durationSec": 1.181,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.88,
+              "endSec": 209.04
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.2,
+              "endSec": 210.16
+            }
+          ]
+        },
+        {
+          "speakerId": "cuong",
+          "audioFile": "bt01_b45_cuong.wav",
+          "offsetSec": 0.021,
+          "startSec": 208.621,
+          "endSec": 209.735,
+          "durationSec": 1.114,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.861,
+              "endSec": 209.101
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.181,
+              "endSec": 210.061
+            }
+          ]
+        },
+        {
+          "speakerId": "khai",
+          "audioFile": "bt01_b45_khai.wav",
+          "offsetSec": 0.028,
+          "startSec": 208.628,
+          "endSec": 209.742,
+          "durationSec": 1.114,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.868,
+              "endSec": 209.108
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.188,
+              "endSec": 210.068
+            }
+          ]
+        },
+        {
+          "speakerId": "phong",
+          "audioFile": "bt01_b45_phong.wav",
+          "offsetSec": 0,
+          "startSec": 208.6,
+          "endSec": 209.681,
+          "durationSec": 1.081,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.76,
+              "endSec": 208.92
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.08,
+              "endSec": 210.04
+            }
+          ]
+        },
+        {
+          "speakerId": "bac_tai",
+          "audioFile": "bt01_b45_bac_tai.wav",
+          "offsetSec": 0.048,
+          "startSec": 208.648,
+          "endSec": 209.759,
+          "durationSec": 1.111,
+          "words": [
+            {
+              "word": "Ghi",
+              "startSec": 208.888,
+              "endSec": 209.048
+            },
+            {
+              "word": "sổ!",
+              "startSec": 209.208,
+              "endSec": 210.168
+            }
+          ]
+        }
+      ],
+      "startSec": 208.6,
+      "endSec": 209.833,
+      "durationSec": 1.22,
+      "words": [
+        {
+          "word": "Ghi",
+          "startSec": 208.87,
+          "endSec": 209.03
+        },
+        {
+          "word": "sổ!",
+          "startSec": 209.19,
+          "endSec": 209.99
+        }
+      ]
+    },
+    {
+      "id": "bt01_b46",
+      "speakerId": "chu_bay",
+      "mood": "proud deadpan",
+      "textVn": "Peace! Tuần sau xem tiếp.",
+      "hash": "b8ca90fa3db52933",
+      "startSec": 210.233,
+      "endSec": 213,
+      "durationSec": 2.777,
+      "words": [
+        {
+          "word": "Peace!",
+          "startSec": 211.033,
+          "endSec": 211.833
+        },
+        {
+          "word": "Tuần",
+          "startSec": 212.073,
+          "endSec": 212.233
+        },
+        {
+          "word": "sau",
+          "startSec": 212.313,
+          "endSec": 212.473
+        },
+        {
+          "word": "xem",
+          "startSec": 212.513,
+          "endSec": 212.633
+        },
+        {
+          "word": "tiếp.",
+          "startSec": 212.713,
+          "endSec": 213.193
+        }
+      ]
+    }
+  ]
+}
