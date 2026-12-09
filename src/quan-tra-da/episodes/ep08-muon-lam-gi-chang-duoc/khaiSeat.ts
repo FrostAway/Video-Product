@@ -3,23 +3,23 @@
  * Resting hands are held up in front of his belly (above the tabletop's back edge) so both stay visible.
  */
 import { resolvePoseForView, type PoseConfig } from '@pinla/character-kit/presets/poses';
-import { khaiDefinition, khaiOutfits } from '../../characters';
+import { manhDefinition, manhOutfits } from '../../characters';
 import { buildCastState } from '../../characters/base';
 import type { OutfitSpec } from '../../shared/types';
 import { armsOf, type CastProps } from './scene1';
-import { EP08_STAGING, KHAI_EP08_OUTFIT } from './staging';
+import { EP08_STAGING, MANH_EP08_OUTFIT } from './staging';
 
 export const SIT = EP08_STAGING.characters.khai.sit;
-export const KHAI_SEATED_OUTFIT: OutfitSpec = { ...KHAI_EP08_OUTFIT, glassesPosition: 'low' };
+export const KHAI_SEATED_OUTFIT: OutfitSpec = { ...MANH_EP08_OUTFIT, glassesPosition: 'low' };
 
-const { proportions, accessories } = khaiDefinition.baseAppearance;
+const { proportions, accessories } = manhDefinition.baseAppearance;
 
 /** sit_low_stool for any `turnX` (0 = front, +0.5 = toward SCREEN-RIGHT). */
 export const seatPose = (turnX: number): PoseConfig =>
   resolvePoseForView('sit_low_stool', turnX, proportions, false, accessories);
 
 /** Kit seat drop of his low-stool pose: the pelvis sits on the cushion line. */
-export const SEAT_DROP = buildCastState(khaiDefinition, khaiOutfits, {
+export const SEAT_DROP = buildCastState(manhDefinition, manhOutfits, {
   x: SIT.x,
   y: SIT.y,
   scale: SIT.scale,
@@ -46,7 +46,7 @@ export const seatedProps = (turnX = 0, over: Partial<CastProps> = {}): CastProps
 
 /** Arm solver for the seated Khải at his base position / turn. */
 export const seatedArms = (turnX = 0) =>
-  armsOf({ def: khaiDefinition, outfits: khaiOutfits, base: seatedProps(turnX) });
+  armsOf({ def: manhDefinition, outfits: manhOutfits, base: seatedProps(turnX) });
 
 /** The seated rest pose: low-stool legs, both hands held up in front of the belly. */
 export const restPose = (turnX = 0): PoseConfig => {

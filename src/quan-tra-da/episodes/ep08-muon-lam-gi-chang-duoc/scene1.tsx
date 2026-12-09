@@ -12,8 +12,8 @@ import type { HandGesture } from '@pinla/character-kit/types';
 import {
   hungDefinition,
   hungOutfits,
-  khaiDefinition,
-  khaiOutfits,
+  manhDefinition,
+  manhOutfits,
   lucDefinition,
   lucOutfits,
   tuanDefinition,
@@ -26,7 +26,7 @@ import type { GeneratedEpisodeTimeline, OutfitSpec } from '../../shared/types';
 import { KHAI_POSES, resolveFor } from './acting';
 import { clamp01, easeInOut, lerp } from './props/util';
 import type { Ep08Shot } from './shots';
-import { EP08_STAGING, KHAI_EP08_OUTFIT, LUC_SHIFT } from './staging';
+import { EP08_STAGING, MANH_EP08_OUTFIT, MANH_FOREHEAD_OUTFIT, LUC_SHIFT } from './staging';
 
 export type CastProps = CastComponentProps & { scale?: number };
 export type Point = { x: number; y: number };
@@ -86,17 +86,26 @@ const mixView = (a: View, b: View, p: number): View => ({
   h: lerp(a.h, b.h, p),
 });
 
-const KHAI_HEAD = headSizeOf(khaiDefinition, st.khai.stand.scale);
+const KHAI_HEAD = headSizeOf(manhDefinition, st.khai.stand.scale);
 const HUNG_HEAD = headSizeOf(hungDefinition, st.hung.scale);
 const LUC_HEAD = headSizeOf(lucDefinition, st.luc.scale);
 const TUAN_HEAD = headSizeOf(tuanDefinition, st.tuan.scale);
 /** Face-centre heights of the staged cast (frame px). */
-const EYES = { khai: 1109, hung: 1033, luc: 1018, tuan: 1097 };
+export const MANH_STAND_FACE_Y = buildCastState(manhDefinition, manhOutfits, {
+  x: st.khai.stand.x,
+  y: st.khai.stand.y,
+  scale: st.khai.stand.scale,
+  view: 'front',
+  gesture: 'idle',
+}).worldSockets.faceCenter.y;
+const EYES = { khai: MANH_STAND_FACE_Y, hung: 1033, luc: 1018, tuan: 1097 };
 
 const CU_START = frameOn(KHAI_HEAD, 0.4, st.khai.stand.x, EYES.khai);
 /** S02–S03 medium-wide: wide enough for Hùng (SCREEN-LEFT) to Tuấn (SCREEN-RIGHT), head ≈ 10%. */
 const REVEAL = frameOn(KHAI_HEAD, 0.103, 480, EYES.khai - 20);
 const KHAI_MS = frameOn(KHAI_HEAD, 0.15, KHAI_GRAB_X, EYES.khai);
+/** S08b: chest close-up ("114" print, head at the top edge, both arms in frame). */
+const S08B_VIEW = frameOn(KHAI_HEAD, 0.38, KHAI_GRAB_X, EYES.khai, 0.22);
 
 const shotView = (shot: number, local: number): View => {
   switch (shot) {
@@ -227,18 +236,21 @@ export interface Scene1Frame {
 export function resolveScene1(args: {
   shots: Ep08Shot[];
   shotNum: number;
+  /** Shot id (`S08b` shares shot number 8 with S08). */
+  shotId?: string;
   frame: number;
   fps: number;
   generated?: GeneratedEpisodeTimeline;
 }): Scene1Frame {
-  const { shots, shotNum, frame, fps, generated } = args;
+  const { shots, shotNum, shotId, frame, fps, generated } = args;
+  const isS08b = shotId === 'S08b';
   const t = frame / fps;
   const startFrame = Math.round(
-    (shots.find((s) => s.id === `S${String(shotNum).padStart(2, '0')}`) ?? shots[shotNum - 1]).startSec * fps
+    (shots.find((s) => s.id === (shotId ?? `S${String(shotNum).padStart(2, '0')}`)) ?? shots[shotNum - 1]).startSec * fps
   );
   /** Seconds since the active shot started. */
   const local = (frame - startFrame) / fps;
-  const view = shotView(shotNum, local);
+  const view = isS08b ? S08B_VIEW : shotView(shotNum, local);
   const word = (beat: string, w: string, fallback: number) => wordSec(generated, beat, w, fallback);
 
   /* ---------------- Hùng, Lực, Tuấn: base poses */
@@ -381,10 +393,10 @@ export function resolveScene1(args: {
 
   /* ---------------- Khải */
   const scale = st.khai.stand.scale;
-  const khaiAt = (x: number): CastProps => ({ x, y: st.khai.stand.y, scale, view: 'front', gesture: 'idle', outfit: KHAI_EP08_OUTFIT });
+  const khaiAt = (x: number): CastProps => ({ x, y: st.khai.stand.y, scale, view: 'front', gesture: 'idle', outfit: MANH_EP08_OUTFIT });
   const baseX = shotNum <= 3 ? st.khai.stand.x : KHAI_GRAB_X;
   let khai: CastProps = khaiAt(baseX);
-  const khaiArm = armsOf({ def: khaiDefinition, outfits: khaiOutfits, base: khai });
+  const khaiArm = armsOf({ def: manhDefinition, outfits: manhOutfits, base: khai });
   let khaiStack: Scene1Frame['khaiStack'] = 'none';
   let khaiSheet: Scene1Frame['khaiSheet'] = 'none';
   let sheetDroop = 0;
@@ -404,12 +416,20 @@ export function resolveScene1(args: {
     const chopAt = word('b01', 'không', 2.72);
     const chop = envelope(t, chopAt - 0.15, chopAt + 0.45, 0.15);
     const sweep = easeInOut(ramp(t, chopAt, 0.16));
-    const chin = ramp(t, word('b01', 'nói', 3.88), 0.2);
+    const pullAt = word('b01', 'nói', 3.88);
+    const chin = ramp(t, pullAt, 0.2);
+    // "nói nhà em sai!": the CHAR-RIGHT hand flicks the sunglasses from the forehead onto his eyes (0.2 s).
+    const pull = ramp(t, pullAt, 0.1) * (1 - ramp(t, pullAt + 0.1, 0.1));
+    const foreheadAt: Point = { x: st.khai.stand.x - 30, y: MANH_STAND_FACE_Y - 46 };
     khai = {
       ...khai,
+      outfit: t < pullAt + 0.1 ? MANH_FOREHEAD_OUTFIT : MANH_EP08_OUTFIT,
       // One sharp horizontal chop with the CHAR-RIGHT hand, outward toward SCREEN-LEFT.
-      rightArmTarget: khaiArm('right', { x: lerp(st.khai.stand.x - 22, st.khai.stand.x - 105, sweep), y: 1240 }, chop),
-      ...(chop > 0.4 ? hand('right', 'open') : {}),
+      rightArmTarget:
+        pull > 0
+          ? khaiArm('right', foreheadAt, pull)
+          : khaiArm('right', { x: lerp(st.khai.stand.x - 22, st.khai.stand.x - 105, sweep), y: 1240 }, chop),
+      ...(pull > 0 ? hand('right', 'pinch') : chop > 0.4 ? hand('right', 'open') : {}),
       performanceOverride: { browAngleOffset: -9 * brows },
       headTiltOffset: 6 * brows,
       headPitchOffset: -9 * chin,
@@ -417,6 +437,20 @@ export function resolveScene1(args: {
   }
   if (shotNum === 2) {
     khai = { ...khai, headPitchOffset: -5 };
+  }
+  if (isS08b) {
+    // Both hands slap over the "114" print right after the cut; shoulders hunch, caught.
+    const cover = easeInOut(ramp(local, 0.04, 0.12));
+    const chest = MANH_STAND_FACE_Y + 138;
+    khai = {
+      ...khaiAt(KHAI_GRAB_X),
+      emotion: 'caught',
+      eyeLookX: -0.5,
+      leftArmTarget: khaiArm('left', { x: KHAI_GRAB_X + 16, y: chest }, cover),
+      rightArmTarget: khaiArm('right', { x: KHAI_GRAB_X - 16, y: chest }, cover),
+      ...(cover > 0.4 ? { ...hand('left', 'open'), ...hand('right', 'open') } : {}),
+      performanceOverride: { shoulderRaise: 4 * cover },
+    };
   }
   if (shotNum === 3) {
     const turn = easeInOut(ramp(local, 0, 0.5));
@@ -432,7 +466,7 @@ export function resolveScene1(args: {
     const p = clamp01(local / STEP_SEC);
     if (p < 1) {
       const turnX = -0.5;
-      const { proportions, accessories } = khaiDefinition.baseAppearance;
+      const { proportions, accessories } = manhDefinition.baseAppearance;
       const walk = computeLocomotionPose(
         'walk',
         frame - startFrame,
@@ -473,7 +507,7 @@ export function resolveScene1(args: {
         KHAI_POSES.holdStackFlip(0),
         overhead(),
         raise,
-        khaiDefinition.baseAppearance.proportions
+        manhDefinition.baseAppearance.proportions
       ),
       emotion: 'ecstatic',
     };
@@ -494,7 +528,7 @@ export function resolveScene1(args: {
   if (shotNum === 10) {
     const lower = easeInOut(ramp(local, 0.05, 0.35));
     const lay = easeInOut(ramp(local, 0.38, 0.2));
-    const idle = resolveFor(khaiDefinition, 'front', 'idle');
+    const idle = resolveFor(manhDefinition, 'front', 'idle');
     const low: PoseConfig = {
       ...idle,
       leftArmTarget: khaiArm('left', { x: KHAI_GRAB_X + 52, y: 1252 }, 1),
@@ -502,7 +536,7 @@ export function resolveScene1(args: {
       leftHand: 'hold',
       rightHand: 'hold',
     };
-    const lowered = blendPoseConfigsFull(overhead(), low, lower, khaiDefinition.baseAppearance.proportions);
+    const lowered = blendPoseConfigsFull(overhead(), low, lower, manhDefinition.baseAppearance.proportions);
     // Then the CHAR-LEFT hand carries the page onto the table.
     const laying: PoseConfig = {
       ...lowered,
@@ -511,7 +545,7 @@ export function resolveScene1(args: {
     khai = {
       ...khai,
       gesture: undefined,
-      poseOverride: blendPoseConfigsFull(lowered, laying, lay, khaiDefinition.baseAppearance.proportions),
+      poseOverride: blendPoseConfigsFull(lowered, laying, lay, manhDefinition.baseAppearance.proportions),
       emotion: 'wistful_sad',
     };
     sheetDroop = 28 * lower;
@@ -542,13 +576,13 @@ export function resolveScene1(args: {
       ...khai,
       emotion: 'caught',
       eyeLookX: dart,
-      outfit: low ? { ...KHAI_EP08_OUTFIT, glassesPosition: 'low' } : KHAI_EP08_OUTFIT,
+      outfit: low ? { ...MANH_EP08_OUTFIT, glassesPosition: 'low' } : MANH_EP08_OUTFIT,
     };
     templeDrop = true;
   }
 
   /* ---------------- Khải-attached world items */
-  const state = buildCastState(khaiDefinition, khaiOutfits, khai);
+  const state = buildCastState(manhDefinition, manhOutfits, khai);
   const glass =
     shotNum <= 3
       ? {
@@ -561,7 +595,7 @@ export function resolveScene1(args: {
 
   const beamOn = (shotNum === 5 && local >= 0.45) || (shotNum >= 6 && shotNum <= 9);
   const beamOpacity = beamOn ? 1 : shotNum === 10 ? Math.max(0, 1 - (frame - startFrame + 1) / 2) : 0;
-  const top = buildCastState(khaiDefinition, khaiOutfits, { ...khaiAt(baseX), gesture: undefined, poseOverride: overhead() })
+  const top = buildCastState(manhDefinition, manhOutfits, { ...khaiAt(baseX), gesture: undefined, poseOverride: overhead() })
     .worldSockets;
   const beamAt =
     beamOpacity > 0

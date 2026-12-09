@@ -16,6 +16,7 @@ import { generateChairScrapeShort, CHAIR_SCRAPE_SHORT_SPEC } from './chair_scrap
 import { generatePaperTap, PAPER_TAP_SPEC } from './paper_tap';
 import { generateSweatDrip, SWEAT_DRIP_SPEC } from './sweat_drip';
 import { CAP_CLICK_SPEC, generateCapClick } from './cap_click';
+import { ZOOM_BOING_SPEC, generateZoomBoing } from './zoom_boing';
 import { CAMERA_SHUTTER_SPEC, generateCameraShutter } from './camera_shutter';
 import { FOOTSTEPS_SOFT_SPEC, generateFootstepsSoft } from './footsteps_soft';
 import { BIG_DRUM_HIT_SPEC, generateBigDrumHit } from './big_drum_hit';
@@ -659,6 +660,15 @@ export const SFX_GENERATORS: Record<string, SfxGeneratorEntry> = {
     gainDb: -6,
     spec: { ...FAN_TAP_SPEC },
     generate: generateFanTap,
+  },
+  zoom_boing: {
+    id: 'zoom_boing',
+    kind: 'sfx',
+    durationSec: ZOOM_BOING_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...ZOOM_BOING_SPEC },
+    generate: generateZoomBoing,
   },
   cap_click: {
     id: 'cap_click',

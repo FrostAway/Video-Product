@@ -34,6 +34,8 @@ const SHOT_PLAN: ReadonlyArray<readonly [id: string, anchor: string, start: Shot
   ['S06', 'b02', start('b02')],
   ['S07', 'b03', start('b03')],
   ['S08', 'b04', start('b04')],
+  // New 1.1 s pause after b04: the last 0.8 s is the "114" chest close-up.
+  ['S08b', 'pause(b04) 0.8s', before('b05', 0.8)],
   ['S09', 'b05', start('b05')],
   ['S10', 'pause(b05)', end('b05')],
   ['S11', 'b06', start('b06')],

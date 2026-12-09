@@ -15,9 +15,9 @@ import {
   Hung,
   hungDefinition,
   hungOutfits,
-  Khai,
-  khaiDefinition,
-  khaiOutfits,
+  Manh,
+  manhDefinition,
+  manhOutfits,
   Luc,
   lucDefinition,
   lucOutfits,
@@ -85,7 +85,7 @@ import { CHU_RIGHT_REST, resolveScene3, SCENE3_FIRST_SHOT } from './scene3';
 import { BRIEFCASE_ON_LAP, CIRCLE_OPEN_END, FLAT_SQUASH, LEDGER_FLAT_SCALE, SIGN_INSERT_VIEWBOX, LETTER_FLAT_SCALE, LETTER_ON_COUNTER, resolveScene2, SCENE2_FIRST_SHOT, SCENE2_LAST_SHOT } from './scene2';
 import { Ep08Sfx } from './sfx';
 import { resolveEp08Shots, type Ep08Shot } from './shots';
-import { EP08_STAGING, KHAI_EP08_OUTFIT, LUC_EP08_LAYERS, LUC_EP08_OUTFIT } from './staging';
+import { EP08_STAGING, MANH_EP08_OUTFIT, LUC_EP08_LAYERS, LUC_EP08_OUTFIT } from './staging';
 
 export const AUDIO_BASE = `quan-tra-da/audio/${EPISODE.id}`;
 
@@ -222,7 +222,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
   const st = EP08_STAGING.characters;
   const sign = EP08_STAGING.sponsorSign;
   /** Framing + acting of S01–S13; null for the later shots (master framing). */
-  const s1 = shotNum <= SCENE1_LAST_SHOT ? resolveScene1({ shots, shotNum, frame, fps, generated }) : null;
+  const s1 = shotNum <= SCENE1_LAST_SHOT ? resolveScene1({ shots, shotNum, shotId: clock.id, frame, fps, generated }) : null;
   // S14a/S14b: hard cut, so Khải never crosses Tuấn on the way to his chair.
   const s14 =
     shotNum === 14
@@ -392,7 +392,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
       ? {
           leftHandGesture: 'hold' as const,
           leftHandGripMode: 'grip_palm_open' as const,
-          customSlots: { leftHand: <PhoneCase13 side="screen" /> },
+          customSlots: { leftHand: <PhoneCase13 side="screen" screen={<rect x={0} y={0} width={24} height={40} fill="#E6E8EB" />} /> },
         }
       : {}),
     ...mouth('tuan'),
@@ -416,9 +416,9 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
     (acc, [from, emotion]) => (shotNum >= from ? emotion : acc),
     'forced_confident'
   );
-  const khaiArmLength = khaiDefinition.baseAppearance.proportions.armLength;
+  const khaiArmLength = manhDefinition.baseAppearance.proportions.armLength;
   // Sunglasses stay slid down after S13.
-  const khaiOutfit: OutfitSpec = { ...KHAI_EP08_OUTFIT, glassesPosition: 'low' };
+  const khaiOutfit: OutfitSpec = { ...MANH_EP08_OUTFIT, glassesPosition: 'low' };
 
   let khaiProps: CastProps;
   if (s1) {
@@ -441,7 +441,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
         // One drop at the CHAR-RIGHT temple (SCREEN-LEFT in front view).
         head: s1.templeDrop ? <TempleDrop x={-37} y={50} /> : undefined,
       },
-      ...talk('khai'),
+      ...talk('manh'),
     };
   } else if (s14) {
     khaiProps = s14.khai;
@@ -466,7 +466,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
         shotNum === 42
           ? { ...khaiProps.performanceOverride, sweat: { level: 3, timeSec } }
           : khaiProps.performanceOverride,
-      ...mouth('khai'),
+      ...mouth('manh'),
     };
     if (s4?.khaiMouth) khaiProps = { ...khaiProps, mouthParams: s4.khaiMouth };
   }
@@ -534,7 +534,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
     { id: 'hung', definition: hungDefinition, outfits: hungOutfits, props: hungProps },
     { id: 'luc', definition: lucDefinition, outfits: lucOutfits, props: lucProps },
     { id: 'tuan', definition: tuanDefinition, outfits: tuanOutfits, props: tuanProps },
-    { id: 'khai', definition: khaiDefinition, outfits: khaiOutfits, props: khaiProps },
+    { id: 'manh', definition: manhDefinition, outfits: manhOutfits, props: khaiProps },
   ];
 
   const chair = {
@@ -546,12 +546,12 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
   // also drawn in front of it, so the arm never cuts through the tabletop.
   const khaiFrontPalms = (() => {
     if (isKhaiStanding) return [];
-    const w = buildCastState(khaiDefinition, khaiOutfits, khaiProps).worldSockets;
+    const w = buildCastState(manhDefinition, manhOutfits, khaiProps).worldSockets;
     return [w.leftPalm, w.rightPalm].filter((p) => p.y < TABLE_BACK_EDGE_Y + 37);
   })();
   const khaiHandsUp = khaiFrontPalms.length > 0;
   const khaiHandOnTable =
-    !isKhaiStanding && shotNum >= 27 && [buildCastState(khaiDefinition, khaiOutfits, khaiProps).worldSockets.leftPalm].some((p) => p.y > TABLE_BACK_EDGE_Y - 20);
+    !isKhaiStanding && shotNum >= 27 && [buildCastState(manhDefinition, manhOutfits, khaiProps).worldSockets.leftPalm].some((p) => p.y > TABLE_BACK_EDGE_Y - 20);
 
   return (
     <svg width={WIDTH} height={HEIGHT} viewBox={viewBox}>
@@ -561,7 +561,8 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
           <rect x={0} y={0} width={WIDTH} height={KHAI_FRONT_CLIP_Y} />
         </clipPath>
         <clipPath id="ep08-khai-slam">
-          <rect x={520} y={1090} width={300} height={175} />
+          {/* Only his CHAR-LEFT arm (SCREEN-RIGHT of his centre): the CHAR-RIGHT arm hangs behind the tabletop. */}
+          <rect x={st.khai.sit.x + 6} y={1090} width={820 - st.khai.sit.x - 6} height={175} />
         </clipPath>
         <clipPath id="ep08-ledger-reach">
           <rect x={520} y={870} width={290} height={150} />
@@ -603,7 +604,6 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
           circleProgress={s2 ? s2.signCircle : shotNum >= 27 ? 1 : 0}
           writeProgress={signWrite}
           penTipAt={s4?.penInSlot ? chuBaySockets.penTip : undefined}
-          tall={s4?.signTall ?? false}
         />
         {/* Out on the sidewalk next to the sign: in front of the counter, behind Khải and Tuấn */}
         {chuFront && !insertOnly && <ChuBay instanceId="ep08-chu-out" {...chuBayProps} />}
@@ -624,7 +624,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
           glassJump={s3?.glassJump ?? 0}
           behind={
             <>
-              {/* Chair and Khải (legs included) sit behind the far table legs */}
+              {/* Chair and Mạnh (legs included) sit behind the far table legs */}
         <BackrestChair
           x={chair.x}
           chairY={chair.chairY}
@@ -632,24 +632,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
           stoolScale={chair.stoolScale}
           showCushion={false}
         />
-        {/* His yellow cushion (same art as the shared chair), squashed when he drops onto it */}
-        <rect
-          x={chair.x - 36}
-          y={chair.chairY - 22 + cushionSquash}
-          width={72}
-          height={18 - cushionSquash}
-          rx={Math.min(6, (18 - cushionSquash) / 2)}
-          fill={chair.cushionColor}
-          stroke="#1E1A18"
-          strokeWidth={2.4}
-        />
-        <path
-          d={`M ${chair.x - 24} ${chair.chairY - 13 + cushionSquash / 2} h 16 M ${chair.x + 6} ${chair.chairY - 13 + cushionSquash / 2} h 16`}
-          stroke={chair.cushionShade}
-          strokeWidth={3}
-          strokeLinecap="round"
-        />
-        {!isKhaiStanding && <Khai instanceId="ep08-khai" {...khaiProps} />}
+        {!isKhaiStanding && <Manh instanceId="ep08-khai" {...khaiProps} />}
             </>
           }
           between={
@@ -693,13 +676,13 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
         {/* Upper body in front of the tabletop while a hand is raised above it (Tuấn still covers him) */}
         {khaiHandsUp && (
           <g clipPath="url(#ep08-khai-upper)">
-            <Khai instanceId="ep08-khai-front" {...khaiProps} />
+            <Manh instanceId="ep08-khai-front" {...khaiProps} />
           </g>
         )}
         {/* His hand lying on / slamming onto the tabletop is drawn over the tabletop */}
         {!isKhaiStanding && khaiHandOnTable && (
           <g clipPath="url(#ep08-khai-slam)">
-            <Khai instanceId="ep08-khai-arm" {...khaiProps} renderLayer="arms_front" />
+            <Manh instanceId="ep08-khai-arm" {...khaiProps} renderLayer="arms_front" />
           </g>
         )}
         <PlasticStool {...st.tuan.stool} />
@@ -719,7 +702,7 @@ const Ep08Stage: React.FC<{ generated?: GeneratedEpisodeTimeline }> = ({ generat
 
       {s1?.beamAt && <LightBeam x={s1.beamAt.x} bottomY={s1.beamAt.y - 30} opacity={s1.beamOpacity} />}
       {/* Khải: standing in front of the table (S01–S13), then seated on the side chair */}
-      {isKhaiStanding && <Khai instanceId="ep08-khai" {...khaiProps} />}
+      {isKhaiStanding && <Manh instanceId="ep08-khai" {...khaiProps} />}
       {s1?.beamAt && (
         <Sparkles x={s1.beamAt.x} y={s1.beamAt.y - 60} timeSec={timeSec} opacity={s1.beamOpacity} />
       )}

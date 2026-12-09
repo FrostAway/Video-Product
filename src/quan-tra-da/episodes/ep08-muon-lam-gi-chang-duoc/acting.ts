@@ -11,7 +11,7 @@ import {
 import { resolveViewParameters } from '@pinla/character-kit/rigMath';
 import type { CharacterView } from '@pinla/character-kit/types';
 import { chuBayDefinition } from '../../characters/chuBay';
-import { khaiDefinition } from '../../characters/khai';
+import { manhDefinition } from '../../characters/manh';
 import { tuanDefinition } from '../../characters/tuan';
 import type { CharacterDefinition } from '../../characters/base';
 import { easeInOut } from './props/util';
@@ -36,19 +36,19 @@ const actionView = (def: CharacterDefinition, view: CharacterView) => ({
 /** Khải's poses for the acting pass. All resolve for his proportions; only the overhead one is used so far. */
 export const KHAI_POSES = {
   holdStackFlip: (flipProgress: number) =>
-    resolveFor(khaiDefinition, 'front', 'hold_stack_flip', { flipProgress }),
-  holdOverhead: (shake = 0) => resolveFor(khaiDefinition, 'front', 'hold_overhead_two_hands', { shake }),
+    resolveFor(manhDefinition, 'front', 'hold_stack_flip', { flipProgress }),
+  holdOverhead: (shake = 0) => resolveFor(manhDefinition, 'front', 'hold_overhead_two_hands', { shake }),
   /** Front view: the CHAR-LEFT hand is on the SCREEN-RIGHT side (toward the sign on the pole). */
   thumbOverShoulderSeated: () =>
-    resolveFor(khaiDefinition, 'front', 'thumb_over_shoulder', { seated: true, side: 'left' }),
+    resolveFor(manhDefinition, 'front', 'thumb_over_shoulder', { seated: true, side: 'left' }),
   /** Pair with `performanceOverride: { shoulderRaise: 6 }`. */
   fingersPoke: (progress: number) =>
-    resolveFor(khaiDefinition, 'front', 'fingers_poke', { progress, seated: true }),
+    resolveFor(manhDefinition, 'front', 'fingers_poke', { progress, seated: true }),
   slamSeated: (progress: number) =>
-    computeSlamTable(progress, { ...actionView(khaiDefinition, 'front'), side: 'left', seated: true }),
+    computeSlamTable(progress, { ...actionView(manhDefinition, 'front'), side: 'left', seated: true }),
   slamStanding: (progress: number) =>
-    computeSlamTable(progress, { ...actionView(khaiDefinition, 'front'), side: 'left' }),
-  hugBriefcase: () => resolveFor(khaiDefinition, 'front', 'hug_object_chest'),
+    computeSlamTable(progress, { ...actionView(manhDefinition, 'front'), side: 'left' }),
+  hugBriefcase: () => resolveFor(manhDefinition, 'front', 'hug_object_chest'),
 };
 
 /** Tuấn: laughing thigh slap (CHAR-LEFT hand, ~20° forward bend), keeping his low-stool legs. */

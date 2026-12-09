@@ -1,5 +1,5 @@
 import { TRA_DA_STALL_ANCHORS } from '../../sets/TraDaStall';
-import { khaiOutfits } from '../../characters/khai';
+import { MANH_CHAIR, manhOutfits } from '../../characters/manh';
 import { lucOutfits } from '../../characters/luc';
 import {
   EP06_CHARACTER_SCALES as CHARACTER_SCALES,
@@ -38,17 +38,17 @@ export const EP_STAND_FRONT_CENTER = {
   slot: 'ep_stand_front_center' as const,
   x: 605,
   footY: 1574,
-  /** Root y: soles sit 192 px below the root at this scale. */
-  y: 1574 - 192,
+  /** Root y: Mạnh's soles sit 240 px below the root at this scale (ankle 162.96 + 11.6 sole, × 1.375). */
+  y: 1574 - 240,
   scale: Number((((CHARACTER_SCALES.hung + CHARACTER_SCALES.tuan) / 2) * 1.1).toFixed(3)), // 1.375
   view: 'front' as const,
 } as const;
 
 /**
- * Khải's `sit_low_stool` seat drop (kit units): hips on the cushion at `y = chairY - drop * scale`.
- * Kit recommendation for his proportions.
+ * Mạnh's `sit_low_stool` seat drop (kit units): hips on the seat at `y = chairY - drop * scale`.
+ * Kit recommendation for his proportions (long legs).
  */
-const KHAI_SEAT_DROP = 72.6;
+const KHAI_SEAT_DROP = 92.4;
 
 /**
  * Episode-only seat `ep_back_row_right` (Khải, from S14b): the back row of the table, next to Lực on his
@@ -64,17 +64,14 @@ export const EP_BACK_ROW_RIGHT = {
   y: table_slot_back.y - LUC_LIFT - KHAI_SEAT_DROP * CHARACTER_SCALES.luc,
   scale: CHARACTER_SCALES.luc,
   view: 'front' as const,
-  chairColor: SHARED_STAGING_POSITIONS.ep_side_right_mid.chairColor,
-  cushionColor: SHARED_STAGING_POSITIONS.ep_side_right_mid.cushionColor,
-  cushionShade: SHARED_STAGING_POSITIONS.ep_side_right_mid.cushionShade,
+  /** Mạnh's own plain blue backrest chair, no cushion. */
+  chairColor: MANH_CHAIR.chairColor,
   stoolScale: 0.9,
 } as const;
 
-/** Khải in ep08: his usual outfit without the CHAR-RIGHT ring. */
-export const KHAI_EP08_OUTFIT: OutfitSpec = {
-  ...khaiOutfits.default,
-  accessories: { ...khaiOutfits.default.accessories, rightRing: null },
-};
+/** Mạnh in ep08: white-frame sunglasses on his eyes (S01 starts with them on the forehead, see `MANH_FOREHEAD_OUTFIT`). */
+export const MANH_EP08_OUTFIT: OutfitSpec = { ...manhOutfits.default, glassesPosition: 'normal' };
+export const MANH_FOREHEAD_OUTFIT: OutfitSpec = { ...manhOutfits.default, glassesPosition: 'forehead' };
 
 /** Lực: sky-blue outer tee (white crew collar) over a red tee. `layeredTee*` arrays are inner → outer. */
 export const LUC_EP08_LAYERS = {
@@ -114,7 +111,7 @@ export const EP08_STAGING = {
    * Sponsor sign wired to the set's power pole (pole shaft x ≈ 917–974 at this height),
    * sticking out SCREEN-LEFT. Inside the x 70–93% / y 44–50% region, just below Chú Bảy's chin.
    */
-  sponsorSign: { x: 776, y: 862, width: 190, height: 96, poleLeftX: 917, poleRightX: 974 },
+  sponsorSign: { x: 776, y: 862, width: 190, height: 128, poleLeftX: 917, poleRightX: 974 },
 
   /** Marker pen on the counter top, in front of the ledger (left of the sign); `capX` is where the cap lies once it is off. */
   markerPen: { x: 666, y: 921, capX: 728 },

@@ -44,7 +44,7 @@ export const Wallet: React.FC<{ x: number; y: number; notesFrame?: number }> = (
           <path d="M -17 -15 H 17 V 8 L 10 15 H -17 Z" fill="#FFE45C" stroke="#1E1A18" strokeWidth={1.2} />
           <path d="M 17 8 L 10 15 V 8 Z" fill="#E8C93F" />
           <g textAnchor="middle" fontFamily={KHAI_FONT} fontWeight={700} fontSize={7.6} fill="#1C1C1C">
-            <text x={0} y={-3}>ANH CẢ</text>
+            <text x={0} y={-3} fontSize={6.6} textLength={30} lengthAdjust="spacingAndGlyphs">ANH KHẢI</text>
             <text x={0} y={7}>GỬI</text>
           </g>
         </g>

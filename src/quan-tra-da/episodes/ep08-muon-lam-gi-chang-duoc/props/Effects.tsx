@@ -115,7 +115,7 @@ export const GiftTag: React.FC<{ angle?: number }> = ({ angle = 0 }) => (
     <circle cx={3} cy={15.5} r={1.7} fill="#D4A017" />
     <g textAnchor="middle" fontFamily={PRINT_FONT} fontWeight={900} fontSize={6.6} fill="#C62828">
       <text x={3} y={26}>QUÀ TẶNG</text>
-      <text x={3} y={35}>CHẾ TƠ</text>
+      <text x={3} y={35} fontSize={5.4} textLength={32} lengthAdjust="spacingAndGlyphs">TIỆM ÔNG ANH</text>
     </g>
   </g>
 );

@@ -1,10 +1,10 @@
 {
   "id": "ep08_b23",
-  "speakerId": "khai",
-  "voiceId": "XolLxOOJgILOYLdPPksM",
-  "voiceName": "Nguyen Vu - Calm Inspirational Narrator",
+  "speakerId": "manh",
+  "voiceId": "WnNS4zlYd1VXynGbdq4M",
+  "voiceName": "Kai - Playful & Expressive",
   "modelId": "eleven_v4",
-  "hash": "14d481e569fccef0",
+  "hash": "d0033a47908ac62f",
   "textVn": "Cháu kháng cáo!",
   "alignment": {
     "characters": [
@@ -122,7 +122,7 @@
       0.76,
       0.82,
       0.88,
-      1.04
+      1.12
     ]
   }
 }

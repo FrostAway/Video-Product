@@ -13,13 +13,13 @@ import {
   type PoseConfig,
 } from '@pinla/character-kit/presets/poses';
 import type { MouthParams } from '@pinla/character-kit/lipsync';
-import { chuBayDefinition, chuBayOutfits, khaiDefinition, khaiOutfits, tuanDefinition, tuanOutfits } from '../../characters';
+import { chuBayDefinition, chuBayOutfits, manhDefinition, manhOutfits, tuanDefinition, tuanOutfits } from '../../characters';
 import { buildCastState } from '../../characters/base';
 import type { GeneratedEpisodeTimeline } from '../../shared/types';
 import { resolveFor } from './acting';
 import { seatedProps, SIT } from './khaiSeat';
 import { clamp01, easeInOut, lerp } from './props/util';
-import { computeSignWriting, SIGN_TALL_H, SIGN_WRITE_SEC } from './props/SponsorSign';
+import { computeSignWriting, SIGN_H, SIGN_WRITE_SEC } from './props/SponsorSign';
 import { blendArm } from './scene2';
 import { CHU_RIGHT_REST, KHAI_STAND_ROOT_Y, SLAM_CROUCH, SLAM_DOWN_P, slamBody } from './scene3';
 import { armsOf, frameOn, headSizeOf, type CastProps, type Point } from './scene1';
@@ -32,7 +32,7 @@ const st = EP08_STAGING.characters;
 const sign = EP08_STAGING.sponsorSign;
 const PEN = EP08_STAGING.markerPen;
 const chuP = chuBayDefinition.baseAppearance.proportions;
-const khaiP = khaiDefinition.baseAppearance.proportions;
+const khaiP = manhDefinition.baseAppearance.proportions;
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -122,8 +122,8 @@ const WRITE_END = writeOut(1);
 
 /* ------------------------------------------------------------------ Khải: hugging the briefcase */
 
-const KHAI_HUG: PoseConfig = resolveFor(khaiDefinition, 'front', 'hug_object_chest');
-const KHAI_HEAD = headSizeOf(khaiDefinition, SIT.scale);
+const KHAI_HUG: PoseConfig = resolveFor(manhDefinition, 'front', 'hug_object_chest');
+const KHAI_HEAD = headSizeOf(manhDefinition, SIT.scale);
 const HUG_FRAME = getHugFrame(0, false, khaiP);
 const HUG_SLOT_CENTER = HUG_FRAME.slotCenter;
 /** Briefcase art is 56 x 40; scaled to the hug frame (2 x halfW wide). */
@@ -182,7 +182,6 @@ export interface Scene4Frame {
   chuFront: boolean;
   /** S46 is an insert of the sign alone. */
   insertOnly: boolean;
-  signTall: boolean;
   /** 0..1 over the whole writing; the marker tip is the socket of `chuBay` in the writing frames. */
   signWrite: number;
   /** The marker is held through the kit's right-hand slot (S45b). */
@@ -207,7 +206,6 @@ const blank = (): Scene4Frame => ({
   chuBay: null,
   chuFront: false,
   insertOnly: false,
-  signTall: false,
   signWrite: 0,
   penInSlot: false,
   pen: null,
@@ -235,7 +233,6 @@ export function resolveScene4(args: {
   const shot = shots.find((s) => s.id === shotId) ?? shots[0];
   const local = Math.max(0, t - shot.startSec);
   const out = blank();
-  out.signTall = shotId !== 'S45a' && shotNum >= 45;
 
   /* ---- Khải: hugging from S43 on (his mouth hangs open in S48) */
   const s43Start = shots.find((s) => s.id === 'S43')?.startSec ?? 0;
@@ -248,7 +245,7 @@ export function resolveScene4(args: {
 
   /* ---- S43: MS Khải, straightening up */
   if (shotNum === 43) {
-    const face = faceOf(khaiDefinition, khaiOutfits, khaiStraighten(1));
+    const face = faceOf(manhDefinition, manhOutfits, khaiStraighten(1));
     out.viewBox = viewBoxOf(frameOn(KHAI_HEAD, 0.15, face.x, face.y));
     return out;
   }
@@ -409,7 +406,7 @@ export function resolveScene4(args: {
     out.chuFront = false;
     const w = 186;
     const h = (w * 1920) / 1080;
-    out.viewBox = viewBoxOf({ x: sign.x + 91 - w / 2, y: sign.y + SIGN_TALL_H / 2 - h / 2, w, h });
+    out.viewBox = viewBoxOf({ x: sign.x + 91 - w / 2, y: sign.y + SIGN_H / 2 - h / 2, w, h });
     return out;
   }
 

@@ -5,6 +5,7 @@ import cameraShutterSfx from '../../assets/sfx/camera_shutter.wav';
 import capClickSfx from '../../assets/sfx/cap_click.wav';
 import comedicStingSfx from '../../assets/sfx/comedic_sting.wav';
 import footstepsSoftSfx from '../../assets/sfx/footsteps_soft.wav';
+import zoomBoingSfx from '../../assets/sfx/zoom_boing.wav';
 import tinyTickSfx from '../../assets/sfx/tiny_tick.wav';
 import cricketsSfx from '../../assets/sfx/crickets.wav';
 import fanTapSfx from '../../assets/sfx/fan_tap.wav';
@@ -49,6 +50,8 @@ const CUES: ReadonlyArray<
   [iceSpillSfx, 'S03', 0.4, 0.55],
   [pageFlipFastSfx, 'S04', 0.35, 0.6],
   [tingSparkleSfx, 'S05', 0.45, 0.45],
+  // S08b: zoom-in sting on the "114" chest close-up.
+  [zoomBoingSfx, 'S08b', 0, 0.7],
   [seedCrackSfx, 'S09', 0.18, 0.8],
   [lightOffClickSfx, 'S10', 0, 0.65],
   [gulpSfx, 'S13', 0.12, 0.7],

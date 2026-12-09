@@ -17,8 +17,8 @@ import {
   chuBayOutfits,
   hungDefinition,
   hungOutfits,
-  khaiDefinition,
-  khaiOutfits,
+  manhDefinition,
+  manhOutfits,
   lucDefinition,
   lucOutfits,
   tuanDefinition,
@@ -40,7 +40,7 @@ export const SCENE3_FIRST_SHOT = 27;
 export const SCENE3_LAST_SHOT = 42;
 
 const st = EP08_STAGING.characters;
-const { proportions, accessories } = khaiDefinition.baseAppearance;
+const { proportions, accessories } = manhDefinition.baseAppearance;
 const KHAI_ARM = proportions.armLength;
 
 /** Lực's chair slide toward Hùng in S34 (px, SCREEN-LEFT = negative); ~2.2% of the frame width. */
@@ -90,8 +90,8 @@ export const CHU_RIGHT_REST = chuArms('right', { x: st.chu_bay.x - 17, y: COUNTE
 const CHU_HEAD = headSizeOf(chuBayDefinition, st.chu_bay.scale);
 const CHU_FACE = faceOf(chuBayDefinition, chuBayOutfits, CHU_BASE);
 
-const KHAI_HEAD = headSizeOf(khaiDefinition, SIT.scale);
-const KHAI_SEATED_FACE = faceOf(khaiDefinition, khaiOutfits, seatedProps(0));
+const KHAI_HEAD = headSizeOf(manhDefinition, SIT.scale);
+const KHAI_SEATED_FACE = faceOf(manhDefinition, manhOutfits, seatedProps(0));
 
 const LUC_BASE: CastProps = {
   x: st.luc.x,
@@ -135,7 +135,7 @@ const HUNG_FACE = faceOf(hungDefinition, hungOutfits, HUNG_BASE);
 /** Standing Khải (front view): root y that puts his soles on `STAND_FEET_Y`. */
 const standPose0 = (): PoseConfig => resolvePoseForView('idle', 0, proportions, false, accessories);
 export const KHAI_STAND_ROOT_Y = (() => {
-  const s = buildCastState(khaiDefinition, khaiOutfits, {
+  const s = buildCastState(manhDefinition, manhOutfits, {
     x: SIT.x,
     y: 0,
     scale: SIT.scale,
@@ -183,7 +183,7 @@ export const slamBody = (p: number, c: number): { pose: PoseConfig; seatDrop: nu
 export const SLAM_CROUCH = (() => {
   const palmY = (c: number) => {
     const { pose, seatDrop } = slamBody(SLAM_DOWN_P, c);
-    return buildCastState(khaiDefinition, khaiOutfits, {
+    return buildCastState(manhDefinition, manhOutfits, {
       x: SIT.x,
       y: KHAI_STAND_ROOT_Y,
       scale: SIT.scale,
@@ -248,7 +248,7 @@ const WALLET_IMPACT_SEC = 0.72;
 
 const khaiWallet = (local: number, generated?: GeneratedEpisodeTimeline, shotStart = 0): CastProps => {
   const base = seatedProps(0);
-  const arm = armsOf({ def: khaiDefinition, outfits: khaiOutfits, base });
+  const arm = armsOf({ def: manhDefinition, outfits: manhOutfits, base });
   const rest = restPose(0);
   const pocket: Point = { x: SIT.x + 46, y: 1238 };
   const wind: Point = { x: SIT.x + 64, y: 1060 };
@@ -316,6 +316,7 @@ const khaiStanding = (
     ...legs,
     bodyLean: (legs.bodyLean ?? 0) + 1.5 * breathe,
     leftArmTarget: blendArm(rest.leftArmTarget, slam.pose.leftArmTarget, armK),
+    // CHAR-RIGHT arm: natural standing pose.
     rightArmTarget: blendArm(rest.rightArmTarget, stand.rightArmTarget, up),
     // The hand shape comes from the slam pose itself.
     leftHand: p > 0 ? slam.pose.leftHand : stand.leftHand,
@@ -438,8 +439,8 @@ export function resolveScene3(args: {
   /* ---- S32: MS Lực, sleepy, looking at Khải on his SCREEN-RIGHT */
   if (shotNum === 32) {
     out.luc = {
+      // Head stays front-facing (no turn); only the eyes glance at Mạnh.
       eyeLookX: 1,
-      performanceOverride: { customTurnX: 0.2 },
       headPitchOffset: 5 * (pulse(local, 0.6, 0.5) + pulse(local, 1.5, 0.5) + pulse(local, 2.3, 0.5)),
     };
     out.viewBox = viewBoxOf(frameOn(LUC_HEAD, 0.15, st.luc.x + 15, LUC_FACE.y));
@@ -569,7 +570,7 @@ export function resolveScene3(args: {
   /* ---- S42: CU Khải, frozen and sweating */
   if (shotNum === 42) {
     out.khai = { ...out.khai!, emotion: 'speechless', eyeLookY: 0.2 };
-    const face = faceOf(khaiDefinition, khaiOutfits, out.khai);
+    const face = faceOf(manhDefinition, manhOutfits, out.khai);
     out.viewBox = viewBoxOf(frameOn(KHAI_HEAD, 0.4, face.x, face.y));
     return out;
   }

@@ -10,13 +10,17 @@ const MARKER_INK = '#1C1C1C';
 const S = EP08_STAGING.sponsorSign;
 
 /**
- * Board layout (offsets from the board's top-left, px). Every line keeps >= 6% inner padding:
- * line 1 spans x 13–166, line 2 x 15–167 (board width 190, wire hole at x 180).
- * The corrected board is 14 px taller (up to 15%), growing down from the top tie point.
+ * "GÓC XEM BÓNG ĐÁ" board, 190 x 128, tall enough from the first frame for the corrected state's four lines
+ * (it grows down from the top tie point). Offsets from the board's top-left, px; every line keeps >= 6%
+ * inner padding (x 11–177 of 190). The wires lie over x 141–190 at y 16 and y 112, so the title and the
+ * handwriting line stop at x 134 / 139:
+ *   title base 22 (size 13) · reserved "TR" zone y 30–41 · line "TÀI CHỢ BỞI" base 72 (size 26) ·
+ *   "TIỆM VÀNG ÔNG ANH" base 92 (size 17) · reserved handwriting line y 99–110 ("TÚI RIÊNG ÔNG ANH").
  */
-export const SIGN_TALL_H = 110;
-const L1_BASE = 46;
-const L2_BASE = 70;
+export const SIGN_H = 128;
+const TITLE_BASE = 22;
+const L1_BASE = 72;
+const L2_BASE = 92;
 const CH_X = S.x + 62;
 const CH_W = 34;
 
@@ -36,6 +40,19 @@ const GLYPHS: Record<string, number[][][]> = {
   I: [[[0.5, 0], [0.5, 1]]],
   T: [[[0, 0], [1, 0]], [[0.5, 0], [0.5, 1]]],
   R: [[[0, 1], [0, 0], [0.75, 0], [1, 0.25], [0.75, 0.5], [0, 0.5]], [[0.35, 0.5], [1, 1]]],
+  U: [[[0, 0], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0]]],
+  E: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0, 0.5], [0.8, 0.5]]],
+  O: [[[0.3, 0], [0.7, 0], [1, 0.25], [1, 0.75], [0.7, 1], [0.3, 1], [0, 0.75], [0, 0.25], [0.3, 0]]],
+  G: [[[1, 0.2], [0.7, 0], [0.3, 0], [0, 0.25], [0, 0.75], [0.3, 1], [0.7, 1], [1, 0.8], [1, 0.5], [0.6, 0.5]]],
+  /** U with the "sắc" tone mark. */
+  Ú: [[[0, 0], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0]], [[0.4, -0.1], [0.72, -0.36]]],
+  /** E with a circumflex. */
+  Ê: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0, 0.5], [0.8, 0.5]], [[0.12, -0.1], [0.46, -0.36], [0.8, -0.1]]],
+  /** O with a circumflex. */
+  Ô: [
+    [[0.3, 0], [0.7, 0], [1, 0.25], [1, 0.75], [0.7, 1], [0.3, 1], [0, 0.75], [0, 0.25], [0.3, 0]],
+    [[0.12, -0.1], [0.5, -0.36], [0.88, -0.1]],
+  ],
   /** A with the "hỏi" tone mark. */
   Ả: [...A_STROKES, [[0.34, -0.26], [0.52, -0.34], [0.68, -0.25], [0.52, -0.16], [0.52, -0.09]]],
 };
@@ -63,18 +80,18 @@ const letterStrokes = (text: string, x: number, y: number, w: number, h: number,
 const WRITE_GROUPS: ReadonlyArray<{ durationSec: number; strokes: Pt[][] }> = [
   {
     durationSec: 0.6,
-    // Two black strokes through "TIỆM VÀNG CHẾ TƠ" (line 2).
+    // Two black strokes through "TIỆM VÀNG ÔNG ANH" (line 3).
     strokes: [
-      [{ x: S.x + 11, y: S.y + 64 }, { x: S.x + 171, y: S.y + 66.5 }],
-      [{ x: S.x + 13, y: S.y + 67.5 }, { x: S.x + 169, y: S.y + 62 }],
+      [{ x: S.x + 11, y: S.y + L2_BASE - 6 }, { x: S.x + 171, y: S.y + L2_BASE - 3.5 }],
+      [{ x: S.x + 13, y: S.y + L2_BASE - 2.5 }, { x: S.x + 169, y: S.y + L2_BASE - 8 }],
     ],
   },
-  { durationSec: 0.9, strokes: letterStrokes('ANH CẢ KHẢI', S.x + 22, S.y + 83, 9.5, 15, 3.2) },
+  { durationSec: 0.9, strokes: letterStrokes('TÚI RIÊNG ÔNG ANH', S.x + 16, S.y + 99, 6.2, 11, 1.9) },
   {
     durationSec: 0.4,
     strokes: [
       [{ x: CH_X - 3, y: S.y + L1_BASE - 4 }, { x: CH_X + CH_W + 3, y: S.y + L1_BASE - 15 }],
-      ...letterStrokes('TR', CH_X + 6.5, S.y + 7, 9, 11, 3),
+      ...letterStrokes('TR', CH_X + 6.5, S.y + 31, 9, 10, 3),
     ],
   },
 ];
@@ -135,17 +152,15 @@ const pivotOf = (height: number): Pt => ({ x: S.x + S.width - 10, y: S.y + heigh
 /**
  * Wooden sponsor board wired to the power pole.
  * `circleProgress` draws the red circle around "CHỢ"; `writeProgress` reveals Chú Bảy's corrections
- * (strike-throughs → "ANH CẢ KHẢI" → "TR"); `penTipAt` ends the stroke being written at the marker tip.
+ * (strike-through of line 3 → "TÚI RIÊNG ÔNG ANH" → "TR"); `penTipAt` ends the stroke being written at the marker tip.
  */
 export const SponsorSign: React.FC<{
   swingDeg?: number;
   circleProgress?: number;
   writeProgress?: number;
   penTipAt?: Pt;
-  /** The corrected board (S45b onward): 14 px taller, with room for the third line. */
-  tall?: boolean;
-}> = ({ swingDeg = 0, circleProgress = 0, writeProgress = 0, penTipAt, tall = false }) => {
-  const H = tall ? SIGN_TALL_H : S.height;
+}> = ({ swingDeg = 0, circleProgress = 0, writeProgress = 0, penTipAt }) => {
+  const H = SIGN_H;
   const PIVOT = pivotOf(H);
   const writing = computeSignWriting(writeProgress);
   const ink =
@@ -163,17 +178,21 @@ export const SponsorSign: React.FC<{
         <ellipse cx={S.x + 172} cy={S.y + 56} rx={7} ry={2.5} />
       </g>
 
-      {/* Line 1: "TÀI" · "CHỢ" · "BỞI" */}
+      {/* Title: the café's football corner */}
+      <KhaiText x={S.x + 14} y={S.y + TITLE_BASE} size={13} width={120} fill="#FFF3D0" outline={{ color: '#6B3F24', width: 1.5 }}>
+        GÓC XEM BÓNG ĐÁ
+      </KhaiText>
+      {/* Line 2: "TÀI" · "CHỢ" · "BỞI" (the "CH" typo is the original sign's) */}
       <KhaiText x={S.x + 13} y={S.y + L1_BASE} size={26} width={40} fill="#C62828">TÀI</KhaiText>
       <KhaiText x={CH_X} y={S.y + L1_BASE} size={26} width={CH_W} fill="#C62828">CH</KhaiText>
       <KhaiText x={S.x + 98} y={S.y + L1_BASE} size={26} width={20} fill="#C62828">Ợ</KhaiText>
       <KhaiText x={S.x + 128} y={S.y + L1_BASE} size={26} width={38} fill="#C62828">BỞI</KhaiText>
       {/* Line 2 */}
-      <KhaiText x={S.x + 15} y={S.y + L2_BASE} size={15} width={152} fill="#D4A017" outline={{ color: '#6B3F24', width: 1.6 }}>
-        TIỆM VÀNG CHẾ TƠ
+      <KhaiText x={S.x + 15} y={S.y + L2_BASE} size={17} width={152} fill="#D4A017" outline={{ color: '#6B3F24', width: 1.6 }}>
+        TIỆM VÀNG ÔNG ANH
       </KhaiText>
 
-      <MarkerCircle cx={S.x + 91} cy={S.y + 36} rx={35} ry={19} progress={circleProgress} />
+      <MarkerCircle cx={S.x + 91} cy={S.y + L1_BASE - 10} rx={35} ry={16} progress={circleProgress} />
 
       <g fill="none" stroke={MARKER_INK} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
         {ink.map((stroke, i) => (

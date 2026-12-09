@@ -86,7 +86,7 @@ const RedMarkedPage: React.FC<{ highlight: number }> = ({ highlight }) => {
       <rect x={-470} y={0} width={960 * line(1)} height={170} rx={6} fill="#FFE45C" opacity={0.65} />
       <g fontFamily={PRINT_FONT} fontWeight={700} fontSize={140} fill="#4A4A4A" textAnchor="middle">
         <text x={10} y={-62} textLength={930} lengthAdjust="spacingAndGlyphs">…muốn làm gì</text>
-        <text x={10} y={118} textLength={930} lengthAdjust="spacingAndGlyphs">chẳng được…</text>
+        <text x={10} y={118} textLength={930} lengthAdjust="spacingAndGlyphs">chả được…</text>
       </g>
     </g>
   );

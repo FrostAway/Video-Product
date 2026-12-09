@@ -92,6 +92,20 @@ export const CHARACTER_EXPRESSION_MAP: Record<
     smug_neutral: { emotion: 'smug' },
     amused: { emotion: 'happy' },
   },
+  // Same mood vocabulary as Khải in ep08.
+  manh: {
+    smug: { emotion: 'smug' },
+    ecstatic: { emotion: 'happy' },
+    triumphant: { emotion: 'happy' },
+    forced_confident: { emotion: 'forced_confident' },
+    caught: { emotion: 'caught' },
+    forced_laugh: { emotion: 'forced_laugh' },
+    embarrassed: { emotion: 'embarrassed' },
+    panicked: { emotion: 'panicked' },
+    angry: { emotion: 'angry' },
+    defiant_desperate: { emotion: 'defiant_desperate' },
+    speechless: { emotion: 'speechless' },
+  },
   ong_sau: {
     grumpy: { emotion: 'angry' },
     'grumpy old man': { emotion: 'angry' },
@@ -133,6 +147,7 @@ const FALLBACK_EXPRESSION: Record<CharacterId, MappedExpression> = {
   bac_tai: { emotion: 'suspicious' },
   cuong: { emotion: 'neutral_proud' },
   phong: { emotion: 'smug_neutral' },
+  manh: { emotion: 'smug' },
 };
 
 /**

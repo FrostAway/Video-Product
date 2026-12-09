@@ -169,6 +169,18 @@ export const QUAN_TRA_DA_VOICES: Record<SpeakerId, QuanTraDaVoiceProfile> = {
     directionNote:
       'Young male (mid 20s), Northern Vietnamese, vain and trendy, a bit drawling, show-off.',
   },
+  manh: {
+    speakerId: 'manh',
+    voiceId: 'WnNS4zlYd1VXynGbdq4M',
+    voiceName: 'Kai - Playful & Expressive',
+    voiceLabel: 'Mạnh "Chét Tơ"',
+    stability: 0.3,
+    similarityBoost: 0.75,
+    style: 0.62,
+    useSpeakerBoost: true,
+    directionNote:
+      'Young male (~22), Northern Vietnamese, fast, slightly high, bright and cocky show-off tone; turns small and mumbling when caught. Clearly higher and quicker than Khải.',
+  },
 };
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));

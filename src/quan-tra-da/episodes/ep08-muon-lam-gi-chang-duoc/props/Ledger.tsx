@@ -50,18 +50,18 @@ type Row = {
 const PAGES: Record<1 | 2, { rows: Row[]; fake: number[] }> = {
   1: {
     rows: [
-      { text: 'TIỀN LÀM BIỂN –', size: 11.9, width: 80, y: -21, hl: { group: 0, part: 0, parts: 2 } },
-      { text: 'CHẾ TƠ TÀI TRỢ', size: 11.9, width: 74, y: -8, hl: { group: 0, part: 1, parts: 2 } },
-      { text: 'Chế Tơ gửi 1 phong bì mỏng.', size: 8.3, width: 80, y: 8, hl: { group: 1, part: 0, parts: 2 } },
-      { text: 'Anh cả Khải gửi sang 1 cọc.', size: 8.3, width: 80, y: 18, hl: { group: 1, part: 1, parts: 2 } },
+      { text: 'THU: TÀI TRỢ', size: 11.9, width: 72, y: -21, hl: { group: 0, part: 0, parts: 2 } },
+      { text: 'GÓC XEM BÓNG ĐÁ', size: 11.9, width: 80, y: -8, hl: { group: 0, part: 1, parts: 2 } },
+      { text: 'Tiệm Ông Anh gửi 1 phong bì mỏng.', size: 7.4, width: 80, y: 8, hl: { group: 1, part: 0, parts: 2 } },
+      { text: 'Anh Khải móc túi gửi 1 cọc.', size: 8.3, width: 80, y: 18, hl: { group: 1, part: 1, parts: 2 } },
     ],
     fake: [-44, -35, -28, 30, 40],
   },
   2: {
     rows: [
-      { text: 'Hôm treo biển, Khải bảo:', size: 6.6, width: 63, y: -14 },
+      { text: 'Hôm treo biển, Mạnh bảo:', size: 6.6, width: 63, y: -14 },
       { text: 'treo đâu chẳng được,', size: 6.6, width: 53, y: -3 },
-      { text: 'tụi cháu muốn làm gì chẳng được.', size: 6.6, width: 84, y: 8, hl: { group: 1, part: 0, parts: 1 } },
+      { text: 'nhà cháu muốn làm gì chả được.', size: 6.6, width: 80, y: 8, hl: { group: 1, part: 0, parts: 1 } },
     ],
     fake: [-44, -35, -26, 22, 32, 42],
   },

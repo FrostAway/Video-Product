@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition, Folder } from 'remotion';
 import { CastLineup } from '../episodes/ep01-mua-tai/Episode';
 import { FPS, HEIGHT, WIDTH } from '../series.config';
+import { MANH_SHOWCASE_DURATION, ManhShowcase } from './ManhShowcase';
 import {
   SET_SHOWCASE_DURATION,
   SetShowcaseDay,
@@ -49,6 +50,14 @@ export const QuanTraDaSharedCompositions: React.FC = () => {
         width={WIDTH}
         height={HEIGHT}
         defaultProps={{ showAnchors: true }}
+      />
+      <Composition
+        id="QuanTraDa-Manh-Showcase"
+        component={ManhShowcase}
+        durationInFrames={MANH_SHOWCASE_DURATION}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
       />
     </Folder>
   );

@@ -8,7 +8,7 @@ import {
   resolvePoseForView,
   type PoseConfig,
 } from '@pinla/character-kit/presets/poses';
-import { chuBayDefinition, chuBayOutfits, khaiDefinition, khaiOutfits, tuanDefinition } from '../../characters';
+import { chuBayDefinition, chuBayOutfits, manhDefinition, manhOutfits, tuanDefinition } from '../../characters';
 import { buildCastState } from '../../characters/base';
 import type { GeneratedEpisodeTimeline } from '../../shared/types';
 import { KHAI_POSES, tuanThighSlap } from './acting';
@@ -23,7 +23,7 @@ export const SCENE2_LAST_SHOT = 26;
 
 const st = EP08_STAGING.characters;
 const sign = EP08_STAGING.sponsorSign;
-const { proportions, accessories } = khaiDefinition.baseAppearance;
+const { proportions, accessories } = manhDefinition.baseAppearance;
 
 /** Where the confirmation letter lies on the counter from the end of S22 (left of the stored ledger). */
 export const LETTER_ON_COUNTER: Point = { x: 752, y: 905 };
@@ -81,7 +81,7 @@ const viewOn = (at: Point, w: number, fx = 0.5, fy = 0.45): View => {
 const faceOf = (props: CastProps, kind: 'chu' | 'khai'): Point =>
   (kind === 'chu'
     ? buildCastState(chuBayDefinition, chuBayOutfits, props)
-    : buildCastState(khaiDefinition, khaiOutfits, props)
+    : buildCastState(manhDefinition, manhOutfits, props)
   ).worldSockets.faceCenter;
 
 /* ------------------------------------------------------------------ fixed framing */
@@ -89,7 +89,7 @@ const faceOf = (props: CastProps, kind: 'chu' | 'khai'): Point =>
 const CHU_BASE: CastProps = { ...st.chu_bay, emotion: 'cold_pro' };
 const CHU_FACE = faceOf(CHU_BASE, 'chu');
 const CHU_HEAD = headSizeOf(chuBayDefinition, st.chu_bay.scale);
-const KHAI_HEAD = headSizeOf(khaiDefinition, SIT.scale);
+const KHAI_HEAD = headSizeOf(manhDefinition, SIT.scale);
 const KHAI_SEATED_FACE = faceOf(seatedProps(0), 'khai');
 const chuArms = armsOf({ def: chuBayDefinition, outfits: chuBayOutfits, base: CHU_BASE });
 
@@ -97,7 +97,7 @@ const chuArms = armsOf({ def: chuBayDefinition, outfits: chuBayOutfits, base: CH
 export const standPose = (turnX: number): PoseConfig =>
   resolvePoseForView('idle', turnX, proportions, false, accessories);
 export const STAND_ROOT_Y = (() => {
-  const s = buildCastState(khaiDefinition, khaiOutfits, {
+  const s = buildCastState(manhDefinition, manhOutfits, {
     x: SIT.x,
     y: 0,
     scale: SIT.scale,
@@ -109,7 +109,7 @@ export const STAND_ROOT_Y = (() => {
   return FLOOR_Y - (s.leftAnkle.y + s.rightAnkle.y) / 2;
 })();
 export const STAND_FACE_Y = (() => {
-  const s = buildCastState(khaiDefinition, khaiOutfits, {
+  const s = buildCastState(manhDefinition, manhOutfits, {
     x: SIT.x,
     y: STAND_ROOT_Y,
     scale: SIT.scale,
@@ -122,9 +122,9 @@ export const STAND_FACE_Y = (() => {
 })();
 
 const VIEW = {
-  // Sign inserts: the board's text fills ~85% of the width (the board may be cropped at the wire side).
-  s15a: viewOn({ x: sign.x + sign.width * 0.5, y: sign.y + sign.height * 0.5 + 34 }, 205, 0.5, 0.4),
-  s15b: viewOn({ x: sign.x + sign.width * 0.5, y: sign.y + sign.height * 0.5 }, 205, 0.5, 0.4),
+  // Sign inserts: line 3 (the main line of the original board) fills ~82% of the width; its size is 5% of the frame height.
+  s15a: viewOn({ x: sign.x + sign.width * 0.5, y: sign.y + sign.height * 0.5 + 34 }, 186, 0.5, 0.4),
+  s15b: viewOn({ x: sign.x + sign.width * 0.5, y: sign.y + sign.height * 0.5 }, 186, 0.5, 0.4),
   s16: frameOn(CHU_HEAD, 0.15, st.chu_bay.x, CHU_FACE.y),
   s17: viewOn({ x: 628, y: 903 }, 92, 0.5, 0.5),
   s18: frameOn(CHU_HEAD, 0.24, st.chu_bay.x, CHU_FACE.y),
@@ -370,7 +370,7 @@ export function resolveScene2(args: {
     if (sheet > 0) {
       frameOut.letter = { ...letterAt, scale: 0.9, rot: 0, circle: 0, held: true, flat: 0 };
     }
-    const arm = armsOf({ def: khaiDefinition, outfits: khaiOutfits, base: seatedProps(0) });
+    const arm = armsOf({ def: manhDefinition, outfits: manhOutfits, base: seatedProps(0) });
     const rest = restPose(0);
     const rightGoal = arm('right', { x: b.x - 32, y: b.y + 2 }, 1);
     const leftHold = arm('left', { x: b.x + 32, y: b.y + 2 }, 1);
@@ -409,7 +409,7 @@ export function resolveScene2(args: {
       seatDropOverride: sd,
       performanceOverride: { customTurnX: turnX },
     });
-    const arm = armsOf({ def: khaiDefinition, outfits: khaiOutfits, base: baseProps });
+    const arm = armsOf({ def: manhDefinition, outfits: manhOutfits, base: baseProps });
     const hover: Point = { x: LETTER_ON_COUNTER.x, y: LETTER_ON_COUNTER.y - 12 };
     const letterAt: Point = {
       x: lerp(CHEST.x, hover.x, carry),

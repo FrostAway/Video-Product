@@ -1,10 +1,10 @@
 {
   "id": "ep08_b06",
-  "speakerId": "khai",
-  "voiceId": "XolLxOOJgILOYLdPPksM",
-  "voiceName": "Nguyen Vu - Calm Inspirational Narrator",
+  "speakerId": "manh",
+  "voiceId": "WnNS4zlYd1VXynGbdq4M",
+  "voiceName": "Kai - Playful & Expressive",
   "modelId": "eleven_v4",
-  "hash": "96f33d06cdedcf87",
+  "hash": "3347aaa5098737bc",
   "textVn": "Tiền không phải vấn đề!",
   "alignment": {
     "characters": [
@@ -95,7 +95,7 @@
       0.96,
       1.04,
       1.12,
-      1.52
+      1.44
     ],
     "character_end_times_seconds": [
       0.023,
@@ -139,8 +139,8 @@
       0.96,
       1.04,
       1.12,
-      1.52,
-      1.68
+      1.44,
+      1.6
     ]
   }
 }

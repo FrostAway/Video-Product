@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CharacterId } from '../../characters';
+import { MANH_NAME_TAG, type CharacterId } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';
 import type { DialogueBeat } from '../../shared/types';
@@ -69,6 +69,7 @@ export const SPEAKER_NAME_TAGS: Record<CharacterId, SpeakerNameTagSpec> = {
     border: '#1A1A1A',
     text: '#FFFFFF',
   },
+  manh: MANH_NAME_TAG,
   phong: {
     label: 'Phong "Đủ Cúp"',
     bg: '#173A8C',

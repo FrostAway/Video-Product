@@ -4,6 +4,7 @@ import { Cuong, cuongDefinition, cuongOutfits } from '../shared/characters/cuong
 import { Hung, hungDefinition, hungOutfits } from './hung';
 import { Khai, khaiDefinition, khaiOutfits } from './khai';
 import { Luc, lucDefinition, lucOutfits } from './luc';
+import { Manh, manhDefinition, manhOutfits } from './manh';
 import { Minh, minhDefinition, minhOutfits } from './minh';
 import { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
 import { Phong, phongDefinition, phongOutfits } from '../shared/characters/phong';
@@ -69,6 +70,11 @@ export const CHARACTER_REGISTRY = {
     outfits: phongOutfits,
     Component: Phong,
   },
+  manh: {
+    definition: manhDefinition,
+    outfits: manhOutfits,
+    Component: Manh,
+  },
 } as const;
 
 export type CharacterId = keyof typeof CHARACTER_REGISTRY;
@@ -108,6 +114,16 @@ export {
 } from './bacTai';
 export { ChuBay, chuBayDefinition, chuBayOutfits } from './chuBay';
 export { Hung, hungDefinition, hungOutfits } from './hung';
+export {
+  Manh,
+  manhDefinition,
+  manhOutfits,
+  ManhPhone,
+  MANH_CHAIR,
+  MANH_NAME_TAG,
+  MANH_SHOW_OFF_PROPS,
+  manhShowOffPose,
+} from './manh';
 export { Khai, khaiDefinition, khaiOutfits } from './khai';
 export { Luc, lucDefinition, lucOutfits } from './luc';
 export { Minh, minhDefinition, minhOutfits } from './minh';

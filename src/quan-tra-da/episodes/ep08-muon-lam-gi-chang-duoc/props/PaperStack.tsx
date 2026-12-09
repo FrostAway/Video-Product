@@ -174,7 +174,7 @@ export const HighlightPage: React.FC<{ x: number; y: number; width?: number; hig
         lengthAdjust="spacingAndGlyphs"
         fill="#4A4A4A"
       >
-        …muốn làm gì chẳng được…
+        …muốn làm gì chả được…
       </text>
     </g>
   );
