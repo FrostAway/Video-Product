@@ -1,11 +1,14 @@
 import React from 'react';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';
-import { Teapot } from '../Teapot';
+import { getTeapotSpoutTip, Teapot } from '../Teapot';
+import { TeaSteam } from './ambient';
 import {
   DEFAULT_COUNTER_LAYOUT,
   STALL_STYLE,
   type CounterItemsLayout,
+  type StallLighting,
 } from './anchors';
+import { RimLight } from './SunLight';
 
 export interface CounterItemsProps {
   /** Counter top Y surface (default 900). */
@@ -14,6 +17,8 @@ export interface CounterItemsProps {
   counterLayout?: CounterItemsLayout;
   /** Convenience flag to hide the teapot on the counter when held in a scene. */
   hideTeapot?: boolean;
+  /** Daylight rim highlights on the thermos and candy jars (skipped at night). Default `'day'`. */
+  lighting?: StallLighting;
 }
 
 /**
@@ -28,7 +33,9 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
   counterTopY = 900,
   counterLayout,
   hideTeapot = false,
+  lighting = 'day',
 }) => {
+  const rims = lighting !== 'night';
   const stroke = STALL_STYLE.strokeColor;
   const sw = STALL_STYLE.strokeWidth;
 
@@ -42,6 +49,7 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
     y: counterLayout?.teapot?.y ?? counterTopY - 8,
     visible: !hideTeapot && (counterLayout?.teapot?.visible ?? true),
   };
+  const spoutTip = getTeapotSpoutTip({ x: teapot.x, y: teapot.y, scale: 1.05, mode: 'counter' });
   const thermos = {
     x: counterLayout?.thermos?.x ?? DEFAULT_COUNTER_LAYOUT.thermos.x,
     y: counterLayout?.thermos?.y ?? counterTopY,
@@ -160,6 +168,10 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
       {teapot.visible && (
         <Teapot x={teapot.x} y={teapot.y} mode="counter" scale={1.05} />
       )}
+      {/* Ambient: tea steam above the spout */}
+      {teapot.visible && (
+        <TeaSteam x={spoutTip.x} y={spoutTip.y - 6} />
+      )}
 
       {/* Classic red patterned thermos */}
       {thermos.visible && (
@@ -209,6 +221,7 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
             stroke={stroke}
             strokeWidth={2.6}
           />
+          {rims && <RimLight x={-22} y={-96} width={44} height={96} radius={6} />}
         </g>
       )}
 
@@ -247,6 +260,7 @@ export const CounterItems: React.FC<CounterItemsProps> = ({
               stroke={stroke}
               strokeWidth={2.2}
             />
+            {rims && <RimLight x={-16} y={-50} width={32} height={50} radius={6} strokeWidth={2} />}
           </g>
         ))}
 

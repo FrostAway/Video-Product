@@ -1,5 +1,5 @@
 import type { CharacterSignature, OutfitSpec } from '../shared/types';
-import { createCastComponent, type CharacterDefinition } from './base';
+import { createCastComponent, type CharacterDefinition, outlineWidth } from './base';
 
 /**
  * Minh — Liverpool fan, tall lean energetic football chanter.
@@ -58,6 +58,7 @@ export const minhDefinition: CharacterDefinition = {
   role: 'Liverpool fan — energetic football chanter',
   signature,
   baseAppearance: {
+    strokeWidth: outlineWidth,
     colors: {
       skin: '#EDBF97',
       hair: '#2B211C',
@@ -94,8 +95,7 @@ export const minhDefinition: CharacterDefinition = {
       scarfStripes: null,
       scarfFringeColor: '#FFFFFF',
     },
-    strokeColor: '#1E1A18',
-    strokeWidth: 4,
+    strokeColor: '#1E1A18'
   },
   defaultOutfit,
   defaultEmotion: 'neutral',

@@ -1,0 +1,281 @@
+import type { EpisodeScript } from '../../shared/types';
+
+export const END_CARD_SEC = 1.5;
+export const useAudio = true;
+
+/**
+ * Episode 07 ("Đủ Cúp, Thiếu Vé") dialogue script.
+ * - `textVn` is used for timeline, word cues, and subtitles.
+ * - `ttsText` is sent to ElevenLabs `eleven_v4` (contains English Audio Tags in `[...]`
+ *   and phonetic spellings: "xê một", "em u", "Xtem-phớt Brít", "An-phin", "uơn cờ-lát", "Pít").
+ * - `ep07_h01` is a non-dialogue hum (no lip-sync) placed inside `b09`'s 3.0s pause (S16 ~1.6s + S17 ~1.4s).
+ */
+export const EPISODE: EpisodeScript = {
+  id: 'ep07-du-cup-thieu-ve',
+  number: 7,
+  title: 'Đủ Cúp, Thiếu Vé',
+  beats: [
+    {
+      id: 'ep07_b01',
+      speakerId: 'phong',
+      mood: 'provoking shout',
+      textVn: 'Hai cúp C1! Còn nhà bên cạnh… KHÔNG CÓ CÁI NÀO!',
+      ttsText:
+        '[loud, cocky, provoking] Hai cúp xê một! [teasing pause] Còn nhà bên cạnh… [shouting, gloating] không có cái nào!',
+      pauseAfterSec: 0.8,
+      startSec: 0,
+      endSec: 3.833,
+    },
+    {
+      id: 'ep07_b02',
+      speakerId: 'phong',
+      mood: 'smug intro',
+      textVn: 'Chào cả quán. Em là Phong, mới chuyển về. Nhà sát vách ông Hùng đây.',
+      ttsText:
+        '[smug, overly polite] Chào cả quán. Em là Phong, mới chuyển về. [smirking] Nhà sát vách ông Hùng đây.',
+      pauseAfterSec: 0.3,
+      startSec: 4.633,
+      endSec: 9.167,
+    },
+    {
+      id: 'ep07_b03',
+      speakerId: 'hung',
+      mood: 'annoyed mutter',
+      textVn: 'Đúng là xui.',
+      ttsText: '[muttering under his breath, annoyed] Đúng là xui.',
+      pauseAfterSec: 0.3,
+      startSec: 9.467,
+      endSec: 10.967,
+    },
+    {
+      id: 'ep07_b04',
+      speakerId: 'phong',
+      mood: 'provoking',
+      textVn: 'Một… hai. Hai cúp C1. Bên ông có mấy?',
+      ttsText:
+        '[slowly counting, teasing] Một… hai. [smug] Hai cúp xê một. [provoking] Bên ông có mấy?',
+      pauseAfterSec: 1.2,
+      startSec: 11.267,
+      endSec: 16.033,
+    },
+    {
+      id: 'ep07_b05',
+      speakerId: 'hung',
+      mood: 'forced defiant',
+      textVn: '…Thì sao nào? Tụi tao vô địch Ngoại hạng!',
+      ttsText:
+        '[hesitant, then defiant] …Thì sao nào? [proud, louder] Tụi tao vô địch Ngoại hạng!',
+      pauseAfterSec: 0.3,
+      startSec: 17.233,
+      endSec: 20.167,
+    },
+    {
+      id: 'ep07_b06',
+      speakerId: 'phong',
+      mood: 'dismissive',
+      textVn: 'Ngoại hạng thì nhà tao để đầy tủ. Hỏi C1 cơ mà.',
+      ttsText:
+        '[dismissive, waving it off] Ngoại hạng thì nhà tao để đầy tủ. [teasing] Hỏi xê một cơ mà.',
+      pauseAfterSec: 0.3,
+      startSec: 20.467,
+      endSec: 23.933,
+    },
+    {
+      id: 'ep07_b07',
+      speakerId: 'chu_bay',
+      mood: 'deadpan tired',
+      textVn: 'Khách mới. Trà hay nước lọc?',
+      ttsText: '[flat, tired, not looking up] Khách mới. Trà hay nước lọc?',
+      pauseAfterSec: 0.2,
+      startSec: 24.233,
+      endSec: 27,
+    },
+    {
+      id: 'ep07_b08',
+      speakerId: 'phong',
+      mood: 'smug',
+      textVn: 'Trà. Loại world class.',
+      ttsText: '[smug, showing off] Trà. Loại uơn cờ-lát.',
+      pauseAfterSec: 1.0,
+      startSec: 27.2,
+      endSec: 29.133,
+    },
+    {
+      id: 'ep07_b09',
+      speakerId: 'phong',
+      mood: 'ecstatic bragging',
+      textVn: 'Nhìn đây. Qua người như qua cột điện. Trần cao! World class đấy, biết chưa?',
+      ttsText:
+        '[excited, bragging] Nhìn đây. Qua người như qua cột điện. [ecstatic] Trần cao! [cocky] Uơn cờ-lát đấy, biết chưa?',
+      pauseAfterSec: 0.0, // 3.0s pause after b09 is split across ep07_h01 (<=1.6s, S16) + 1.45s (S17)
+      startSec: 30.133,
+      endSec: 35.133,
+    },
+    {
+      id: 'ep07_h01',
+      speakerId: 'minh',
+      mood: 'hum',
+      textVn: '(ngân nga)',
+      ttsText: '[humming a cheerful made-up tune] Hừm hừm hư hừm… [abrupt stop] [gulp] Ực.',
+      pauseAfterSec: 1.45,
+    },
+    {
+      id: 'ep07_b10',
+      speakerId: 'tuan',
+      mood: 'grudging',
+      textVn: 'Ừ thì… cũng được.',
+      ttsText: '[grudging, reluctant] Ừ thì… cũng được.',
+      pauseAfterSec: 0.8,
+      startSec: 38.133,
+      endSec: 40.599,
+    },
+    {
+      id: 'ep07_b11',
+      speakerId: 'luc',
+      mood: 'sleepy agreeing',
+      textVn: 'Ừ đúng. World class.',
+      ttsText: '[sleepy, agreeing] Ừ đúng. Uơn cờ-lát.',
+      pauseAfterSec: 0.2,
+      startSec: 41.399,
+      endSec: 44.199,
+    },
+    {
+      id: 'ep07_b12',
+      speakerId: 'hung',
+      mood: 'outraged',
+      textVn: 'Mày vừa mặc áo tao cơ mà!',
+      ttsText: '[outraged, shocked] Mày vừa mặc áo tao cơ mà!',
+      pauseAfterSec: 0.6,
+      startSec: 44.399,
+      endSec: 46.033,
+    },
+    {
+      id: 'ep07_b13',
+      speakerId: 'hung',
+      mood: 'sly',
+      textVn: 'Thế ba giờ sáng thứ Năm này, đội world class của mày đá C1 với ai?',
+      ttsText:
+        '[slow, sly, relaxed] Thế ba giờ sáng thứ Năm này, [mocking imitation] đội uơn cờ-lát của mày [sly] đá xê một với ai?',
+      pauseAfterSec: 1.4,
+      startSec: 46.633,
+      endSec: 52.633,
+    },
+    {
+      id: 'ep07_b14',
+      speakerId: 'tuan',
+      mood: 'gloating',
+      textVn: 'MU đứng thứ mười chín còn có vé C1 đấy!',
+      ttsText: '[proud, gloating] Em u đứng thứ mười chín còn có vé xê một đấy!',
+      pauseAfterSec: 1.4,
+      startSec: 54.033,
+      endSec: 57.066,
+    },
+    {
+      id: 'ep07_b15',
+      speakerId: 'hung',
+      mood: 'smug slow',
+      textVn: 'Hai cúp… mà năm nay ngồi nhà xem.',
+      ttsText: '[slow, smug, savoring it] Hai cúp… [teasing] mà năm nay ngồi nhà xem.',
+      pauseAfterSec: 0.8,
+      startSec: 58.466,
+      endSec: 62.433,
+    },
+    {
+      id: 'ep07_b16',
+      speakerId: 'phong',
+      mood: 'forced laugh stammer',
+      textVn: 'Ai… ai bảo không có? C1 đá ở Stamford Bridge đây này! Sân nhà tao!',
+      ttsText:
+        '[forced laugh, stammering] Ai… ai bảo không có? [defensive, too loud] Xê một đá ở Xtem-phớt Brít đây này! Sân nhà tao!',
+      pauseAfterSec: 3.1,
+      startSec: 63.233,
+      endSec: 69.299,
+    },
+    {
+      id: 'ep07_b17',
+      speakerId: 'hung',
+      mood: 'sly',
+      textVn: 'À. Sân nhà mày… cho người khác thuê đá C1.',
+      ttsText:
+        '[amused realization] À. [sly, teasing] Sân nhà mày… cho người khác thuê đá xê một.',
+      pauseAfterSec: 0.3,
+      startSec: 72.399,
+      endSec: 76.399,
+    },
+    {
+      id: 'ep07_b18',
+      speakerId: 'chu_bay',
+      mood: 'proud deadpan',
+      textVn: 'Cho thuê sân. Đội này biết làm ăn.',
+      ttsText: '[deadpan, quietly impressed] Cho thuê sân. Đội này biết làm ăn.',
+      pauseAfterSec: 0.3,
+      startSec: 76.699,
+      endSec: 79.399,
+    },
+    {
+      id: 'ep07_b19',
+      speakerId: 'bac_tai',
+      mood: 'curious hopeful',
+      textVn: 'Ai thiếu vé đi châu Âu đấy? Bác chở ra sân bay, giá mềm.',
+      ttsText:
+        '[perking up, hopeful] Ai thiếu vé đi châu Âu đấy? [salesy] Bác chở ra sân bay, giá mềm.',
+      pauseAfterSec: 0.2,
+      startSec: 79.699,
+      endSec: 83.299,
+    },
+    {
+      id: 'ep07_b20',
+      speakerId: 'phong',
+      mood: 'panicky denial',
+      textVn: 'Không! Không ai thiếu vé cả!',
+      ttsText: '[panicked, fast] Không! Không ai thiếu vé cả!',
+      pauseAfterSec: 1.5,
+      startSec: 83.499,
+      endSec: 85.166,
+    },
+    {
+      id: 'ep07_b21',
+      speakerId: 'phong',
+      mood: 'sulking dismissive',
+      textVn: 'Thôi được. Ba giờ sáng tao sang xem ké… để xem cái đội chưa có C1 nó đá thế nào.',
+      ttsText:
+        '[sulking] Thôi được. Ba giờ sáng tao sang xem ké… [dismissive, saving face] để xem cái đội chưa có xê một nó đá thế nào.',
+      pauseAfterSec: 0.3,
+      startSec: 86.666,
+      endSec: 91.933,
+    },
+    {
+      id: 'ep07_b22',
+      speakerId: 'chu_bay',
+      mood: 'deadpan',
+      textVn: 'Xem ké thì trả tiền ghế. Sân nhà mày còn tính tiền thuê cơ mà.',
+      ttsText:
+        '[flat, matter-of-fact] Xem ké thì trả tiền ghế. [dry] Sân nhà mày còn tính tiền thuê cơ mà.',
+      pauseAfterSec: 1.2,
+      startSec: 92.233,
+      endSec: 96.499,
+    },
+    {
+      id: 'ep07_b23',
+      speakerId: 'chu_bay',
+      mood: 'proud deadpan',
+      textVn: 'Peace.',
+      ttsText: '[calm, deadpan] Pít.',
+      pauseAfterSec: 2.2,
+      startSec: 97.699,
+      endSec: 99.599,
+    },
+    {
+      id: 'ep07_b24',
+      speakerId: 'minh',
+      mood: 'gentle mocking',
+      textVn:
+        'Ba bàn hôm trước thì tao nhận. Nhưng ba giờ sáng thứ Năm, tụi tao đá C1 ở Anfield… Còn mày? Đủ cúp… thiếu vé.',
+      ttsText:
+        '[gentle, friendly] Ba bàn hôm trước thì tao nhận. [proud] Nhưng ba giờ sáng thứ Năm, tụi tao đá xê một ở An-phin… [teasing, soft] Còn mày? [slow, sing-song] Đủ cúp… thiếu vé.',
+      pauseAfterSec: 2.5,
+      startSec: 101.799,
+      endSec: 110.166,
+    },
+  ],
+};

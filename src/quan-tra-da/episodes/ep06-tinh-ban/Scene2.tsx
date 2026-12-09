@@ -7,7 +7,7 @@ import tableSlap from '../../assets/sfx/table_slap.wav';
 import tragicStrings from '../../assets/sfx/tragic_strings.wav';
 import tvFootballAmbience from '../../assets/sfx/tv_football_ambience.wav';
 import vehicleHorn from '../../assets/sfx/vehicle_horn.wav';
-import { Tuan, tuanDefinition, tuanOutfits } from '../../characters';
+import { TuanLegacy as Tuan, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { buildCastState } from '../../characters/base';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';

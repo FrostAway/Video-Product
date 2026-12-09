@@ -1,5 +1,5 @@
 import { buildCastState } from '../../characters/base';
-import { minhDefinition, minhOutfits, tuanDefinition, tuanOutfits } from '../../characters';
+import { minhDefinition, minhOutfits, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { clampCameraToLayerBounds, type ResolvedShot } from '../../shared/shots';
 import { type StallCamera } from '../../sets/tra_da_stall/anchors';

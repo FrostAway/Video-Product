@@ -1,4 +1,5 @@
 import type React from 'react';
+import type { ShopDogSetProps } from './dog/dogTypes';
 
 export type StallLighting = 'day' | 'power_off' | 'night';
 
@@ -69,7 +70,7 @@ export const DEFAULT_COUNTER_LAYOUT: Required<{
 
 export type StallAspect = 'portrait' | 'landscape';
 
-export interface TraDaStallProps {
+export interface TraDaStallProps extends ShopDogSetProps {
   /** Canvas aspect: `'portrait'` (1080x1920, default for ep01–ep03) or `'landscape'` (1920x1080, bt01+). */
   aspect?: StallAspect;
   lighting?: StallLighting;
@@ -89,8 +90,15 @@ export interface TraDaStallProps {
   stools?: readonly StallStoolPlacement[];
   /** Optional position/visibility overrides for counter items (teapot, thermos, jars, cup tray). */
   counterLayout?: CounterItemsLayout;
-  /** Camera pan/zoom applied with mild depth parallax (far 0.6, mid 0.8, near 1.0, foreground 1.15). */
+  /** Camera pan/zoom applied with per-layer depth parallax (see `STALL_DEPTH`). At rest (none) nothing moves. */
   camera?: StallCamera;
+  /** Bàng tree leaf season (default `'winter'`: 3–4 leaves turn red-orange). */
+  leafSeason?: LeafSeason;
+  /**
+   * Light looping ambient motion (clouds, leaf shadows, laundry, tea steam, sparrows, falling leaf,
+   * sun shafts). Default `true`; `false` renders the exact static set.
+   */
+  ambient?: boolean;
   /** Debug overlay drawing small labeled markers at every neutral anchor in `TRA_DA_STALL_ANCHORS`. */
   showAnchors?: boolean;
   /** Whether to render the generic foreground motorbike at bottom screen-right (default `true`). */
@@ -116,11 +124,50 @@ export const STALL_STYLE = {
   outlineWidth: 7,
 } as const;
 
+/**
+ * Ordered depth layers of the set (parallax factor per layer, back to front):
+ * L0 sky 0.1 | L1 far skyline 0.25 | L2 yellow house wall 0.6 | L2b tree + power pole + wires 0.7 |
+ * L3 awning, shutter, counter & counter items 0.85 | L4 floor, table, fan 1.0 |
+ * motorbike 1.15 (unchanged) | L5 foreground leaves 1.25.
+ */
+export const STALL_DEPTH = {
+  sky: 0.1,
+  skyline: 0.25,
+  wall: 0.6,
+  treePole: 0.7,
+  stall: 0.85,
+  floor: 1.0,
+  bike: 1.15,
+  leaves: 1.25,
+} as const;
+
+/**
+ * Factors of the four exported layer components (`TraDaStall.Far/Mid/Near/Foreground`).
+ * Episodes use these to keep characters on the same plane as the set (Chú Bảy behind the counter uses `mid`).
+ */
 export const PARALLAX_FACTORS = {
-  far: 0.6,
-  mid: 0.8,
-  near: 1.0,
-  foreground: 1.15,
+  far: STALL_DEPTH.wall,
+  mid: STALL_DEPTH.stall,
+  near: STALL_DEPTH.floor,
+  foreground: STALL_DEPTH.bike,
+} as const;
+
+/** Bàng (Indian almond) leaf season: `'winter'` tints a few leaves red-orange. */
+export type LeafSeason = 'green' | 'winter';
+
+/** Daylight effects (sun wash, rims, light pool, shafts) are drawn for every lighting except night. */
+export const isSunlit = (lighting: StallLighting | undefined) => lighting !== 'night';
+
+/** Sun light / shade palette (sun from frame top-LEFT, ~35° down). */
+export const SUN_LIGHT = {
+  rimHighlight: '#FFF6DC',
+  rimHighlightOpacity: 0.4,
+  rimShade: '#7A4A2A',
+  rimShadeOpacity: 0.25,
+  contactShadow: '#5E2A1C',
+  contactShadowOpacity: 0.3,
+  awningShadow: '#2E3A4A',
+  awningShadowOpacity: 0.22,
 } as const;
 
 export interface LayerBounds {

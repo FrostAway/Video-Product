@@ -10,7 +10,7 @@ import {
   WS_CAMERA,
   type SceneDef,
 } from '../../../ban-tin';
-import { CHARACTER_REGISTRY, Hung, Khai, Phong, Tuan } from '../../../characters';
+import { CHARACTER_REGISTRY, Hung, Khai, Phong, TuanLegacy as Tuan } from '../../../characters';
 import { lowElbowPole, naturalElbowBend } from '../../../shared/shots/armIk';
 import { MirrorPhone, MoneyFan } from '../props';
 import {

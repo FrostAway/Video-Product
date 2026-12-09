@@ -17,6 +17,12 @@ export interface DevilFacePrintProps {
   hot?: number;
   /** Optional time in seconds for gentle smoke puff rise when `hot > 0`. */
   timeSec?: number;
+  /** Trident ink (defaults to `color`). */
+  tridentColor?: string;
+  /** Eye ink (defaults to `cutoutColor`). */
+  eyeColor?: string;
+  /** Shirt colour showing through the mouth cut-out. */
+  cutoutColor?: string;
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -31,10 +37,15 @@ export const DevilFacePrint: React.FC<DevilFacePrintProps> = ({
   distort = 0,
   hot = 0,
   timeSec = 0,
+  tridentColor,
+  eyeColor,
+  cutoutColor = '#18181B',
 }) => {
   const d = clamp01(distort);
   const h = clamp01(hot);
   const activeColor = h > 0.35 ? '#FF2A2A' : color;
+  const tridentInk = tridentColor ?? activeColor;
+  const eyeInk = eyeColor ?? cutoutColor;
   const scaleX = 1 - d * 0.22;
   const scaleY = 1 + d * 0.28;
   const skewX = d * 10;
@@ -47,7 +58,7 @@ export const DevilFacePrint: React.FC<DevilFacePrintProps> = ({
     >
       {/* Diagonal trident behind face */}
       <g
-        stroke={activeColor}
+        stroke={tridentInk}
         strokeWidth={2.8}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -81,15 +92,15 @@ export const DevilFacePrint: React.FC<DevilFacePrintProps> = ({
       {d < 0.45 ? (
         /* Normal mischievous slanted eyes */
         <>
-          <polygon points="-9,-4 -2,-1 -8,1" fill="#18181B" />
-          <polygon points="9,-4 2,-1 8,1" fill="#18181B" />
+          <polygon points="-9,-4 -2,-1 -8,1" fill={eyeInk} />
+          <polygon points="9,-4 2,-1 8,1" fill={eyeInk} />
         </>
       ) : (
         /* Shocked wide round eyes when distorted */
         <>
-          <circle cx={-5.5} cy={-2} r={3.6} fill="#18181B" />
+          <circle cx={-5.5} cy={-2} r={3.6} fill={eyeInk} />
           <circle cx={-5.5} cy={-2} r={1.2} fill={activeColor} />
-          <circle cx={5.5} cy={-2} r={3.6} fill="#18181B" />
+          <circle cx={5.5} cy={-2} r={3.6} fill={eyeInk} />
           <circle cx={5.5} cy={-2} r={1.2} fill={activeColor} />
         </>
       )}
@@ -98,10 +109,10 @@ export const DevilFacePrint: React.FC<DevilFacePrintProps> = ({
       {d < 0.45 ? (
         <path
           d="M -8 5 Q 0 12, 8 5 Q 0 8, -8 5 Z"
-          fill="#18181B"
+          fill={cutoutColor}
         />
       ) : (
-        <ellipse cx={0} cy={7.5} rx={3.5} ry={5} fill="#18181B" />
+        <ellipse cx={0} cy={7.5} rx={3.5} ry={5} fill={cutoutColor} />
       )}
 
       {/* Red-hot variant: small smoke puff rising from the top of the devil's head */}

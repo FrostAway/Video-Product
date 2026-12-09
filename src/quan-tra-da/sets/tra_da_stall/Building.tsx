@@ -1,10 +1,192 @@
 import React from 'react';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';
-import { STALL_STYLE, type StallLighting } from './anchors';
+import { isSunlit, STALL_STYLE, SUN_LIGHT, type StallLighting } from './anchors';
+import { AwningShadowOnShutter, RimLight } from './SunLight';
+import { loop, useAmbientTime } from './ambient';
+
+export type BuildingPart = 'all' | 'wall' | 'shutter';
 
 export interface BuildingProps {
   lighting?: StallLighting;
+  /**
+   * Depth split: `'wall'` = facade + everything on it (L2, depth 0.6), `'shutter'` = ground-floor
+   * rolling shutter + awning shadow on it (L3, depth 0.85). `'all'` (default) draws both in place.
+   */
+  part?: BuildingPart;
 }
+
+/** Laundry on the 2nd-floor line; each item rotates ±3° around its peg (2.8 / 3.2 / 3.6 s). */
+const SwayingLaundry: React.FC = () => {
+  const t = useAmbientTime();
+  const stroke = STALL_STYLE.strokeColor;
+  const sway = (period: number, phase: number) => (t === null ? 0 : 3 * loop(t, period, phase));
+  const shirt1 = 3 + sway(2.8, 0);
+  const shirt2 = -2 + sway(3.2, 0.37);
+  const towel = sway(3.6, 0.71);
+  return (
+    <g data-part="laundry">
+      {/* Hanging shirt 1 (pale blue) */}
+      <g transform={`translate(495, 392) rotate(${shirt1})`}>
+        <path
+          d="M -22 0 L -32 14 L -20 20 L -18 48 L 18 48 L 20 20 L 32 14 L 22 0 Z"
+          fill="#8ECAE6"
+          stroke={stroke}
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Hanging shirt 2 (cream) */}
+      <g transform={`translate(585, 393) rotate(${shirt2})`}>
+        <path
+          d="M -18 0 L -26 12 L -16 17 L -15 44 L 15 44 L 16 17 L 26 12 L 18 0 Z"
+          fill="#F5EFE2"
+          stroke={stroke}
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Hanging towel (coral), pegged at its top centre */}
+      <rect
+        x={655}
+        y={386}
+        width={30}
+        height={44}
+        rx={3}
+        fill="#E07A5F"
+        stroke={stroke}
+        strokeWidth={2.5}
+        transform={t === null ? undefined : `rotate(${towel} 670 386)`}
+      />
+    </g>
+  );
+};
+
+/** Grey plastic downpipe on the wall just LEFT of the power pole. */
+const DrainPipe: React.FC = () => {
+  const stroke = STALL_STYLE.strokeColor;
+  const x = 901;
+  const w = 12;
+  return (
+    <g data-part="drain_pipe">
+      {/* Outlet elbow from the roof parapet */}
+      <path
+        d={`M ${x - 18} 118 L ${x + w} 118 L ${x + w} 1026 L ${x} 1026 L ${x} 130 L ${x - 18} 130 Z`}
+        fill="#A3A9AD"
+        stroke={stroke}
+        strokeWidth={2.4}
+        strokeLinejoin="round"
+      />
+      {/* Shade side (away from the sun) */}
+      <rect x={x + w * 0.55} y={130} width={w * 0.45 - 1} height={894} fill="#868D91" />
+      {/* Socket joints + wall clips */}
+      {[300, 520, 760, 960].map((jy) => (
+        <rect key={jy} x={x - 2} y={jy} width={w + 4} height={9} rx={2} fill="#B8BEC2" stroke={stroke} strokeWidth={1.8} />
+      ))}
+      {/* Shoe at the foot, spilling onto the plinth */}
+      <path
+        d={`M ${x} 1012 L ${x + w} 1012 L ${x + w + 10} 1032 L ${x - 2} 1032 Z`}
+        fill="#A3A9AD"
+        stroke={stroke}
+        strokeWidth={2.2}
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+};
+
+/** Hand-stencilled spray-paint ad (phone number always kept as the literal "xxx"). */
+const SprayAd: React.FC = () => (
+  <g data-part="spray_ad" transform="translate(168, 604) rotate(-5)" opacity={0.7} pointerEvents="none">
+    <text
+      x={0}
+      y={0}
+      textAnchor="middle"
+      fill="#3B3B3B"
+      fontFamily={VIETNAMESE_FONT_FAMILY}
+      fontSize={13.5}
+      fontWeight={900}
+      letterSpacing="0.02em"
+    >
+      KHOAN CẮT BÊ TÔNG
+    </text>
+    <text
+      x={0}
+      y={22}
+      textAnchor="middle"
+      fill="#3B3B3B"
+      fontFamily={VIETNAMESE_FONT_FAMILY}
+      fontSize={16}
+      fontWeight={900}
+      letterSpacing="0.04em"
+    >
+      0987.xxx.xxx
+    </text>
+    {/* Stencil bridges (gaps cut through the letters) */}
+    <g fill="#E9C46A">
+      <rect x={-70} y={-6} width={140} height={1.4} />
+      <rect x={-56} y={18} width={112} height={1.5} />
+    </g>
+    {/* Overspray speckles */}
+    <g fill="#3B3B3B">
+      <circle cx={-76} cy={-13} r={1.3} />
+      <circle cx={-72} cy={6} r={1} />
+      <circle cx={76} cy={-10} r={1.2} />
+      <circle cx={62} cy={28} r={1.1} />
+      <circle cx={-54} cy={30} r={0.9} />
+      <circle cx={18} cy={-18} r={0.8} />
+    </g>
+  </g>
+);
+
+/** Blue house-number plate "27" on the wall to the RIGHT of the shutter. */
+const HouseNumberPlate: React.FC = () => (
+  <g data-part="house_number" transform="translate(984, 690)">
+    <rect
+      x={0}
+      y={0}
+      width={54}
+      height={34}
+      rx={6}
+      fill="#2F5FA8"
+      stroke={STALL_STYLE.strokeColor}
+      strokeWidth={2.4}
+    />
+    <rect x={3.5} y={3.5} width={47} height={27} rx={4} fill="none" stroke="#FFFFFF" strokeWidth={1.4} opacity={0.8} />
+    <text
+      x={27}
+      y={25}
+      textAnchor="middle"
+      fill="#FFFFFF"
+      fontFamily={VIETNAMESE_FONT_FAMILY}
+      fontSize={21}
+      fontWeight={800}
+    >
+      27
+    </text>
+  </g>
+);
+
+/** Sunlit wash from the wall's top-LEFT corner + darkening toward bottom-RIGHT (2 gradients). */
+const WallSunWash: React.FC = () => {
+  const washId = React.useId();
+  const shadeId = React.useId();
+  return (
+    <g data-part="wall_sun_wash" pointerEvents="none">
+      <defs>
+        <radialGradient id={washId} gradientUnits="userSpaceOnUse" cx={0} cy={104} r={980}>
+          <stop offset="0%" stopColor="#FFE7A8" stopOpacity={1} />
+          <stop offset="100%" stopColor="#FFE7A8" stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id={shadeId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="40%" stopColor="#B98A3E" stopOpacity={0} />
+          <stop offset="100%" stopColor="#B98A3E" stopOpacity={1} />
+        </linearGradient>
+      </defs>
+      <rect x={-95} y={104} width={1175} height={926} fill={`url(#${washId})`} opacity={0.25} />
+      <rect x={-95} y={104} width={1175} height={926} fill={`url(#${shadeId})`} opacity={0.15} />
+    </g>
+  );
+};
 
 /**
  * 3-storey Vietnamese tube house facade (Far layer, 0–55% height):
@@ -12,10 +194,85 @@ export interface BuildingProps {
  * - 2nd-floor balcony with iron railing #3D4A4F, pink bougainvillea #D64F8C, laundry line
  * - Ground floor half-up rolling shutter #8A9399 + tin sign "TRÀ ĐÁ – NƯỚC CHÈ"
  */
-export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
+export const Building: React.FC<BuildingProps> = ({ lighting = 'day', part = 'all' }) => {
   const isNight = lighting === 'night';
+  const sunlit = isSunlit(lighting);
   const stroke = STALL_STYLE.strokeColor;
   const sw = STALL_STYLE.strokeWidth;
+
+  /* Ground floor rolling shutter half-up (#8A9399, horizontal ribs #737B80)
+     wide enough to show beside the counter on screen-left (between fan & counter)
+     and screen-right (between counter & power pole), behind the awning */
+  const shutter = (
+    <g data-part="rolling_shutter">
+      <rect
+        x={128}
+        y={650}
+        width={764}
+        height={382}
+        fill={isNight ? '#1E2738' : '#3E454B'}
+        stroke={stroke}
+        strokeWidth={sw}
+      />
+      {/* Upper half: corrugated rolling shutter pulled halfway up */}
+      <rect
+        x={128}
+        y={650}
+        width={764}
+        height={240}
+        fill="#8A9399"
+        stroke={stroke}
+        strokeWidth={sw}
+      />
+      {[674, 698, 722, 746, 770, 794, 818, 842, 866].map((sy) => (
+        <line
+          key={sy}
+          x1={130}
+          y1={sy}
+          x2={890}
+          y2={sy}
+          stroke="#737B80"
+          strokeWidth={3}
+        />
+      ))}
+      {/* Shutter bottom T-rail + pull handle */}
+      <rect
+        x={128}
+        y={880}
+        width={764}
+        height={13}
+        fill="#737B80"
+        stroke={stroke}
+        strokeWidth={2.6}
+      />
+      {/* Side guide tracks */}
+      <rect x={122} y={650} width={10} height={382} fill="#737B80" stroke={stroke} strokeWidth={2.2} />
+      <rect x={888} y={650} width={10} height={382} fill="#737B80" stroke={stroke} strokeWidth={2.2} />
+
+      {/* Awning shadow band cast on the shutter, following the scallops */}
+      {sunlit && <AwningShadowOnShutter />}
+    </g>
+  );
+
+  if (part === 'shutter') {
+    return (
+      <g data-part="stall_building_shutter">
+        {shutter}
+        {/* Night tint limited to the shutter (the wall part carries its own tint) */}
+        {isNight && (
+          <rect
+            x={120}
+            y={648}
+            width={780}
+            height={386}
+            fill="#2A3550"
+            opacity={0.56}
+            pointerEvents="none"
+          />
+        )}
+      </g>
+    );
+  }
 
   return (
     <g data-part="stall_building">
@@ -200,6 +457,34 @@ export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
         strokeWidth={sw}
       />
 
+      {/* Roof parapet / ledge along the top edge (#D6A64C) */}
+      <g data-part="roof_parapet">
+        <rect
+          x={-95}
+          y={104}
+          width={1060}
+          height={30}
+          fill="#D6A64C"
+          stroke={stroke}
+          strokeWidth={sw}
+        />
+        {/* Coping cap */}
+        <rect
+          x={-99}
+          y={98}
+          width={1068}
+          height={10}
+          rx={2}
+          fill="#D6A64C"
+          stroke={stroke}
+          strokeWidth={sw}
+        />
+        {/* Parapet posts */}
+        {[60, 230, 400, 570, 740, 910].map((px) => (
+          <line key={px} x1={px} y1={110} x2={px} y2={132} stroke="#B98A3E" strokeWidth={2.4} />
+        ))}
+      </g>
+
       {/* Roofline cornice & concrete ledge */}
       <rect
         x={0}
@@ -344,37 +629,8 @@ export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
         stroke="#2E2E2E"
         strokeWidth={2.5}
       />
-      {/* Hanging shirt 1 (pale blue) */}
-      <g transform="translate(495, 392) rotate(3)">
-        <path
-          d="M -22 0 L -32 14 L -20 20 L -18 48 L 18 48 L 20 20 L 32 14 L 22 0 Z"
-          fill="#8ECAE6"
-          stroke={stroke}
-          strokeWidth={2.5}
-          strokeLinejoin="round"
-        />
-      </g>
-      {/* Hanging shirt 2 (cream) */}
-      <g transform="translate(585, 393) rotate(-2)">
-        <path
-          d="M -18 0 L -26 12 L -16 17 L -15 44 L 15 44 L 16 17 L 26 12 L 18 0 Z"
-          fill="#F5EFE2"
-          stroke={stroke}
-          strokeWidth={2.5}
-          strokeLinejoin="round"
-        />
-      </g>
-      {/* Hanging towel (coral) */}
-      <rect
-        x={655}
-        y={386}
-        width={30}
-        height={44}
-        rx={3}
-        fill="#E07A5F"
-        stroke={stroke}
-        strokeWidth={2.5}
-      />
+      {/* Hanging laundry (sways around each peg when ambient motion is on) */}
+      <SwayingLaundry />
 
       {/* 2nd-floor balcony slab & iron railing (#3D4A4F) */}
       <rect
@@ -396,6 +652,14 @@ export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
           )
         )}
       </g>
+      {/* Rim light on the balcony slab + top rail */}
+      {sunlit && (
+        <g data-part="balcony_rims" pointerEvents="none">
+          <RimLight x={195} y={505} width={655} height={24} radius={4} />
+          <line x1={207} y1={429.5} x2={838} y2={429.5} stroke={SUN_LIGHT.rimHighlight} strokeWidth={1.8} opacity={SUN_LIGHT.rimHighlightOpacity} strokeLinecap="round" />
+          <line x1={207} y1={434.5} x2={838} y2={434.5} stroke={SUN_LIGHT.rimShade} strokeWidth={1.8} opacity={SUN_LIGHT.rimShadeOpacity} strokeLinecap="round" />
+        </g>
+      )}
 
       {/* Pink bougainvillea pots (#D64F8C) spilling over balcony railing */}
       {[
@@ -434,52 +698,18 @@ export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
         </g>
       ))}
 
-      {/* Ground floor rolling shutter half-up (#8A9399, horizontal ribs #737B80)
-          wide enough to show beside the counter on screen-left (between fan & counter)
-          and screen-right (between counter & power pole), behind the awning */}
-      <rect
-        x={128}
-        y={650}
-        width={764}
-        height={382}
-        fill={isNight ? '#1E2738' : '#3E454B'}
-        stroke={stroke}
-        strokeWidth={sw}
-      />
-      {/* Upper half: corrugated rolling shutter pulled halfway up */}
-      <rect
-        x={128}
-        y={650}
-        width={764}
-        height={240}
-        fill="#8A9399"
-        stroke={stroke}
-        strokeWidth={sw}
-      />
-      {[674, 698, 722, 746, 770, 794, 818, 842, 866].map((sy) => (
-        <line
-          key={sy}
-          x1={130}
-          y1={sy}
-          x2={890}
-          y2={sy}
-          stroke="#737B80"
-          strokeWidth={3}
+      {/* Damp / moss band along the wall foot */}
+      {!isNight && (
+        <path
+          data-part="wall_moss_band"
+          d="M -95 1032 L -95 1002 Q -40 992, 20 1004 T 140 1000 T 260 1006 T 380 998 T 500 1005 T 620 997 T 740 1004 T 860 999 T 980 1005 T 1080 1000 L 1080 1032 Z"
+          fill="#8E9B5A"
+          opacity={0.35}
+          pointerEvents="none"
         />
-      ))}
-      {/* Shutter bottom T-rail + pull handle */}
-      <rect
-        x={128}
-        y={880}
-        width={764}
-        height={13}
-        fill="#737B80"
-        stroke={stroke}
-        strokeWidth={2.6}
-      />
-      {/* Side guide tracks */}
-      <rect x={122} y={650} width={10} height={382} fill="#737B80" stroke={stroke} strokeWidth={2.2} />
-      <rect x={888} y={650} width={10} height={382} fill="#737B80" stroke={stroke} strokeWidth={2.2} />
+      )}
+
+      {part === 'all' && shutter}
 
       {/* Low concrete plinth / step (28px tall) continuing across full overscan width */}
       <g data-part="wall_plinth">
@@ -546,17 +776,20 @@ export const Building: React.FC<BuildingProps> = ({ lighting = 'day' }) => {
         </text>
       </g>
 
-      {/* Night blue wall tint overlay (#2A3550) across full overscan */}
+      {/* Hanoi wall details */}
+      <SprayAd />
+      <HouseNumberPlate />
+      <DrainPipe />
+
+      {/* Sunlit wash (top-LEFT) + darkening toward bottom-RIGHT */}
+      {sunlit && <WallSunWash />}
+
+      {/* Night blue wall tint overlay (#2A3550) across full overscan (from the parapet top down) */}
       {isNight && (
-        <rect
-          x={-500}
-          y={132}
-          width={2080}
-          height={945}
-          fill="#2A3550"
-          opacity={0.56}
-          pointerEvents="none"
-        />
+        <g fill="#2A3550" opacity={0.56} pointerEvents="none">
+          <rect x={-500} y={132} width={2080} height={945} />
+          <rect x={-102} y={96} width={1072} height={36} />
+        </g>
       )}
     </g>
   );

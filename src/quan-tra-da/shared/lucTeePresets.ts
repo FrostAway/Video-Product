@@ -9,3 +9,11 @@ export const LUC_MU_LAYER_COLORS = {
   /** Black collar band around the neckline. */
   collar: '#151515',
 } as const;
+
+/** Chelsea layer colors: blue body + white crew collar (introduced in bt01, reused in ep07+). */
+export const LUC_CHELSEA_LAYER_COLORS = {
+  /** Chelsea blue shirt body/sleeve layer. */
+  shirt: '#2457C5',
+  /** White crew collar band around the neckline. */
+  collar: '#FFFFFF',
+} as const;

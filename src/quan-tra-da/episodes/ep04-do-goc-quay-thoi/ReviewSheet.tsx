@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { ChuBay, Hung, Luc, Minh, Tuan } from '../../characters';
+import { ChuBay, Hung, Luc, Minh, TuanLegacy as Tuan } from '../../characters';
 import { FPS, HEIGHT, WIDTH } from '../../series.config';
 import { LowTable } from '../../sets/tra_da_stall/LowTable';
 import { VIETNAMESE_FONT_FAMILY } from '../../shared/Subtitle';

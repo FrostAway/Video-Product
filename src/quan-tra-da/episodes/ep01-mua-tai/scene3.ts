@@ -1,7 +1,7 @@
 import React from 'react';
 import { hungDefinition } from '../../characters/hung';
 import { lucDefinition } from '../../characters/luc';
-import { tuanDefinition } from '../../characters/tuan';
+import { tuanLegacyDefinition as tuanDefinition } from '../../characters/tuan';
 import {
   clamp01,
   easeInOutCubic,

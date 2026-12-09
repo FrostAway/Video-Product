@@ -3,9 +3,8 @@ import {
   type CounterItemsLayout,
   type StallStoolPlacement,
 } from '../../sets/TraDaStall';
-import { FOREGROUND_BIKE_ORIGIN } from '../../sets/tra_da_stall/ForegroundBike';
 import { WIDTH } from '../../series.config';
-import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from '../../shared/props/TaiMotorbike';
+import { SHARED_STAGING_POSITIONS } from '../../shared/stagingPositions';
 
 const TEA_TABLE = { x: 495, y: 1285, scale: 1.3 } as const;
 const KHAI_GLASS = { id: 'khai', x: 661, y: TEA_TABLE.y - 12, scale: 1.25, fill: 0.7 } as const;
@@ -117,25 +116,8 @@ export const EP03_STAGING = {
     },
     /**
      * `ep_peek_right`: Bác Tài leans in from the SCREEN-RIGHT edge just above the visible handlebar,
-     * scale 1.45, `side_left` (turned toward SCREEN-LEFT -> CHAR-LEFT side nearer camera).
-     * Only the head (with helmet) + optionally the CHAR-LEFT hand enter the frame; shoulders/body stay
-     * outside the right edge (whole-body rotation leans him in). Place the face just above the
-     * bike's visible grip on the same parallax layer, using the parked position as a stable anchor.
      * OFF-SCREEN for the whole episode except S09 / S18 (withdraw) / S42 (head) and S43 (ride).
      */
-    bac_tai: {
-      slot: 'ep_peek_right' as const,
-      faceX: FOREGROUND_BIKE_ORIGIN.x + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.x + 14,
-      faceY: FOREGROUND_BIKE_ORIGIN.y + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.y - 174,
-      scale: 1.45,
-      view: 'side_left' as const,
-      /** Whole-body rotation (deg, negative = top toward SCREEN-LEFT). */
-      rotation: -42,
-      /** Counter head tilt so the face stays readable while the body leans in. */
-      headTiltOffset: 28,
-      /** Offset applied when fully withdrawn (amount = 0): out past the SCREEN-RIGHT edge. */
-      withdrawDx: 300,
-      withdrawDy: 70,
-    },
+    bac_tai: SHARED_STAGING_POSITIONS.ep_peek_right,
   },
 } as const;

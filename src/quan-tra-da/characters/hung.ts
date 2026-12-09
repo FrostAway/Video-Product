@@ -1,6 +1,7 @@
 import type { CharacterSignature, OutfitSpec } from '../shared/types';
 import {
   createCastComponent,
+  outlineWidth,
   type CharacterDefinition,
 } from './base';
 
@@ -68,7 +69,7 @@ export const hungDefinition: CharacterDefinition = {
   defaultEmotion: 'smug',
   defaultPose: 'idle',
   baseAppearance: {
-    strokeWidth: 3.5,
+    strokeWidth: outlineWidth,
     strokeColor: '#1E1A18',
     colors: {
       skin: '#E0B58F',

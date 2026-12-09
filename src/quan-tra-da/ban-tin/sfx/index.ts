@@ -1,18 +1,18 @@
-import ballNetSfx from './ball_net.wav';
+import ballNetSfx from '../../assets/sfx/ball_net.wav';
 import breakingStingSfx from './breaking_sting.wav';
 import cashChingSfx from './cash_ching.wav';
 import clothPoofSfx from './cloth_poof.wav';
-import clothRustleSfx from './cloth_rustle.wav';
+import clothRustleSfx from '../../assets/sfx/cloth_rustle.wav';
 import coughSmallSfx from './cough_small.wav';
 import counterTickSfx from './counter_tick.wav';
-import crowdCheerSmallSfx from './crowd_cheer_small.wav';
+import crowdCheerSmallSfx from '../../assets/sfx/crowd_cheer_small.wav';
 import euroStingSfx from './euro_sting.wav';
 import fanSlapSfx from './fan_slap.wav';
 import fastTickerSfx from './fast_ticker.wav';
 import footstepsLeatherSfx from './footsteps_leather.wav';
 import footstepsLeatherFastSfx from './footsteps_leather_fast.wav';
-import footstepsSlowSfx from './footsteps_slow.wav';
-import iceClinkSfx from './ice_clink.wav';
+import footstepsSlowSfx from '../../assets/sfx/footsteps_slow.wav';
+import iceClinkSfx from '../../assets/sfx/ice_clink.wav';
 import keychainJingleSfx from './keychain_jingle.wav';
 import newsJingleSfx from './news_jingle.wav';
 import panelFlipSfx from './panel_flip.wav';
@@ -30,7 +30,7 @@ import shoutPunchSfx from './shout_punch.wav';
 import startleBoingSfx from './startle_boing.wav';
 import swipeSfx from './swipe.wav';
 import whistleBlowSfx from './whistle_blow.wav';
-import whooshSmallSfx from './whoosh_small.wav';
+import whooshSmallSfx from '../../assets/sfx/whoosh_small.wav';
 
 /**
  * Reusable SFX & jingle exports for the `ban-tin` news branch.

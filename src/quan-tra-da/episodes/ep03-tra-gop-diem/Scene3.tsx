@@ -4,7 +4,7 @@ import { resolvePoseForView } from '@pinla/character-kit/presets/poses';
 import { computeCharacterRig, resolveViewParameters } from '@pinla/character-kit/rigMath';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { hungDefinition, hungOutfits } from '../../characters/hung';
-import { tuanDefinition, tuanOutfits } from '../../characters/tuan';
+import { tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters/tuan';
 import type { OutfitSpec } from '../../shared/types';
 import { naturalElbowBend } from '../../shared/shots/armIk';
 import { buildLucEp03Outfit } from './outfits';

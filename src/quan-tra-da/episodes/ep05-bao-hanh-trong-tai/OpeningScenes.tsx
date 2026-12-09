@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Audio, getStaticFiles, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { buildCastState } from '../../characters/base';
-import { tuanDefinition, tuanOutfits } from '../../characters';
+import { tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { TeaGlass } from '../../sets/tra_da_stall/TeaGlass';
 import street from '../../assets/sfx/street_ambience.wav';

@@ -9,7 +9,7 @@ import {
   type VisemeTrack,
 } from '@pinla/character-kit/lipsync';
 import type { HandGesture } from '@pinla/character-kit/types';
-import { minhDefinition, tuanDefinition, tuanOutfits } from '../../characters';
+import { minhDefinition, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import {
   clamp01,

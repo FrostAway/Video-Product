@@ -16,8 +16,8 @@ import {
   lucOutfits,
   minhDefinition,
   minhOutfits,
-  tuanDefinition,
-  tuanOutfits,
+  tuanLegacyDefinition as tuanDefinition,
+  tuanLegacyOutfits as tuanOutfits,
 } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { FPS } from '../../series.config';

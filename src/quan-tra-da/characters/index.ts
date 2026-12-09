@@ -112,6 +112,6 @@ export { Khai, khaiDefinition, khaiOutfits } from './khai';
 export { Luc, lucDefinition, lucOutfits } from './luc';
 export { Minh, minhDefinition, minhOutfits } from './minh';
 export { OngSau, ongSauDefinition, ongSauOutfits } from './ongSau';
-export { Tuan, tuanDefinition, tuanOutfits } from './tuan';
+export { Tuan, tuanDefinition, tuanOutfits, TuanLegacy, tuanLegacyDefinition, tuanLegacyOutfits } from './tuan';
 export { Cuong, cuongDefinition, cuongOutfits } from '../shared/characters/cuong';
 export { Phong, phongDefinition, phongOutfits } from '../shared/characters/phong';

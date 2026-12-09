@@ -1,6 +1,6 @@
 import { HEIGHT, WIDTH } from '../../series.config';
 import { buildCastState } from '../../characters/base';
-import { hungDefinition, hungOutfits, minhDefinition, minhOutfits, tuanDefinition, tuanOutfits } from '../../characters';
+import { hungDefinition, hungOutfits, minhDefinition, minhOutfits, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { clampCameraToLayerBounds, type ResolvedShot } from '../../shared/shots';
 import { EP04_HUNG_REST, EP04_MINH_REST, EP04_TUAN_REST } from './poses';
 import { scene1Camera } from './Scene1Camera';

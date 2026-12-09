@@ -9,7 +9,7 @@ import {
   hungDefinition,
   hungOutfits,
   Luc,
-  Tuan,
+  TuanLegacy as Tuan,
 } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { Teapot, getTeapotSpoutTip } from '../../sets/Teapot';

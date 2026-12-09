@@ -4,9 +4,10 @@ import { VIETNAMESE_FONT_FAMILY } from '../shared/Subtitle';
 import {
   DEFAULT_COUNTER_LAYOUT,
   getParallaxTransform,
-  PARALLAX_FACTORS,
+  STALL_DEPTH,
   TRA_DA_STALL_ANCHORS,
   type CounterItemsLayout,
+  type LeafSeason,
   type StallCamera,
   type StallLighting,
   type StallStoolPlacement,
@@ -28,11 +29,18 @@ import { SmallTv } from './tra_da_stall/SmallTv';
 import { StandFan } from './tra_da_stall/StandFan';
 import { TeaGlass } from './tra_da_stall/TeaGlass';
 import { TraDaStallLandscape } from './tra_da_stall/TraDaStallLandscape';
+import { ForegroundLeaves, SkyArt, SkylineArt, Sparrows } from './tra_da_stall/StreetDetails';
+import { SetVignette, SunShafts } from './tra_da_stall/SunLight';
+import { StallAmbientScope } from './tra_da_stall/ambient';
+import { ShopDog } from './tra_da_stall/dog/ShopDog';
+import { SHOP_DOG_DEPTH, type ShopDogSetProps } from './tra_da_stall/dog/dogTypes';
 
 export {
   DEFAULT_COUNTER_LAYOUT,
+  STALL_DEPTH,
   TRA_DA_STALL_ANCHORS,
   type CounterItemsLayout,
+  type LeafSeason,
   type StallCamera,
   type StallLighting,
   type StallStoolPlacement,
@@ -41,7 +49,7 @@ export {
   type TraDaStallProps,
 };
 
-export interface TraDaStallLayerProps {
+export interface TraDaStallLayerProps extends ShopDogSetProps {
   lighting?: StallLighting;
   camera?: StallCamera;
   farBlur?: number;
@@ -56,6 +64,10 @@ export interface TraDaStallLayerProps {
   showForegroundBike?: boolean;
   /** Optional per-frame offset (px) for the foreground bike only (engine-idle shake). Default none. */
   foregroundBikeJitter?: { x: number; y: number };
+  /** Bàng tree leaf season (default `'winter'`). */
+  leafSeason?: LeafSeason;
+  /** Ambient motion on/off. Defaults to the parent `TraDaStall` value, else `true`. */
+  ambient?: boolean;
 }
 
 const DEFAULT_STOOL_SCALE = 1.3;
@@ -90,44 +102,23 @@ function resolveStoolPlacements(
   });
 }
 
-/**
- * Far layer (0–45%): sky gradient, 3-storey tube house facade, concrete power pole & wires,
- * and bàng tree canopy + trunk hanging from screen-left. Parallax factor: 0.6.
- */
-const FarLayer: React.FC<TraDaStallLayerProps> = ({
-  lighting = 'day',
-  camera,
-  farBlur = 0,
-}) => {
-  const isNight = lighting === 'night';
-  const skyId = React.useId();
-  const blurId = React.useId();
-  const transform = getParallaxTransform(camera, PARALLAX_FACTORS.far);
+/** Parallax transform of one depth layer (undefined at rest = identical to no transform). */
+const depthTransform = (camera: StallCamera | undefined, depth: number) =>
+  getParallaxTransform(camera, depth);
 
-  return (
-    <g
-      data-layer="tra_da_stall_far"
-      transform={transform}
-      filter={farBlur > 0 ? `url(#${blurId})` : undefined}
-    >
-      <defs>
-        <linearGradient id={skyId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={isNight ? '#14213D' : '#A9D6F5'} />
-          <stop offset="100%" stopColor={isNight ? '#1F2F55' : '#E8F4FB'} />
-        </linearGradient>
-        {farBlur > 0 && (
-          <filter id={blurId}>
-            <feGaussianBlur stdDeviation={farBlur} />
-          </filter>
-        )}
-      </defs>
+/* Static (frame-independent) art, memoised so camera moves only re-render the wrapping transforms. */
+const WallArt = React.memo<{ lighting: StallLighting }>(({ lighting }) => (
+  <Building lighting={lighting} part="wall" />
+));
+WallArt.displayName = 'WallArt';
 
-      <rect x={-520} y={-240} width={WIDTH + 1040} height={1340} fill={`url(#${skyId})`} />
-      <Building lighting={lighting} />
+const TreePoleArt = React.memo<{ lighting: StallLighting; leafSeason: LeafSeason }>(
+  ({ lighting, leafSeason }) => (
+    <>
       <PowerPoleWires lighting={lighting} />
-      <BangTree lighting={lighting} />
-
-      {!isNight && (
+      {lighting !== 'night' && <Sparrows />}
+      <BangTree lighting={lighting} leafSeason={leafSeason} />
+      {lighting !== 'night' && (
         <polygon
           points="-520,-240 580,-240 1560,680 -520,680"
           fill="#FFF3C4"
@@ -135,7 +126,86 @@ const FarLayer: React.FC<TraDaStallLayerProps> = ({
           pointerEvents="none"
         />
       )}
+    </>
+  )
+);
+TreePoleArt.displayName = 'TreePoleArt';
+
+const ShutterArt = React.memo<{ lighting: StallLighting }>(({ lighting }) => (
+  <Building lighting={lighting} part="shutter" />
+));
+ShutterArt.displayName = 'ShutterArt';
+
+/**
+ * Far layer (0–55%), ordered back to front with per-layer parallax:
+ * L0 sky + clouds (0.1) | L1 far skyline (0.25) | L2 yellow house wall + wall details (0.6) |
+ * L2b power pole, wires, sparrows, bàng tree (0.7) + sun shafts | L3 rolling shutter + awning shadow (0.85).
+ * Characters standing behind the counter render between this and `Mid`.
+ */
+const FarLayer: React.FC<TraDaStallLayerProps> = ({
+  lighting = 'day',
+  camera,
+  farBlur = 0,
+  leafSeason = 'winter',
+  ambient,
+}) => {
+  const blurId = React.useId();
+
+  return (
+    <StallAmbientScope ambient={ambient}>
+    <g
+      data-layer="tra_da_stall_far"
+      filter={farBlur > 0 ? `url(#${blurId})` : undefined}
+    >
+      {farBlur > 0 && (
+        <defs>
+          <filter id={blurId}>
+            <feGaussianBlur stdDeviation={farBlur} />
+          </filter>
+        </defs>
+      )}
+
+      <g data-depth="sky" transform={depthTransform(camera, STALL_DEPTH.sky)}>
+        <SkyArt lighting={lighting} />
+      </g>
+      <g data-depth="skyline" transform={depthTransform(camera, STALL_DEPTH.skyline)}>
+        <SkylineArt lighting={lighting} />
+      </g>
+      <g data-depth="wall" transform={depthTransform(camera, STALL_DEPTH.wall)}>
+        <WallArt lighting={lighting} />
+      </g>
+      <g data-depth="tree_pole" transform={depthTransform(camera, STALL_DEPTH.treePole)}>
+        <TreePoleArt lighting={lighting} leafSeason={leafSeason} />
+        {lighting !== 'night' && <SunShafts />}
+      </g>
+      <g data-depth="stall_shutter" transform={depthTransform(camera, STALL_DEPTH.stall)}>
+        <ShutterArt lighting={lighting} />
+      </g>
     </g>
+    </StallAmbientScope>
+  );
+};
+
+/**
+ * Resident shop dog layer, between L3 (counter) and L4 (floor objects), parallax depth 0.9.
+ * Rendered by `TraDaStall.Mid` by default; `TraDaStall` itself draws it after the floor so the tiles never cover it.
+ */
+const DogLayer: React.FC<TraDaStallLayerProps> = ({
+  lighting = 'day',
+  camera,
+  ambient,
+  showDog = true,
+  dogPose,
+  dogPlacement,
+  dogActions,
+}) => {
+  if (!showDog || dogPlacement === 'hidden') return null;
+  return (
+    <StallAmbientScope ambient={ambient}>
+      <g data-layer="tra_da_stall_dog" transform={depthTransform(camera, SHOP_DOG_DEPTH)}>
+        <ShopDog lighting={lighting} dogPose={dogPose} dogPlacement={dogPlacement} dogActions={dogActions} />
+      </g>
+    </StallAmbientScope>
   );
 };
 
@@ -153,42 +223,64 @@ const MidLayer: React.FC<TraDaStallLayerProps> = ({
   tvOff,
   counterLayout,
   hideTeapotOnCounter = false,
+  ambient,
+  showDog = true,
+  dogPose,
+  dogPlacement,
+  dogActions,
 }) => {
   const isNight = lighting === 'night';
   const resolvedFanSpinning = fanSpinning ?? lighting === 'day';
   const resolvedTvOff = tvOff ?? lighting !== 'day';
-  const transform = getParallaxTransform(camera, PARALLAX_FACTORS.mid);
+  const stallTransform = depthTransform(camera, STALL_DEPTH.stall);
 
   return (
-    <g data-layer="tra_da_stall_mid" transform={transform}>
-      <Counter lighting={lighting} />
-      <SmallTv tvScreen={tvScreen} tvOff={resolvedTvOff} />
-      <CounterItems
-        counterLayout={counterLayout}
-        hideTeapot={hideTeapotOnCounter}
-      />
-      <StandFan
-        fanSpinning={resolvedFanSpinning}
-        stopFrame={fanStopFrame}
-      />
-
-      {/* Packed-up stacked stools beside the counter at night */}
-      {isNight && (
-        <StackedStools x={148} y={1088} colors={['blue', 'red', 'blue']} />
-      )}
-
-      {isNight && (
-        <rect
-          x={0}
-          y={640}
-          width={WIDTH}
-          height={480}
-          fill="#14213D"
-          opacity={0.34}
-          pointerEvents="none"
+    <StallAmbientScope ambient={ambient}>
+    <g data-layer="tra_da_stall_mid">
+      {/* L3: awning, counter, TV and counter items (0.85) */}
+      <g data-depth="stall" transform={stallTransform}>
+        <Counter lighting={lighting} />
+        <SmallTv tvScreen={tvScreen} tvOff={resolvedTvOff} lighting={lighting} />
+        <CounterItems
+          counterLayout={counterLayout}
+          hideTeapot={hideTeapotOnCounter}
+          lighting={lighting}
         />
+      </g>
+      {/* Resident shop dog between L3 and L4 (0.9). Day palette here: the Mid night tint below darkens it. */}
+      <DogLayer
+        lighting={isNight ? 'day' : lighting}
+        camera={camera}
+        showDog={showDog}
+        dogPose={dogPose}
+        dogPlacement={dogPlacement}
+        dogActions={dogActions}
+      />
+      {/* L4: stand fan on the floor (1.0) */}
+      <g data-depth="floor_fan" transform={depthTransform(camera, STALL_DEPTH.floor)}>
+        <StandFan
+          fanSpinning={resolvedFanSpinning}
+          stopFrame={fanStopFrame}
+        />
+      </g>
+
+      {isNight && (
+        <g transform={stallTransform}>
+          {/* Packed-up stacked stools beside the counter at night */}
+          <StackedStools x={148} y={1088} colors={['blue', 'red', 'blue']} />
+          <rect
+            x={0}
+            y={640}
+            width={WIDTH}
+            height={480}
+            fill="#14213D"
+            opacity={0.34}
+            pointerEvents="none"
+          />
+        </g>
       )}
     </g>
+    </StallAmbientScope>
   );
 };
 
@@ -202,11 +294,12 @@ const NearLayer: React.FC<TraDaStallLayerProps> = ({
   camera,
   tableItems,
   stools,
+  ambient,
 }) => {
   const isNight = lighting === 'night';
   const jump = tableItems?.glassJump ?? 0;
   const spill = Boolean(tableItems?.glassSpill);
-  const transform = getParallaxTransform(camera, PARALLAX_FACTORS.near);
+  const transform = depthTransform(camera, STALL_DEPTH.floor);
   const a = TRA_DA_STALL_ANCHORS;
   const tableCenterX = a.table_top.x + a.table_top.width * 0.5;
 
@@ -215,6 +308,7 @@ const NearLayer: React.FC<TraDaStallLayerProps> = ({
   const frontStools = resolvedStools.filter((s) => s.y >= a.table_top.y + 150);
 
   return (
+    <StallAmbientScope ambient={ambient}>
     <g data-layer="tra_da_stall_near" transform={transform}>
       <Pavement lighting={lighting} />
 
@@ -312,29 +406,38 @@ const NearLayer: React.FC<TraDaStallLayerProps> = ({
         />
       )}
     </g>
+    </StallAmbientScope>
   );
 };
 
 /**
- * Foreground layer (85–100%, Shorts UI zone — secondary details only):
- * generic underbone motorbike front wheel peeking from screen-right + seed shells.
- * Parallax factor: 1.15.
+ * Foreground layer (Shorts UI zone — secondary details only):
+ * generic underbone motorbike front wheel peeking from screen-right + seed shells (1.15),
+ * L5 dark bàng leaves hanging in from the top-LEFT corner (1.25), and the set vignette (screen-fixed).
  */
 const ForegroundLayer: React.FC<TraDaStallLayerProps> = ({
   lighting = 'day',
   camera,
   showForegroundBike = true,
   foregroundBikeJitter,
+  ambient,
 }) => {
-  const transform = getParallaxTransform(camera, PARALLAX_FACTORS.foreground);
   return (
-    <g data-layer="tra_da_stall_foreground" transform={transform}>
-      <ForegroundBike
-        lighting={lighting}
-        showBike={showForegroundBike}
-        jitter={foregroundBikeJitter}
-      />
+    <StallAmbientScope ambient={ambient}>
+    <g data-layer="tra_da_stall_foreground">
+      <g data-depth="bike" transform={depthTransform(camera, STALL_DEPTH.bike)}>
+        <ForegroundBike
+          lighting={lighting}
+          showBike={showForegroundBike}
+          jitter={foregroundBikeJitter}
+        />
+      </g>
+      <g data-depth="leaves" transform={depthTransform(camera, STALL_DEPTH.leaves)}>
+        <ForegroundLeaves lighting={lighting} />
+      </g>
+      <SetVignette />
     </g>
+    </StallAmbientScope>
   );
 };
 
@@ -460,6 +563,7 @@ export interface TraDaStallComponent extends React.FC<
   Mid: React.FC<TraDaStallLayerProps>;
   Near: React.FC<TraDaStallLayerProps>;
   Foreground: React.FC<TraDaStallLayerProps>;
+  Dog: React.FC<TraDaStallLayerProps>;
 }
 
 /**
@@ -481,6 +585,12 @@ const TraDaStallBase: React.FC<
   stools,
   counterLayout,
   camera,
+  leafSeason = 'winter',
+  ambient = true,
+  showDog = true,
+  dogPose,
+  dogPlacement,
+  dogActions,
   showAnchors = false,
   hideDefaultFurniture = false,
   showForegroundBike = true,
@@ -502,6 +612,12 @@ const TraDaStallBase: React.FC<
         tvOff={tvOff}
         counterLayout={counterLayout}
         camera={camera}
+        leafSeason={leafSeason}
+        ambient={ambient}
+        showDog={showDog}
+        dogPose={dogPose}
+        dogPlacement={dogPlacement}
+        dogActions={dogActions}
         foregroundBike={foregroundBike}
         behindCounter={behindCounter}
         onTable={onTable}
@@ -520,10 +636,11 @@ const TraDaStallBase: React.FC<
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       style={{
         display: 'block',
-        backgroundColor: lighting === 'night' ? '#14213D' : '#A9D6F5',
+        backgroundColor: lighting === 'night' ? '#14213D' : '#9ED2EF',
       }}
     >
-      <FarLayer lighting={lighting} camera={camera} farBlur={farBlur} />
+      <StallAmbientScope ambient={ambient}>
+      <FarLayer lighting={lighting} camera={camera} farBlur={farBlur} leafSeason={leafSeason} />
       {!hideDefaultFurniture ? (
         <>
           <MidLayer
@@ -534,12 +651,22 @@ const TraDaStallBase: React.FC<
             tvScreen={tvScreen}
             tvOff={tvOff}
             counterLayout={counterLayout}
+            showDog={false}
           />
           <NearLayer
             lighting={lighting}
             camera={camera}
             tableItems={tableItems}
             stools={stools}
+          />
+          {/* Shop dog drawn after the floor here (root order Far -> Mid -> Near), so the tiles never cover it */}
+          <DogLayer
+            lighting={lighting}
+            camera={camera}
+            showDog={showDog}
+            dogPose={dogPose}
+            dogPlacement={dogPlacement}
+            dogActions={dogActions}
           />
           {children}
           <ForegroundLayer
@@ -554,6 +681,7 @@ const TraDaStallBase: React.FC<
           {children}
         </>
       )}
+      </StallAmbientScope>
       {showAnchors && <AnchorMarkers />}
     </svg>
   );
@@ -564,4 +692,5 @@ export const TraDaStall = Object.assign(TraDaStallBase, {
   Mid: MidLayer,
   Near: NearLayer,
   Foreground: ForegroundLayer,
+  Dog: DogLayer,
 }) as TraDaStallComponent;

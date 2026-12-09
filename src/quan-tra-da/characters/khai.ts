@@ -8,6 +8,7 @@ import {
   type CastComponentProps,
   type CharacterDefinition,
   createCastComponent,
+  outlineWidth,
 } from './base';
 
 /**
@@ -68,6 +69,7 @@ export const khaiDefinition: CharacterDefinition = {
   role: 'Man City fan — self-satisfied rich boss',
   signature,
   baseAppearance: {
+    strokeWidth: outlineWidth,
     colors: {
       skin: '#EDBE95',
       hair: '#1A1A1A',
@@ -105,8 +107,7 @@ export const khaiDefinition: CharacterDefinition = {
       rightRing: { color: '#E3B341', gemColor: '#FFE08A' },
       leftWrist: 'watch',
     },
-    strokeColor: '#1E1A18',
-    strokeWidth: 4,
+    strokeColor: '#1E1A18'
   },
   defaultOutfit,
   defaultEmotion: 'smug',

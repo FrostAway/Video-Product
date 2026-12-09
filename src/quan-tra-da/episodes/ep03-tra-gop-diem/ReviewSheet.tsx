@@ -6,7 +6,7 @@ import {
   type BacTaiExpressionId,
   Hung,
   Luc,
-  Tuan,
+  TuanLegacy as Tuan,
 } from '../../characters';
 import { HEIGHT, WIDTH } from '../../series.config';
 import { DevilFacePrint } from '../../shared/prints/DevilFacePrint';

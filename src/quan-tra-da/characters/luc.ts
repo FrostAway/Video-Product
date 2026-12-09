@@ -2,6 +2,7 @@ import type { CharacterSignature, OutfitSpec } from '../shared/types';
 import {
   createCastComponent,
   type CharacterDefinition,
+  outlineWidth,
 } from './base';
 
 /**
@@ -65,7 +66,7 @@ export const lucDefinition: CharacterDefinition = {
   defaultEmotion: 'sleepy',
   defaultPose: 'idle',
   baseAppearance: {
-    strokeWidth: 3.5,
+    strokeWidth: outlineWidth,
     strokeColor: '#23201E',
     colors: {
       skin: '#E8C3A4',

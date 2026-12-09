@@ -4,6 +4,7 @@ import type { CharacterSignature, OutfitSpec } from '../shared/types';
 import {
   type CastComponentProps,
   type CharacterDefinition,
+  outlineWidth,
   createCastComponent,
 } from './base';
 
@@ -123,6 +124,7 @@ export const bacTaiDefinition: CharacterDefinition = {
   role: 'Motorbike-taxi driver (xe ôm) — late 50s, supports no club',
   signature,
   baseAppearance: {
+    strokeWidth: outlineWidth,
     colors: {
       skin: '#B97A4E',
       hair: '#6E6A66',
@@ -183,8 +185,7 @@ export const bacTaiDefinition: CharacterDefinition = {
         cellSize: 5,
       },
     },
-    strokeColor: '#1E1A18',
-    strokeWidth: 4,
+    strokeColor: '#1E1A18'
   },
   defaultOutfit,
   defaultEmotion: 'suspicious',

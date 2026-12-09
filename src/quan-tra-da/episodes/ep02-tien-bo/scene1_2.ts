@@ -1,9 +1,9 @@
 import { computeLocomotionPose, resolvePoseForView, type PosePresetName } from '@pinla/character-kit/presets/poses';
 import { computeCharacterRig, resolveViewParameters } from '@pinla/character-kit/rigMath';
 import type { CharacterPerformance, CharacterView, MouthShape } from '@pinla/character-kit/types';
-import { buildCastState, minhDefinition, tuanOutfits } from '../../characters';
+import { buildCastState, minhDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import type { CharacterDefinition } from '../../characters/base';
-import { tuanDefinition } from '../../characters/tuan';
+import { tuanLegacyDefinition as tuanDefinition } from '../../characters/tuan';
 import {
   clamp01,
   createAtKeyword,

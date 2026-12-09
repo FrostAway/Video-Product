@@ -1,15 +1,39 @@
 import type { StereoBuffer } from '../dsp';
+import { generateSadTromboneShort, SAD_TROMBONE_SHORT_SPEC } from './sad_trombone_short';
+import { generateIceSpill, ICE_SPILL_SPEC } from './ice_spill';
+import { generatePageFlipFast, PAGE_FLIP_FAST_SPEC } from './page_flip_fast';
+import { generateTingSparkle, TING_SPARKLE_SPEC } from './ting_sparkle';
+import { generateLightOffClick, LIGHT_OFF_CLICK_SPEC } from './light_off_click';
+import { generateGulp, GULP_SPEC } from './gulp';
+import { generateWireCreak, WIRE_CREAK_SPEC } from './wire_creak';
+import { generateBookOpen, BOOK_OPEN_SPEC } from './book_open';
+import { generateHighlightDing, HIGHLIGHT_DING_SPEC } from './highlight_ding';
+import { generateThighSlap, THIGH_SLAP_SPEC } from './thigh_slap';
+import { generateBriefcaseClick, BRIEFCASE_CLICK_SPEC } from './briefcase_click';
+import { generateWalletSlap, WALLET_SLAP_SPEC } from './wallet_slap';
+import { generateFanTap, FAN_TAP_SPEC } from './fan_tap';
+import { generateChairScrapeShort, CHAIR_SCRAPE_SHORT_SPEC } from './chair_scrape_short';
+import { generatePaperTap, PAPER_TAP_SPEC } from './paper_tap';
+import { generateSweatDrip, SWEAT_DRIP_SPEC } from './sweat_drip';
+import { CAP_CLICK_SPEC, generateCapClick } from './cap_click';
+import { CAMERA_SHUTTER_SPEC, generateCameraShutter } from './camera_shutter';
+import { FOOTSTEPS_SOFT_SPEC, generateFootstepsSoft } from './footsteps_soft';
+import { BIG_DRUM_HIT_SPEC, generateBigDrumHit } from './big_drum_hit';
 import { BLING_SPEC, generateBling } from './bling';
 import { BOOK_SLAM_SPEC, generateBookSlam } from './book_slam';
 import { CANE_TAP_SPEC, generateCaneTap } from './cane_tap';
+import { CHEST_THUMP_SPEC, generateChestThump } from './chest_thump';
 import { CINEMATIC_BASS_HIT_SPEC, generateCinematicBassHit } from './cinematic_bass_hit';
 import { COMEDIC_STING_SPEC, generateComedicSting } from './comedic_sting';
 import { CRICKETS_SPEC, generateCrickets } from './crickets';
 import { CROW_CAW_SPEC, generateCrowCaw } from './crow_caw';
+import { DEFLATE_WHISTLE_SPEC, generateDeflateWhistle } from './deflate_whistle';
 import { DING_SPEC, generateDing } from './ding';
 import { DUN_DUN_DUNNN_SPEC, generateDunDunDunnn } from './dun_dun_dunnn';
 import { ENGINE_PASS_BY_SPEC, generateEnginePassBy } from './engine_pass_by';
 import { ENGINE_REV_SPEC, generateEngineRev } from './engine_rev';
+import { generateGlassSetDown, GLASS_SET_DOWN_SPEC } from './glass_set_down';
+import { generateGlassSlide, GLASS_SLIDE_SPEC } from './glass_slide';
 import { generateGlassShatter, GLASS_SHATTER_SPEC } from './glass_shatter';
 import { generateGrandWarehouseReveal, GRAND_WAREHOUSE_REVEAL_SPEC } from './grand_warehouse_reveal';
 import { generateKettleWhistle, KETTLE_WHISTLE_SPEC } from './kettle_whistle';
@@ -23,13 +47,20 @@ import { generatePowerOff, POWER_OFF_SPEC } from './power_off';
 import { generateRadioStatic, RADIO_STATIC_SPEC } from './radio_static';
 import { generateRefereeWhistleFinal, REFEREE_WHISTLE_FINAL_SPEC } from './referee_whistle_final';
 import { generateRunningSteps, RUNNING_STEPS_SPEC } from './running_steps';
+import { generateSeedCrack, SEED_CRACK_SPEC } from './seed_crack';
+import { generateSeedDrop, SEED_DROP_SPEC } from './seed_drop';
 import { generateShoeSkid, SHOE_SKID_SPEC } from './shoe_skid';
 import { generateShoppingCartRoll, SHOPPING_CART_ROLL_SPEC } from './shopping_cart_roll';
 import { generateStadiumCheer, STADIUM_CHEER_SPEC } from './stadium_cheer';
+import { generateStopClick, STOP_CLICK_SPEC } from './stop_click';
 import { generateStreetAmbience, STREET_AMBIENCE_SPEC } from './street_ambience';
+import { generateSuitcaseWheels, SUITCASE_WHEELS_SPEC } from './suitcase_wheels';
 import { generateSwoosh, SWOOSH_SPEC } from './swoosh';
 import { generateSynchronizedSigh, SYNCHRONIZED_SIGH_SPEC } from './synchronized_sigh';
 import { generateTableSlap, TABLE_SLAP_SPEC } from './table_slap';
+import { generatePaperMoneySlap, PAPER_MONEY_SLAP_SPEC } from './paper_money_slap';
+import { generateTinySlide, TINY_SLIDE_SPEC } from './tiny_slide';
+import { generateTinyTick, TINY_TICK_SPEC } from './tiny_tick';
 import { generateTragicStrings, TRAGIC_STRINGS_SPEC } from './tragic_strings';
 import { generateTriumphFanfare, TRIUMPH_FANFARE_SPEC } from './triumph_fanfare';
 import { generateTvFootballAmbience, TV_FOOTBALL_AMBIENCE_SPEC } from './tv_football_ambience';
@@ -39,6 +70,7 @@ import {
   WARM_FRIENDSHIP_PIANO_SPEC,
 } from './warm_friendship_piano';
 import { generateWarehouseShutter, WAREHOUSE_SHUTTER_SPEC } from './warehouse_shutter';
+import { generateWhipTurn, WHIP_TURN_SPEC } from './whip_turn';
 import { generateWhooshRise, WHOOSH_RISE_SPEC } from './whoosh_rise';
 
 export interface SfxGeneratorEntry {
@@ -393,6 +425,294 @@ export const SFX_GENERATORS: Record<string, SfxGeneratorEntry> = {
     gainDb: -10,
     spec: { ...SHOPPING_CART_ROLL_SPEC },
     generate: generateShoppingCartRoll,
+  },
+  seed_drop: {
+    id: 'seed_drop',
+    kind: 'sfx',
+    durationSec: SEED_DROP_SPEC.durationSec,
+    loop: false,
+    gainDb: -10,
+    spec: { ...SEED_DROP_SPEC },
+    generate: generateSeedDrop,
+  },
+  big_drum_hit: {
+    id: 'big_drum_hit',
+    kind: 'sfx',
+    durationSec: BIG_DRUM_HIT_SPEC.durationSec,
+    loop: false,
+    gainDb: -4,
+    spec: { ...BIG_DRUM_HIT_SPEC },
+    generate: generateBigDrumHit,
+  },
+  suitcase_wheels: {
+    id: 'suitcase_wheels',
+    kind: 'sfx',
+    durationSec: SUITCASE_WHEELS_SPEC.durationSec,
+    loop: true,
+    gainDb: -12,
+    spec: { ...SUITCASE_WHEELS_SPEC },
+    generate: generateSuitcaseWheels,
+  },
+  stop_click: {
+    id: 'stop_click',
+    kind: 'sfx',
+    durationSec: STOP_CLICK_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...STOP_CLICK_SPEC },
+    generate: generateStopClick,
+  },
+  tiny_tick: {
+    id: 'tiny_tick',
+    kind: 'sfx',
+    durationSec: TINY_TICK_SPEC.durationSec,
+    loop: false,
+    gainDb: -10,
+    spec: { ...TINY_TICK_SPEC },
+    generate: generateTinyTick,
+  },
+  chest_thump: {
+    id: 'chest_thump',
+    kind: 'sfx',
+    durationSec: CHEST_THUMP_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...CHEST_THUMP_SPEC },
+    generate: generateChestThump,
+  },
+  glass_set_down: {
+    id: 'glass_set_down',
+    kind: 'sfx',
+    durationSec: GLASS_SET_DOWN_SPEC.durationSec,
+    loop: false,
+    gainDb: -7,
+    spec: { ...GLASS_SET_DOWN_SPEC },
+    generate: generateGlassSetDown,
+  },
+  glass_slide: {
+    id: 'glass_slide',
+    kind: 'sfx',
+    durationSec: GLASS_SLIDE_SPEC.durationSec,
+    loop: false,
+    gainDb: -10,
+    spec: { ...GLASS_SLIDE_SPEC },
+    generate: generateGlassSlide,
+  },
+  whip_turn: {
+    id: 'whip_turn',
+    kind: 'sfx',
+    durationSec: WHIP_TURN_SPEC.durationSec,
+    loop: false,
+    gainDb: -9,
+    spec: { ...WHIP_TURN_SPEC },
+    generate: generateWhipTurn,
+  },
+  seed_crack: {
+    id: 'seed_crack',
+    kind: 'sfx',
+    durationSec: SEED_CRACK_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...SEED_CRACK_SPEC },
+    generate: generateSeedCrack,
+  },
+  deflate_whistle: {
+    id: 'deflate_whistle',
+    kind: 'sfx',
+    durationSec: DEFLATE_WHISTLE_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...DEFLATE_WHISTLE_SPEC },
+    generate: generateDeflateWhistle,
+  },
+  tiny_slide: {
+    id: 'tiny_slide',
+    kind: 'sfx',
+    durationSec: TINY_SLIDE_SPEC.durationSec,
+    loop: false,
+    gainDb: -11,
+    spec: { ...TINY_SLIDE_SPEC },
+    generate: generateTinySlide,
+  },
+  paper_money_slap: {
+    id: 'paper_money_slap',
+    kind: 'sfx',
+    durationSec: PAPER_MONEY_SLAP_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...PAPER_MONEY_SLAP_SPEC },
+    generate: generatePaperMoneySlap,
+  },
+  sad_trombone_short: {
+    id: 'sad_trombone_short',
+    kind: 'sfx',
+    durationSec: SAD_TROMBONE_SHORT_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...SAD_TROMBONE_SHORT_SPEC },
+    generate: generateSadTromboneShort,
+  },
+  ice_spill: {
+    id: 'ice_spill',
+    kind: 'sfx',
+    durationSec: ICE_SPILL_SPEC.durationSec,
+    loop: false,
+    gainDb: -7,
+    spec: { ...ICE_SPILL_SPEC },
+    generate: generateIceSpill,
+  },
+  page_flip_fast: {
+    id: 'page_flip_fast',
+    kind: 'sfx',
+    durationSec: PAGE_FLIP_FAST_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...PAGE_FLIP_FAST_SPEC },
+    generate: generatePageFlipFast,
+  },
+  ting_sparkle: {
+    id: 'ting_sparkle',
+    kind: 'sfx',
+    durationSec: TING_SPARKLE_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...TING_SPARKLE_SPEC },
+    generate: generateTingSparkle,
+  },
+  light_off_click: {
+    id: 'light_off_click',
+    kind: 'sfx',
+    durationSec: LIGHT_OFF_CLICK_SPEC.durationSec,
+    loop: false,
+    gainDb: -5,
+    spec: { ...LIGHT_OFF_CLICK_SPEC },
+    generate: generateLightOffClick,
+  },
+  gulp: {
+    id: 'gulp',
+    kind: 'sfx',
+    durationSec: GULP_SPEC.durationSec,
+    loop: false,
+    gainDb: -4,
+    spec: { ...GULP_SPEC },
+    generate: generateGulp,
+  },
+  wire_creak: {
+    id: 'wire_creak',
+    kind: 'sfx',
+    durationSec: WIRE_CREAK_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...WIRE_CREAK_SPEC },
+    generate: generateWireCreak,
+  },
+  book_open: {
+    id: 'book_open',
+    kind: 'sfx',
+    durationSec: BOOK_OPEN_SPEC.durationSec,
+    loop: false,
+    gainDb: -5,
+    spec: { ...BOOK_OPEN_SPEC },
+    generate: generateBookOpen,
+  },
+  highlight_ding: {
+    id: 'highlight_ding',
+    kind: 'sfx',
+    durationSec: HIGHLIGHT_DING_SPEC.durationSec,
+    loop: false,
+    gainDb: -7,
+    spec: { ...HIGHLIGHT_DING_SPEC },
+    generate: generateHighlightDing,
+  },
+  thigh_slap: {
+    id: 'thigh_slap',
+    kind: 'sfx',
+    durationSec: THIGH_SLAP_SPEC.durationSec,
+    loop: false,
+    gainDb: -4,
+    spec: { ...THIGH_SLAP_SPEC },
+    generate: generateThighSlap,
+  },
+  briefcase_click: {
+    id: 'briefcase_click',
+    kind: 'sfx',
+    durationSec: BRIEFCASE_CLICK_SPEC.durationSec,
+    loop: false,
+    gainDb: -5,
+    spec: { ...BRIEFCASE_CLICK_SPEC },
+    generate: generateBriefcaseClick,
+  },
+  wallet_slap: {
+    id: 'wallet_slap',
+    kind: 'sfx',
+    durationSec: WALLET_SLAP_SPEC.durationSec,
+    loop: false,
+    gainDb: -3,
+    spec: { ...WALLET_SLAP_SPEC },
+    generate: generateWalletSlap,
+  },
+  fan_tap: {
+    id: 'fan_tap',
+    kind: 'sfx',
+    durationSec: FAN_TAP_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...FAN_TAP_SPEC },
+    generate: generateFanTap,
+  },
+  cap_click: {
+    id: 'cap_click',
+    kind: 'sfx',
+    durationSec: CAP_CLICK_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...CAP_CLICK_SPEC },
+    generate: generateCapClick,
+  },
+  camera_shutter: {
+    id: 'camera_shutter',
+    kind: 'sfx',
+    durationSec: CAMERA_SHUTTER_SPEC.durationSec,
+    loop: false,
+    gainDb: -6,
+    spec: { ...CAMERA_SHUTTER_SPEC },
+    generate: generateCameraShutter,
+  },
+  footsteps_soft: {
+    id: 'footsteps_soft',
+    kind: 'sfx',
+    durationSec: FOOTSTEPS_SOFT_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...FOOTSTEPS_SOFT_SPEC },
+    generate: generateFootstepsSoft,
+  },
+  chair_scrape_short: {
+    id: 'chair_scrape_short',
+    kind: 'sfx',
+    durationSec: CHAIR_SCRAPE_SHORT_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...CHAIR_SCRAPE_SHORT_SPEC },
+    generate: generateChairScrapeShort,
+  },
+  paper_tap: {
+    id: 'paper_tap',
+    kind: 'sfx',
+    durationSec: PAPER_TAP_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...PAPER_TAP_SPEC },
+    generate: generatePaperTap,
+  },
+  sweat_drip: {
+    id: 'sweat_drip',
+    kind: 'sfx',
+    durationSec: SWEAT_DRIP_SPEC.durationSec,
+    loop: false,
+    gainDb: -8,
+    spec: { ...SWEAT_DRIP_SPEC },
+    generate: generateSweatDrip,
   },
 };
 

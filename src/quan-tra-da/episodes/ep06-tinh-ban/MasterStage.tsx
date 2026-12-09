@@ -11,9 +11,9 @@ import {
   Minh,
   minhDefinition,
   minhOutfits,
-  Tuan,
-  tuanDefinition,
-  tuanOutfits,
+  TuanLegacy as Tuan,
+  tuanLegacyDefinition as tuanDefinition,
+  tuanLegacyOutfits as tuanOutfits,
 } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { TraDaStall } from '../../sets/TraDaStall';
@@ -30,15 +30,23 @@ import { HandFan } from '../../shared/props/HandFan';
 import { naturalElbowBend } from '../../shared/shots/armIk';
 import type { DialogueBeat } from '../../shared/types';
 import { HEIGHT, WIDTH } from '../../series.config';
-import { EP04_CHU_BAY_COUNTER } from '../ep04-do-goc-quay-thoi/poses';
+import {
+  EP06_CHU_BAY_COUNTER,
+  EP06_COUNTER_LAYOUT,
+  EP06_FOREGROUND_BIKE_SHIFT,
+  EP06_MASTER_VIEWPORT,
+  EP06_SEED_PLATE,
+  EP06_TABLE,
+  stageViewport,
+} from '../../shared/masterStageBaseline';
 
-/**
- * Viewport helper matching EP05's convention: centers `(x, y)` at `zoom`.
- */
-export const stageViewport = (x: number, y: number, zoom: number) =>
-  `${x - WIDTH / (2 * zoom)} ${y - HEIGHT / (2 * zoom)} ${WIDTH / zoom} ${HEIGHT / zoom}`;
-
-export const EP06_MASTER_VIEWPORT = stageViewport(540, 1085, 1.06);
+export {
+  EP06_FOREGROUND_BIKE_SHIFT,
+  EP06_MASTER_VIEWPORT,
+  EP06_SEED_PLATE,
+  EP06_TABLE,
+  stageViewport,
+};
 
 /**
  * CRITICAL CONTINUITY CAMERA shared unchanged between the end of S08 (Scene 3) and S09 (Scene 4).
@@ -47,21 +55,12 @@ export const EP06_MASTER_VIEWPORT = stageViewport(540, 1085, 1.06);
  */
 export const EP06_S08_S09_LOCKED_VIEWPORT = stageViewport(495, 1085, 1.12);
 
-export const EP06_FOREGROUND_BIKE_SHIFT = { x: -75, y: -40 } as const;
-
 /**
  * Ground Y for standing/running/hugging characters at the tea-stall table depth.
  */
 export const EP06_GROUND_Y = 1435;
 /** Standing lane behind the foreground low table (clear space for the S08 standing group hug). */
 export const EP06_HUG_LANE_GROUND_Y = 1405;
-
-/**
- * Low aluminum table positioned slightly forward so all three characters seated behind/flanking it
- * (Left: Minh, Center: Tuấn, Right: Lực) can stand straight up and embrace without furniture obstruction.
- */
-export const EP06_TABLE = { x: 495, y: 1285, scale: 1.24 } as const;
-export const EP06_SEED_PLATE = { x: 495, y: EP06_TABLE.y + 32, scale: 1.16 } as const;
 
 export const EP06_GLASSES = [
   { id: 'minh', x: 375, y: EP06_TABLE.y + 16, scale: 1.1, fill: 0.72 },
@@ -207,7 +206,7 @@ const luc = buildLucSeated();
 /**
  * Position Chú Bảy at x = 615 behind the counter (clear open window between Tuấn and Lực).
  */
-const chuBay = { ...EP04_CHU_BAY_COUNTER, x: 615, y: 964 } as const;
+const chuBay = EP06_CHU_BAY_COUNTER;
 
 export const EP06_CAST_POSES = {
   minh,
@@ -330,12 +329,7 @@ export const Ep06MasterStage: React.FC<Ep06MasterStageProps> = ({
       <TraDaStall.Mid
         lighting="day"
         fanSpinning={!frozen}
-        counterLayout={{
-          cupTray: { x: 395, visible: true },
-          teapot: { x: 413, visible: true },
-          thermos: { x: 476, visible: true },
-          candyJars: { x: 526, count: 2, visible: true },
-        }}
+        counterLayout={EP06_COUNTER_LAYOUT}
         tvScreen={<Scoreboard id="ep06_tv_scoreboard" score="MU 3–1" opponent="FT 90'" />}
       />
 

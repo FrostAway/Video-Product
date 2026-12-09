@@ -11,6 +11,8 @@ import { SeedPlate } from './SeedPlate';
 import { SmallTv } from './SmallTv';
 import { StandFan } from './StandFan';
 import { TeaGlass } from './TeaGlass';
+import { StallAmbientScope } from './ambient';
+import { ShopDog } from './dog/ShopDog';
 
 export const LANDSCAPE_WIDTH = 1920;
 export const LANDSCAPE_HEIGHT = 1080;
@@ -41,6 +43,12 @@ export const TraDaStallLandscape: React.FC<TraDaStallProps> = ({
   tvOff = false,
   counterLayout,
   camera,
+  leafSeason = 'winter',
+  ambient = true,
+  showDog = true,
+  dogPose,
+  dogPlacement,
+  dogActions,
   behindCounter,
   onTable,
   tableOffsetY = 0,
@@ -73,6 +81,7 @@ export const TraDaStallLandscape: React.FC<TraDaStallProps> = ({
         </clipPath>
       </defs>
 
+      <StallAmbientScope ambient={ambient}>
       {/* Mapped portrait coordinate space (x: 0..1080 -> 420..1500, y: 518.4..1593.6 -> 0..1080), wrapped by master camera */}
       <g
         data-camera="landscape_scene"
@@ -115,7 +124,7 @@ export const TraDaStallLandscape: React.FC<TraDaStallProps> = ({
         </g>
 
         <PowerPoleWires lighting={lighting} />
-        <BangTree lighting={lighting} />
+        <BangTree lighting={lighting} leafSeason={leafSeason} />
 
         {/* 3. EXACT PORTRAIT PAVEMENT (already spans -560..1640 across both sides!) */}
         <Pavement lighting={lighting} />
@@ -140,9 +149,18 @@ export const TraDaStallLandscape: React.FC<TraDaStallProps> = ({
             y={counterLayout?.tv?.y}
             tvScreen={tvScreen}
             tvOff={tvOff}
+            lighting={lighting}
           />
         )}
-        <CounterItems counterLayout={counterLayout} />
+        <CounterItems counterLayout={counterLayout} lighting={lighting} />
+        {/* Resident shop dog lying against the counter base (frame-RIGHT end) */}
+        <ShopDog
+          showDog={showDog}
+          dogPose={dogPose}
+          dogPlacement={dogPlacement}
+          dogActions={dogActions}
+          lighting={lighting}
+        />
         <StandFan fanSpinning={fanSpinning} stopFrame={fanStopFrame} />
 
         {/* 6. IN-FRONT-OF-COUNTER STAGE CHILDREN (Chú Bảy @ bt_table_chubay, bt_walk_lane, bt_peek_left, bt_enter_right) */}
@@ -166,6 +184,8 @@ export const TraDaStallLandscape: React.FC<TraDaStallProps> = ({
         </g>
       </g>
       </g>
+
+      </StallAmbientScope>
 
       {/* 8. TOP-LEVEL LANDSCAPE OVERLAYS (NewsPanel, RentCounter, etc.) */}
       {overlay}

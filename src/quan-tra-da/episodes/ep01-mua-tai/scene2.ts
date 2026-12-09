@@ -1,6 +1,6 @@
 import type { CharacterPerformance } from '@pinla/character-kit/types';
 import { hungDefinition } from '../../characters/hung';
-import { tuanDefinition } from '../../characters/tuan';
+import { tuanLegacyDefinition as tuanDefinition } from '../../characters/tuan';
 import {
   clamp01,
   easeInOutCubic,

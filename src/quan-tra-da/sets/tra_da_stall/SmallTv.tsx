@@ -1,5 +1,6 @@
 import React from 'react';
-import { STALL_STYLE } from './anchors';
+import { STALL_STYLE, type StallLighting } from './anchors';
+import { RimLight } from './SunLight';
 
 export const SMALL_TV_ID = 'small_tv';
 
@@ -13,6 +14,8 @@ export interface SmallTvProps {
   tvScreen?: React.ReactNode;
   /** When true, screen renders solid black `#111111` with glass reflection only (no scanlines). */
   tvOff?: boolean;
+  /** Daylight rim highlight on the CRT shell (skipped at night). Default `'day'`. */
+  lighting?: StallLighting;
 }
 
 /**
@@ -27,6 +30,7 @@ export const SmallTv: React.FC<SmallTvProps> = ({
   scale = 1,
   tvScreen,
   tvOff = false,
+  lighting = 'day',
 }) => {
   const stroke = STALL_STYLE.strokeColor;
   const sw = STALL_STYLE.strokeWidth;
@@ -149,6 +153,9 @@ export const SmallTv: React.FC<SmallTvProps> = ({
           />
         </g>
       </g>
+
+      {/* Rim light on the CRT shell */}
+      {lighting !== 'night' && <RimLight x={-72} y={-106} width={144} height={98} radius={14} />}
     </g>
   );
 };

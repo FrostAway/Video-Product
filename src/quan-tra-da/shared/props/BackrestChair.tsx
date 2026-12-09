@@ -8,6 +8,10 @@ export interface BackrestChairProps {
   cushionColor?: string;
   cushionShade?: string;
   stoolScale?: number;
+  /** Whether to render the yellow cushion (default true; set false for plain plastic backrest chair). */
+  showCushion?: boolean;
+  /** Side of the seat where the backrest sits (default 'right'). */
+  backrestSide?: 'left' | 'right';
 }
 
 /**
@@ -21,12 +25,15 @@ export const BackrestChair: React.FC<BackrestChairProps> = ({
   cushionColor = '#F2C94C',
   cushionShade = '#D9A62E',
   stoolScale = 1.25,
+  showCushion = true,
+  backrestSide = 'right',
 }) => {
+  const backrestX = backrestSide === 'left' ? x - 38 : x + 16;
   return (
     <g data-prop="backrest_chair">
-      {/* Blue backrest */}
+      {/* Plastic backrest */}
       <rect
-        x={x + 16}
+        x={backrestX}
         y={chairY - 115}
         width={22}
         height={115}
@@ -41,23 +48,27 @@ export const BackrestChair: React.FC<BackrestChairProps> = ({
         color={chairColor}
         scale={stoolScale}
       />
-      {/* Yellow patterned cushion */}
-      <rect
-        x={x - 36}
-        y={chairY - 22}
-        width={72}
-        height={18}
-        rx={6}
-        fill={cushionColor}
-        stroke="#1E1A18"
-        strokeWidth={2.4}
-      />
-      <path
-        d={`M ${x - 24} ${chairY - 13} L ${x - 8} ${chairY - 13} M ${x + 6} ${chairY - 13} L ${x + 22} ${chairY - 13}`}
-        stroke={cushionShade}
-        strokeWidth={3}
-        strokeLinecap="round"
-      />
+      {showCushion && (
+        <>
+          {/* Yellow patterned cushion */}
+          <rect
+            x={x - 36}
+            y={chairY - 22}
+            width={72}
+            height={18}
+            rx={6}
+            fill={cushionColor}
+            stroke="#1E1A18"
+            strokeWidth={2.4}
+          />
+          <path
+            d={`M ${x - 24} ${chairY - 13} L ${x - 8} ${chairY - 13} M ${x + 6} ${chairY - 13} L ${x + 22} ${chairY - 13}`}
+            stroke={cushionShade}
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        </>
+      )}
     </g>
   );
 };

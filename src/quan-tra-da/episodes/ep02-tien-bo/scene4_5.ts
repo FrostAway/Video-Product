@@ -4,7 +4,7 @@ import { resolveViewParameters } from '@pinla/character-kit/rigMath';
 import {
   chuBayDefinition,
   lucDefinition,
-  tuanDefinition,
+  tuanLegacyDefinition as tuanDefinition,
 } from '../../characters';
 import {
   clamp01,

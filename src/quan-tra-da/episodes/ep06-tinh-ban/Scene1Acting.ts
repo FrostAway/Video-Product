@@ -16,7 +16,7 @@ import type {
   HandGesture,
   SecondaryMotion,
 } from '@pinla/character-kit/types';
-import { tuanDefinition, tuanOutfits } from '../../characters';
+import { tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { FPS } from '../../series.config';
 import {

@@ -4,7 +4,7 @@ import { applySeatDrop, solveWorldArmTarget } from '@pinla/character-kit/interac
 import { computeCharacterRig } from '@pinla/character-kit/rigMath';
 import {
   ChuBay, chuBayDefinition, chuBayOutfits, Hung, hungDefinition, hungOutfits, Luc, lucDefinition, lucOutfits,
-  Minh, minhDefinition, minhOutfits, Tuan, tuanDefinition, tuanOutfits,
+  Minh, minhDefinition, minhOutfits, TuanLegacy as Tuan, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits,
 } from '../../characters';
 import { StageSpeakerTag } from '../../shared/StageSpeakerTag';
 import type { DialogueBeat } from '../../shared/types';

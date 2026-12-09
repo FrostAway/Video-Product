@@ -1,5 +1,6 @@
 import React from 'react';
-import { STALL_STYLE, TRA_DA_STALL_ANCHORS, type StallLighting } from './anchors';
+import { STALL_STYLE, SUN_LIGHT, TRA_DA_STALL_ANCHORS, type StallLighting } from './anchors';
+import { RimLight } from './SunLight';
 
 export const STALL_COUNTER_ID = 'stall_counter';
 
@@ -110,7 +111,7 @@ export const Counter: React.FC<CounterProps> = ({
 
             {/* Dappled leaf shadows across the awning canopy during day / power_off */}
             {!isNight && (
-              <g style={{ mixBlendMode: 'multiply' }} fill="#B5C4D1" opacity={0.42}>
+              <g fill="#4F6274" opacity={0.22}>
                 <ellipse cx={68} cy={awningTopY + 34} rx={68} ry={16} transform={`rotate(-8 68 ${awningTopY + 34})`} />
                 <ellipse cx={215} cy={awningTopY + 46} rx={52} ry={14} transform={`rotate(6 215 ${awningTopY + 46})`} />
                 <ellipse cx={-4} cy={awningTopY + 52} rx={44} ry={12} transform={`rotate(-10 -4 ${awningTopY + 52})`} />
@@ -182,6 +183,25 @@ export const Counter: React.FC<CounterProps> = ({
         strokeWidth={2.6}
         strokeLinecap="round"
       />
+
+      {!isNight && (
+        <g pointerEvents="none">
+          {/* Awning shadow over the back half of the counter top */}
+          {showAwning && (
+            <rect
+              x={1}
+              y={1}
+              width={width - 2}
+              height={topH / 2}
+              rx={4}
+              fill={SUN_LIGHT.awningShadow}
+              opacity={SUN_LIGHT.awningShadowOpacity}
+            />
+          )}
+          {/* Rim light on the counter top slab */}
+          <RimLight x={0} y={0} width={width} height={topH} radius={5} />
+        </g>
+      )}
     </g>
   );
 };

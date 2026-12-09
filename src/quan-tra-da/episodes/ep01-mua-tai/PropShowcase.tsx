@@ -13,7 +13,7 @@ import {
   chuBayOutfits,
   Hung,
   Luc,
-  Tuan,
+  TuanLegacy as Tuan,
 } from '../../characters';
 import { Counter } from '../../sets/tra_da_stall/Counter';
 import { getLowTableSurface, LowTable } from '../../sets/tra_da_stall/LowTable';

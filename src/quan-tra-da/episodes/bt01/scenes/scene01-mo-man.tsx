@@ -8,7 +8,7 @@ import {
   WS_CAMERA,
   type SceneDef,
 } from '../../../ban-tin';
-import { ChuBay, Tuan } from '../../../characters';
+import { ChuBay, TuanLegacy as Tuan } from '../../../characters';
 import { withLowElbowPole } from '../../../shared/shots/armIk';
 import { BT01_OPENING_DURATION_SEC } from '../dialogue';
 import { BT01_STAGING } from '../staging';

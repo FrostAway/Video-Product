@@ -5,8 +5,8 @@ import {
   WS_CAMERA,
   type SceneDef,
 } from '../../../ban-tin';
-import { Hung, Tuan } from '../../../characters';
-import { tuanDefinition } from '../../../characters/tuan';
+import { Hung, TuanLegacy as Tuan } from '../../../characters';
+import { tuanLegacyDefinition as tuanDefinition } from '../../../characters/tuan';
 import {
   lowElbowPole,
   naturalElbowBend,

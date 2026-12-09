@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { CharacterView } from '@pinla/character-kit/types';
-import { ChuBay, Hung, Luc, Minh, Tuan } from '../../characters';
+import { ChuBay, Hung, Luc, Minh, TuanLegacy as Tuan } from '../../characters';
 import { FPS, HEIGHT, WIDTH } from '../../series.config';
 import { DebtLedgerCloseUp } from '../../shared/props/DebtLedger';
 import { EpisodeEndCard } from '../../shared/EndCard';

@@ -33,9 +33,9 @@ import {
   OngSau,
   ongSauDefinition,
   ongSauOutfits,
-  Tuan,
-  tuanDefinition,
-  tuanOutfits,
+  TuanLegacy as Tuan,
+  tuanLegacyDefinition as tuanDefinition,
+  tuanLegacyOutfits as tuanOutfits,
   type CharacterId,
 } from '../../characters';
 import { FPS, HEIGHT, WIDTH } from '../../series.config';

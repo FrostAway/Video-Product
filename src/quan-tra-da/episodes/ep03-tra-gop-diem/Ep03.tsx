@@ -23,13 +23,13 @@ import {
   Hung,
   Khai,
   Luc,
-  Tuan,
+  TuanLegacy as Tuan,
   bacTaiDefinition, bacTaiOutfits,
   chuBayDefinition, chuBayOutfits,
   hungDefinition, hungOutfits,
   khaiDefinition, khaiOutfits,
   lucDefinition, lucOutfits,
-  tuanDefinition, tuanOutfits,
+  tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits,
   type CharacterId,
 } from '../../characters';
 import { buildCastState } from '../../characters/base';

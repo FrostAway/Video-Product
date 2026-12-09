@@ -20,7 +20,7 @@ export const FPS = 30;
 /** Target episode length range in seconds (40–120s). */
 export const TARGET_DURATION_SEC = {
   min: 40,
-  max: 120,
+  max: 150,
 } as const;
 
 export const QUAN_TRA_DA_VIDEO_CONFIG = {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChuBay, Hung, Luc, Minh, Tuan } from '../../characters';
+import { ChuBay, Hung, Luc, Minh, TuanLegacy as Tuan } from '../../characters';
 import { TraDaStall } from '../../sets/TraDaStall';
 import { getParallaxTransform, PARALLAX_FACTORS, type StallCamera } from '../../sets/tra_da_stall/anchors';
 import { LowTable } from '../../sets/tra_da_stall/LowTable';

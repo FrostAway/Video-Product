@@ -8,7 +8,7 @@ import {
   WS_CAMERA,
   type SceneDef,
 } from '../../../ban-tin';
-import { BacTai, CHARACTER_REGISTRY, Cuong, Hung, Khai, Phong, Tuan } from '../../../characters';
+import { BacTai, CHARACTER_REGISTRY, Cuong, Hung, Khai, Phong, TuanLegacy as Tuan } from '../../../characters';
 import { InstallmentNotebook } from '../../../shared/props/InstallmentNotebook';
 import { lowElbowPole, naturalElbowBend, withLowElbowPole } from '../../../shared/shots/armIk';
 import { MirrorPhone } from '../props';

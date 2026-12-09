@@ -70,7 +70,7 @@ export const SPEAKER_NAME_TAGS: Record<CharacterId, SpeakerNameTagSpec> = {
     text: '#FFFFFF',
   },
   phong: {
-    label: 'Phong',
+    label: 'Phong "Đủ Cúp"',
     bg: '#173A8C',
     border: '#1A1A1A',
     text: '#FFFFFF',

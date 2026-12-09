@@ -2,6 +2,7 @@ import type { CharacterSignature, OutfitSpec } from '../shared/types';
 import {
   createCastComponent,
   type CharacterDefinition,
+  outlineWidth,
 } from './base';
 
 /**
@@ -79,7 +80,7 @@ export const chuBayDefinition: CharacterDefinition = {
   defaultEmotion: 'cold_pro',
   defaultPose: 'idle',
   baseAppearance: {
-    strokeWidth: 3.5,
+    strokeWidth: outlineWidth,
     strokeColor: '#24201C',
     colors: {
       skin: '#D6AA82',

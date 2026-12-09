@@ -3,7 +3,7 @@ import {
   chuBayDefinition,
   hungDefinition,
   lucDefinition,
-  tuanDefinition,
+  tuanLegacyDefinition as tuanDefinition,
 } from '../../characters';
 import {
   clamp01,

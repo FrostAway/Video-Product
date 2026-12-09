@@ -1,7 +1,7 @@
 import { solveWorldArmTarget, solveWorldLegTarget } from '@pinla/character-kit/interaction';
 import { computeLocomotionPose } from '@pinla/character-kit/presets/poses';
 import { computeCharacterRig, HEAD_TURNAROUND_GUIDES, resolveViewParameters } from '@pinla/character-kit/rigMath';
-import { hungDefinition, hungOutfits, minhDefinition, minhOutfits, tuanDefinition, tuanOutfits } from '../../characters';
+import { hungDefinition, hungOutfits, minhDefinition, minhOutfits, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { buildCastState, type CastComponentProps, type CharacterDefinition } from '../../characters/base';
 import { FPS, WIDTH } from '../../series.config';
 import { naturalElbowBend } from '../../shared/shots/armIk';

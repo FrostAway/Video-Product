@@ -7,8 +7,8 @@ import {
   WS_CAMERA,
   type SceneDef,
 } from '../../../ban-tin';
-import { Tuan } from '../../../characters';
-import { tuanDefinition } from '../../../characters/tuan';
+import { TuanLegacy as Tuan } from '../../../characters';
+import { tuanLegacyDefinition as tuanDefinition } from '../../../characters/tuan';
 import { DevilFacePrint } from '../../../shared/prints/DevilFacePrint';
 import { PhoneCase13 } from '../../../shared/props/PhoneCase13';
 import {

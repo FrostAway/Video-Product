@@ -9,18 +9,16 @@ import type { CharacterAppearance, CharacterView } from '@pinla/character-kit/ty
 import { lucOutfits } from '../../characters/luc';
 import { type CounterItemsLayout } from '../../sets/TraDaStall';
 import { phongOutfits } from '../../shared/characters/phong';
-import { LUC_MU_LAYER_COLORS } from '../../shared/lucTeePresets';
+import { LUC_CHELSEA_LAYER_COLORS, LUC_MU_LAYER_COLORS } from '../../shared/lucTeePresets';
 import type { OutfitSpec } from '../../shared/types';
 
 /**
  * Issue-specific styling for Phong in `bt01` (he changes hairstyle and shoes every issue):
- * - Hair `spiky_up` platinum `#EFE6C4` with `rootColor: '#2A2522'`
+ * - Hair comes from the shared `PHONG_HAIR` in `shared/characters/phong.ts` (no per-episode override)
  * - Brand-new white sneakers `#FAFAFA` with neon-orange `#FF7A1A` heel/tongue accent
  */
 export const PHONG_BT01_OUTFIT: OutfitSpec = {
   ...phongOutfits.default,
-  hairStyle: 'spiky_up',
-  rootColor: '#2A2522',
   footwear: 'shoes',
   footwearConfig: {
     color: '#FAFAFA',
@@ -29,9 +27,6 @@ export const PHONG_BT01_OUTFIT: OutfitSpec = {
   },
   colors: {
     ...phongOutfits.default.colors,
-    hair: '#EFE6C4',
-    hairHighlight: '#FFFCE8',
-    hairShadow: '#D6CAA2',
     shoes: '#FAFAFA',
     accent: '#D9D9D9',
   },
@@ -57,7 +52,7 @@ export function buildLucBt01Outfit(
       : middleLayer === 'barca'
         ? '#1F4FA0'
         : middleLayer === 'chelsea'
-          ? '#2457C5'
+          ? LUC_CHELSEA_LAYER_COLORS.shirt
           : '#A3192A';
 
   const middleCollar =
@@ -66,7 +61,7 @@ export function buildLucBt01Outfit(
       : middleLayer === 'barca'
         ? '#1F4FA0'
         : middleLayer === 'chelsea'
-          ? '#FFFFFF'
+          ? LUC_CHELSEA_LAYER_COLORS.collar
           : '#A3192A';
 
   const barcaStripes =
@@ -88,8 +83,8 @@ export function buildLucBt01Outfit(
       hasPen: true,
       penColor: '#2B5BA8',
     },
-    layeredTeeColors: ['#F2C94C', middleBody, '#2457C5', '#FAFAF5'],
-    layeredTeeCollarColors: ['#F2C94C', middleCollar, '#2457C5', '#FAFAF5'],
+    layeredTeeColors: ['#F2C94C', middleBody, LUC_CHELSEA_LAYER_COLORS.shirt, '#FAFAF5'],
+    layeredTeeCollarColors: ['#F2C94C', middleCollar, LUC_CHELSEA_LAYER_COLORS.shirt, '#FAFAF5'],
     layeredTeeStripes: [null, barcaStripes, null, null],
     layeredTeeOuterState: outerState,
     layeredTeePoofProgress: poofProgress > 0 && poofProgress < 1 ? poofProgress : undefined,

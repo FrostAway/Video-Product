@@ -6,43 +6,6 @@ Animated Vietnamese football comedy/satire short-film series built in Remotion w
 - **Language:** Vietnamese (full diacritics, `Be Vietnam Pro` via `@remotion/google-fonts`, Northern accent TTS via ElevenLabs `eleven_v4`)
 - **Direction convention:** `"character's left/right"` = character's own body side; `"screen-left/screen-right"` = viewer's side (front view: character's left = screen-right; back view: character's left = screen-left).
 
-## Folder Layout
-
-```text
-src/quan-tra-da/
-  index.ts                    # barrel exports for Root.tsx and external consumers
-  series.config.ts            # WIDTH, HEIGHT, FPS, SAFE_ZONE, font & audio paths
-  characters/
-    base.tsx                  # kit adapter, emotion/gesture mapping, swappable outfit engine
-    index.ts                  # extensible CHARACTER_REGISTRY & CharacterId union
-    hung.ts                   # Hùng "Pháo" (Arsenal fan)
-    tuan.ts                   # Tuấn "Xỉa" (Man United fan)
-    luc.ts                    # Lực "Lọ Mọ" (Bandwagon fan)
-    chuBay.ts                 # Chú Bảy (Stall owner)
-  voiceConfig.ts              # SpeakerId -> ElevenLabs eleven_v4 voiceId, settings, direction notes
-  sets/
-    TraDaStall.tsx            # shared sidewalk iced-tea stall set
-    PlasticStool.tsx          # plastic_stool (red/blue, seat or footrest)
-    LowTable.tsx              # low_table + getLowTableSurface() alignment helper
-    TeaGlass.tsx              # tea_glass (fill, jump, spilled)
-    SeedPlate.tsx             # seed_plate
-    Teapot.tsx                # teapot (counter & held modes + getTeapotSpoutTip())
-    Counter.tsx               # stall_counter
-    SmallTV.tsx               # small_tv (with injectable screen slot)
-  episodes/
-    ep01-mua-tai/
-      props/                  # Episode 1 props (installment_notebook, sunflower_seeds, phone_case_13, hand_fan, debt_ledger, tea_stream/tea_puddle)
-      prints/                 # Episode 1 shirt prints (cannon_print, devil_face_print)
-      script.ts               # typed Episode -> scenes[] -> beats[] data
-      Episode.tsx             # CastLineup & Episode01 placeholder compositions
-      PropShowcase.tsx        # QuanTraDa-Ep01-PropShowcase composition
-  shared/
-    types.ts                  # Episode, Scene, Beat, OutfitSpec, lip-sync timing types
-    Subtitle.tsx              # Vietnamese subtitle overlay (Be Vietnam Pro)
-  KIT_GAPS.md                 # Missing @pinla/character-kit features & specs
-  README.md
-```
-
 ## Code Organization Rules
 
 1. **`src/quan-tra-da/sets/`** — shared scenery only: the neighborhood and tea stall, **including the stall's fixed furniture and tableware** (`LowTable`, `PlasticStool`, `Counter`, `SmallTV`, `TeaGlass`, `SeedPlate`, `Teapot`).
@@ -50,20 +13,6 @@ src/quan-tra-da/
 3. **Promotion rule:** an item lives in the first episode that uses it. When a second episode needs it, move it to `src/quan-tra-da/shared/props/` or `src/quan-tra-da/shared/prints/` and update imports in both episodes. **Never import across episodes** and never import from `episodes/` inside `characters/`.
 4. **Naming:** all new prop/print IDs are lowercase **snake_case** (e.g. `installment_notebook`, `cannon_print`). React component names stay PascalCase.
 5. **Art style:** match `@pinla/character-kit` (two-pass thick-stroke outline, flat cel fills). All Vietnamese text uses `Be Vietnam Pro` with full diacritics.
-
-## Composition IDs
-
-Registered in `src/Root.tsx` under `<Folder name="Quan-Tra-Da">`:
-
-- `QuanTraDa-CastLineup` — all 4 Episode 1 characters on `TraDaStall` with name labels
-- `QuanTraDa-Ep01` — Episode 1 ("Mùa Tái") placeholder composition
-- `QuanTraDa-Ep01-PropShowcase` — showcase of all stall props, Ep 1 props/prints, poses, and insert shot
-
-Quick smoke render:
-
-```bash
-npx remotion still QuanTraDa-CastLineup out/quan-tra-da-cast.png --frame=0
-```
 
 ## How to Add a New Character
 

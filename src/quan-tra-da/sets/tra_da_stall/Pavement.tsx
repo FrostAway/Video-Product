@@ -1,15 +1,27 @@
 import React from 'react';
-import { STALL_STYLE, type StallLighting } from './anchors';
+import { FallingAlmondLeaf, StallAmbientScope, SwayingShadowBlobs, type SwayBlob } from './ambient';
+import { STALL_STYLE, SUN_LIGHT, type StallLighting } from './anchors';
+
+/** Dappled bàng leaf shadows on the tiles near the tree base (sway when ambient motion is on). */
+const FLOOR_LEAF_SHADOWS: readonly SwayBlob[] = [
+  { cx: 40, cy: 1098, rx: 78, ry: 18, rot: -6 },
+  { cx: 175, cy: 1124, rx: 60, ry: 15, rot: 5 },
+  { cx: -70, cy: 1140, rx: 84, ry: 20, rot: -4 },
+  { cx: 95, cy: 1168, rx: 52, ry: 13, rot: 8 },
+  { cx: 250, cy: 1092, rx: 42, ry: 11, rot: -10 },
+];
 
 export interface PavementProps {
   lighting?: StallLighting;
+  /** Ambient motion (swaying leaf shadows, falling leaf). Defaults to the surrounding set's value, else `true`. */
+  ambient?: boolean;
 }
 
 /**
  * Vietnamese red-tile sidewalk pavement (#B5654A, grout #8E4A35) from y = 1055 to 1920,
  * with perspective tile grid, cracks, fallen bàng leaves, and warm daylight cast shadows.
  */
-export const Pavement: React.FC<PavementProps> = ({ lighting = 'day' }) => {
+export const Pavement: React.FC<PavementProps> = ({ lighting = 'day', ambient }) => {
   const isNight = lighting === 'night';
   const stroke = STALL_STYLE.strokeColor;
   const tileBase = isNight ? '#573634' : '#B5654A';
@@ -24,6 +36,7 @@ export const Pavement: React.FC<PavementProps> = ({ lighting = 'day' }) => {
   ];
 
   return (
+    <StallAmbientScope ambient={ambient}>
     <g data-part="stall_pavement">
       {/* Sidewalk curb base extending across full overscan (-560..1640, y: 1055..2160) */}
       <rect x={-560} y={1055} width={2200} height={1105} fill={tileBase} />
@@ -85,6 +98,20 @@ export const Pavement: React.FC<PavementProps> = ({ lighting = 'day' }) => {
         <path d="M 1185 1395 L 1220 1425 L 1245 1418" />
       </g>
 
+      {/* Warm sun pool on the tiles, slightly LEFT of frame centre */}
+      {!isNight && (
+        <ellipse
+          data-part="floor_light_pool"
+          cx={470}
+          cy={1330}
+          rx={400}
+          ry={170}
+          fill="#F4A27C"
+          opacity={0.18}
+          pointerEvents="none"
+        />
+      )}
+
       {/* Cast shadows falling toward screen-right bottom (day & power_off) */}
       {!isNight ? (
         <g fill="#5C2D1E" opacity={0.24}>
@@ -98,6 +125,20 @@ export const Pavement: React.FC<PavementProps> = ({ lighting = 'day' }) => {
         <g pointerEvents="none">
           <ellipse cx={910} cy={1260} rx={360} ry={280} fill="#F4A259" opacity={0.14} />
           <ellipse cx={820} cy={1360} rx={240} ry={180} fill="#F4A259" opacity={0.09} />
+        </g>
+      )}
+
+      {!isNight && (
+        <g pointerEvents="none">
+          {/* Dappled bàng leaf shadows on the tiles near the tree base */}
+          <g data-part="floor_leaf_shadows" fill="#6B2E1E" opacity={0.26}>
+            <SwayingShadowBlobs blobs={FLOOR_LEAF_SHADOWS} seed={7} />
+          </g>
+          {/* Contact shadows: along the counter base and under the fan base */}
+          <g data-part="floor_contact_shadows" fill={SUN_LIGHT.contactShadow} opacity={SUN_LIGHT.contactShadowOpacity}>
+            <rect x={200} y={1056} width={682} height={12} rx={6} />
+            <ellipse cx={114} cy={1062} rx={34} ry={7} />
+          </g>
         </g>
       )}
 
@@ -129,6 +170,10 @@ export const Pavement: React.FC<PavementProps> = ({ lighting = 'day' }) => {
           <line x1={-12} y1={0} x2={12} y2={0} stroke={stroke} strokeWidth={1.5} />
         </g>
       ))}
+
+      {/* Ambient: one falling bàng leaf about every 7 s, landing on the tiles left of the table */}
+      <FallingAlmondLeaf isNight={isNight} />
     </g>
+    </StallAmbientScope>
   );
 };

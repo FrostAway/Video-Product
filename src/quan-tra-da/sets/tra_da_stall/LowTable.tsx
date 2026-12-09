@@ -1,5 +1,5 @@
 import React from 'react';
-import { STALL_STYLE, TRA_DA_STALL_ANCHORS, type StallLighting } from './anchors';
+import { STALL_STYLE, SUN_LIGHT, TRA_DA_STALL_ANCHORS, type StallLighting } from './anchors';
 
 export const LOW_TABLE_ID = 'low_table';
 
@@ -78,6 +78,13 @@ export const LowTable: React.FC<LowTableProps> = ({
       {/* Back legs + back half of folding X-brace (behind back-seated character) */}
       {drawBackLegs && (
         <g data-part="low_table_back_legs">
+          {/* Contact shadows under the rear feet */}
+          {!isNight && (
+            <g fill={SUN_LIGHT.contactShadow} opacity={SUN_LIGHT.contactShadowOpacity}>
+              <ellipse cx={-halfW + 40} cy={legBottom - 15} rx={13} ry={3.6} />
+              <ellipse cx={halfW - 40} cy={legBottom - 15} rx={13} ry={3.6} />
+            </g>
+          )}
           {/* Rear vertical aluminum legs tucked behind the back edge */}
           <path
             d={`M ${-halfW + 40} ${topH - 8} L ${-halfW + 34} ${legBottom - 16} L ${-halfW + 46} ${legBottom - 16} L ${-halfW + 52} ${topH - 8} Z`}
@@ -118,6 +125,13 @@ export const LowTable: React.FC<LowTableProps> = ({
       {/* Front tubular aluminum legs + front half of X-brace (in front of back-seated shins) */}
       {drawFrontLegs && (
         <g data-part="low_table_front_legs">
+          {/* Contact shadows under the front feet */}
+          {!isNight && (
+            <g fill={SUN_LIGHT.contactShadow} opacity={SUN_LIGHT.contactShadowOpacity}>
+              <ellipse cx={-halfW + 22} cy={legBottom + 1} rx={16} ry={4.2} />
+              <ellipse cx={halfW - 22} cy={legBottom + 1} rx={16} ry={4.2} />
+            </g>
+          )}
           {/* Front half of X-brace */}
           <line
             x1={halfW - 46}
@@ -204,13 +218,29 @@ export const LowTable: React.FC<LowTableProps> = ({
             <line x1={55} y1={-8} x2={98} y2={-4} />
           </g>
 
-          {/* Stronger dappled leaf shadows across aluminum tabletop (multiply, ~15–20% darker, screen-left) */}
+          {/* Stronger dappled leaf shadows across aluminum tabletop (flat fill = former multiply result over the aluminum, ~15–20% darker, screen-left) */}
           {!isNight && (
-            <g style={{ mixBlendMode: 'multiply' }} fill="#99A4AE" opacity={0.55}>
+            <g fill="#778390" opacity={0.55}>
               <ellipse cx={-82} cy={4} rx={48} ry={14} transform="rotate(-10 -82 4)" />
               <ellipse cx={-26} cy={-6} rx={36} ry={11} transform="rotate(8 -26 -6)" />
               <ellipse cx={-104} cy={14} rx={32} ry={9} transform="rotate(-6 -104 14)" />
               <ellipse cx={32} cy={-2} rx={26} ry={8} transform="rotate(12 32 -2)" />
+            </g>
+          )}
+
+          {/* Rim light: top + LEFT edges lit, bottom + RIGHT edges shaded */}
+          {!isNight && (
+            <g fill="none" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
+              <path
+                d={`M ${-halfW + 3} ${topH - 14} L ${-halfW + 18} -16 L ${halfW - 18} -16`}
+                stroke={SUN_LIGHT.rimHighlight}
+                opacity={SUN_LIGHT.rimHighlightOpacity}
+              />
+              <path
+                d={`M ${-halfW + 5} ${topH - 2} L ${halfW - 5} ${topH - 2} M ${halfW - 2} ${topH - 6} L ${halfW - 2} ${topH - 13} L ${halfW - 18} -16`}
+                stroke={SUN_LIGHT.rimShade}
+                opacity={SUN_LIGHT.rimShadeOpacity}
+              />
             </g>
           )}
 
@@ -239,29 +269,6 @@ export const LowTable: React.FC<LowTableProps> = ({
                   stroke={stroke}
                   strokeWidth={2}
                 />
-              </g>
-
-              {/* White plastic tissue box (#F2F2F2) with peeking tissue */}
-              <g transform="translate(82, -16)">
-                {/* Peeking tissue */}
-                <path
-                  d="M -6 -22 Q -2 -34, 8 -30 Q 12 -24, 4 -22 Z"
-                  fill="#FFFFFF"
-                  stroke={stroke}
-                  strokeWidth={2}
-                />
-                {/* Box */}
-                <rect
-                  x={-26}
-                  y={-22}
-                  width={52}
-                  height={22}
-                  rx={4}
-                  fill={isNight ? '#A8B2C2' : '#F2F2F2'}
-                  stroke={stroke}
-                  strokeWidth={sw * 0.75}
-                />
-                <ellipse cx={0} cy={-22} rx={11} ry={2.5} fill="#C4C9CE" stroke={stroke} strokeWidth={1.6} />
               </g>
             </g>
           )}

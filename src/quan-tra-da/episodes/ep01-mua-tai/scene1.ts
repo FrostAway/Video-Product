@@ -1,5 +1,5 @@
 import type { CharacterPerformance } from '@pinla/character-kit/types';
-import { tuanDefinition } from '../../characters/tuan';
+import { tuanLegacyDefinition as tuanDefinition } from '../../characters/tuan';
 import {
   evalHandArc,
   evalHandToTargetGesture,

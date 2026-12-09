@@ -11,8 +11,21 @@ import type { CharacterSignature, OutfitSpec } from '../types';
  * Phong — Recurring character (Chelsea fan).
  * Vain and trendy, hip shifted, chin up; deep-blue K39 windbreaker with lion-staff print,
  * K50 price tag ("MỚI"), charcoal joggers with thin side stripe, small silver hoop on CHAR-LEFT ear.
- * Hairstyle and sneakers are issue-specific (overridden in `bt01/staging.ts`).
+ * Hair is shared series-wide (see `PHONG_HAIR` below) — do NOT override it per episode.
+ * Sneakers remain issue-specific (overridden in each episode's staging).
  */
+
+/**
+ * Phong's canonical hair (all episodes): `spiky_up` (6 spikes), platinum mass with a thin
+ * dark root band, light platinum shine (never a dark highlight). Matches the bt01 design.
+ */
+export const PHONG_HAIR = {
+  style: 'spiky_up',
+  color: '#EFE6C4',
+  rootColor: '#2A2522',
+  highlight: '#F8F2DC',
+  shadow: '#D6CAA2',
+} as const;
 export const signature: CharacterSignature = {
   color: '#173A8C',
   elements: [
@@ -91,8 +104,9 @@ export const phongDefinition: CharacterDefinition = {
     colors: {
       skin: '#F0C6A0',
       skinShadow: '#D6AA84',
-      hair: '#3A2E28',
-      hairHighlight: '#5A4A42',
+      hair: PHONG_HAIR.color,
+      hairHighlight: PHONG_HAIR.highlight,
+      hairShadow: PHONG_HAIR.shadow,
       eyeColor: '#2A221D',
       coatColor: '#173A8C',
       coatShadow: '#102A68',
@@ -113,7 +127,8 @@ export const phongDefinition: CharacterDefinition = {
     },
     styles: {
       headShape: 'oval',
-      hairStyle: 'spiky_up',
+      hairStyle: PHONG_HAIR.style,
+      rootColor: PHONG_HAIR.rootColor,
       beardStyle: 'none',
       outfitStyle: 'windbreaker',
       windbreaker: {

@@ -6,6 +6,7 @@ import { EMOTION_PRESETS } from '@pinla/character-kit/presets/emotions';
 import {
   recommendedSeatDrop,
   resolvePoseForView,
+  type PoseConfig,
   type PosePresetName,
 } from '@pinla/character-kit/presets/poses';
 import { resolveViewParameters } from '@pinla/character-kit/rigMath';
@@ -30,6 +31,8 @@ import type {
   SeriesEmotion,
   SeriesGesture,
 } from '../shared/types';
+
+export const outlineWidth = 3;
 
 /**
  * Character definition stored in each character file and registered in `characters/index.ts`.
@@ -117,7 +120,20 @@ export interface CastComponentProps<TVariant extends string = 'default'> {
   freezePose?: boolean;
   /** K53: tablet anchor mode ('both' | 'left' | 'right'). */
   tabletAnchorSide?: CharacterPerformance['tabletAnchorSide'];
+  /** K62: character-local target point for `arm_over_shoulder`. */
+  targetPoint?: { x: number; y: number };
+  /** K62: 0..1 pat lift for `arm_over_shoulder`. */
+  pat?: number;
+  /** K59: transform applied to `customSlots.trailing` (from `computeWalkPullObjectPose`). */
+  trailingTransform?: CharacterPerformance['trailingTransform'];
   customSlots?: CharacterCustomSlots;
+  /**
+   * Pre-resolved pose (e.g. from `computeSlamTable` / `computeThighSlap` or `resolvePoseForView` with
+   * extra options). Replaces `gesture`; explicit arm/leg/hand props still win over it.
+   */
+  poseOverride?: PoseConfig;
+  /** Extra kit performance fields (sweat, shoulderRaise, penTipSide, …), applied last. */
+  performanceOverride?: Partial<CharacterPerformance>;
 }
 
 const SEATED_POSES: ReadonlySet<PosePresetName> = new Set([
@@ -319,6 +335,10 @@ export function buildCharacterAppearance(
           : base.accessories.glasses,
       glassesPosition:
         mergedOutfit.glassesPosition ?? base.accessories.glassesPosition,
+      glassesForeheadProgress:
+        mergedOutfit.glassesForeheadProgress ??
+        mergedOutfit.accessories?.glassesForeheadProgress ??
+        base.accessories.glassesForeheadProgress,
       glassesAskewSide:
         mergedOutfit.glassesAskewSide ?? base.accessories.glassesAskewSide,
       faceMask:
@@ -329,6 +349,18 @@ export function buildCharacterAppearance(
         mergedOutfit.scarf !== undefined
           ? mergedOutfit.scarf
           : base.accessories.scarf,
+      scarfMode:
+        mergedOutfit.accessories?.scarfMode ?? base.accessories.scarfMode,
+      scarfPeek:
+        mergedOutfit.accessories?.scarfPeek ?? base.accessories.scarfPeek,
+      scarfOverFaceProgress:
+        mergedOutfit.accessories?.scarfOverFaceProgress ??
+        base.accessories.scarfOverFaceProgress,
+      scarfOneHandSide:
+        mergedOutfit.accessories?.scarfOneHandSide ??
+        base.accessories.scarfOneHandSide,
+      scarfArc:
+        mergedOutfit.accessories?.scarfArc ?? base.accessories.scarfArc,
       scarfWrap: mergedOutfit.scarfWrap ?? base.accessories.scarfWrap,
       scarfTailSide:
         mergedOutfit.scarfTailSide ?? base.accessories.scarfTailSide,
@@ -413,6 +445,11 @@ export function buildCastState<TVariant extends string>(
     speechCoupling,
     blinkOverride,
     tabletAnchorSide,
+    targetPoint,
+    pat,
+    trailingTransform,
+    poseOverride,
+    performanceOverride,
   } = props;
 
   const resolvedOutfit: OutfitSpec | undefined =
@@ -447,20 +484,24 @@ export function buildCastState<TVariant extends string>(
   );
 
   const { turnX, isBack } = resolveViewParameters(view);
-  const pose = resolvePoseForView(
+  const poseOptions =
+    poseSide || targetPoint || pat !== undefined
+      ? { side: poseSide, targetPoint, pat }
+      : undefined;
+  const pose = poseOverride ?? resolvePoseForView(
     resolvedPoseName,
     turnX,
     appearance.proportions,
     isBack,
     appearance.accessories,
-    poseSide ? { side: poseSide } : undefined
+    poseOptions
   );
 
   const seatDrop =
     seatDropOverride !== undefined
       ? seatDropOverride
       : (pose.seatDrop ??
-        (SEATED_POSES.has(resolvedPoseName)
+        (!poseOverride && SEATED_POSES.has(resolvedPoseName)
           ? recommendedSeatDrop(resolvedPoseName, appearance.proportions)
           : undefined));
 
@@ -477,7 +518,7 @@ export function buildCastState<TVariant extends string>(
     blushIntensity,
     bodyLean: pose.bodyLean + bodyLeanOffset,
     headTilt: pose.headTilt + headTiltOffset,
-    headPitchOffset,
+    headPitchOffset: headPitchOffset ?? (poseOverride ? pose.headPitchOffset : undefined),
     browAsymmetry,
     showSweatDrop,
     secondary,
@@ -498,7 +539,9 @@ export function buildCastState<TVariant extends string>(
       farArmOverFarLeg !== undefined ? farArmOverFarLeg : pose.farArmOverFarLeg,
     seatDrop,
     squashY: (pose.squashY ?? 0) + squashYOffset,
+    trailingTransform,
     tabletAnchorSide: tabletAnchorSide ?? pose.tabletAnchorSide,
+    ...performanceOverride,
   };
 
   const worldSockets = getCharacterWorldSockets(appearance, performance, {

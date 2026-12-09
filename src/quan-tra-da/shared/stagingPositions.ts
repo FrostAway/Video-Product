@@ -1,7 +1,10 @@
 import { TRA_DA_STALL_ANCHORS } from '../sets/TraDaStall';
+import { FOREGROUND_BIKE_ORIGIN } from '../sets/tra_da_stall/ForegroundBike';
+import { TAI_MOTORBIKE_FOREGROUND_SIGN_TIE } from './props/TaiMotorbike';
 
 /**
- * Shared episode staging positions expressed as offsets from `TRA_DA_STALL_ANCHORS`.
+ * Shared episode staging positions expressed as offsets from `TRA_DA_STALL_ANCHORS`
+ * or `FOREGROUND_BIKE_ORIGIN`.
  * Keeps the shared `TraDaStall` set character-agnostic while allowing multiple episodes
  * to reuse recurring side/extra positions.
  */
@@ -21,5 +24,26 @@ export const SHARED_STAGING_POSITIONS = {
     cushionShade: '#D9A62E',
     scale: 1.15,
     view: 'three_quarter_left' as const,
+  },
+  /**
+   * `ep_peek_right`: Bác Tài leans in from the SCREEN-RIGHT edge just above the visible handlebar,
+   * scale 1.45, `side_left` (turned toward SCREEN-LEFT -> CHAR-LEFT side nearer camera).
+   * Only the head (with helmet) + optionally the CHAR-LEFT hand enter the frame; shoulders/body stay
+   * outside the right edge (whole-body rotation leans him in). Place the face just above the
+   * bike's visible grip on the same parallax layer, using the parked position as a stable anchor.
+   */
+  ep_peek_right: {
+    slot: 'ep_peek_right' as const,
+    faceX: FOREGROUND_BIKE_ORIGIN.x + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.x + 14,
+    faceY: FOREGROUND_BIKE_ORIGIN.y + TAI_MOTORBIKE_FOREGROUND_SIGN_TIE.y - 174,
+    scale: 1.45,
+    view: 'side_left' as const,
+    /** Whole-body rotation (deg, negative = top toward SCREEN-LEFT). */
+    rotation: -42,
+    /** Counter head tilt so the face stays readable while the body leans in. */
+    headTiltOffset: 28,
+    /** Offset applied when fully withdrawn (amount = 0): out past the SCREEN-RIGHT edge. */
+    withdrawDx: 300,
+    withdrawDy: 70,
   },
 } as const;

@@ -1,7 +1,7 @@
 import { fromWordTimings, NEUTRAL_MOUTH, sampleMouth } from '@pinla/character-kit/lipsync';
 import { solveWorldArmTarget } from '@pinla/character-kit/interaction';
 import { computeCharacterRig } from '@pinla/character-kit/rigMath';
-import { hungDefinition, hungOutfits, lucDefinition, lucOutfits, minhDefinition, minhOutfits, tuanDefinition, tuanOutfits } from '../../characters';
+import { hungDefinition, hungOutfits, lucDefinition, lucOutfits, minhDefinition, minhOutfits, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { elbowBySide, elbowPoleNear, evalHandArc, naturalElbowBend, withLowElbowPole } from '../../shared/shots/armIk';
 import { atKeyword } from '../../shared/shots/timing';

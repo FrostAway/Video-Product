@@ -2,7 +2,7 @@ import { solveWorldArmTarget } from '@pinla/character-kit/interaction';
 import { computeCharacterRig } from '@pinla/character-kit/rigMath';
 import {
   chuBayDefinition, chuBayOutfits, hungDefinition, hungOutfits,
-  lucDefinition, lucOutfits, minhDefinition, minhOutfits, tuanDefinition, tuanOutfits,
+  lucDefinition, lucOutfits, minhDefinition, minhOutfits, tuanLegacyDefinition as tuanDefinition, tuanLegacyOutfits as tuanOutfits,
 } from '../../characters';
 import { buildCastState, type CastComponentProps, type CharacterDefinition } from '../../characters/base';
 import { FPS } from '../../series.config';

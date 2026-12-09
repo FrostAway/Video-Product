@@ -3,7 +3,7 @@ import { interpolate } from 'remotion';
 import { solveWorldArmTarget, solveWorldLegTarget } from '@pinla/character-kit/interaction';
 import { computeCharacterRig, HEAD_TURNAROUND_GUIDES } from '@pinla/character-kit/rigMath';
 import { NEUTRAL_MOUTH } from '@pinla/character-kit/lipsync';
-import { ChuBay, Hung, Luc, Minh, Tuan, hungDefinition, hungOutfits, lucDefinition, lucOutfits,
+import { ChuBay, Hung, Luc, Minh, TuanLegacy as Tuan, hungDefinition, hungOutfits, lucDefinition, lucOutfits,
   minhDefinition, minhOutfits } from '../../characters';
 import { buildCastState, type CastComponentProps } from '../../characters/base';
 import { PlasticStool } from '../../sets/tra_da_stall/PlasticStool';

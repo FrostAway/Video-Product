@@ -1,5 +1,5 @@
 import type { CharacterSignature, OutfitSpec } from '../shared/types';
-import { createCastComponent, type CharacterDefinition } from './base';
+import { createCastComponent, type CharacterDefinition, outlineWidth } from './base';
 
 /**
  * Ông Sáu — Sông Lam Nghệ An fan, elderly gruff regular.
@@ -58,6 +58,7 @@ export const ongSauDefinition: CharacterDefinition = {
   role: 'Sông Lam Nghệ An fan — gruff elderly regular',
   signature,
   baseAppearance: {
+    strokeWidth: outlineWidth,
     colors: {
       skin: '#C68A5C',
       hair: '#D9D9D9',
@@ -100,8 +101,7 @@ export const ongSauDefinition: CharacterDefinition = {
       glasses: null,
       scarf: null,
     },
-    strokeColor: '#1E1A18',
-    strokeWidth: 4,
+    strokeColor: '#1E1A18'
   },
   defaultOutfit,
   defaultEmotion: 'cold_pro',

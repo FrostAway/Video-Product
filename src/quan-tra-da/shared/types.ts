@@ -154,8 +154,10 @@ export interface OutfitSpec {
   hatBadge?: ReactNode | HatBadgeConfig | null;
   /** Eyewear (set to `null` to remove default glasses). */
   glasses?: CharacterAppearance['accessories']['glasses'];
-  /** K9 / K35: glasses sitting position ('normal' | 'low' | 'askew'). */
-  glassesPosition?: 'normal' | 'low' | 'askew';
+  /** K9 / K35 / K58: glasses sitting position ('normal' | 'low' | 'askew' | 'forehead'). */
+  glassesPosition?: 'normal' | 'low' | 'askew' | 'forehead';
+  /** K58: continuous 0..1 progress from normal eye position (0) to pushed onto forehead (1). */
+  glassesForeheadProgress?: number;
   /** K35: character-relative ear side that the temple arm slipped off when 'askew'. */
   glassesAskewSide?: 'left' | 'right';
   /** K34: face mask accessory ('on' | 'chin'). */
@@ -187,7 +189,12 @@ export interface OutfitSpec {
       | 'rightRing'
       | 'glassesLens'
       | 'glassesFrameColor'
+      | 'glassesForeheadProgress'
       | 'scarfMode'
+      | 'scarfPeek'
+      | 'scarfOverFaceProgress'
+      | 'scarfOneHandSide'
+      | 'scarfArc'
       | 'scarfFringeColor'
     >
   >;
