@@ -35,7 +35,6 @@ const SHOT_PLAN: ReadonlyArray<readonly [id: string, anchor: string, start: Shot
   ['S06', 'pause(b04) first 1.2s', end('b04')],
   ['S07', 'pause(b04) last 0.9s + b05 (ramp + freeze tag)', before('b05', 0.9)],
   ['S08', 'b06', start('b06')],
-  ['S09', 'b07', start('b07')],
   ['S10', 'b08', start('b08')],
   ['S11', 'b09', start('b09')],
   ['S12', 'b10', start('b10')],
@@ -46,8 +45,7 @@ const SHOT_PLAN: ReadonlyArray<readonly [id: string, anchor: string, start: Shot
   ['S17', 'b12', start('b12')],
   ['S18', 'b13', start('b13')],
   ['S19', 'pause(b13) first 0.9s', end('b13')],
-  ['S20', 'pause(b13) last 0.5s', before('b14', 0.5)],
-  ['S21', 'b14', start('b14')],
+  ['S20', 'pause(b13) last 0.5s', before('b15', 0.5)],
   ['S22', 'b15', start('b15')],
   ['S23', 'b16', start('b16')],
   ['S24', 'pause(b16) 0.6s', end('b16')],
@@ -57,17 +55,22 @@ const SHOT_PLAN: ReadonlyArray<readonly [id: string, anchor: string, start: Shot
   ['S28', 'b18', start('b18')],
   ['S29', 'b19', start('b19')],
   ['S30', 'b20', start('b20')],
-  ['S31', 'b21', start('b21')],
+  ['S31', 'b21 (0.8 s slide-out + sip, then the line)', before('b21', 0.8)],
   ['S32', 'b22', start('b22')],
-  ['S33', 'pause(b22) 2.0s (freeze after 0.8s)', end('b22')],
+  ['S33', 'pause(b22) 0.5s (lean)', end('b22')],
+  ['S34', 'b23', start('b23')],
+  ['S35', 'pause(b23) 3.0s (jaw drop, freeze after 1.2s)', end('b23')],
 ];
 
 /** First shot of scene 2 (early morning, 10 Dec). */
 export const SCENE2_FIRST_SHOT = 27;
-/** S33 plays live this long, then holds a freeze frame. */
-export const S33_LIVE_SEC = 0.8;
+/** S35 plays live this long, then holds a freeze frame. */
+export const S35_LIVE_SEC = 1.2;
 
-/** Resolves S01–S33 against the generated timeline (falls back to the timings written in dialogue.ts). */
+export const shotByNum = (shots: readonly Ep09Shot[], num: number): Ep09Shot =>
+  shots.find((s) => s.num === num)!;
+
+/** Resolves S01–S35 against the generated timeline (falls back to the timings written in dialogue.ts). */
 export function resolveEp09Shots(generated?: GeneratedEpisodeTimeline): {
   shots: Ep09Shot[];
   totalDurationSec: number;
@@ -106,7 +109,8 @@ export function resolveEp09Shots(generated?: GeneratedEpisodeTimeline): {
   starts[0] = 0;
   const shots = SHOT_PLAN.map(([id, anchor], i) => ({
     id,
-    num: i + 1,
+    // The number comes from the id, so removing a shot leaves the others' numbers alone.
+    num: Number(id.slice(1)),
     anchor,
     startSec: starts[i],
     endSec: starts[i + 1] ?? totalDurationSec,

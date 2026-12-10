@@ -19,7 +19,7 @@ export const MORNING_TITLE: readonly TitleLine[] = [
   { text: 'SÁNG HÔM SAU', x: WIDTH / 2, y: HEIGHT * 0.485 + 62, fontSize: HEIGHT * 0.09, width: 980 },
 ];
 
-/** S33: two lines ≈ 7.5% each, inside x 8–72%, y 10–26% (clear of the TV and the Shorts UI zones). */
+/** S35: two lines ≈ 7.5% each, inside x 8–72%, y 10–26% (clear of the TV and the Shorts UI zones). */
 export const STREAK_TITLE: readonly TitleLine[] = [
   { text: 'CẮT ĐƯỢC', x: WIDTH * 0.4, y: HEIGHT * 0.175, fontSize: HEIGHT * 0.075, width: 640 },
   { text: 'CHUỖI HÒA.', x: WIDTH * 0.4, y: HEIGHT * 0.255, fontSize: HEIGHT * 0.075, width: 660 },

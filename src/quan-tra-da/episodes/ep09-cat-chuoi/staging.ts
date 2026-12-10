@@ -41,7 +41,8 @@ export const EP_PEEK_LEFT = {
 } as const;
 
 /** Shots in which Phong peeks; hidden (not drawn) everywhere else. */
-export const PHONG_PEEK_SHOTS: ReadonlySet<number> = new Set([10, 11, 15, 16, 17, 18, 19, 31, 33]);
+export const PHONG_PEEK_SHOTS: ReadonlySet<number> = new Set([10, 11, 15, 16, 17, 18, 19, 31]);
+
 
 /** Lực's layered tee, inner → outer: yellow, white with a purple crew collar, red with white sleeves. */
 export const LUC_EP09_LAYERS = {
@@ -63,6 +64,15 @@ export const lucEp09Outfit = (outerOn: boolean): OutfitSpec => ({
     sleeve: outerOn ? LUC_EP09_LAYERS.outerSleeve : LUC_EP09_LAYERS.middleColor,
   },
 });
+
+/**
+ * ep09 only: Lực and his stool sit this many px higher than the shared back slot, so the table's back
+ * edge (y ≈ 1187) cuts him at the waist and the temporary shirt's collar, crown and tag read above it.
+ */
+export const LUC_SEAT_LIFT = 85;
+
+/** Counter layout override: the teapot moves right of the candy jars so it is not behind Lực's head. */
+export const EP09_COUNTER_LAYOUT = { teapot: { x: 764, y: 892, visible: true } } as const;
 
 export const EP09_STAGING = {
   /** Full-frame colour grade per scene (above set and characters, below on-screen text). */
@@ -104,7 +114,7 @@ export const EP09_STAGING = {
     },
     luc: {
       x: table_slot_back.x,
-      seatY: table_slot_back.y,
+      seatY: table_slot_back.y - LUC_SEAT_LIFT,
       scale: CHARACTER_SCALES.luc,
       view: 'front' as const,
       chairColor: 'red',

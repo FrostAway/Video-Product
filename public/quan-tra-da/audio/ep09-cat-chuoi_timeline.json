@@ -1,7 +1,7 @@
 {
   "episode": "ep09-cat-chuoi",
   "modelId": "eleven_v4",
-  "totalDurationSec": 88,
+  "totalDurationSec": 90.267,
   "beats": [
     {
       "id": "ep09_b01",
@@ -326,86 +326,54 @@
       ]
     },
     {
-      "id": "ep09_b07",
-      "speakerId": "luc",
-      "mood": "sleepy agreeing",
-      "textVn": "Ừ đúng. Toàn hòa.",
-      "hash": "38ac182209460296",
-      "startSec": 21.567,
-      "endSec": 24.733,
-      "durationSec": 3.168,
-      "words": [
-        {
-          "word": "Ừ",
-          "startSec": 21.887,
-          "endSec": 22.287
-        },
-        {
-          "word": "đúng.",
-          "startSec": 22.367,
-          "endSec": 23.287
-        },
-        {
-          "word": "Toàn",
-          "startSec": 23.567,
-          "endSec": 23.887
-        },
-        {
-          "word": "hòa.",
-          "startSec": 23.967,
-          "endSec": 24.927
-        }
-      ]
-    },
-    {
       "id": "ep09_b08",
       "speakerId": "phong",
       "mood": "smug",
       "textVn": "Real mười lăm cúp C1. Chelsea hai. Arsenal…",
       "hash": "0a1fef68e1088ea9",
-      "startSec": 24.933,
-      "endSec": 29.933,
+      "startSec": 21.567,
+      "endSec": 26.567,
       "durationSec": 4.992,
       "words": [
         {
           "word": "Real",
-          "startSec": 25.093,
-          "endSec": 25.333
+          "startSec": 21.727,
+          "endSec": 21.967
         },
         {
           "word": "mười",
-          "startSec": 25.653,
-          "endSec": 25.733
+          "startSec": 22.287,
+          "endSec": 22.367
         },
         {
           "word": "lăm",
-          "startSec": 25.893,
-          "endSec": 25.973
+          "startSec": 22.527,
+          "endSec": 22.607
         },
         {
           "word": "cúp",
-          "startSec": 26.133,
-          "endSec": 26.293
+          "startSec": 22.767,
+          "endSec": 22.927
         },
         {
           "word": "C1.",
-          "startSec": 26.373,
-          "endSec": 27.013
+          "startSec": 23.007,
+          "endSec": 23.647
         },
         {
           "word": "Chelsea",
-          "startSec": 27.333,
-          "endSec": 27.813
+          "startSec": 23.967,
+          "endSec": 24.447
         },
         {
           "word": "hai.",
-          "startSec": 28.053,
-          "endSec": 28.453
+          "startSec": 24.687,
+          "endSec": 25.087
         },
         {
           "word": "Arsenal…",
-          "startSec": 29.04,
-          "endSec": 29.973
+          "startSec": 25.674,
+          "endSec": 26.607
         }
       ]
     },
@@ -415,14 +383,14 @@
       "mood": "mocking",
       "textVn": "…không.",
       "hash": "f47afed10b3e0e4f",
-      "startSec": 30.233,
-      "endSec": 31.5,
+      "startSec": 26.867,
+      "endSec": 28.133,
       "durationSec": 1.258,
       "words": [
         {
           "word": "…không.",
-          "startSec": 30.385,
-          "endSec": 31.753
+          "startSec": 27.019,
+          "endSec": 28.387
         }
       ]
     },
@@ -432,44 +400,44 @@
       "mood": "innocent cheerful",
       "textVn": "Số không cũng đẹp mà, tròn trịa.",
       "hash": "66acf27c8e8fa385",
-      "startSec": 31.6,
-      "endSec": 33.867,
+      "startSec": 28.233,
+      "endSec": 30.5,
       "durationSec": 2.257,
       "words": [
         {
           "word": "Số",
-          "startSec": 31.84,
-          "endSec": 31.92
+          "startSec": 28.473,
+          "endSec": 28.553
         },
         {
           "word": "không",
-          "startSec": 32,
-          "endSec": 32.16
+          "startSec": 28.633,
+          "endSec": 28.793
         },
         {
           "word": "cũng",
-          "startSec": 32.24,
-          "endSec": 32.4
+          "startSec": 28.873,
+          "endSec": 29.033
         },
         {
           "word": "đẹp",
-          "startSec": 32.44,
-          "endSec": 32.64
+          "startSec": 29.073,
+          "endSec": 29.273
         },
         {
           "word": "mà,",
-          "startSec": 32.68,
-          "endSec": 33.04
+          "startSec": 29.313,
+          "endSec": 29.673
         },
         {
           "word": "tròn",
-          "startSec": 33.2,
-          "endSec": 33.44
+          "startSec": 29.833,
+          "endSec": 30.073
         },
         {
           "word": "trịa.",
-          "startSec": 33.52,
-          "endSec": 34.08
+          "startSec": 30.153,
+          "endSec": 30.713
         }
       ]
     },
@@ -479,79 +447,79 @@
       "mood": "defiant shout",
       "textVn": "Real chưa thắng Arsenal trận nào! Bọn tao không sợ nhà vua châu Âu!",
       "hash": "a70ba6d0ae40b232",
-      "startSec": 33.967,
-      "endSec": 38.2,
+      "startSec": 30.6,
+      "endSec": 34.833,
       "durationSec": 4.218,
       "words": [
         {
           "word": "Real",
-          "startSec": 34.127,
-          "endSec": 34.367
+          "startSec": 30.76,
+          "endSec": 31
         },
         {
           "word": "chưa",
-          "startSec": 34.447,
-          "endSec": 34.607
+          "startSec": 31.08,
+          "endSec": 31.24
         },
         {
           "word": "thắng",
-          "startSec": 34.687,
-          "endSec": 34.847
+          "startSec": 31.32,
+          "endSec": 31.48
         },
         {
           "word": "Arsenal",
-          "startSec": 34.927,
-          "endSec": 35.327
+          "startSec": 31.56,
+          "endSec": 31.96
         },
         {
           "word": "trận",
-          "startSec": 35.367,
-          "endSec": 35.567
+          "startSec": 32,
+          "endSec": 32.2
         },
         {
           "word": "nào!",
-          "startSec": 35.607,
-          "endSec": 36.087
+          "startSec": 32.24,
+          "endSec": 32.72
         },
         {
           "word": "Bọn",
-          "startSec": 36.354,
-          "endSec": 36.527
+          "startSec": 32.987,
+          "endSec": 33.16
         },
         {
           "word": "tao",
-          "startSec": 36.567,
-          "endSec": 36.767
+          "startSec": 33.2,
+          "endSec": 33.4
         },
         {
           "word": "không",
-          "startSec": 36.807,
-          "endSec": 37.007
+          "startSec": 33.44,
+          "endSec": 33.64
         },
         {
           "word": "sợ",
-          "startSec": 37.087,
-          "endSec": 37.247
+          "startSec": 33.72,
+          "endSec": 33.88
         },
         {
           "word": "nhà",
-          "startSec": 37.327,
-          "endSec": 37.447
+          "startSec": 33.96,
+          "endSec": 34.08
         },
         {
           "word": "vua",
-          "startSec": 37.487,
-          "endSec": 37.647
+          "startSec": 34.12,
+          "endSec": 34.28
         },
         {
           "word": "châu",
-          "startSec": 37.687,
-          "endSec": 37.807
+          "startSec": 34.32,
+          "endSec": 34.44
         },
         {
           "word": "Âu!",
-          "startSec": 37.887,
-          "endSec": 38.447
+          "startSec": 34.52,
+          "endSec": 35.08
         }
       ]
     },
@@ -561,49 +529,49 @@
       "mood": "smug",
       "textVn": "Như anh đây, hai cúp, đủ cúp rồi…",
       "hash": "74db68e9a464ca06",
-      "startSec": 39.8,
-      "endSec": 43.433,
+      "startSec": 36.433,
+      "endSec": 40.067,
       "durationSec": 3.634,
       "words": [
         {
           "word": "Như",
-          "startSec": 40.6,
-          "endSec": 40.68
+          "startSec": 37.233,
+          "endSec": 37.313
         },
         {
           "word": "anh",
-          "startSec": 40.76,
-          "endSec": 40.92
+          "startSec": 37.393,
+          "endSec": 37.553
         },
         {
           "word": "đây,",
-          "startSec": 40.96,
-          "endSec": 41.56
+          "startSec": 37.593,
+          "endSec": 38.193
         },
         {
           "word": "hai",
-          "startSec": 41.68,
-          "endSec": 41.8
+          "startSec": 38.313,
+          "endSec": 38.433
         },
         {
           "word": "cúp,",
-          "startSec": 41.88,
-          "endSec": 42.44
+          "startSec": 38.513,
+          "endSec": 39.073
         },
         {
           "word": "đủ",
-          "startSec": 42.48,
-          "endSec": 42.6
+          "startSec": 39.113,
+          "endSec": 39.233
         },
         {
           "word": "cúp",
-          "startSec": 42.68,
-          "endSec": 42.84
+          "startSec": 39.313,
+          "endSec": 39.473
         },
         {
           "word": "rồi…",
-          "startSec": 42.92,
-          "endSec": 43.72
+          "startSec": 39.553,
+          "endSec": 40.353
         }
       ]
     },
@@ -613,96 +581,54 @@
       "mood": "smug",
       "textVn": "Hai cái mà đòi đủ? Bên tao mười lăm.",
       "hash": "ee7fdbebd838ad07",
-      "startSec": 43.533,
-      "endSec": 46.567,
+      "startSec": 40.167,
+      "endSec": 43.2,
       "durationSec": 3.049,
       "words": [
         {
           "word": "Hai",
-          "startSec": 43.673,
-          "endSec": 43.853
+          "startSec": 40.307,
+          "endSec": 40.487
         },
         {
           "word": "cái",
-          "startSec": 43.933,
-          "endSec": 44.173
+          "startSec": 40.567,
+          "endSec": 40.807
         },
         {
           "word": "mà",
-          "startSec": 44.253,
-          "endSec": 44.333
+          "startSec": 40.887,
+          "endSec": 40.967
         },
         {
           "word": "đòi",
-          "startSec": 44.373,
-          "endSec": 44.533
+          "startSec": 41.007,
+          "endSec": 41.167
         },
         {
           "word": "đủ?",
-          "startSec": 44.573,
-          "endSec": 45.093
+          "startSec": 41.207,
+          "endSec": 41.727
         },
         {
           "word": "Bên",
-          "startSec": 45.36,
-          "endSec": 45.453
+          "startSec": 41.994,
+          "endSec": 42.087
         },
         {
           "word": "tao",
-          "startSec": 45.533,
-          "endSec": 45.773
+          "startSec": 42.167,
+          "endSec": 42.407
         },
         {
           "word": "mười",
-          "startSec": 45.853,
-          "endSec": 46.013
+          "startSec": 42.487,
+          "endSec": 42.647
         },
         {
           "word": "lăm.",
-          "startSec": 46.093,
-          "endSec": 46.813
-        }
-      ]
-    },
-    {
-      "id": "ep09_b14",
-      "speakerId": "cuong",
-      "mood": "proud",
-      "textVn": "Ít nhất tụi tao CÓ cúp.",
-      "hash": "3e20ab36cd63bfc2",
-      "startSec": 47.967,
-      "endSec": 49.667,
-      "durationSec": 1.698,
-      "words": [
-        {
-          "word": "Ít",
-          "startSec": 48.12,
-          "endSec": 48.207
-        },
-        {
-          "word": "nhất",
-          "startSec": 48.287,
-          "endSec": 48.447
-        },
-        {
-          "word": "tụi",
-          "startSec": 48.687,
-          "endSec": 48.887
-        },
-        {
-          "word": "tao",
-          "startSec": 48.927,
-          "endSec": 49.087
-        },
-        {
-          "word": "CÓ",
-          "startSec": 49.167,
-          "endSec": 49.247
-        },
-        {
-          "word": "cúp.",
-          "startSec": 49.287,
-          "endSec": 49.887
+          "startSec": 42.727,
+          "endSec": 43.447
         }
       ]
     },
@@ -712,94 +638,94 @@
       "mood": "serious warning",
       "textVn": "Xe buýt Real tông thủng cả tường khách sạn… thì lưới nhà anh mỏng hơn nhiều đấy.",
       "hash": "f6cd285c72681ecf",
-      "startSec": 49.867,
-      "endSec": 55.1,
+      "startSec": 44.6,
+      "endSec": 49.833,
       "durationSec": 5.232,
       "words": [
         {
           "word": "Xe",
-          "startSec": 50.027,
-          "endSec": 50.147
+          "startSec": 44.76,
+          "endSec": 44.88
         },
         {
           "word": "buýt",
-          "startSec": 50.187,
-          "endSec": 50.347
+          "startSec": 44.92,
+          "endSec": 45.08
         },
         {
           "word": "Real",
-          "startSec": 50.427,
-          "endSec": 50.747
+          "startSec": 45.16,
+          "endSec": 45.48
         },
         {
           "word": "tông",
-          "startSec": 50.827,
-          "endSec": 50.987
+          "startSec": 45.56,
+          "endSec": 45.72
         },
         {
           "word": "thủng",
-          "startSec": 51.067,
-          "endSec": 51.307
+          "startSec": 45.8,
+          "endSec": 46.04
         },
         {
           "word": "cả",
-          "startSec": 51.387,
-          "endSec": 51.467
+          "startSec": 46.12,
+          "endSec": 46.2
         },
         {
           "word": "tường",
-          "startSec": 51.547,
-          "endSec": 51.627
+          "startSec": 46.28,
+          "endSec": 46.36
         },
         {
           "word": "khách",
-          "startSec": 51.707,
-          "endSec": 51.867
+          "startSec": 46.44,
+          "endSec": 46.6
         },
         {
           "word": "sạn…",
-          "startSec": 51.947,
-          "endSec": 52.467
+          "startSec": 46.68,
+          "endSec": 47.2
         },
         {
           "word": "thì",
-          "startSec": 52.827,
-          "endSec": 52.987
+          "startSec": 47.56,
+          "endSec": 47.72
         },
         {
           "word": "lưới",
-          "startSec": 53.067,
-          "endSec": 53.307
+          "startSec": 47.8,
+          "endSec": 48.04
         },
         {
           "word": "nhà",
-          "startSec": 53.387,
-          "endSec": 53.547
+          "startSec": 48.12,
+          "endSec": 48.28
         },
         {
           "word": "anh",
-          "startSec": 53.627,
-          "endSec": 53.787
+          "startSec": 48.36,
+          "endSec": 48.52
         },
         {
           "word": "mỏng",
-          "startSec": 53.947,
-          "endSec": 54.187
+          "startSec": 48.68,
+          "endSec": 48.92
         },
         {
           "word": "hơn",
-          "startSec": 54.267,
-          "endSec": 54.427
+          "startSec": 49,
+          "endSec": 49.16
         },
         {
           "word": "nhiều",
-          "startSec": 54.507,
-          "endSec": 54.827
+          "startSec": 49.24,
+          "endSec": 49.56
         },
         {
           "word": "đấy.",
-          "startSec": 54.867,
-          "endSec": 55.307
+          "startSec": 49.6,
+          "endSec": 50.04
         }
       ]
     },
@@ -809,39 +735,39 @@
       "mood": "eager agree",
       "textVn": "Ừ đúng! Xe to tông mạnh!",
       "hash": "bec4699f0ec265b0",
-      "startSec": 55.2,
-      "endSec": 57.2,
+      "startSec": 49.933,
+      "endSec": 51.933,
       "durationSec": 2.011,
       "words": [
         {
           "word": "Ừ",
-          "startSec": 55.28,
-          "endSec": 55.44
+          "startSec": 50.013,
+          "endSec": 50.173
         },
         {
           "word": "đúng!",
-          "startSec": 55.52,
-          "endSec": 56.04
+          "startSec": 50.253,
+          "endSec": 50.773
         },
         {
           "word": "Xe",
-          "startSec": 56.24,
-          "endSec": 56.36
+          "startSec": 50.973,
+          "endSec": 51.093
         },
         {
           "word": "to",
-          "startSec": 56.4,
-          "endSec": 56.56
+          "startSec": 51.133,
+          "endSec": 51.293
         },
         {
           "word": "tông",
-          "startSec": 56.64,
-          "endSec": 56.8
+          "startSec": 51.373,
+          "endSec": 51.533
         },
         {
           "word": "mạnh!",
-          "startSec": 56.88,
-          "endSec": 57.52
+          "startSec": 51.613,
+          "endSec": 52.253
         }
       ]
     },
@@ -851,64 +777,64 @@
       "mood": "deadpan tired",
       "textVn": "Ba giờ sáng mới đá. Trả tiền trà rồi hẵng cãi.",
       "hash": "c58a6406707af23b",
-      "startSec": 57.8,
-      "endSec": 61.5,
+      "startSec": 52.533,
+      "endSec": 56.233,
       "durationSec": 3.698,
       "words": [
         {
           "word": "Ba",
-          "startSec": 58.088,
-          "endSec": 58.12
+          "startSec": 52.821,
+          "endSec": 52.853
         },
         {
           "word": "giờ",
-          "startSec": 58.2,
-          "endSec": 58.36
+          "startSec": 52.933,
+          "endSec": 53.093
         },
         {
           "word": "sáng",
-          "startSec": 58.44,
-          "endSec": 58.68
+          "startSec": 53.173,
+          "endSec": 53.413
         },
         {
           "word": "mới",
-          "startSec": 58.72,
-          "endSec": 58.84
+          "startSec": 53.453,
+          "endSec": 53.573
         },
         {
           "word": "đá.",
-          "startSec": 58.92,
-          "endSec": 59.32
+          "startSec": 53.653,
+          "endSec": 54.053
         },
         {
           "word": "Trả",
-          "startSec": 59.8,
-          "endSec": 59.96
+          "startSec": 54.533,
+          "endSec": 54.693
         },
         {
           "word": "tiền",
-          "startSec": 60.04,
-          "endSec": 60.2
+          "startSec": 54.773,
+          "endSec": 54.933
         },
         {
           "word": "trà",
-          "startSec": 60.28,
-          "endSec": 60.52
+          "startSec": 55.013,
+          "endSec": 55.253
         },
         {
           "word": "rồi",
-          "startSec": 60.6,
-          "endSec": 60.707
+          "startSec": 55.333,
+          "endSec": 55.44
         },
         {
           "word": "hẵng",
-          "startSec": 60.733,
-          "endSec": 60.92
+          "startSec": 55.466,
+          "endSec": 55.653
         },
         {
           "word": "cãi.",
-          "startSec": 61,
-          "endSec": 61.72
+          "startSec": 55.733,
+          "endSec": 56.453
         }
       ]
     },
@@ -918,49 +844,49 @@
       "mood": "fake innocent mocking",
       "textVn": "Ơ, sáng nay không ai họp báo à?",
       "hash": "73baa273d39dd7bb",
-      "startSec": 64.3,
-      "endSec": 66.8,
+      "startSec": 59.033,
+      "endSec": 61.533,
       "durationSec": 2.486,
       "words": [
         {
           "word": "Ơ,",
-          "startSec": 64.54,
-          "endSec": 64.98
+          "startSec": 59.273,
+          "endSec": 59.713
         },
         {
           "word": "sáng",
-          "startSec": 65.18,
-          "endSec": 65.34
+          "startSec": 59.913,
+          "endSec": 60.073
         },
         {
           "word": "nay",
-          "startSec": 65.42,
-          "endSec": 65.66
+          "startSec": 60.153,
+          "endSec": 60.393
         },
         {
           "word": "không",
-          "startSec": 65.82,
-          "endSec": 65.9
+          "startSec": 60.553,
+          "endSec": 60.633
         },
         {
           "word": "ai",
-          "startSec": 65.98,
-          "endSec": 66.06
+          "startSec": 60.713,
+          "endSec": 60.793
         },
         {
           "word": "họp",
-          "startSec": 66.1,
-          "endSec": 66.22
+          "startSec": 60.833,
+          "endSec": 60.953
         },
         {
           "word": "báo",
-          "startSec": 66.3,
-          "endSec": 66.46
+          "startSec": 61.033,
+          "endSec": 61.193
         },
         {
           "word": "à?",
-          "startSec": 66.54,
-          "endSec": 67.02
+          "startSec": 61.273,
+          "endSec": 61.753
         }
       ]
     },
@@ -970,59 +896,59 @@
       "mood": "teary forced cheerful",
       "textVn": "Không sao… Cuối cùng cũng cắt được chuỗi hòa rồi!",
       "hash": "1142286e65ab4748",
-      "startSec": 67.1,
-      "endSec": 71.3,
+      "startSec": 61.833,
+      "endSec": 66.033,
       "durationSec": 4.198,
       "words": [
         {
           "word": "Không",
-          "startSec": 67.9,
-          "endSec": 68.06
+          "startSec": 62.633,
+          "endSec": 62.793
         },
         {
           "word": "sao…",
-          "startSec": 68.14,
-          "endSec": 68.62
+          "startSec": 62.873,
+          "endSec": 63.353
         },
         {
           "word": "Cuối",
-          "startSec": 69.491,
-          "endSec": 69.58
+          "startSec": 64.224,
+          "endSec": 64.313
         },
         {
           "word": "cùng",
-          "startSec": 69.66,
-          "endSec": 69.82
+          "startSec": 64.393,
+          "endSec": 64.553
         },
         {
           "word": "cũng",
-          "startSec": 69.9,
-          "endSec": 69.98
+          "startSec": 64.633,
+          "endSec": 64.713
         },
         {
           "word": "cắt",
-          "startSec": 70.06,
-          "endSec": 70.14
+          "startSec": 64.793,
+          "endSec": 64.873
         },
         {
           "word": "được",
-          "startSec": 70.22,
-          "endSec": 70.3
+          "startSec": 64.953,
+          "endSec": 65.033
         },
         {
           "word": "chuỗi",
-          "startSec": 70.38,
-          "endSec": 70.54
+          "startSec": 65.113,
+          "endSec": 65.273
         },
         {
           "word": "hòa",
-          "startSec": 70.58,
-          "endSec": 70.78
+          "startSec": 65.313,
+          "endSec": 65.513
         },
         {
           "word": "rồi!",
-          "startSec": 70.86,
-          "endSec": 71.5
+          "startSec": 65.593,
+          "endSec": 66.233
         }
       ]
     },
@@ -1032,44 +958,44 @@
       "mood": "eager agree",
       "textVn": "Ừ đúng! Cắt một phát, gọn luôn!",
       "hash": "2ba2c01b66208997",
-      "startSec": 71.5,
-      "endSec": 74.033,
+      "startSec": 66.233,
+      "endSec": 68.767,
       "durationSec": 2.535,
       "words": [
         {
           "word": "Ừ",
-          "startSec": 71.58,
-          "endSec": 71.74
+          "startSec": 66.313,
+          "endSec": 66.473
         },
         {
           "word": "đúng!",
-          "startSec": 71.9,
-          "endSec": 72.42
+          "startSec": 66.633,
+          "endSec": 67.153
         },
         {
           "word": "Cắt",
-          "startSec": 72.62,
-          "endSec": 72.7
+          "startSec": 67.353,
+          "endSec": 67.433
         },
         {
           "word": "một",
-          "startSec": 72.78,
-          "endSec": 72.94
+          "startSec": 67.513,
+          "endSec": 67.673
         },
         {
           "word": "phát,",
-          "startSec": 72.98,
-          "endSec": 73.42
+          "startSec": 67.713,
+          "endSec": 68.153
         },
         {
           "word": "gọn",
-          "startSec": 73.46,
-          "endSec": 73.58
+          "startSec": 68.193,
+          "endSec": 68.313
         },
         {
           "word": "luôn!",
-          "startSec": 73.66,
-          "endSec": 74.3
+          "startSec": 68.393,
+          "endSec": 69.033
         }
       ]
     },
@@ -1079,134 +1005,134 @@
       "mood": "relaxed smug",
       "textVn": "Tưởng thế nào… không cúp C1 thì cũng chỉ thế thôi. Đủ cúp rồi, ngồi nhà xem như Chè tụi tao có phải khỏe không!",
       "hash": "19192e790620237d",
-      "startSec": 74.133,
-      "endSec": 81.567,
+      "startSec": 69.667,
+      "endSec": 77.1,
       "durationSec": 7.441,
       "words": [
         {
           "word": "Tưởng",
-          "startSec": 74.206,
-          "endSec": 74.373
+          "startSec": 69.74,
+          "endSec": 69.907
         },
         {
           "word": "thế",
-          "startSec": 74.453,
-          "endSec": 74.573
+          "startSec": 69.987,
+          "endSec": 70.107
         },
         {
           "word": "nào…",
-          "startSec": 74.613,
-          "endSec": 75.293
+          "startSec": 70.147,
+          "endSec": 70.827
         },
         {
           "word": "không",
-          "startSec": 75.493,
-          "endSec": 75.653
+          "startSec": 71.027,
+          "endSec": 71.187
         },
         {
           "word": "cúp",
-          "startSec": 75.733,
-          "endSec": 75.853
+          "startSec": 71.267,
+          "endSec": 71.387
         },
         {
           "word": "C1",
-          "startSec": 75.893,
-          "endSec": 76.373
+          "startSec": 71.427,
+          "endSec": 71.907
         },
         {
           "word": "thì",
-          "startSec": 76.413,
-          "endSec": 76.493
+          "startSec": 71.947,
+          "endSec": 72.027
         },
         {
           "word": "cũng",
-          "startSec": 76.533,
-          "endSec": 76.613
+          "startSec": 72.067,
+          "endSec": 72.147
         },
         {
           "word": "chỉ",
-          "startSec": 76.693,
-          "endSec": 76.813
+          "startSec": 72.227,
+          "endSec": 72.347
         },
         {
           "word": "thế",
-          "startSec": 76.853,
-          "endSec": 77.093
+          "startSec": 72.387,
+          "endSec": 72.627
         },
         {
           "word": "thôi.",
-          "startSec": 77.133,
-          "endSec": 77.533
+          "startSec": 72.667,
+          "endSec": 73.067
         },
         {
           "word": "Đủ",
-          "startSec": 78.506,
-          "endSec": 78.613
+          "startSec": 74.04,
+          "endSec": 74.147
         },
         {
           "word": "cúp",
-          "startSec": 78.693,
-          "endSec": 78.853
+          "startSec": 74.227,
+          "endSec": 74.387
         },
         {
           "word": "rồi,",
-          "startSec": 78.933,
-          "endSec": 79.413
+          "startSec": 74.467,
+          "endSec": 74.947
         },
         {
           "word": "ngồi",
-          "startSec": 79.453,
-          "endSec": 79.573
+          "startSec": 74.987,
+          "endSec": 75.107
         },
         {
           "word": "nhà",
-          "startSec": 79.653,
-          "endSec": 79.813
+          "startSec": 75.187,
+          "endSec": 75.347
         },
         {
           "word": "xem",
-          "startSec": 79.893,
-          "endSec": 80.053
+          "startSec": 75.427,
+          "endSec": 75.587
         },
         {
           "word": "như",
-          "startSec": 80.093,
-          "endSec": 80.213
+          "startSec": 75.627,
+          "endSec": 75.747
         },
         {
           "word": "Chè",
-          "startSec": 80.293,
-          "endSec": 80.453
+          "startSec": 75.827,
+          "endSec": 75.987
         },
         {
           "word": "tụi",
-          "startSec": 80.533,
-          "endSec": 80.653
+          "startSec": 76.067,
+          "endSec": 76.187
         },
         {
           "word": "tao",
-          "startSec": 80.693,
-          "endSec": 80.826
+          "startSec": 76.227,
+          "endSec": 76.36
         },
         {
           "word": "có",
-          "startSec": 80.88,
-          "endSec": 80.933
+          "startSec": 76.414,
+          "endSec": 76.467
         },
         {
           "word": "phải",
-          "startSec": 80.986,
-          "endSec": 81.093
+          "startSec": 76.52,
+          "endSec": 76.627
         },
         {
           "word": "khỏe",
-          "startSec": 81.133,
-          "endSec": 81.253
+          "startSec": 76.667,
+          "endSec": 76.787
         },
         {
           "word": "không!",
-          "startSec": 81.333,
-          "endSec": 81.733
+          "startSec": 76.867,
+          "endSec": 77.267
         }
       ]
     },
@@ -1216,54 +1142,121 @@
       "mood": "sympathetic knowing",
       "textVn": "Giờ mày hiểu cảm giác của tao rồi đấy.",
       "hash": "4d4720ab28ed7845",
-      "startSec": 81.867,
-      "endSec": 86,
+      "startSec": 77.4,
+      "endSec": 81.533,
       "durationSec": 4.117,
       "words": [
         {
           "word": "Giờ",
-          "startSec": 83.787,
-          "endSec": 84.027
+          "startSec": 79.32,
+          "endSec": 79.56
         },
         {
           "word": "mày",
-          "startSec": 84.267,
-          "endSec": 84.427
+          "startSec": 79.8,
+          "endSec": 79.96
         },
         {
           "word": "hiểu",
-          "startSec": 84.507,
-          "endSec": 84.667
+          "startSec": 80.04,
+          "endSec": 80.2
         },
         {
           "word": "cảm",
-          "startSec": 84.747,
-          "endSec": 84.867
+          "startSec": 80.28,
+          "endSec": 80.4
         },
         {
           "word": "giác",
-          "startSec": 84.907,
-          "endSec": 85.067
+          "startSec": 80.44,
+          "endSec": 80.6
         },
         {
           "word": "của",
-          "startSec": 85.107,
-          "endSec": 85.227
+          "startSec": 80.64,
+          "endSec": 80.76
         },
         {
           "word": "tao",
-          "startSec": 85.307,
-          "endSec": 85.467
+          "startSec": 80.84,
+          "endSec": 81
         },
         {
           "word": "rồi",
-          "startSec": 85.507,
-          "endSec": 85.627
+          "startSec": 81.04,
+          "endSec": 81.16
         },
         {
           "word": "đấy.",
-          "startSec": 85.667,
-          "endSec": 86.187
+          "startSec": 81.2,
+          "endSec": 81.72
+        }
+      ]
+    },
+    {
+      "id": "ep09_b23",
+      "speakerId": "hung",
+      "mood": "sad, still crying, quietly devastating",
+      "textVn": "Ừ, tao hiểu… nhưng tụi tao không đứng thứ mười chín.",
+      "hash": "fb1bfbb834fcc153",
+      "startSec": 82.033,
+      "endSec": 87.267,
+      "durationSec": 5.235,
+      "words": [
+        {
+          "word": "Ừ,",
+          "startSec": 82.833,
+          "endSec": 83.273
+        },
+        {
+          "word": "tao",
+          "startSec": 83.473,
+          "endSec": 83.673
+        },
+        {
+          "word": "hiểu…",
+          "startSec": 83.713,
+          "endSec": 84.193
+        },
+        {
+          "word": "nhưng",
+          "startSec": 85.153,
+          "endSec": 85.393
+        },
+        {
+          "word": "tụi",
+          "startSec": 85.713,
+          "endSec": 85.873
+        },
+        {
+          "word": "tao",
+          "startSec": 85.953,
+          "endSec": 86.073
+        },
+        {
+          "word": "không",
+          "startSec": 86.113,
+          "endSec": 86.273
+        },
+        {
+          "word": "đứng",
+          "startSec": 86.313,
+          "endSec": 86.433
+        },
+        {
+          "word": "thứ",
+          "startSec": 86.473,
+          "endSec": 86.593
+        },
+        {
+          "word": "mười",
+          "startSec": 86.673,
+          "endSec": 86.833
+        },
+        {
+          "word": "chín.",
+          "startSec": 86.873,
+          "endSec": 87.473
         }
       ]
     }

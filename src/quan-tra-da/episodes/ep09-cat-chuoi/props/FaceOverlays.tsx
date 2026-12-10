@@ -59,7 +59,7 @@ export const EyeBags: React.FC<FaceGeometry> = (geo) => {
   );
 };
 
-/** S29 / S32 / S33: one big tear pooled on each lower lid; it wobbles and never falls. */
+/** S29, S32–S34: one big tear pooled on each lower lid; it wobbles and never falls. */
 export const PooledTears: React.FC<FaceGeometry & { timeSec: number }> = ({ timeSec, ...geo }) => {
   const { y, ry, list } = eyes(geo);
   return (

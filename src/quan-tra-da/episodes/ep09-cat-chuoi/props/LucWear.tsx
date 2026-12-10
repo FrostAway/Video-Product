@@ -20,15 +20,15 @@ export const CrownBadge: React.FC = () => (
   />
 );
 
-/** Paper price tag hanging from the collar on the CHAR-RIGHT side. */
+/** Small paper price tag (≈ 1/8 of the torso width) on a short string from the collar, CHAR-RIGHT side. */
 export const CollarPriceTag: React.FC<{ swingDeg?: number }> = ({ swingDeg = 0 }) => (
-  <g data-prop="price-tag" transform={`translate(-17 4) rotate(${8 + swingDeg})`}>
-    <path d="M 0 0 L -4 15" fill="none" stroke="#9A9A9A" strokeWidth={1.4} />
-    <rect x={-28} y={14} width={48} height={26} rx={3} fill="#FFFFFF" stroke="#9A9A9A" strokeWidth={2} />
-    <circle cx={-4} cy={18} r={2} fill="#9A9A9A" />
-    <g fontFamily={VIETNAMESE_FONT_FAMILY} fontWeight={900} fontSize={9.5} textAnchor="middle" fill="#111111">
-      <text x={-4} y={29}>MỚI</text>
-      <text x={-4} y={38}>MUA</text>
+  <g data-prop="price-tag" transform={`translate(-17 3) rotate(${6 + swingDeg})`}>
+    <path d="M 0 0 L 0 11" fill="none" stroke="#6E6E6E" strokeWidth={1} />
+    <rect x={-6.5} y={10} width={13} height={17} rx={2} fill="#FFFFFF" stroke="#7A7A7A" strokeWidth={1.2} />
+    <circle cx={0} cy={13} r={1.1} fill="#7A7A7A" />
+    <g fontFamily={VIETNAMESE_FONT_FAMILY} fontWeight={900} fontSize={4.4} textAnchor="middle" fill="#111111">
+      <text x={0} y={20}>MỚI</text>
+      <text x={0} y={25}>MUA</text>
     </g>
   </g>
 );
