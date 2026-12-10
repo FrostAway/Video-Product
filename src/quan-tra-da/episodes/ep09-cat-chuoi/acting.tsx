@@ -155,7 +155,7 @@ const LAND_X = st.hung.x + 52;
 export const hungPoses = {
   slamTable: (progress: number) =>
     computeSlamTable(progress, {
-      side: 'right',
+      side: 'left',
       seated: true,
       turnX: 0.5,
       proportions: hungDefinition.baseAppearance.proportions,
@@ -339,15 +339,25 @@ export const hungAct = (ctx: ActContext): HungAct => {
           }
         : undefined,
   };
+  /*
+   * A kit pose override (slam table, thigh slap) seats the hips higher than `sit_low_stool`: re-seat them on the stool top.
+   */
+  const withSeat = (p: CastProps): CastProps => {
+    if (!p.poseOverride) return p;
+    const sit = sockets(actor, { ...p, poseOverride: undefined }).leftAnkle;
+    const posed = sockets(actor, p).leftAnkle;
+    // The override's legs hang from higher hips: drop the whole body by the ankle difference.
+    return sit && posed ? { ...p, y: (p.y ?? 0) + (sit.y - posed.y) } : p;
+  };
   const done = (extra: Partial<CastProps>, glass?: HungAct['glass']): HungAct => ({
-    props: { ...props, ...extra },
+    props: withSeat({ ...props, ...extra }),
     onFeet: false,
     chair,
     glass,
   });
 
   /* S04: one light fist tap on "bất bại" (hit ≈ 0.65 s). */
-  if (num === 4 && t < 1.05) return done({ poseOverride: hungPoses.slamTable(ramp(t, 0.35, 0.5)), handGesture: 'fist' });
+  if (num === 4 && t < 1.05) return done({ poseOverride: hungPoses.slamTable(ramp(t, 0.35, 0.5)), leftHandGesture: 'fist' });
   /* S08: snaps his head toward Cường (SCREEN-RIGHT). */
   if (num === 8) return done({ headTiltOffset: 9 * ramp(t, 0.35, 0.12), eyeLookX: ramp(t, 0.35, 0.1) });
   /* S13: the slam lands on the first syllable (progress 0.6 = contact). */
@@ -612,10 +622,16 @@ export const lucAct = (ctx: ActContext): { props: CastProps; standing: boolean }
   };
   const done = (extra: Partial<CastProps>) => ({ props: { ...props, ...extra }, standing });
   const open = { fingersUp: 4 as const, spread: 1 };
-  /** CHAR-RIGHT palm patting the shirt (front view: the chest, SCREEN-LEFT of centre). */
-  const patRight = () => {
+  /** CHAR-RIGHT palm patting the shirt (front view: the chest, SCREEN-LEFT of centre). The elbow stays fixed out to the side; only the forearm swings. */
+  const patRight = (): ArmTarget => {
     const pat = Math.abs(Math.sin(timeSec * 9)) * 12;
-    return arm(actor, 'front', 'right', 10 - pat, 42);
+    const length = lucDefinition.baseAppearance.proportions.armLength;
+    const rest = { x: 4, y: 42 };
+    const d = Math.hypot(rest.x, rest.y);
+    const h = Math.sqrt(Math.max(0, (length / 2) ** 2 - (d / 2) ** 2)) / d;
+    /* Fixed elbow: the solution outward of the body (smaller x for the CHAR-RIGHT arm in front view). */
+    const elbowPoint = { x: rest.x / 2 - rest.y * h, y: rest.y / 2 + rest.x * h };
+    return { ...arm(actor, 'front', 'right', 10 - pat, 42), elbowBend: 0, elbowPoint };
   };
 
   /* S06: grab the red hem at the hips, pull it up over the head, then bring the arms down. */

@@ -6,6 +6,7 @@ import cameraShutter from '../../assets/sfx/camera_shutter.wav';
 import clothRustle from '../../assets/sfx/cloth_rustle.wav';
 import gulp from '../../assets/sfx/gulp.wav';
 import iceClink from '../../assets/sfx/ice_clink.wav';
+import laughGroup from '../../assets/sfx/laugh_group.wav';
 import chairCreak from '../../assets/sfx/plastic_stool_creak.wav';
 import pop from '../../assets/sfx/pop.wav';
 import ambience from '../../assets/sfx/street_ambience.wav';
@@ -90,6 +91,8 @@ export const Ep09Sfx: React.FC<{ shots: readonly Ep09Shot[]; beats: readonly Dia
     { src: balloonDeflate, at: s(19) + 0.15, gainDb: -10 },
     { src: thighSlap, at: s(20) + 0.06, gainDb: -5 },
     { src: thighSlap, at: s(20) + 0.31, gainDb: -5 },
+    // Shared group laughter under the thigh-slap laugh (cut by the S22 whip pan).
+    { src: laughGroup, at: s(20), gainDb: 10, until: s(22) },
     { src: swoosh, at: s(22), gainDb: -4 },
     { src: pop, at: s(22) + 0.06, gainDb: -6 },
     { src: crashThud, at: AT.tong, gainDb: -9 },
@@ -109,6 +112,8 @@ export const Ep09Sfx: React.FC<{ shots: readonly Ep09Shot[]; beats: readonly Dia
     ...PAT_SEC.map((at) => ({ src: shoulderPat, at: s(32) + at, gainDb: -6 })),
     { src: pianoNote, at: s(33), gainDb: -10, until: s(34) },
     { src: dunDun, at: s(35) + JAW_DROP_SEC, gainDb: -5 },
+    // Lực and Cường laugh after the pull-out (0.6 s); it rides over the freeze and fades with the tail.
+    { src: laughGroup, at: s(35) + 0.6, gainDb: 10, until: s(35) + 3.0 },
     { src: freezeHit, at: freezeSec, gainDb: -6 },
   ];
 
